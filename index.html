@@ -395,6 +395,14 @@
       display: flex; align-items: center; gap: 8px; max-width: 100%;
     }
     .hud-pill strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
+    .hud-price-pill {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); display: inline-block; flex-shrink: 0; }
 
     .tools {
@@ -522,6 +530,88 @@
       color: var(--accent);
     }
 
+    /* KOLOROWY SUWAK WYPEŁNIENIA Z KRESECZKAMI */
+    .infill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .infill-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: #22c55e;
+      transition: background 0.2s;
+    }
+    .infill-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e 0%, #3b82f6 35%, #f97316 70%, #ef4444 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .infill-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .infill-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+    .infill-ticks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 6px;
+      gap: 2px;
+    }
+    .infill-tick {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 0;
+      transition: color 0.15s;
+    }
+    .infill-tick::before {
+      content: "";
+      width: 2px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+    .infill-tick.active {
+      color: var(--text);
+      font-weight: 800;
+    }
+    .infill-tick.active::before {
+      background: var(--accent);
+      height: 8px;
+    }
+
     /* BOKS PROJEKTOWANIA */
     .design-info-box {
       background: rgba(37, 99, 235, 0.08);
@@ -546,24 +636,37 @@
     .qty-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .qty-row .input { width: 110px; text-align: right; font-weight: 600; }
 
-    /* UPROSZCZONE WYNIKI */
+    /* UPROSZCZONE WYNIKI NA GÓRZE PANELU */
     .result-box {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 16px;
+      background: var(--panel-2);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
     }
     .stats-grid-simple {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
     }
     @media (max-width: 440px) { .stats-grid-simple { grid-template-columns: repeat(2, 1fr); } }
     .stat span { display: block; font-size: 0.72rem; color: var(--muted); }
-    .stat b { font-size: 0.92rem; }
+    .stat b { font-size: 0.9rem; }
     .badge-yes { color: var(--danger); }
     .badge-no { color: var(--ok); }
 
     .price-main { display: flex; align-items: baseline; gap: 8px; }
-    .price-main .amount { font-size: 1.95rem; font-weight: 800; }
-    .price-sub { font-size: 0.84rem; color: var(--muted); }
+    .price-main .amount { font-size: 1.95rem; font-weight: 800; color: var(--accent); }
+    .price-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .bin-meta-pill {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.09);
+      border: 1px solid rgba(37, 99, 235, 0.28);
+      font-size: 0.76rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
 
     .warning-msg {
       margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 0.8rem;
@@ -577,13 +680,13 @@
     .preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .preset-btn {
       flex: 1;
-      min-width: 90px;
+      min-width: 82px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 8px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -775,7 +878,7 @@
 
     .cart-list {
       display: flex; flex-direction: column; gap: 10px;
-      margin-bottom: 14px; max-height: 220px; overflow-y: auto;
+      margin-bottom: 14px; max-height: 240px; overflow-y: auto;
     }
     .cart-item {
       background: var(--panel-2); border: 1px solid var(--border);
@@ -783,7 +886,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .cart-item-info strong { display: block; font-size: 0.9rem; word-break: break-word; }
-    .cart-item-info small { color: var(--muted); font-size: 0.78rem; display: block; }
+    .cart-item-info small { color: var(--muted); font-size: 0.77rem; display: block; line-height: 1.35; }
     .cart-item-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .cart-qty-btn {
       width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
@@ -1011,7 +1114,10 @@
                 <strong id="hud-name">model.stl</strong>
                 <span id="hud-dims" style="color: var(--muted);">—</span>
               </div>
-              <div class="hud-pill"><i class="legend-dot"></i><span>nawisy (podpory)</span></div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <div class="hud-pill hud-price-pill" id="hud-price">—</div>
+                <div class="hud-pill"><i class="legend-dot"></i><span>nawisy</span></div>
+              </div>
             </div>
 
             <div class="tools hidden" id="tools">
@@ -1031,7 +1137,7 @@
                 <span class="step-num">1</span>
                 <div>
                   <strong>Wybierz tryb</strong>
-                  <span>Wgraj plik STL albo zaznacz „Potrzebuję projektu 3D”.</span>
+                  <span>Wgraj plik STL albo zaznacz „Projektowanie 3D”.</span>
                 </div>
               </div>
               <div class="step-card">
@@ -1068,6 +1174,27 @@
             </div>
           </div>
 
+          <!-- CENA NA GÓRZE PANELU (OD RAZU WIDOCZNA PO KLIKNIĘCIU WYCEŃ) -->
+          <div class="result-box" id="result-box">
+            <div class="price-main"><span class="amount" id="price-gross">—</span><small>brutto</small></div>
+            <div class="price-sub" id="price-sub">Wgraj plik STL, aby zobaczyć wycenę.</div>
+            <div class="stats-grid-simple">
+              <div class="stat"><span>Szacowana waga</span><b id="stat-mass">—</b></div>
+              <div class="stat"><span>Czas druku</span><b id="stat-time">—</b></div>
+              <div class="stat"><span>Wymaga podpór</span><b id="stat-sup">—</b></div>
+            </div>
+            <div class="bin-meta-pill hidden" id="bin-meta-pill"></div>
+            <div class="warning-msg hidden" id="warning-msg"></div>
+          </div>
+
+          <!-- SEKCJA TYLKO DLA TRYBU PROJEKTOWANIA -->
+          <div id="design-section" class="hidden">
+            <div class="design-info-box">
+              <strong>Projektowanie CAD / odtworzenie części</strong>
+              <p>Nie musisz wgrywać pliku STL. Kliknij przycisk poniżej — otworzy się Twoja poczta z gotowym adresem. Opisz co potrzebujesz i załącz zdjęcia, szkic lub wymiary.</p>
+            </div>
+          </div>
+
           <!-- MATERIAŁ + PODGLĄD PO NAJECHANIU + DORADCA -->
           <div>
             <span class="field-label">Materiał <span style="font-weight:400; text-transform:none;">(najedź, aby sprawdzić)</span></span>
@@ -1081,28 +1208,26 @@
                 <button type="button" class="advisor-chip" data-pick-mat="petg">🔧 Warsztat / wilgoć</button>
                 <button type="button" class="advisor-chip" data-pick-mat="asa">☀️ Na zewnątrz / UV</button>
                 <button type="button" class="advisor-chip" data-pick-mat="abs">🔥 Wyższa temp.</button>
+                <button type="button" class="advisor-chip" data-pick-mat="absplus">⚙️ Mocne części techniczne</button>
                 <button type="button" class="advisor-chip" data-pick-mat="tpu">🛞 Elastyczne / guma</button>
-                <button type="button" class="advisor-chip" data-pick-mat="pa6cf">⚙️ Duże obciążenia</button>
               </div>
             </details>
           </div>
 
-          <!-- SEKCJA TYLKO DLA TRYBU PROJEKTOWANIA -->
-          <div id="design-section" class="hidden">
-            <div class="design-info-box">
-              <strong>Projektowanie CAD / odtworzenie części</strong>
-              <p>Nie musisz wgrywać pliku STL. Kliknij przycisk poniżej — otworzy się Twoja poczta z gotowym adresem. Opisz co potrzebujesz i załącz zdjęcia, szkic lub wymiary.</p>
-            </div>
-          </div>
-
           <!-- SEKCJA TYLKO DLA TRYBU STL -->
           <div id="stl-options" style="display:flex; flex-direction:column; gap:16px;">
+            <!-- SUWAK WYPEŁNIENIA Z KOLORAMI I KRESECZKAMI -->
             <div>
-              <span class="field-label">Wypełnienie</span>
-              <div class="seg-grid-3">
-                <label class="radio-card"><input type="radio" name="infill" value="0.15" checked /><div class="card-body"><b>15%</b><small>Standard</small></div></label>
-                <label class="radio-card"><input type="radio" name="infill" value="0.40" /><div class="card-body"><b>40%</b><small>Mocne</small></div></label>
-                <label class="radio-card"><input type="radio" name="infill" value="1.00" /><div class="card-body"><b>100%</b><small>Pełne</small></div></label>
+              <div class="infill-header">
+                <span class="field-label" style="margin:0;">Wypełnienie</span>
+                <span class="infill-badge" id="infill-badge">Podstawowe · 15%</span>
+              </div>
+              <input type="range" id="infill-slider" class="infill-slider" min="0" max="3" step="1" value="0" aria-label="Wypełnienie" />
+              <div class="infill-ticks" id="infill-ticks">
+                <button type="button" class="infill-tick active" data-infill-idx="0">Podstawowe</button>
+                <button type="button" class="infill-tick" data-infill-idx="1">Średnie</button>
+                <button type="button" class="infill-tick" data-infill-idx="2">Wysokie</button>
+                <button type="button" class="infill-tick" data-infill-idx="3">Pełne</button>
               </div>
             </div>
 
@@ -1127,18 +1252,6 @@
               <span class="field-label" style="margin:0;">Liczba sztuk</span>
               <input type="number" id="qty" class="input" value="1" min="1" max="5000" step="1" autocomplete="off" />
             </div>
-
-            <!-- UPROSZCZONY BOKS WYNIKÓW (TYLKO BRUTTO, WAGA, CZAS, PODPORY TAK/NIE) -->
-            <div class="result-box">
-              <div class="stats-grid-simple">
-                <div class="stat"><span>Szacowana waga</span><b id="stat-mass">—</b></div>
-                <div class="stat"><span>Czas druku</span><b id="stat-time">—</b></div>
-                <div class="stat"><span>Wymaga podpór</span><b id="stat-sup">—</b></div>
-              </div>
-              <div class="price-main"><span class="amount" id="price-gross">—</span><small>brutto</small></div>
-              <div class="price-sub" id="price-sub">Wgraj plik STL, aby zobaczyć wycenę.</div>
-              <div class="warning-msg hidden" id="warning-msg"></div>
-            </div>
           </div>
 
           <button type="button" id="btn-main-action" class="tool-btn btn-primary" style="width:100%; padding:12px; font-size:0.95rem;" disabled>
@@ -1157,12 +1270,12 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
+    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D (MAX 256×256×260 MM + WZORY)      -->
     <!-- ===================================================================== -->
     <section id="tab-generator" class="tab-view">
       <div class="page-head">
         <h1>Generator pojemników i organizerów 3D</h1>
-        <p>Zmierz szufladę, ustaw wymiary i liczbę przegródek. Pobierz gotowy plik STL za darmo albo jednym kliknięciem wyceń wydruk w SlowPrint.</p>
+        <p>Ustaw wymiary (maks. pole druku 256 × 256 × 260 mm), liczbę przegródek oraz wzór ścianek. Pobierz plik STL albo wyceń wydruk jednym kliknięciem.</p>
       </div>
 
       <div class="calc-grid">
@@ -1179,7 +1292,7 @@
 
           <div class="bin-info-bar">
             <span id="bin-cell-info">Przegródka: <strong>28.3 × 28.1 mm</strong> · pojemność ≈ <strong>27 ml</strong> (× 12)</span>
-            <span id="bin-size-warn" style="color:var(--danger); font-weight:600; font-size:0.82rem;" class="hidden">⚠ Przekracza pole robocze 256×256 mm</span>
+            <span style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w polu druku 256×256×260 mm</span>
           </div>
         </div>
 
@@ -1193,19 +1306,30 @@
             </div>
           </div>
 
+          <div>
+            <span class="field-label">Wzór ścianek zewnętrznych</span>
+            <div class="preset-row" id="pattern-row">
+              <button type="button" class="preset-btn active" data-pattern="solid">Pełne</button>
+              <button type="button" class="preset-btn" data-pattern="hex">Plastry miodu</button>
+              <button type="button" class="preset-btn" data-pattern="diamond">Romby</button>
+              <button type="button" class="preset-btn" data-pattern="slots">Szczeliny</button>
+            </div>
+            <div class="slider-hint">Wzory drukują się bez podpór i zmniejszają wagę oraz koszt wydruku.</div>
+          </div>
+
           <div class="slider-group">
-            <span class="field-label" style="margin-bottom:0;">Wymiary zewnętrzne</span>
+            <span class="field-label" style="margin-bottom:0;">Wymiary zewnętrzne (maks. 256 × 256 × 260 mm)</span>
             <div class="slider-row">
               <label for="bin-w"><span>Szerokość</span><strong id="val-bin-w">120 mm</strong></label>
-              <input type="range" id="bin-w" min="25" max="320" step="1" value="120" />
+              <input type="range" id="bin-w" min="25" max="256" step="1" value="120" />
             </div>
             <div class="slider-row">
               <label for="bin-d"><span>Głębokość</span><strong id="val-bin-d">90 mm</strong></label>
-              <input type="range" id="bin-d" min="25" max="320" step="1" value="90" />
+              <input type="range" id="bin-d" min="25" max="256" step="1" value="90" />
             </div>
             <div class="slider-row">
               <label for="bin-h"><span>Wysokość</span><strong id="val-bin-h">35 mm</strong></label>
-              <input type="range" id="bin-h" min="10" max="200" step="1" value="35" />
+              <input type="range" id="bin-h" min="10" max="260" step="1" value="35" />
             </div>
           </div>
 
@@ -1290,7 +1414,6 @@
       </div>
 
       <div class="services-grid">
-        <!-- 1. STRONY WWW -->
         <article class="service-card">
           <div class="service-icon">💻</div>
           <span class="service-region">Zdalnie · Cała Polska</span>
@@ -1308,7 +1431,6 @@
           </div>
         </article>
 
-        <!-- 2. MYCIE DACHÓW, ELEWACJI I CHODNIKÓW -->
         <article class="service-card">
           <div class="service-icon">💦</div>
           <span class="service-region">Zasięg: Cała Polska</span>
@@ -1327,7 +1449,6 @@
           </div>
         </article>
 
-        <!-- 3. SPRZĄTANIE SAMOCHODÓW -->
         <article class="service-card">
           <div class="service-icon">🚗</div>
           <span class="service-region">Piotrków Trybunalski i okolice</span>
@@ -1446,7 +1567,7 @@
         <h3>Wycena wysłana do weryfikacji!</h3>
         <p>Numer Twojego zgłoszenia: <strong id="done-order-id">SP-0000</strong></p>
         <p id="done-stl-hint" style="color:var(--muted); font-size:0.84rem;">
-          Jeśli nie wkleiłeś linku do pliku STL, kliknij poniżej i dołącz plik w wiadomości e-mail — potwierdzenie otrzymasz do 24h.
+          Potwierdzenie otrzymasz do 24h.
         </p>
         <a id="done-mailto-btn" href="mailto:kontakt@slowprint.pl" class="tool-btn btn-primary" style="padding:12px; width:100%;">
           Wyślij plik STL na kontakt@slowprint.pl
@@ -1486,7 +1607,7 @@
             <input type="tel" id="ord-phone" name="tel" class="input" autocomplete="tel" placeholder="+48 500 000 000" />
           </div>
           <div>
-            <label class="field-label" for="ord-link">Link do pliku STL (opcjonalnie: Dysk Google / WeTransfer)</label>
+            <label class="field-label" for="ord-link">Link do pliku STL (opcjonalnie – nie wymagane dla pojemników z generatora)</label>
             <input type="url" id="ord-link" name="stl_link" class="input" autocomplete="off" placeholder="https://..." />
           </div>
           <div>
@@ -1497,7 +1618,7 @@
             Wyślij wycenę do weryfikacji
           </button>
           <p class="disclaimer">
-            * Po wysłaniu możesz jednym kliknięciem dosłać plik STL na <strong>kontakt@slowprint.pl</strong>. Potwierdzenie wysyłamy do 24h.
+            * Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
             Wysyłając zapytanie, akceptujesz <button type="button" id="open-terms-cart" class="link-btn">Regulamin serwisu</button>.
           </p>
           <div id="order-status" class="status-msg hidden"></div>
@@ -1537,7 +1658,7 @@
         <h3>§ 5. Odstąpienie od umowy i reklamacje</h3>
         <ul>
           <li>W przypadku gotowych produktów ze sklepu konsumentowi przysługuje prawo odstąpienia od umowy w terminie 14 dni od otrzymania przesyłki.</li>
-          <li>Zgodnie z art. 38 pkt 3 ustawy o prawach konsumenta, prawo odstąpienia od umowy nie przysługuje w odniesieniu do przedmiotów nieprefabrykowanych, wyprodukowanych według indywidualnej specyfikacji klienta (w tym wydruków 3D z przesłanych plików STL).</li>
+          <li>Zgodnie z art. 38 pkt 3 ustawy o prawach konsumenta, prawo odstąpienia od umowy nie przysługuje w odniesieniu do przedmiotów nieprefabrykowanych, wyprodukowanych według indywidualnej specyfikacji klienta (w tym wydruków 3D z przesłanych plików STL oraz generatora).</li>
           <li>Wszelkie reklamacje dotyczące wad fizycznych lub niezgodności towaru z umową należy zgłaszać na adres <strong>kontakt@slowprint.pl</strong>. Reklamacje rozpatrywane są w terminie do 14 dni.</li>
         </ul>
 
@@ -1562,6 +1683,20 @@
     const CONTACT_EMAIL = 'kontakt@slowprint.pl';
     const WHATSAPP_NUMBER = '48539057972';
     const FREE_SHIPPING_MIN_GROSS = 250;
+
+    const INFILL_LEVELS = [
+      { label: 'Podstawowe', pct: 15,  val: 0.15, color: '#22c55e' },
+      { label: 'Średnie',    pct: 35,  val: 0.35, color: '#3b82f6' },
+      { label: 'Wysokie',    pct: 65,  val: 0.65, color: '#f97316' },
+      { label: 'Pełne',      pct: 100, val: 1.00, color: '#ef4444' }
+    ];
+
+    const PATTERN_LABELS = {
+      solid: 'Pełne',
+      hex: 'Plastry miodu',
+      diamond: 'Romby',
+      slots: 'Szczeliny'
+    };
 
     const CONFIG = {
       vat: 0.23, setupFee: 30, setupMaxPcs: 5, minPriceSingle: 30,
@@ -1590,6 +1725,11 @@
           tip: 'Temp. do ~95°C · Sztywny i trwały, sprawdza się w obudowach, motoryzacji (wnętrze) i elementach technicznych.'
         },
         {
+          id: 'absplus', name: 'ABS+', price: 65, density: 1.06, speed: 0.8, power: 0.33, color: '#64748b',
+          desc: 'Wzmocniony ABS o wyższej udarności i mocniejszym spajaniu warstw.',
+          tip: 'Temp. do ~95°C · Mniejszy skurcz i większa wytrzymałość niż zwykły ABS. Do obciążonych części technicznych.'
+        },
+        {
           id: 'asa', name: 'ASA', price: 118, density: 1.05, speed: 0.8, power: 0.33, color: '#f2b632',
           desc: 'Odporny na promieniowanie UV i warunki zewnętrzne.',
           tip: 'Temp. do ~95°C · Pełna odporność na słońce (UV) i deszcz. Najlepszy wybór na zewnątrz i do auta.'
@@ -1598,11 +1738,6 @@
           id: 'tpu', name: 'TPU 95A', price: 149, density: 1.22, speed: 0.4, power: 0.15, color: '#d6336c',
           desc: 'Elastyczny, gumopodobny, odporny na ścieranie i uderzenia.',
           tip: 'Elastyczny jak twarda guma · Odporny na uderzenia, oleje i ścieranie. Uszczelki, odbojniki, osłony.'
-        },
-        {
-          id: 'pa6cf', name: 'PA6-CF', price: 299, density: 1.17, speed: 0.6, power: 0.33, color: '#64748b',
-          desc: 'Nylon z włóknem węglowym do mocno obciążonych części.',
-          tip: 'Temp. ponad 110°C · Bardzo wysoka sztywność i wytrzymałość mechaniczna. Części maszyn i mocne uchwyty.'
         }
       ]
     };
@@ -1613,7 +1748,7 @@
       { id: 'p2', category: 'Ślusarskie', name: 'Zawias toczony Ø16 mm', desc: 'Solidny zawias spawany do furtek, bram i skrzyń narzędziowych.', price: 24 },
       { id: 'p3', category: 'Ślusarskie', name: 'Wspornik półki przemysłowy', desc: 'Malowany proszkowo wspornik pod ciężkie blaty i regały.', price: 35 },
       { id: 'p4', category: 'Uchwyty i mocowania', name: 'Uchwyt ścienny na wkrętarkę', desc: 'Wytrzymały uchwyt z PETG do organizacji warsztatu.', price: 29 },
-      { id: 'p5', category: 'Części zamienne', name: 'Tuleja dystansowa (na wymiar)', desc: 'Druk z PA6-CF lub PETG – podaj średnicę i wysokość w uwagach.', price: 15 }
+      { id: 'p5', category: 'Części zamienne', name: 'Tuleja dystansowa (na wymiar)', desc: 'Druk z ABS+ lub PETG – podaj średnicę i wysokość w uwagach.', price: 15 }
     ];
 
     function esc(str) {
@@ -1745,6 +1880,7 @@
       if (existing) {
         existing.qty += item.qty;
         existing.unitPriceGross = item.unitPriceGross;
+        if (item.binSpec) existing.binSpec = item.binSpec;
       } else {
         cart.push({ ...item });
       }
@@ -1772,7 +1908,8 @@
             <div class="cart-item-info">
               <strong>${esc(item.name)}</strong>
               <small>${esc(item.details)}</small>
-              <small style="color:var(--text); font-weight:600;">${lineTotal.toFixed(2)} zł brutto</small>
+              ${item.binSpec ? `<small style="color:var(--accent);">${esc(item.binSpec)}</small>` : ''}
+              <small style="color:var(--text); font-weight:600; margin-top:2px;">${lineTotal.toFixed(2)} zł brutto</small>
             </div>
             <div class="cart-item-ctrl">
               <button type="button" class="cart-qty-btn" data-dec="${idx}" aria-label="Zmniejsz ilość">−</button>
@@ -1897,9 +2034,10 @@
     renderShop();
 
     // =========================================================================
-    // 7. KALKULATOR 3D + PROJEKTOWANIE + DORADCA MATERIAŁU
+    // 7. KALKULATOR 3D + PROJEKTOWANIE + DORADCA + SUWAK WYPEŁNIENIA
     // =========================================================================
     let showOverhangs = true, currentFileName = '', lastTotalGross = 0;
+    let currentBinMeta = null; // Pełne parametry jeśli model pochodzi z generatora
     let analysis = { volumeCm3: 0, areaCm2: 0, overhangPct: 0, supportVolumeCm3: 0, dims: [0, 0, 0] };
 
     const matGrid = document.getElementById('mat-grid');
@@ -1916,9 +2054,30 @@
 
     const getMat = () => CONFIG.materials.find(m => m.id === document.querySelector('input[name="material"]:checked')?.value) || CONFIG.materials[0];
     const getServiceType = () => document.querySelector('input[name="serviceType"]:checked')?.value || 'stl';
+    const getInfillLevel = () => INFILL_LEVELS[parseInt(document.getElementById('infill-slider').value, 10) || 0] || INFILL_LEVELS[0];
     document.getElementById('mat-desc').textContent = getMat().desc;
 
-    // Doradca materiału – kliknięcie zastosowania
+    // Suwak wypełnienia
+    const infillSlider = document.getElementById('infill-slider');
+    const infillBadge = document.getElementById('infill-badge');
+    const infillTicks = document.querySelectorAll('[data-infill-idx]');
+
+    function updateInfillUI() {
+      const idx = parseInt(infillSlider.value, 10) || 0;
+      const lvl = INFILL_LEVELS[idx] || INFILL_LEVELS[0];
+      infillBadge.textContent = `${lvl.label} · ${lvl.pct}%`;
+      infillBadge.style.background = lvl.color;
+      infillTicks.forEach(t => t.classList.toggle('active', Number(t.dataset.infillIdx) === idx));
+      calculateQuote();
+    }
+
+    infillSlider.addEventListener('input', updateInfillUI);
+    infillTicks.forEach(t => t.addEventListener('click', () => {
+      infillSlider.value = t.dataset.infillIdx;
+      updateInfillUI();
+    }));
+
+    // Doradca materiału
     document.querySelectorAll('[data-pick-mat]').forEach(btn => {
       btn.addEventListener('click', () => {
         const radio = document.querySelector(`input[name="material"][value="${btn.dataset.pickMat}"]`);
@@ -1931,6 +2090,7 @@
 
     // Przełącznik: Mam plik STL / Projektowanie 3D
     const stlOptionsEl = document.getElementById('stl-options');
+    const resultBoxEl = document.getElementById('result-box');
     const designSectionEl = document.getElementById('design-section');
     const btnMainAction = document.getElementById('btn-main-action');
     const btnDesignWa = document.getElementById('btn-design-wa');
@@ -1940,6 +2100,7 @@
       const mode = getServiceType();
       if (mode === 'design') {
         stlOptionsEl.classList.add('hidden');
+        resultBoxEl.classList.add('hidden');
         designSectionEl.classList.remove('hidden');
         btnDesignWa.classList.remove('hidden');
         btnMainAction.disabled = false;
@@ -1947,6 +2108,7 @@
         calcDisclaimerEl.textContent = 'Po kliknięciu otworzy się Twój program pocztowy z gotowym adresem kontakt@slowprint.pl — załącz zdjęcia, szkic lub wymiary i wyślij.';
       } else {
         stlOptionsEl.classList.remove('hidden');
+        resultBoxEl.classList.remove('hidden');
         designSectionEl.classList.add('hidden');
         btnDesignWa.classList.add('hidden');
         btnMainAction.disabled = !baseGeometry;
@@ -2007,7 +2169,11 @@
       else { w.classList.add('hidden'); }
     }
 
-    function loadGeometryIntoCalculator(geo, fileName, alreadyYup = false) {
+    function formatBinSpecLine(m) {
+      return `Wymiary: ${m.w}×${m.d}×${m.h} mm | Przegródki: ${m.cols}×${m.rows} (gr. ${m.divt.toFixed(1)} mm, wys. ${m.divh}%) | Zaokr. dno: ${m.scoop} mm | Ścianka: ${m.wall.toFixed(1)} mm | Dno: ${m.floor.toFixed(1)} mm | Narożniki: R${m.rad} mm | Wzór ścian: ${PATTERN_LABELS[m.pattern] || m.pattern} | Kolor: ${m.colorName}`;
+    }
+
+    function loadGeometryIntoCalculator(geo, fileName, alreadyYup = false, binMeta = null) {
       const nonIdx = geo.index ? geo.toNonIndexed() : geo.clone();
       if (!nonIdx.attributes.position || nonIdx.attributes.position.count < 3) {
         throw new Error('Pusty model');
@@ -2016,12 +2182,19 @@
       baseGeometry = nonIdx;
       if (!alreadyYup) baseGeometry.rotateX(-Math.PI / 2);
       currentFileName = fileName;
+      currentBinMeta = binMeta;
 
-      // Przełącz automatycznie na tryb STL jeśli był tryb projektowania
+      const binPill = document.getElementById('bin-meta-pill');
+      if (currentBinMeta) {
+        binPill.textContent = `✓ Wczytano parametry z generatora: ${formatBinSpecLine(currentBinMeta)}`;
+        binPill.classList.remove('hidden');
+      } else {
+        binPill.classList.add('hidden');
+      }
+
       const stlRadio = document.querySelector('input[name="serviceType"][value="stl"]');
       if (stlRadio && !stlRadio.checked) {
         stlRadio.checked = true;
-        updateServiceModeUI();
       }
 
       rebuildAndAnalyze();
@@ -2042,7 +2215,7 @@
       reader.onload = (e) => {
         try {
           const g = loader.parse(e.target.result);
-          loadGeometryIntoCalculator(g, file.name, false);
+          loadGeometryIntoCalculator(g, file.name, false, null);
         } catch (err) {
           showCalcWarning('Nie udało się odczytać pliku STL. Upewnij się, że plik nie jest uszkodzony.');
           console.error(err);
@@ -2107,7 +2280,8 @@
     function calculateQuote() {
       if (!baseGeometry) return;
       const mat = getMat();
-      const infill = parseFloat(document.querySelector('input[name="infill"]:checked').value);
+      const infillObj = getInfillLevel();
+      const infill = infillObj.val;
       const qKey = document.querySelector('input[name="quality"]:checked').value;
       const q = CONFIG.quality[qKey];
       const isExp = document.querySelector('input[name="mode"]:checked').value === 'exp';
@@ -2133,7 +2307,7 @@
       const totalMin = Math.max(1, Math.round(hrs * qty * 60));
       const timeStr = Math.floor(totalMin / 60) > 0 ? `${Math.floor(totalMin / 60)} h ${totalMin % 60} min` : `${totalMin} min`;
       const totalMassG = massG * qty;
-      const needsSupports = analysis.overhangPct > 1.2;
+      const needsSupports = currentBinMeta ? false : (analysis.overhangPct > 1.2);
 
       document.getElementById('stat-mass').textContent = totalMassG >= 1000
         ? `${(totalMassG / 1000).toFixed(2)} kg`
@@ -2145,12 +2319,13 @@
       supEl.className = needsSupports ? 'badge-yes' : 'badge-no';
 
       document.getElementById('price-gross').textContent = `${gross.toFixed(2)} zł`;
+      document.getElementById('hud-price').textContent = `${gross.toFixed(2)} zł brutto`;
       document.getElementById('price-sub').textContent = qty > 1
         ? `${(gross / qty).toFixed(2)} zł brutto / szt. (${qty} szt.)`
         : `Szacowana cena brutto za 1 szt.`;
 
       const [dx, dy, dz] = analysis.dims;
-      if (dx > CONFIG.bed[0] || dy > CONFIG.bed[1] || dz > CONFIG.bed[2]) {
+      if (dx > CONFIG.bed[0] + 0.5 || dy > CONFIG.bed[1] + 0.5 || dz > CONFIG.bed[2] + 0.5) {
         showCalcWarning(`Model przekracza pole robocze (${CONFIG.bed.join(' × ')} mm) – wymaga podziału przed drukiem.`);
       } else if (Math.max(dx, dy, dz) < 5) {
         showCalcWarning(`Model jest bardzo mały (${dx.toFixed(1)} mm) – sprawdź jednostki eksportu pliku STL.`);
@@ -2191,7 +2366,7 @@
       document.getElementById('mat-desc').textContent = getMat().desc;
       if (baseGeometry) rebuildAndAnalyze();
     }));
-    document.querySelectorAll('input[name="infill"], input[name="quality"], input[name="mode"]').forEach(el => {
+    document.querySelectorAll('input[name="quality"], input[name="mode"]').forEach(el => {
       el.addEventListener('change', calculateQuote);
     });
     document.getElementById('qty').addEventListener('input', calculateQuote);
@@ -2211,17 +2386,24 @@
       }
 
       if (!baseGeometry) return;
-      const infill = Math.round(document.querySelector('input[name="infill"]:checked').value * 100);
+      const infillObj = getInfillLevel();
       const qKey = document.querySelector('input[name="quality"]:checked').value;
       const modeKey = document.querySelector('input[name="mode"]:checked').value;
       const qty = Math.max(1, parseInt(document.getElementById('qty').value, 10) || 1);
       const unitPriceGross = lastTotalGross / qty;
-      const details = `${mat.name}, wyp. ${infill}%, ${CONFIG.quality[qKey].label}, ${modeKey === 'exp' ? 'Express' : 'Standard'}, ${analysis.dims.map(d => d.toFixed(0)).join('×')} mm`;
+      const details = `${mat.name}, wyp. ${infillObj.label} (${infillObj.pct}%), ${CONFIG.quality[qKey].label}, ${modeKey === 'exp' ? 'Express' : 'Standard'}, ${analysis.dims.map(d => d.toFixed(0)).join('×')} mm`;
+
+      const binSpec = currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
+      const itemId = currentBinMeta
+        ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
+        : `stl-${currentFileName}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`;
 
       addToCart({
-        id: `stl-${currentFileName}-${mat.id}-${infill}-${qKey}-${modeKey}`,
-        name: `Druk 3D: ${currentFileName}`,
+        id: itemId,
+        name: currentBinMeta ? `Pojemnik z generatora (${currentBinMeta.w}×${currentBinMeta.d}×${currentBinMeta.h} mm)` : `Druk 3D: ${currentFileName}`,
         details,
+        binSpec,
+        isExternalStl: !currentBinMeta,
         unitPriceGross,
         qty
       });
@@ -2231,7 +2413,7 @@
     });
 
     // =========================================================================
-    // 8. GENERATOR POJEMNIKÓW 3D (Three.js + EKSPORT STL + PRZENIESIENIE)
+    // 8. GENERATOR POJEMNIKÓW 3D (MAX 256×256×260 MM + WZORY ŚCIANEK)
     // =========================================================================
     const BIN_COLORS = [
       { name: 'Niebieski', hex: '#2e86de' },
@@ -2250,8 +2432,10 @@
       tray:   { w: 150, d: 110, h: 24, cols: 3, rows: 2, divt: 1.2, divh: 90,  scoop: 10, wall: 1.6, floor: 1.2, rad: 6 }
     };
 
-    let binColor = BIN_COLORS[0].hex;
+    let binColorObj = BIN_COLORS[0];
+    let binPattern = 'solid';
     let currentBinGeo = null;
+    let binDebounceTimer = null;
 
     const swatchesEl = document.getElementById('bin-swatches');
     BIN_COLORS.forEach((c, idx) => {
@@ -2262,12 +2446,20 @@
       btn.title = c.name;
       btn.setAttribute('aria-label', `Kolor: ${c.name}`);
       btn.addEventListener('click', () => {
-        binColor = c.hex;
+        binColorObj = c;
         swatchesEl.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
         btn.classList.add('active');
-        if (binMesh) binMesh.material.color.set(binColor);
+        if (binMesh) binMesh.material.color.set(binColorObj.hex);
       });
       swatchesEl.appendChild(btn);
+    });
+
+    document.querySelectorAll('[data-pattern]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        binPattern = btn.dataset.pattern;
+        document.querySelectorAll('[data-pattern]').forEach(b => b.classList.toggle('active', b === btn));
+        updateBinUI();
+      });
     });
 
     function createRoundedRectPath(w, d, r, isHole = false) {
@@ -2293,6 +2485,138 @@
         shape.absarc(-hw + cr, -hd + cr, cr, Math.PI, Math.PI * 1.5, false);
       }
       return shape;
+    }
+
+    // Budowanie płaskiego panelu ścianki z wzorem otworów (plastry miodu / romby / szczeliny)
+    function createPatternedWallPanel(flatLen, midH, wall, pattern) {
+      const shape = new THREE.Shape();
+      const hw = flatLen / 2;
+      shape.moveTo(-hw, 0);
+      shape.lineTo(hw, 0);
+      shape.lineTo(hw, midH);
+      shape.lineTo(-hw, midH);
+      shape.closePath();
+
+      const marginX = 2.0;
+      const marginY = 1.6;
+      const usableW = flatLen - 2 * marginX;
+      const usableH = midH - 2 * marginY;
+
+      if (usableW > 8 && usableH > 8) {
+        if (pattern === 'hex') {
+          // Sześciokąty z ostrym szczytem na górze/dole (druk bez podpór)
+          const R = Math.max(5.5, Math.min(9.5, Math.min(usableW, usableH) / 4.2));
+          const rib = 2.4;
+          const dx = Math.sqrt(3) * R + rib;
+          const dy = 1.5 * R + rib * 0.866;
+          const colsCount = Math.floor((usableW - 0.5) / dx) + 2;
+          const rowsCount = Math.floor((usableH - 0.5) / dy) + 2;
+
+          for (let row = 0; row < rowsCount; row++) {
+            const cy = marginY + R + row * dy;
+            if (cy + R > midH - marginY + 0.01) break;
+            const rowOffset = (row % 2 === 1) ? dx / 2 : 0;
+            const halfHexW = (Math.sqrt(3) / 2) * R;
+            for (let col = -Math.ceil(colsCount / 2); col <= Math.ceil(colsCount / 2); col++) {
+              const cx = col * dx + rowOffset;
+              if (cx - halfHexW < -hw + marginX - 0.01 || cx + halfHexW > hw - marginX + 0.01) continue;
+              const hole = new THREE.Path();
+              for (let k = 0; k < 6; k++) {
+                // Zgodnie ze wskazówkami zegara dla dziury (CW)
+                const ang = Math.PI / 2 - (k * Math.PI) / 3;
+                const px = cx + R * Math.cos(ang);
+                const py = cy + R * Math.sin(ang);
+                if (k === 0) hole.moveTo(px, py);
+                else hole.lineTo(px, py);
+              }
+              hole.closePath();
+              shape.holes.push(hole);
+            }
+          }
+        } else if (pattern === 'diamond') {
+          // Romby 45° (druk bez podpór)
+          const R = Math.max(5.5, Math.min(9.5, Math.min(usableW, usableH) / 4.0));
+          const rib = 2.6;
+          const step = 2 * R + rib;
+          const colsCount = Math.floor(usableW / step) + 2;
+          const rowsCount = Math.floor(usableH / (step / 2)) + 2;
+
+          for (let row = 0; row < rowsCount; row++) {
+            const cy = marginY + R + row * (step / 2);
+            if (cy + R > midH - marginY + 0.01) break;
+            const rowOffset = (row % 2 === 1) ? step / 2 : 0;
+            for (let col = -Math.ceil(colsCount / 2); col <= Math.ceil(colsCount / 2); col++) {
+              const cx = col * step + rowOffset;
+              if (cx - R < -hw + marginX - 0.01 || cx + R > hw - marginX + 0.01) continue;
+              const hole = new THREE.Path();
+              hole.moveTo(cx, cy + R);
+              hole.lineTo(cx + R, cy);
+              hole.lineTo(cx, cy - R);
+              hole.lineTo(cx - R, cy);
+              hole.closePath();
+              shape.holes.push(hole);
+            }
+          }
+        } else if (pattern === 'slots') {
+          // Pionowe szczeliny ze spiczastym zakończeniem 45° (druk bez podpór)
+          const slotW = Math.max(4.5, Math.min(7.5, usableW / 8));
+          const rib = 3.2;
+          const pitch = slotW + rib;
+          const count = Math.floor((usableW + rib) / pitch);
+          if (count >= 1) {
+            const totalSpan = count * slotW + (count - 1) * rib;
+            const startX = -totalSpan / 2;
+            const halfW = slotW / 2;
+            const tipH = Math.min(halfW, usableH * 0.25);
+            const y0 = marginY;
+            const y1 = midH - marginY;
+            for (let i = 0; i < count; i++) {
+              const xL = startX + i * pitch;
+              const xR = xL + slotW;
+              const xM = xL + halfW;
+              const hole = new THREE.Path();
+              hole.moveTo(xM, y1);
+              hole.lineTo(xR, y1 - tipH);
+              hole.lineTo(xR, y0 + tipH);
+              hole.lineTo(xM, y0);
+              hole.lineTo(xL, y0 + tipH);
+              hole.lineTo(xL, y1 - tipH);
+              hole.closePath();
+              shape.holes.push(hole);
+            }
+          }
+        }
+      }
+
+      return new THREE.ExtrudeGeometry(shape, { depth: wall, bevelEnabled: false, curveSegments: 1 });
+    }
+
+    // Jeden narożnik (ćwiartka) do łączenia wzorzystych ścianek
+    function createCornerPillarGeo(outerR, wall, cSpan, midH) {
+      const r = Math.min(outerR, cSpan - 0.2);
+      const innerR = Math.max(0, r - wall);
+      const s = new THREE.Shape();
+      s.moveTo(-cSpan, 0);
+      if (r > 0.15) {
+        s.lineTo(-r, 0);
+        s.absarc(-r, -r, r, Math.PI / 2, 0, true);
+      } else {
+        s.lineTo(0, 0);
+      }
+      s.lineTo(0, -cSpan);
+      s.lineTo(-wall, -cSpan);
+      if (innerR > 0.15) {
+        s.lineTo(-wall, -r);
+        s.absarc(-r, -r, innerR, 0, Math.PI / 2, false);
+      } else {
+        s.lineTo(-wall, -wall);
+      }
+      s.lineTo(-cSpan, -wall);
+      s.closePath();
+
+      const g = new THREE.ExtrudeGeometry(s, { depth: midH, bevelEnabled: false, curveSegments: 14 });
+      g.rotateX(-Math.PI / 2);
+      return g;
     }
 
     function mergeSimpleGeometries(geoms) {
@@ -2328,7 +2652,9 @@
         scoop: parseFloat(document.getElementById('bin-scoop').value),
         wall: parseFloat(document.getElementById('bin-wall').value),
         floor: parseFloat(document.getElementById('bin-floor').value),
-        rad: parseFloat(document.getElementById('bin-rad').value)
+        rad: parseFloat(document.getElementById('bin-rad').value),
+        pattern: binPattern,
+        colorName: binColorObj.name
       };
     }
 
@@ -2342,20 +2668,82 @@
       const outerR = Math.min(p.rad, p.w / 2 - 0.5, p.d / 2 - 0.5);
       const innerR = Math.max(0, outerR - wall);
 
-      // 1. Dno (extrude w osi Z, potem obrót do Y-up)
+      // 1. Dno
       const floorShape = createRoundedRectPath(p.w, p.d, outerR, false);
       const floorGeo = new THREE.ExtrudeGeometry(floorShape, { depth: floor, bevelEnabled: false, curveSegments: 16 });
       floorGeo.rotateX(-Math.PI / 2);
       parts.push(floorGeo);
 
-      // 2. Ścianki zewnętrzne
-      const wallShape = createRoundedRectPath(p.w, p.d, outerR, false);
-      const wallHole = createRoundedRectPath(innerW, innerD, innerR, true);
-      wallShape.holes.push(wallHole);
-      const wallGeo = new THREE.ExtrudeGeometry(wallShape, { depth: innerH, bevelEnabled: false, curveSegments: 16 });
-      wallGeo.rotateX(-Math.PI / 2);
-      wallGeo.translate(0, floor, 0);
-      parts.push(wallGeo);
+      // 2. Ścianki zewnętrzne (pełne lub ze wzorem)
+      const rimBot = 3.0;
+      const rimTop = 4.0;
+      const midH = innerH - rimBot - rimTop;
+      const cSpan = Math.max(outerR, wall) + 1.5;
+      const flatW = p.w - 2 * cSpan;
+      const flatD = p.d - 2 * cSpan;
+      const usePattern = p.pattern !== 'solid' && midH >= 12 && (flatW >= 14 || flatD >= 14);
+
+      if (!usePattern) {
+        const wallShape = createRoundedRectPath(p.w, p.d, outerR, false);
+        wallShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
+        const wallGeo = new THREE.ExtrudeGeometry(wallShape, { depth: innerH, bevelEnabled: false, curveSegments: 16 });
+        wallGeo.rotateX(-Math.PI / 2);
+        wallGeo.translate(0, floor, 0);
+        parts.push(wallGeo);
+      } else {
+        // Dolny pełny rant
+        const botShape = createRoundedRectPath(p.w, p.d, outerR, false);
+        botShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
+        const botGeo = new THREE.ExtrudeGeometry(botShape, { depth: rimBot, bevelEnabled: false, curveSegments: 16 });
+        botGeo.rotateX(-Math.PI / 2);
+        botGeo.translate(0, floor, 0);
+        parts.push(botGeo);
+
+        // Górny pełny rant
+        const topShape = createRoundedRectPath(p.w, p.d, outerR, false);
+        topShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
+        const topGeo = new THREE.ExtrudeGeometry(topShape, { depth: rimTop, bevelEnabled: false, curveSegments: 16 });
+        topGeo.rotateX(-Math.PI / 2);
+        topGeo.translate(0, p.h - rimTop, 0);
+        parts.push(topGeo);
+
+        // 4 pełne narożne słupki
+        const yBot = floor + rimBot;
+        const cornerPlacements = [
+          { rot: 0,            x:  p.w / 2, z: -p.d / 2 },
+          { rot: -Math.PI / 2, x:  p.w / 2, z:  p.d / 2 },
+          { rot: Math.PI,      x: -p.w / 2, z:  p.d / 2 },
+          { rot: Math.PI / 2,  x: -p.w / 2, z: -p.d / 2 }
+        ];
+        for (const cp of cornerPlacements) {
+          const cg = createCornerPillarGeo(outerR, wall, cSpan, midH);
+          if (cp.rot !== 0) cg.rotateY(cp.rot);
+          cg.translate(cp.x, yBot, cp.z);
+          parts.push(cg);
+        }
+
+        // 4 wzorzyste panele boczne
+        if (flatW > 0.5) {
+          const backPanel = createPatternedWallPanel(flatW, midH, wall, p.pattern);
+          backPanel.translate(0, yBot, -p.d / 2);
+          parts.push(backPanel);
+
+          const frontPanel = createPatternedWallPanel(flatW, midH, wall, p.pattern);
+          frontPanel.translate(0, yBot, p.d / 2 - wall);
+          parts.push(frontPanel);
+        }
+        if (flatD > 0.5) {
+          const leftPanel = createPatternedWallPanel(flatD, midH, wall, p.pattern);
+          leftPanel.rotateY(Math.PI / 2);
+          leftPanel.translate(-p.w / 2, yBot, 0);
+          parts.push(leftPanel);
+
+          const rightPanel = createPatternedWallPanel(flatD, midH, wall, p.pattern);
+          rightPanel.rotateY(Math.PI / 2);
+          rightPanel.translate(p.w / 2 - wall, yBot, 0);
+          parts.push(rightPanel);
+        }
+      }
 
       // 3. Przegródki
       const divH = Math.max(2, innerH * (p.divh / 100));
@@ -2365,14 +2753,12 @@
       const cellD = (innerD - (rows - 1) * p.divt) / rows;
 
       if (cellW > 1.5 && cellD > 1.5) {
-        // Przegródki wzdłuż osi Z (między kolumnami)
         for (let c = 1; c < cols; c++) {
           const xPos = -innerW / 2 + c * cellW + (c - 0.5) * p.divt;
           const g = new THREE.BoxGeometry(p.divt, divH, innerD);
           g.translate(xPos, floor + divH / 2, 0);
           parts.push(g);
         }
-        // Przegródki wzdłuż osi X (podzielone na segmenty między kolumnami bez nakładania)
         for (let r = 1; r < rows; r++) {
           const zPos = -innerD / 2 + r * cellD + (r - 0.5) * p.divt;
           for (let c = 0; c < cols; c++) {
@@ -2383,7 +2769,7 @@
           }
         }
 
-        // 4. Zaokrąglone dno (wybieranie palcem przy przedniej ściance każdej przegródki)
+        // 4. Zaokrąglone dno (wybieranie palcem przy przedniej ściance)
         const maxScoop = Math.min(p.scoop, cellD * 0.65, divH * 0.85);
         if (maxScoop >= 1.5) {
           const scoopShape = new THREE.Shape();
@@ -2398,7 +2784,6 @@
             for (let c = 0; c < cols; c++) {
               const xStart = -innerW / 2 + c * (cellW + p.divt);
               const sg = new THREE.ExtrudeGeometry(scoopShape, { depth: cellW, bevelEnabled: false, curveSegments: 12 });
-              // Extrude idzie w +Z, obracamy tak aby szerokość szła w +X, a łuk przylegał do +Z (przednia ścianka komórki)
               sg.rotateY(Math.PI / 2);
               sg.translate(xStart, floor, zFront - maxScoop);
               parts.push(sg);
@@ -2435,22 +2820,24 @@
       document.getElementById('bin-cell-info').innerHTML =
         `Przegródka: <strong>${cellW.toFixed(1)} × ${cellD.toFixed(1)} mm</strong> · pojemność ≈ <strong>${Math.round(volMl)} ml</strong> (× ${totalCells})`;
 
-      const sizeWarn = document.getElementById('bin-size-warn');
-      if (p.w > CONFIG.bed[0] || p.d > CONFIG.bed[1] || p.h > CONFIG.bed[2]) {
-        sizeWarn.classList.remove('hidden');
-      } else {
-        sizeWarn.classList.add('hidden');
-      }
-
       if (binScene) {
         if (binMesh) {
           binMesh.geometry.dispose();
           binMesh.geometry = currentBinGeo.clone();
         } else {
-          const mat = new THREE.MeshStandardMaterial({ color: binColor, roughness: 0.42, metalness: 0.05 });
+          const mat = new THREE.MeshStandardMaterial({ color: binColorObj.hex, roughness: 0.42, metalness: 0.05 });
           binMesh = new THREE.Mesh(currentBinGeo.clone(), mat);
           binScene.add(binMesh);
         }
+      }
+    }
+
+    function scheduleBinUpdate() {
+      if (binPattern === 'solid') {
+        updateBinUI();
+      } else {
+        clearTimeout(binDebounceTimer);
+        binDebounceTimer = setTimeout(updateBinUI, 40);
       }
     }
 
@@ -2473,11 +2860,10 @@
       updateBinUI();
     }
 
-    // Obsługa suwaków i gotowych układów
     ['bin-w','bin-d','bin-h','bin-cols','bin-rows','bin-divt','bin-divh','bin-scoop','bin-wall','bin-floor','bin-rad'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
-        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-        updateBinUI();
+        document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+        scheduleBinUpdate();
       });
     });
 
@@ -2496,7 +2882,7 @@
         document.getElementById('bin-wall').value = pr.wall;
         document.getElementById('bin-floor').value = pr.floor;
         document.getElementById('bin-rad').value = pr.rad;
-        document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b === btn));
         updateBinUI();
       });
     });
@@ -2504,7 +2890,7 @@
     // Eksport binarny STL (konwersja Y-up -> Z-up dla slicerów)
     function geometryToBinarySTL(geometry) {
       const geo = geometry.index ? geometry.toNonIndexed() : geometry.clone();
-      geo.rotateX(Math.PI / 2); // Z-up
+      geo.rotateX(Math.PI / 2);
       const pos = geo.attributes.position;
       const triCount = Math.floor(pos.count / 3);
       const buffer = new ArrayBuffer(84 + triCount * 50);
@@ -2546,22 +2932,22 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}.stl`;
+      a.download = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
-    // Przeniesienie wygenerowanego pojemnika prosto do kalkulatora
+    // Przeniesienie wygenerowanego pojemnika + WSZYSTKICH parametrów do kalkulatora
     document.getElementById('btn-bin-quote').addEventListener('click', () => {
-      if (!currentBinGeo) updateBinUI();
+      updateBinUI();
       const p = getBinParams();
-      const fileName = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}.stl`;
-      loadGeometryIntoCalculator(currentBinGeo.clone(), fileName, true);
+      const fileName = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`;
+      loadGeometryIntoCalculator(currentBinGeo.clone(), fileName, true, p);
       openTab('wycena');
     });
 
     // =========================================================================
-    // 9. WYSYŁKA KOSZYKA I KONTAKTU (Web3Forms)
+    // 9. WYSYŁKA KOSZYKA I KONTAKTU (Web3Forms + PEŁNE PARAMETRY POJEMNIKA)
     // =========================================================================
     document.getElementById('order-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -2583,8 +2969,13 @@
 
       const totalGross = cart.reduce((s, i) => s + i.unitPriceGross * i.qty, 0);
       const isFreeShipping = totalGross >= FREE_SHIPPING_MIN_GROSS;
-      const lines = cart.map(i => `- ${i.name} (${i.details}) × ${i.qty} szt. = ${(i.unitPriceGross * i.qty).toFixed(2)} zł brutto`).join('\n');
-      const stlNames = cart.filter(i => i.id.startsWith('stl-')).map(i => i.name.replace('Druk 3D: ', ''));
+      const lines = cart.map(i => {
+        let line = `- ${i.name} (${i.details}) × ${i.qty} szt. = ${(i.unitPriceGross * i.qty).toFixed(2)} zł brutto`;
+        if (i.binSpec) line += `\n  [PARAMETRY GENERATORA]: ${i.binSpec}`;
+        return line;
+      }).join('\n');
+
+      const externalStlNames = cart.filter(i => i.isExternalStl).map(i => i.name.replace('Druk 3D: ', ''));
 
       const res = await sendViaWeb3Forms({
         subject: `SlowPrint – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
@@ -2599,7 +2990,7 @@
           '',
           `RAZEM: ${totalGross.toFixed(2)} zł brutto`,
           `WYSYŁKA: ${isFreeShipping ? 'DARMOWA (zamówienie >= 250 zł brutto)' : 'płatna (poniżej 250 zł brutto – do ustalenia)'}`,
-          fileLink ? `\nLINK DO PLIKU STL: ${fileLink}` : (stlNames.length > 0 ? `\nPLIK STL: klient może dosłać na ${CONTACT_EMAIL} z numerem ${orderId}` : ''),
+          fileLink ? `\nLINK DO PLIKU STL: ${fileLink}` : (externalStlNames.length > 0 ? `\nPLIK STL: klient może dosłać na ${CONTACT_EMAIL} z numerem ${orderId}` : ''),
           `\nUwagi: ${notes || 'brak'}`
         ].filter(Boolean).join('\n')
       });
@@ -2616,9 +3007,9 @@
         const mailtoBtn = document.getElementById('done-mailto-btn');
         const stlHint = document.getElementById('done-stl-hint');
 
-        if (stlNames.length > 0 && !fileLink) {
+        if (externalStlNames.length > 0 && !fileLink) {
           const subject = encodeURIComponent(`Pliki STL do zgłoszenia ${orderId}`);
-          const body = encodeURIComponent(`Dzień dobry,\n\nw załączniku przesyłam pliki STL do zgłoszenia ${orderId}:\n- ${stlNames.join('\n- ')}\n\nPozdrawiam,\n${customerName}`);
+          const body = encodeURIComponent(`Dzień dobry,\n\nw załączniku przesyłam pliki STL do zgłoszenia ${orderId}:\n- ${externalStlNames.join('\n- ')}\n\nPozdrawiam,\n${customerName}`);
           mailtoBtn.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
           mailtoBtn.classList.remove('hidden');
           stlHint.textContent = 'Kliknij przycisk poniżej, aby otworzyć pocztę i dołączyć plik STL. Potwierdzenie otrzymasz do 24h.';
@@ -2626,7 +3017,7 @@
           mailtoBtn.classList.add('hidden');
           stlHint.textContent = fileLink
             ? 'Otrzymaliśmy również link do pliku STL. Potwierdzimy wycenę i termin do 24h.'
-            : 'Wkrótce (do 24h) skontaktujemy się mailowo w celu potwierdzenia wyceny i terminu.';
+            : 'Otrzymaliśmy wszystkie parametry zamówienia (w tym dokładne wymiary pojemnika z generatora). Potwierdzimy wycenę i termin do 24h.';
         }
         orderDoneEl.classList.remove('hidden');
       } else {
