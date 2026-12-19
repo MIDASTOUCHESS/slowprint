@@ -365,10 +365,10 @@
       flex-direction: column;
       gap: 12px;
     }
-    @media (min-width: 961px) {
+    @media (min-width: 961px) and (min-height: 760px) {
       .calc-left {
         position: sticky;
-        top: 84px;
+        top: 76px;
       }
     }
 
@@ -379,7 +379,7 @@
       box-shadow: var(--shadow);
       overflow: hidden;
       position: relative;
-      height: clamp(460px, calc(100vh - 210px), 620px);
+      height: clamp(390px, calc(100vh - 300px), 530px);
       transition: border-color 0.15s;
     }
     .stage-wrap.dragover { border-color: var(--accent); }
@@ -444,27 +444,27 @@
     .dropzone-card span { color: var(--muted); font-size: 0.88rem; }
     .dropzone-card small { color: var(--muted); font-size: 0.76rem; margin-top: 8px; opacity: 0.9; }
 
-    /* JAK ZŁOŻYĆ ZAMÓWIENIE */
+    /* JAK ZŁOŻYĆ ZAMÓWIENIE – KOMPAKTOWE KAFELKI POD PODGLĄDEM */
     .steps-box {
-      margin-top: 22px;
+      margin-top: 0;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 20px;
+      padding: 12px 14px;
     }
-    .steps-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
-    .steps-title { font-size: 0.88rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text); }
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
+    .steps-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .steps-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 580px) { .steps-grid { grid-template-columns: 1fr; } }
     .step-card {
-      background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px;
       overflow: hidden; display: flex; flex-direction: column;
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .step-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1); }
+    .step-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1); }
     .step-visual {
-      position: relative; width: 100%; height: 68px;
+      position: relative; width: 100%; height: 48px;
       display: flex; align-items: center; justify-content: center; color: #ffffff;
       background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #60a5fa 100%);
       overflow: hidden;
@@ -477,17 +477,17 @@
                   radial-gradient(circle at 85% 85%, rgba(0, 0, 0, 0.16), transparent 55%);
       pointer-events: none;
     }
-    .step-visual svg { position: relative; z-index: 1; width: 32px; height: 32px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2)); transition: transform 0.25s ease; }
+    .step-visual svg { position: relative; z-index: 1; width: 22px; height: 22px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2)); transition: transform 0.25s ease; }
     .step-card:hover .step-visual svg { transform: scale(1.08); }
     .step-tag {
-      position: absolute; top: 10px; left: 10px; z-index: 2;
-      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      position: absolute; top: 6px; left: 7px; z-index: 2;
+      font-size: 0.61rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
       color: #ffffff; background: rgba(15, 23, 42, 0.28); backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.28); padding: 3px 9px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28); padding: 1px 6px; border-radius: 999px;
     }
-    .step-body { padding: 14px 16px 16px; }
-    .step-body strong { display: block; font-size: 0.96rem; margin-bottom: 4px; color: var(--text); }
-    .step-body span { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .step-body { padding: 9px 10px 10px; }
+    .step-body strong { display: block; font-size: 0.82rem; margin-bottom: 2px; color: var(--text); line-height: 1.25; }
+    .step-body span { display: block; font-size: 0.72rem; color: var(--muted); line-height: 1.35; }
 
     /* HUD i NARZĘDZIA 3D */
     .hud {
@@ -522,7 +522,7 @@
     }
     .tool-btn:hover:not(:disabled) { background: var(--tool-hover); border-color: var(--accent); }
     .tool-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .tool-btn.active { border-color: var(--danger); color: var(--danger); }
+    .tool-btn.active { border-color: var(--accent); background: rgba(37, 99, 235, 0.14); color: var(--accent); }
 
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -601,6 +601,8 @@
 
     /* GENERATOR */
     .pattern-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pattern-grid .preset-btn { min-width: 0; font-size: 0.75rem; padding: 6px 5px; }
+    .lid-note { font-size: 0.73rem; color: var(--muted); line-height: 1.35; }
     .pattern-subbox { margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text); cursor: pointer; user-select: none; }
     .check-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
@@ -939,7 +941,57 @@
               <button type="button" class="tool-btn" data-rot="x" title="Obróć o 90° wokół osi X">X ↻</button>
               <button type="button" class="tool-btn" data-rot="y" title="Obróć o 90° wokół osi Y">Y ↻</button>
               <button type="button" class="tool-btn" data-rot="z" title="Obróć o 90° wokół osi Z">Z ↻</button>
+              <button type="button" class="tool-btn" id="btn-auto-rotate-main" aria-pressed="false" title="Włącz / wyłącz automatyczny obrót kamery">⟳ Obrót</button>
               <label class="tool-btn">Zmień plik<input type="file" id="file-input-2" accept=".stl,model/stl,application/sla" hidden /></label>
+            </div>
+          </div>
+          <div class="steps-box" aria-label="Jak złożyć zamówienie">
+            <div class="steps-head">
+              <div class="steps-title">Jak złożyć zamówienie</div>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-visual" aria-hidden="true">
+                  <span class="step-tag">01</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wybierz model</strong>
+                  <span>Wgraj STL, stwórz pojemnik w generatorze lub wybierz projektowanie 3D.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-2" aria-hidden="true">
+                  <span class="step-tag">02</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wyślij zapytanie</strong>
+                  <span>Dodaj wycenę do koszyka i wyślij — własny plik STL dołączysz w mailu.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-3" aria-hidden="true">
+                  <span class="step-tag">03</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Potwierdzenie 24h</strong>
+                  <span>Zweryfikujemy model w slicerze, a status sprawdzisz w Moje zamówienia.</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1043,56 +1095,7 @@
         </aside>
       </div>
 
-      <!-- JAK ZŁOŻYĆ ZAMÓWIENIE -->
-      <div class="steps-box" aria-label="Jak złożyć zamówienie">
-        <div class="steps-head">
-          <div class="steps-title">Jak złożyć zamówienie</div>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-visual" aria-hidden="true">
-              <span class="step-tag">Krok 01</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-                <path d="m3.3 7 8.7 5 8.7-5"/>
-                <path d="M12 22V12"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <strong>Wybierz tryb i model</strong>
-              <span>Wgraj plik STL, zaprojektuj własny pojemnik w generatorze albo zaznacz „Projektowanie 3D”.</span>
-            </div>
-          </div>
 
-          <div class="step-card">
-            <div class="step-visual step-2" aria-hidden="true">
-              <span class="step-tag">Krok 02</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m22 2-7 20-4-9-9-4Z"/>
-                <path d="M22 2 11 13"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <strong>Wyślij zapytanie</strong>
-              <span>Dodaj wycenę do koszyka i wyślij zgłoszenie — albo opisz projekt i załącz zdjęcia w e-mailu.</span>
-            </div>
-          </div>
-
-          <div class="step-card">
-            <div class="step-visual step-3" aria-hidden="true">
-              <span class="step-tag">Krok 03</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                <path d="m9 11 3 3L22 4"/>
-              </svg>
-            </div>
-            <div class="step-body">
-              <strong>Potwierdzenie do 24h</strong>
-              <span>Sprawdzimy model w slicerze, a aktualny status sprawy zobaczysz w zakładce Moje zamówienia.</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -1102,7 +1105,7 @@
       <div class="page-head">
         <div>
           <h1>Generator pojemników i organizerów 3D</h1>
-          <p>Ustaw wymiary (maks. pole druku 256 × 256 × 260 mm), przegródki i wzór ścianek. Pobierz plik STL albo wyceń wydruk jednym kliknięciem.</p>
+          <p>Ustaw wymiary (maks. 256×256×260 mm, a w opcji <strong>z pokrywką</strong> do 512×512×260 mm), przegródki, wzór ścianek i pokrywkę. Pobierz STL albo wyceń wydruk jednym kliknięciem.</p>
         </div>
       </div>
 
@@ -1116,11 +1119,66 @@
                 <span id="bin-hud-dims" style="color:var(--muted);">120 × 90 × 35 mm</span>
               </div>
             </div>
+            <div class="tools" id="bin-tools">
+              <button type="button" class="tool-btn" id="btn-auto-rotate-bin" aria-pressed="false" title="Włącz / wyłącz automatyczny obrót kamery">⟳ Obrót</button>
+              <button type="button" class="tool-btn hidden" id="btn-lid-toggle" aria-pressed="false" title="Unieś lub zamknij pokrywkę na podglądzie">↕ Otwórz pokrywkę</button>
+              <button type="button" class="tool-btn" id="btn-bin-cam-reset" title="Wycentruj kamerę">⌖ Reset widoku</button>
+            </div>
           </div>
 
           <div class="bin-info-bar">
             <span id="bin-cell-info">Przegródka: <strong>28.3 × 28.1 mm</strong> · pojemność ≈ <strong>27 ml</strong> (× 12)</span>
-            <span style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w 256×256×260 mm · bez podpór</span>
+            <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w 256×256×260 mm · bez podpór</span>
+          </div>
+
+          <div class="steps-box" aria-label="Jak złożyć zamówienie">
+            <div class="steps-head">
+              <div class="steps-title">Jak złożyć zamówienie</div>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-visual" aria-hidden="true">
+                  <span class="step-tag">01</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wybierz model</strong>
+                  <span>Wgraj STL, stwórz pojemnik w generatorze lub wybierz projektowanie 3D.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-2" aria-hidden="true">
+                  <span class="step-tag">02</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wyślij zapytanie</strong>
+                  <span>Dodaj wycenę do koszyka i wyślij — własny plik STL dołączysz w mailu.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-3" aria-hidden="true">
+                  <span class="step-tag">03</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Potwierdzenie 24h</strong>
+                  <span>Zweryfikujemy model w slicerze, a status sprawdzisz w Moje zamówienia.</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1135,12 +1193,18 @@
           </div>
 
           <div>
-            <span class="field-label">Wzór ścianek (6 wzorów bez podpór)</span>
+            <span class="field-label">Wzór ścianek (12 lekkich wzorów bez podpór)</span>
             <div class="pattern-grid" id="pattern-row">
               <button type="button" class="preset-btn active" data-pattern="solid">Pełne</button>
-              <button type="button" class="preset-btn" data-pattern="hex">Plastry miodu</button>
-              <button type="button" class="preset-btn" data-pattern="diamond">Romby</button>
-              <button type="button" class="preset-btn" data-pattern="slots">Szczeliny</button>
+              <button type="button" class="preset-btn" data-pattern="hex">⬡ Plastry</button>
+              <button type="button" class="preset-btn" data-pattern="diamond">◆ Romby</button>
+              <button type="button" class="preset-btn" data-pattern="slots">▮ Szczeliny</button>
+              <button type="button" class="preset-btn" data-pattern="circles">● Kółka</button>
+              <button type="button" class="preset-btn" data-pattern="triangles">▲ Trójkąty</button>
+              <button type="button" class="preset-btn" data-pattern="squares">■ Kratka</button>
+              <button type="button" class="preset-btn" data-pattern="plus">✚ Plusy</button>
+              <button type="button" class="preset-btn" data-pattern="chevron">❯ Szewron</button>
+              <button type="button" class="preset-btn" data-pattern="arches">⌒ Łuki</button>
               <button type="button" class="preset-btn" data-pattern="hearts">♥ Serca</button>
               <button type="button" class="preset-btn" data-pattern="stars">★ Gwiazdki</button>
             </div>
@@ -1164,7 +1228,42 @@
           </div>
 
           <div>
-            <span class="field-label">Wymiary zewnętrzne (maks. 256×256×260 mm)</span>
+            <span class="field-label">Pokrywka / zamykanie</span>
+            <div class="seg-grid-2">
+              <button type="button" class="preset-btn active" data-lid-opt="none">Bez pokrywki</button>
+              <button type="button" class="preset-btn" data-lid-opt="lid">Z pokrywką (×2 X/Y)</button>
+            </div>
+
+            <div class="pattern-subbox hidden" id="lid-subbox">
+              <span class="field-label" style="margin:0;">Wzór wycięcia / uchwytu u góry</span>
+              <div class="pattern-grid" id="lid-style-row">
+                <button type="button" class="preset-btn active" data-lid-style="slot_grip">Wycięcie + uchwyt</button>
+                <button type="button" class="preset-btn" data-lid-style="cutout_oval">Szczelina</button>
+                <button type="button" class="preset-btn" data-lid-style="cutout_circle">Otwór O</button>
+                <button type="button" class="preset-btn" data-lid-style="arch_handle">Rączka łukowa</button>
+                <button type="button" class="preset-btn" data-lid-style="bar">Uchwyt listwa</button>
+                <button type="button" class="preset-btn" data-lid-style="knob">Gałka</button>
+              </div>
+              <div class="slider-grid-2">
+                <div class="slider-row">
+                  <label for="bin-lid-size"><span>Wielkość wyc./uchwytu</span><strong id="val-bin-lid-size">28 mm</strong></label>
+                  <input type="range" id="bin-lid-size" min="10" max="80" step="1" value="28" />
+                </div>
+                <div class="slider-row">
+                  <label for="bin-lid-thick"><span>Grubość pokrywki</span><strong id="val-bin-lid-thick">2.4 mm</strong></label>
+                  <input type="range" id="bin-lid-thick" min="1.6" max="5.0" step="0.2" value="2.4" />
+                </div>
+                <div class="slider-row slider-span-2">
+                  <label for="bin-lid-lip"><span>Kołnierz ustalający od spodu</span><strong id="val-bin-lid-lip">4 mm</strong></label>
+                  <input type="range" id="bin-lid-lip" min="0" max="12" step="1" value="4" />
+                </div>
+              </div>
+              <p class="lid-note">Podgląd poglądowy – pokrywka drukowana jest osobno (luz 0.3 mm). W tym trybie szerokość i głębokość mogą wynosić do <strong>512 mm</strong> (wys. Z maks. 260 mm).</p>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label" id="bin-dims-label">Wymiary zewnętrzne (maks. 256×256×260 mm)</span>
             <div class="slider-grid-2">
               <div class="slider-row">
                 <label for="bin-w"><span>Szerokość</span><strong id="val-bin-w">120 mm</strong></label>
@@ -1214,7 +1313,7 @@
               </div>
               <div class="slider-row slider-span-2">
                 <label for="bin-scoop"><span>Zaokrąglone dno (wybieranie palcem)</span><strong id="val-bin-scoop">0 mm</strong></label>
-                <input type="range" id="bin-scoop" min="0" max="20" step="1" value="0" />
+                <input type="range" id="bin-scoop" min="0" max="80" step="1" value="0" />
               </div>
             </div>
           </div>
@@ -1236,6 +1335,9 @@
                 ♥ Zapisz projekt
               </button>
             </div>
+            <button type="button" id="btn-bin-download-lid" class="tool-btn hidden" style="width:100%; padding:8px; font-size:0.82rem;">
+              ⬇ Pobierz STL samej pokrywki
+            </button>
           </div>
         </aside>
       </div>
@@ -1487,9 +1589,6 @@
         <a id="done-mailto-btn" href="mailto:kontakt@slowprint.pl" class="tool-btn btn-primary" style="padding:12px; width:100%;">
           Wyślij plik STL na kontakt@slowprint.pl
         </a>
-        <button type="button" id="done-view-orders" class="tool-btn btn-ok" style="width:100%; padding:10px;">
-          Przejdź do Moje zamówienia
-        </button>
         <button type="button" id="done-close-btn" class="tool-btn" style="width:100%;">Zamknij</button>
       </div>
 
@@ -1613,8 +1712,23 @@
       hex: 'Plastry miodu',
       diamond: 'Romby',
       slots: 'Szczeliny',
+      circles: 'Kółka',
+      triangles: 'Trójkąty',
+      squares: 'Kratka',
+      plus: 'Plusy',
+      chevron: 'Szewron',
+      arches: 'Łuki',
       hearts: 'Serca',
       stars: 'Gwiazdki'
+    };
+
+    const LID_LABELS = {
+      slot_grip: 'Wycięcie + uchwyt',
+      cutout_oval: 'Szczelina',
+      cutout_circle: 'Otwór O',
+      arch_handle: 'Rączka łukowa',
+      bar: 'Uchwyt listwa',
+      knob: 'Gałka'
     };
 
     const CONFIG = {
@@ -1884,7 +1998,6 @@
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="tool-btn btn-wa">💬 Zapytaj o sprawę</a>
-                <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Pytanie o zgłoszenie ' + o.order_code)}" class="tool-btn">E-mail</a>
               </div>
             </div>
           </article>
@@ -1903,7 +2016,6 @@
           const wrap = document.createElement('div');
           wrap.className = 'orders-list';
           ordersContainer.appendChild(wrap);
-          const prev = ordersContainer.innerHTML;
           renderOrderCards(localOrders, false);
           ordersContainer.innerHTML = `
             <div class="bin-meta-pill" style="margin-top:0;">
@@ -1982,7 +2094,7 @@
           html += binItems.map((b, idx) => `
             <div class="cart-item">
               <div class="cart-item-info">
-                <strong>Pojemnik ${b.w}×${b.d}×${b.h} mm (${b.cols}×${b.rows})</strong>
+                <strong>Pojemnik ${b.w}×${b.d}×${b.h} mm (${b.cols}×${b.rows})${b.hasLid ? ' + pokrywka' : ''}</strong>
                 <small>Wzór: ${esc(PATTERN_LABELS[b.pattern] || b.pattern)} · Kolor: ${esc(b.colorName || 'Niebieski')}</small>
               </div>
               <div class="cart-item-ctrl">
@@ -2078,7 +2190,8 @@
     const themeSvgSun = document.getElementById('theme-svg-sun');
     let activeTab = 'wycena';
     let scene, camera, renderer, controls, mesh, baseGeometry, gridGroup;
-    let binScene, binCamera, binRenderer, binControls, binMesh, binGridGroup;
+    let binScene, binCamera, binRenderer, binControls, binMesh, binLidMesh, binGridGroup, binGridExtent = 256;
+    let binLidOpen = false, binLidCurrentY = 0, binLidTargetY = 0;
 
     function createLayerBumpTexture() {
       const c = document.createElement('canvas');
@@ -2126,7 +2239,7 @@
       targetScene.add(rimLight);
     }
 
-    function createBuildPlateGroup(bedSize, theme) {
+    function createBuildPlateGroup(bedSize, theme, showSingleRef = false) {
       const group = new THREE.Group();
       const isDark = theme === 'dark';
       const plateGeo = new THREE.PlaneGeometry(bedSize, bedSize);
@@ -2137,7 +2250,8 @@
       plate.position.y = -0.18; plate.receiveShadow = true;
       group.add(plate);
 
-      const grid = new THREE.GridHelper(bedSize, 16, isDark ? 0x3b82f6 : 0x2563eb, isDark ? 0x262f42 : 0xcbd5e1);
+      const divs = bedSize > 300 ? 32 : 16;
+      const grid = new THREE.GridHelper(bedSize, divs, isDark ? 0x3b82f6 : 0x2563eb, isDark ? 0x262f42 : 0xcbd5e1);
       grid.position.y = -0.05;
       group.add(grid);
 
@@ -2148,6 +2262,16 @@
         new THREE.Vector3(-half, 0.02, -half)
       ]);
       group.add(new THREE.Line(borderGeo, new THREE.LineBasicMaterial({ color: isDark ? 0x3b82f6 : 0x2563eb, transparent: true, opacity: 0.55 })));
+
+      if (showSingleRef) {
+        const sh = CONFIG.bed[0] / 2;
+        const refGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(-sh, 0.06, -sh), new THREE.Vector3( sh, 0.06, -sh),
+          new THREE.Vector3( sh, 0.06,  sh), new THREE.Vector3(-sh, 0.06,  sh),
+          new THREE.Vector3(-sh, 0.06, -sh)
+        ]);
+        group.add(new THREE.Line(refGeo, new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.72 })));
+      }
       return group;
     }
 
@@ -2163,11 +2287,11 @@
       targetScene.remove(grp);
     }
 
-    function refreshSceneTheme(targetScene, currentGrp, bedSize, theme) {
+    function refreshSceneTheme(targetScene, currentGrp, bedSize, theme, showSingleRef = false) {
       if (!targetScene) return currentGrp;
       targetScene.background = new THREE.Color(theme === 'dark' ? 0x10131a : 0xf2f6fc);
       disposeGroup(targetScene, currentGrp);
-      const nextGrp = createBuildPlateGroup(bedSize, theme);
+      const nextGrp = createBuildPlateGroup(bedSize, theme, showSingleRef);
       targetScene.add(nextGrp);
       return nextGrp;
     }
@@ -2178,8 +2302,8 @@
       const isDark = theme === 'dark';
       themeSvgMoon.classList.toggle('hidden', isDark);
       themeSvgSun.classList.toggle('hidden', !isDark);
-      gridGroup = refreshSceneTheme(scene, gridGroup, CONFIG.bed[0], theme);
-      binGridGroup = refreshSceneTheme(binScene, binGridGroup, CONFIG.bed[0], theme);
+      gridGroup = refreshSceneTheme(scene, gridGroup, CONFIG.bed[0], theme, false);
+      binGridGroup = refreshSceneTheme(binScene, binGridGroup, binGridExtent, theme, binGridExtent > CONFIG.bed[0]);
     }
 
     themeToggle.addEventListener('click', () => {
@@ -2296,10 +2420,6 @@
     });
     document.getElementById('close-cart').addEventListener('click', () => cartModal.classList.remove('open'));
     document.getElementById('done-close-btn').addEventListener('click', () => cartModal.classList.remove('open'));
-    document.getElementById('done-view-orders').addEventListener('click', () => {
-      cartModal.classList.remove('open');
-      openTab('zamowienia');
-    });
     cartModal.addEventListener('click', e => { if (e.target === cartModal) cartModal.classList.remove('open'); });
 
     function openTerms() { termsModal.classList.add('open'); }
@@ -2490,6 +2610,7 @@
       setupStudioLighting(scene, renderer);
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.dampingFactor = 0.08;
+      controls.autoRotate = false; controls.autoRotateSpeed = 1.6;
       applyTheme(htmlEl.getAttribute('data-theme') || 'light');
 
       window.addEventListener('resize', () => {
@@ -2508,8 +2629,17 @@
 
       (function animate() {
         requestAnimationFrame(animate);
-        if (activeTab === 'wycena' && renderer && scene && camera) { controls.update(); renderer.render(scene, camera); }
-        else if (activeTab === 'generator' && binRenderer && binScene && binCamera) { binControls.update(); binRenderer.render(binScene, binCamera); }
+        if (activeTab === 'wycena' && renderer && scene && camera) {
+          controls.update();
+          renderer.render(scene, camera);
+        } else if (activeTab === 'generator' && binRenderer && binScene && binCamera) {
+          if (binLidMesh && binLidMesh.visible) {
+            binLidCurrentY += (binLidTargetY - binLidCurrentY) * 0.14;
+            binLidMesh.position.y = binLidCurrentY;
+          }
+          binControls.update();
+          binRenderer.render(binScene, binCamera);
+        }
       })();
     }
     init3D();
@@ -2526,7 +2656,10 @@
       const patDesc = m.pattern === 'solid'
         ? 'Pełne'
         : `${PATTERN_LABELS[m.pattern] || m.pattern} (oczko ${m.patSize.toFixed(1)} mm, odstęp ${m.patGap.toFixed(1)} mm${m.patternDividers ? ', także na przegrodach' : ''})`;
-      return `Wymiary: ${m.w}×${m.d}×${m.h} mm | Przegródki: ${m.cols}×${m.rows} (gr. ${m.divt.toFixed(1)} mm, wys. ${m.divh}%) | Zaokr. dno: ${m.scoop} mm | Ścianka: ${m.wall.toFixed(1)} mm | Dno: ${m.floor.toFixed(1)} mm | Narożniki: R${m.rad} mm | Wzór: ${patDesc} | Kolor: ${m.colorName}`;
+      const lidPart = m.hasLid
+        ? ` | Pokrywka: ${LID_LABELS[m.lidStyle] || m.lidStyle} (wielk. ${m.lidSize} mm, gr. ${m.lidThick.toFixed(1)} mm, kołnierz ${m.lidLip} mm – druk osobno)`
+        : ' | Bez pokrywki';
+      return `Wymiary: ${m.w}×${m.d}×${m.h} mm | Przegródki: ${m.cols}×${m.rows} (gr. ${m.divt.toFixed(1)} mm, wys. ${m.divh}%) | Zaokr. dno: ${m.scoop} mm | Ścianka: ${m.wall.toFixed(1)} mm | Dno: ${m.floor.toFixed(1)} mm | Narożniki: R${m.rad} mm | Wzór: ${patDesc}${lidPart} | Kolor: ${m.colorName}`;
     }
 
     function loadGeometryIntoCalculator(geo, fileName, alreadyYup = false, binMeta = null) {
@@ -2622,7 +2755,9 @@
         supportVolumeCm3: currentBinMeta ? 0 : supVol / 1000,
         dims: [size.x, size.z, size.y]
       };
-      document.getElementById('hud-dims').textContent = `${size.x.toFixed(1)} × ${size.z.toFixed(1)} × ${size.y.toFixed(1)} mm`;
+      document.getElementById('hud-dims').textContent = currentBinMeta && currentBinMeta.hasLid
+        ? `${currentBinMeta.w} × ${currentBinMeta.d} × ${currentBinMeta.h} mm (+ pokrywka)`
+        : `${size.x.toFixed(1)} × ${size.z.toFixed(1)} × ${size.y.toFixed(1)} mm`;
       const dist = Math.max(size.x, size.y, size.z, 40) * 2.1;
       camera.position.set(dist * 0.85, dist * 0.65, dist * 0.85);
       controls.target.set(0, size.y / 2, 0);
@@ -2672,7 +2807,14 @@
       document.getElementById('price-sub').textContent = qty > 1 ? `${(gross / qty).toFixed(2)} zł brutto / szt. (${qty} szt.)` : `Szacowana cena brutto za 1 szt.`;
 
       const [dx, dy, dz] = analysis.dims;
-      if (dx > CONFIG.bed[0] + 0.5 || dy > CONFIG.bed[1] + 0.5 || dz > CONFIG.bed[2] + 0.5) {
+      if (currentBinMeta && currentBinMeta.hasLid) {
+        const bw = currentBinMeta.w, bd = currentBinMeta.d, bh = currentBinMeta.h;
+        if (bw > CONFIG.bed[0] * 2 + 0.5 || bd > CONFIG.bed[1] * 2 + 0.5 || bh > CONFIG.bed[2] + 0.5) {
+          showCalcWarning(`Wymiar przekracza limit dla opcji z pokrywką (maks. 512 × 512 × 260 mm).`);
+        } else {
+          showCalcWarning('');
+        }
+      } else if (dx > CONFIG.bed[0] + 0.5 || dy > CONFIG.bed[1] + 0.5 || dz > CONFIG.bed[2] + 0.5) {
         showCalcWarning(`Model przekracza pole robocze (${CONFIG.bed.join(' × ')} mm) – wymaga podziału przed drukiem.`);
       } else if (Math.max(dx, dy, dz) < 5) {
         showCalcWarning(`Model jest bardzo mały (${dx.toFixed(1)} mm) – sprawdź jednostki eksportu pliku STL.`);
@@ -2697,6 +2839,15 @@
       if (b.dataset.rot === 'z') baseGeometry.rotateZ(Math.PI / 2);
       rebuildAndAnalyze();
     }));
+    const btnAutoRotateMain = document.getElementById('btn-auto-rotate-main');
+    btnAutoRotateMain.addEventListener('click', () => {
+      if (!controls) return;
+      controls.autoRotate = !controls.autoRotate;
+      btnAutoRotateMain.classList.toggle('active', controls.autoRotate);
+      btnAutoRotateMain.setAttribute('aria-pressed', String(controls.autoRotate));
+      btnAutoRotateMain.textContent = controls.autoRotate ? '⏸ Obrót' : '⟳ Obrót';
+    });
+
     document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', () => { document.getElementById('mat-desc').textContent = getMat().desc; if (baseGeometry) rebuildAndAnalyze(); }));
     document.querySelectorAll('input[name="quality"], input[name="mode"]').forEach(el => el.addEventListener('change', calculateQuote));
     document.getElementById('qty').addEventListener('input', calculateQuote);
@@ -2719,14 +2870,19 @@
       const unitPriceGross = lastTotalGross / qty;
       const details = `${mat.name}, wyp. ${infillObj.label} (${infillObj.pct}%), ${CONFIG.quality[qKey].label}, ${modeKey === 'exp' ? 'Express' : 'Standard'}, ${analysis.dims.map(d => d.toFixed(0)).join('×')} mm`;
       const binSpec = currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
+      const lidIdTag = currentBinMeta && currentBinMeta.hasLid ? `-lid_${currentBinMeta.lidStyle}_${currentBinMeta.lidSize}_${currentBinMeta.lidThick}_${currentBinMeta.lidLip}` : '-nolid';
       const itemId = currentBinMeta
-        ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${currentBinMeta.patSize}-${currentBinMeta.patGap}-${currentBinMeta.patternDividers ? 'div' : 'sol'}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
+        ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${currentBinMeta.patSize}-${currentBinMeta.patGap}-${currentBinMeta.patternDividers ? 'div' : 'sol'}${lidIdTag}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
         : `stl-${currentFileName}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`;
+
+      const safeDetails = currentBinMeta && currentBinMeta.hasLid
+        ? `${mat.name}, wyp. ${infillObj.label} (${infillObj.pct}%), ${CONFIG.quality[qKey].label}, ${modeKey === 'exp' ? 'Express' : 'Standard'}, ${currentBinMeta.w}×${currentBinMeta.d}×${currentBinMeta.h} mm (+ pokrywka)`
+        : details;
 
       addToCart({
         id: itemId,
-        name: currentBinMeta ? `Pojemnik z generatora (${currentBinMeta.w}×${currentBinMeta.d}×${currentBinMeta.h} mm)` : `Druk 3D: ${currentFileName}`,
-        details, binSpec, isExternalStl: !currentBinMeta, unitPriceGross, qty
+        name: currentBinMeta ? `Pojemnik z generatora (${currentBinMeta.w}×${currentBinMeta.d}×${currentBinMeta.h} mm${currentBinMeta.hasLid ? ' + pokrywka' : ''})` : `Druk 3D: ${currentFileName}`,
+        details: safeDetails, binSpec, isExternalStl: !currentBinMeta, unitPriceGross, qty
       });
       renderCart();
       document.getElementById('order-status').classList.add('hidden');
@@ -2779,9 +2935,59 @@
 
     let binColorObj = BIN_COLORS[0];
     let binPattern = 'solid';
+    let binHasLid = false;
+    let binLidStyle = 'slot_grip';
     let currentBinGeo = null;
+    let currentLidGeo = null;
     let binRafId = null;
     let binFinalTimer = null;
+
+    const lidSubbox = document.getElementById('lid-subbox');
+    const btnLidToggle = document.getElementById('btn-lid-toggle');
+    const btnBinDownloadLid = document.getElementById('btn-bin-download-lid');
+    const btnBinDownload = document.getElementById('btn-bin-download');
+    const binWInput = document.getElementById('bin-w');
+    const binDInput = document.getElementById('bin-d');
+    const binDimsLabel = document.getElementById('bin-dims-label');
+    const binFitInfo = document.getElementById('bin-fit-info');
+
+    function syncLidModeLimits() {
+      const maxXY = binHasLid ? CONFIG.bed[0] * 2 : CONFIG.bed[0];
+      binWInput.max = String(maxXY);
+      binDInput.max = String(maxXY);
+      if (parseFloat(binWInput.value) > maxXY) binWInput.value = String(maxXY);
+      if (parseFloat(binDInput.value) > maxXY) binDInput.value = String(maxXY);
+      binDimsLabel.textContent = binHasLid
+        ? 'Wymiary zewnętrzne (z pokrywką: maks. 512×512×260 mm)'
+        : 'Wymiary zewnętrzne (maks. 256×256×260 mm)';
+      lidSubbox.classList.toggle('hidden', !binHasLid);
+      btnLidToggle.classList.toggle('hidden', !binHasLid);
+      btnBinDownloadLid.classList.toggle('hidden', !binHasLid);
+      btnBinDownload.textContent = binHasLid ? '⬇ STL pudełka' : '⬇ Pobierz STL';
+      if (!binHasLid) {
+        binLidOpen = false;
+        btnLidToggle.classList.remove('active');
+        btnLidToggle.setAttribute('aria-pressed', 'false');
+        btnLidToggle.textContent = '↕ Otwórz pokrywkę';
+      }
+    }
+
+    document.querySelectorAll('[data-lid-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        binHasLid = btn.dataset.lidOpt === 'lid';
+        document.querySelectorAll('[data-lid-opt]').forEach(b => b.classList.toggle('active', b === btn));
+        syncLidModeLimits();
+        updateBinUI(false);
+      });
+    });
+
+    document.querySelectorAll('[data-lid-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        binLidStyle = btn.dataset.lidStyle;
+        document.querySelectorAll('[data-lid-style]').forEach(b => b.classList.toggle('active', b === btn));
+        updateBinUI(false);
+      });
+    });
 
     const swatchesEl = document.getElementById('bin-swatches');
     BIN_COLORS.forEach((c, idx) => {
@@ -2797,6 +3003,7 @@
         swatchesEl.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
         btn.classList.add('active');
         if (binMesh) binMesh.material.color.set(binColorObj.hex);
+        if (binLidMesh) binLidMesh.material.color.set(binColorObj.hex);
       });
       swatchesEl.appendChild(btn);
     });
@@ -2834,12 +3041,25 @@
         document.querySelectorAll('[data-pattern]').forEach(b => b.classList.toggle('active', b.dataset.pattern === binPattern));
         patternSubbox.classList.toggle('hidden', binPattern === 'solid');
       }
+      if (typeof pr.hasLid === 'boolean') {
+        binHasLid = pr.hasLid;
+        document.querySelectorAll('[data-lid-opt]').forEach(b => b.classList.toggle('active', (b.dataset.lidOpt === 'lid') === binHasLid));
+      }
+      if (pr.lidStyle) {
+        binLidStyle = pr.lidStyle;
+        document.querySelectorAll('[data-lid-style]').forEach(b => b.classList.toggle('active', b.dataset.lidStyle === binLidStyle));
+      }
+      if (pr.lidSize) document.getElementById('bin-lid-size').value = pr.lidSize;
+      if (pr.lidThick) document.getElementById('bin-lid-thick').value = pr.lidThick;
+      if (typeof pr.lidLip === 'number') document.getElementById('bin-lid-lip').value = pr.lidLip;
+      syncLidModeLimits();
       if (pr.colorName) {
         const found = BIN_COLORS.find(c => c.name === pr.colorName);
         if (found) {
           binColorObj = found;
           swatchesEl.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.colorName === found.name));
           if (binMesh) binMesh.material.color.set(binColorObj.hex);
+          if (binLidMesh) binLidMesh.material.color.set(binColorObj.hex);
         }
       }
       updateBinUI(false);
@@ -2867,14 +3087,14 @@
       shape.moveTo(-hw, 0); shape.lineTo(hw, 0); shape.lineTo(hw, totalH); shape.lineTo(-hw, totalH); shape.closePath();
 
       const usableH = yMax - yMin;
-      const maxHolesPanel = isPreview ? 95 : 220;
+      const maxHolesPanel = isPreview ? 72 : 160;
       if (pattern !== 'solid' && usableH >= 5.5 && zones.length > 0) {
         let totalZoneArea = 0;
         for (const [a, b] of zones) totalZoneArea += Math.max(0, b - a) * usableH;
         let R = patSize, rib = patGap;
         const approxCellArea = (2 * R + rib) * (2 * R + rib) * 0.85;
         if (approxCellArea > 0 && totalZoneArea / approxCellArea > maxHolesPanel) {
-          R = Math.min(14, R * Math.sqrt((totalZoneArea / maxHolesPanel) / approxCellArea));
+          R = Math.min(26, R * Math.sqrt((totalZoneArea / maxHolesPanel) / approxCellArea));
         }
 
         let holeCount = 0;
@@ -2959,6 +3179,149 @@
               hole.moveTo(xM, yMax); hole.lineTo(xR, yMax - tipH); hole.lineTo(xR, yMin + tipH);
               hole.lineTo(xM, yMin); hole.lineTo(xL, yMin + tipH); hole.lineTo(xL, yMax - tipH);
               hole.closePath(); shape.holes.push(hole); holeCount++;
+            }
+          } else if (pattern === 'circles') {
+            const rEff = Math.min(R, usableW / 2.05, usableH / 2.05);
+            if (rEff < 2.6) continue;
+            const dx = 2 * rEff + rib, dy = dx * 0.866;
+            const nRows = Math.floor((usableH - 2 * rEff) / dy) + 1;
+            const nColsEven = Math.floor((usableW - 2 * rEff) / dx) + 1;
+            if (nRows < 1 || nColsEven < 1) continue;
+            const startCy = yMin + (usableH - (2 * rEff + (nRows - 1) * dy)) / 2 + rEff;
+            const startCxEven = xMid - ((nColsEven - 1) * dx) / 2;
+            const segs = isPreview ? 10 : 12;
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
+              const cy = startCy + row * dy, isOdd = row % 2 === 1;
+              for (let k = isOdd ? -1 : 0; k <= (isOdd ? nColsEven : nColsEven - 1) && holeCount < maxHolesPanel; k++) {
+                const cx = startCxEven + (isOdd ? (k + 0.5) : k) * dx;
+                if (cx - rEff < xA - 0.02 || cx + rEff > xB + 0.02) continue;
+                const hole = new THREE.Path();
+                for (let v = 0; v < segs; v++) {
+                  const ang = (2 * Math.PI * v) / segs;
+                  const px = cx + rEff * Math.cos(ang), py = cy + rEff * Math.sin(ang);
+                  if (v === 0) hole.moveTo(px, py); else hole.lineTo(px, py);
+                }
+                hole.closePath(); shape.holes.push(hole); holeCount++;
+              }
+            }
+          } else if (pattern === 'triangles') {
+            const rEff = Math.min(R, usableW / 2.05, usableH / 1.8);
+            if (rEff < 2.6) continue;
+            const hw = rEff, th = Math.min(rEff * 1.72, usableH);
+            const slantShift = rib * Math.hypot(th, hw) / th;
+            const stepX = 2 * (hw + slantShift), dy = th + rib;
+            const nRows = Math.floor((usableH - th) / dy) + 1;
+            const nUp = Math.floor((usableW - 2 * hw) / stepX) + 1;
+            if (nRows < 1 || nUp < 1) continue;
+            const startY = yMin + (usableH - (th + (nRows - 1) * dy)) / 2;
+            const startCx = xMid - ((nUp - 1) * stepX) / 2;
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
+              const y0 = startY + row * dy;
+              for (let k = 0; k < nUp && holeCount < maxHolesPanel; k++) {
+                const cx = startCx + k * stepX;
+                if (cx - hw < xA - 0.02 || cx + hw > xB + 0.02) continue;
+                const hole = new THREE.Path();
+                hole.moveTo(cx - hw, y0); hole.lineTo(cx + hw, y0); hole.lineTo(cx, y0 + th);
+                hole.closePath(); shape.holes.push(hole); holeCount++;
+                const cxD = cx + hw + slantShift;
+                if (cxD + hw <= xB + 0.02 && holeCount < maxHolesPanel) {
+                  const hd = new THREE.Path();
+                  hd.moveTo(cxD - hw, y0 + th); hd.lineTo(cxD + hw, y0 + th); hd.lineTo(cxD, y0);
+                  hd.closePath(); shape.holes.push(hd); holeCount++;
+                }
+              }
+            }
+          } else if (pattern === 'squares') {
+            const rEff = Math.min(R, usableW / 2.05, usableH / 2.05);
+            if (rEff < 2.6) continue;
+            const ch = rEff * 0.42, step = 2 * rEff + rib;
+            const nRows = Math.floor((usableH - 2 * rEff) / step) + 1;
+            const nCols = Math.floor((usableW - 2 * rEff) / step) + 1;
+            if (nRows < 1 || nCols < 1) continue;
+            const startCy = yMin + (usableH - (2 * rEff + (nRows - 1) * step)) / 2 + rEff;
+            const startCx = xMid - ((nCols - 1) * step) / 2;
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
+              const cy = startCy + row * step;
+              for (let k = 0; k < nCols && holeCount < maxHolesPanel; k++) {
+                const cx = startCx + k * step;
+                const hole = new THREE.Path();
+                hole.moveTo(cx - rEff + ch, cy - rEff); hole.lineTo(cx + rEff - ch, cy - rEff);
+                hole.lineTo(cx + rEff, cy - rEff + ch); hole.lineTo(cx + rEff, cy + rEff - ch);
+                hole.lineTo(cx + rEff - ch, cy + rEff); hole.lineTo(cx - rEff + ch, cy + rEff);
+                hole.lineTo(cx - rEff, cy + rEff - ch); hole.lineTo(cx - rEff, cy - rEff + ch);
+                hole.closePath(); shape.holes.push(hole); holeCount++;
+              }
+            }
+          } else if (pattern === 'plus') {
+            const rEff = Math.min(R, usableW / 2.05, usableH / 2.05);
+            if (rEff < 3.2) continue;
+            const aw = Math.max(1.2, rEff * 0.36), step = 2 * rEff + rib;
+            const nRows = Math.floor((usableH - 2 * rEff) / step) + 1;
+            const nCols = Math.floor((usableW - 2 * rEff) / step) + 1;
+            if (nRows < 1 || nCols < 1) continue;
+            const startCy = yMin + (usableH - (2 * rEff + (nRows - 1) * step)) / 2 + rEff;
+            const startCx = xMid - ((nCols - 1) * step) / 2;
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
+              const cy = startCy + row * step;
+              for (let k = 0; k < nCols && holeCount < maxHolesPanel; k++) {
+                const cx = startCx + k * step;
+                const hole = new THREE.Path();
+                hole.moveTo(cx - aw, cy - rEff); hole.lineTo(cx + aw, cy - rEff);
+                hole.lineTo(cx + aw, cy - aw);   hole.lineTo(cx + rEff, cy - aw);
+                hole.lineTo(cx + rEff, cy + aw);  hole.lineTo(cx + aw, cy + aw);
+                hole.lineTo(cx + aw, cy + rEff);  hole.lineTo(cx - aw, cy + rEff);
+                hole.lineTo(cx - aw, cy + aw);    hole.lineTo(cx - rEff, cy + aw);
+                hole.lineTo(cx - rEff, cy - aw);  hole.lineTo(cx - aw, cy - aw);
+                hole.closePath(); shape.holes.push(hole); holeCount++;
+              }
+            }
+          } else if (pattern === 'chevron') {
+            const cw = Math.min(R * 2.5, usableW * 0.94);
+            if (cw < 6.0) continue;
+            const hw = cw / 2, pk = Math.min(R * 0.9, cw * 0.38);
+            const bh = Math.max(2.6, Math.min(R * 0.62, usableH - pk));
+            if (bh < 2.2 || bh + pk > usableH) continue;
+            const slopeFactor = Math.hypot(hw, pk) / hw;
+            const stepY = bh + rib * slopeFactor, stepX = cw + rib;
+            const nRows = Math.floor((usableH - (bh + pk)) / stepY) + 1;
+            const nCols = Math.floor((usableW - cw) / stepX) + 1;
+            if (nRows < 1 || nCols < 1) continue;
+            const startY = yMin + (usableH - (bh + pk + (nRows - 1) * stepY)) / 2;
+            const startCx = xMid - ((nCols - 1) * stepX) / 2;
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
+              const y0 = startY + row * stepY;
+              for (let k = 0; k < nCols && holeCount < maxHolesPanel; k++) {
+                const cx = startCx + k * stepX;
+                const hole = new THREE.Path();
+                hole.moveTo(cx - hw, y0); hole.lineTo(cx, y0 + pk); hole.lineTo(cx + hw, y0);
+                hole.lineTo(cx + hw, y0 + bh); hole.lineTo(cx, y0 + bh + pk); hole.lineTo(cx - hw, y0 + bh);
+                hole.closePath(); shape.holes.push(hole); holeCount++;
+              }
+            }
+          } else if (pattern === 'arches') {
+            const aw = Math.max(4.0, Math.min(R * 1.15, usableW * 0.72)), hw = aw / 2;
+            const stepX = aw + rib;
+            const nCols = Math.floor((usableW + rib) / stepX);
+            if (nCols < 1) continue;
+            const targetH = usableH <= 28 ? usableH : Math.max(hw + 2.5, Math.min(R * 2.8, usableH));
+            const stepY = targetH + rib;
+            const nRows = usableH <= 28 ? 1 : Math.max(1, Math.floor((usableH + rib) / stepY));
+            const rowH = nRows === 1 ? usableH : (usableH - (nRows - 1) * rib) / nRows;
+            if (rowH < hw + 1.5) continue;
+            const startX = xMid - (nCols * aw + (nCols - 1) * rib) / 2;
+            const segs = isPreview ? 6 : 8;
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
+              const yBot = yMin + row * (rowH + rib), yTop = yBot + rowH, yArcCenter = yTop - hw;
+              for (let k = 0; k < nCols && holeCount < maxHolesPanel; k++) {
+                const xL = startX + k * stepX, xR = xL + aw, xM = xL + hw;
+                const hole = new THREE.Path();
+                hole.moveTo(xL, yBot); hole.lineTo(xR, yBot);
+                for (let s = 0; s <= segs; s++) {
+                  const ang = (Math.PI * s) / segs;
+                  hole.lineTo(xM + hw * Math.cos(ang), yArcCenter + hw * Math.sin(ang));
+                }
+                hole.closePath(); shape.holes.push(hole); holeCount++;
+              }
             }
           }
         }
@@ -3075,6 +3438,11 @@
         patSize: parseFloat(document.getElementById('bin-pat-size').value),
         patGap: parseFloat(document.getElementById('bin-pat-gap').value),
         patternDividers: patternDividersCb.checked && binPattern !== 'solid',
+        hasLid: binHasLid,
+        lidStyle: binLidStyle,
+        lidSize: parseFloat(document.getElementById('bin-lid-size').value),
+        lidThick: parseFloat(document.getElementById('bin-lid-thick').value),
+        lidLip: parseFloat(document.getElementById('bin-lid-lip').value),
         colorName: binColorObj.name
       };
     }
@@ -3087,7 +3455,7 @@
       const cols = Math.max(1, p.cols), rows = Math.max(1, p.rows);
       const cellW = (innerW - (cols - 1) * p.divt) / cols, cellD = (innerD - (rows - 1) * p.divt) / rows;
       const divH = Math.max(2, innerH * (p.divh / 100));
-      const maxScoop = (cellW > 1.5 && cellD > 1.5) ? Math.min(p.scoop, cellD * 0.65, divH * 0.85) : 0;
+      const maxScoop = (cellW > 1.5 && cellD > 1.5) ? Math.min(p.scoop, cellD * 0.90, divH * 0.95) : 0;
 
       const floorGeo = new THREE.ExtrudeGeometry(createRoundedRectPath(p.w, p.d, outerR, false), { depth: floor, bevelEnabled: false, curveSegments: curveSegs });
       floorGeo.rotateX(-Math.PI / 2); parts.push(floorGeo);
@@ -3184,7 +3552,128 @@
           }
         }
       }
-      return { geometry: mergeSimpleGeometries(parts), cellW: Math.max(0, cellW), cellD: Math.max(0, cellD), innerH };
+      return { geometry: mergeSimpleGeometries(parts), cellW: Math.max(0, cellW), cellD: Math.max(0, cellD), innerH, maxScoop };
+    }
+
+    function buildLidGeometry(p, isPreview = false) {
+      const parts = [], curveSegs = isPreview ? 10 : 16;
+      const wall = Math.min(p.wall, p.w * 0.25, p.d * 0.25);
+      const innerW = Math.max(4, p.w - 2 * wall), innerD = Math.max(4, p.d - 2 * wall);
+      const outerR = Math.min(p.rad, p.w / 2 - 0.5, p.d / 2 - 0.5), innerR = Math.max(0, outerR - wall);
+      const thick = Math.max(1.2, p.lidThick);
+
+      const clr = 0.3;
+      const lipH = Math.max(0, p.lidLip);
+      const lipOW = innerW - 2 * clr, lipOD = innerD - 2 * clr;
+      const lipWall = Math.min(1.8, lipOW * 0.2, lipOD * 0.2);
+      const hasLip = lipH >= 1 && lipOW > 8 && lipOD > 8 && lipWall >= 0.8;
+      const safeW = Math.max(6, (hasLip ? lipOW - 2 * lipWall : innerW) - 5);
+      const safeD = Math.max(6, (hasLip ? lipOD - 2 * lipWall : innerD) - 5);
+
+      // 1. Płaska płyta górna pokrywki (z ewentualnym wycięciem na palec)
+      const plateShape = createRoundedRectPath(p.w, p.d, outerR, false);
+      const style = p.lidStyle || 'slot_grip';
+      let slotW = 0, slotD = 0;
+
+      if (style === 'cutout_oval' || style === 'slot_grip') {
+        slotW = Math.max(6, Math.min(p.lidSize * 1.35, safeW));
+        slotD = Math.max(5, Math.min(p.lidSize * 0.48, safeD * (style === 'slot_grip' ? 0.55 : 0.88)));
+        const r = Math.min(slotW, slotD) / 2 - 0.05;
+        plateShape.holes.push(createRoundedRectPath(slotW, slotD, r, true));
+      } else if (style === 'cutout_circle') {
+        const diam = Math.max(6, Math.min(p.lidSize, safeW, safeD));
+        const rad = diam / 2;
+        const hole = new THREE.Path();
+        const segs = isPreview ? 16 : 24;
+        for (let i = 0; i < segs; i++) {
+          const ang = (2 * Math.PI * i) / segs;
+          const hx = rad * Math.cos(ang), hy = rad * Math.sin(ang);
+          if (i === 0) hole.moveTo(hx, hy); else hole.lineTo(hx, hy);
+        }
+        hole.closePath();
+        plateShape.holes.push(hole);
+      }
+
+      const plateGeo = new THREE.ExtrudeGeometry(plateShape, { depth: thick, bevelEnabled: false, curveSegments: curveSegs });
+      plateGeo.rotateX(-Math.PI / 2);
+      parts.push(plateGeo);
+
+      // 2. Kołnierz ustalający od spodu (luz 0.3 mm na stronę)
+      if (hasLip) {
+        const lipOR = Math.max(0, innerR - clr);
+        const lipIR = Math.max(0, lipOR - lipWall);
+        const lipShape = createRoundedRectPath(lipOW, lipOD, lipOR, false);
+        lipShape.holes.push(createRoundedRectPath(lipOW - 2 * lipWall, lipOD - 2 * lipWall, lipIR, true));
+        const lipGeo = new THREE.ExtrudeGeometry(lipShape, { depth: lipH, bevelEnabled: false, curveSegments: curveSegs });
+        lipGeo.rotateX(-Math.PI / 2);
+        lipGeo.translate(0, -lipH + 0.05, 0);
+        parts.push(lipGeo);
+      }
+
+      // 3. Trzymanie / uchwyt u góry (wg wybranego wzoru)
+      if (style === 'slot_grip') {
+        const tabW = Math.max(8, Math.min(slotW * 0.9, safeW));
+        const tabT = 3.2;
+        const tabH = Math.max(6, Math.min(12, p.lidSize * 0.28));
+        const maxZ = Math.max(0, innerD / 2 - tabT / 2 - 2);
+        const zPos = Math.min(maxZ, slotD / 2 + tabT / 2 + 2.2);
+        const tabShape = createRoundedRectPath(tabW, tabT, 1.2, false);
+        const tabGeo = new THREE.ExtrudeGeometry(tabShape, { depth: tabH + 0.2, bevelEnabled: false, curveSegments: 4 });
+        tabGeo.rotateX(-Math.PI / 2);
+        tabGeo.translate(0, thick - 0.15, zPos);
+        parts.push(tabGeo);
+      } else if (style === 'bar') {
+        const barW = Math.max(12, Math.min(p.lidSize * 1.45, safeW));
+        const barD = Math.max(6, Math.min(14, p.lidSize * 0.3, safeD));
+        const barH = Math.max(8, Math.min(20, p.lidSize * 0.42));
+        const barShape = createRoundedRectPath(barW, barD, Math.min(barD / 2 - 0.1, 3), false);
+        const barGeo = new THREE.ExtrudeGeometry(barShape, { depth: barH + 0.2, bevelEnabled: false, curveSegments: 6 });
+        barGeo.rotateX(-Math.PI / 2);
+        barGeo.translate(0, thick - 0.15, 0);
+        parts.push(barGeo);
+      } else if (style === 'knob') {
+        const kRad = Math.max(5, Math.min(p.lidSize * 0.42, safeW / 2.2, safeD / 2.2));
+        const kH = Math.max(9, Math.min(22, p.lidSize * 0.48));
+        const pts = [
+          new THREE.Vector2(0.01, -0.15),
+          new THREE.Vector2(kRad * 0.72, -0.15),
+          new THREE.Vector2(kRad * 0.52, kH * 0.48),
+          new THREE.Vector2(kRad, kH * 0.72),
+          new THREE.Vector2(kRad, kH * 0.92),
+          new THREE.Vector2(kRad * 0.82, kH),
+          new THREE.Vector2(0.01, kH)
+        ];
+        const kGeo = new THREE.LatheGeometry(pts, isPreview ? 16 : 24);
+        kGeo.translate(0, thick, 0);
+        parts.push(kGeo);
+      } else if (style === 'arch_handle') {
+        const hLen = Math.max(16, Math.min(p.lidSize * 1.65, safeW));
+        const hHalf = hLen / 2;
+        const hHeight = Math.max(10, Math.min(26, p.lidSize * 0.52));
+        const hDepth = Math.max(5, Math.min(12, p.lidSize * 0.26, safeD * 0.55));
+        const hThick = Math.max(3.0, Math.min(6.0, hHeight * 0.34, hLen * 0.18));
+        const ixR = Math.max(1.0, hHalf - hThick), iyR = Math.max(2.0, hHeight - hThick);
+        const outerSegs = isPreview ? 12 : 18;
+        const arch = new THREE.Shape();
+        arch.moveTo(-hHalf, -0.15);
+        arch.lineTo(-ixR, -0.15);
+        for (let i = 0; i <= outerSegs; i++) {
+          const a = (Math.PI * i) / outerSegs;
+          arch.lineTo(-ixR * Math.cos(a), iyR * Math.sin(a));
+        }
+        arch.lineTo(ixR, -0.15);
+        arch.lineTo(hHalf, -0.15);
+        for (let i = 0; i <= outerSegs; i++) {
+          const a = (Math.PI * i) / outerSegs;
+          arch.lineTo(hHalf * Math.cos(a), hHeight * Math.sin(a));
+        }
+        arch.closePath();
+        const aGeo = new THREE.ExtrudeGeometry(arch, { depth: hDepth, bevelEnabled: false, curveSegments: 1 });
+        aGeo.translate(0, thick, -hDepth / 2);
+        parts.push(aGeo);
+      }
+
+      return mergeSimpleGeometries(parts);
     }
 
     function updateBinUI(isPreview = false) {
@@ -3196,22 +3685,43 @@
       document.getElementById('val-bin-rows').textContent = `${p.rows}`;
       document.getElementById('val-bin-divt').textContent = `${p.divt.toFixed(1)} mm`;
       document.getElementById('val-bin-divh').textContent = `${p.divh}%`;
-      document.getElementById('val-bin-scoop').textContent = `${p.scoop} mm`;
       document.getElementById('val-bin-wall').textContent = `${p.wall.toFixed(1)} mm`;
       document.getElementById('val-bin-floor').textContent = `${p.floor.toFixed(1)} mm`;
       document.getElementById('val-bin-rad').textContent = `${p.rad} mm`;
       document.getElementById('val-bin-pat-size').textContent = `${p.patSize.toFixed(1)} mm`;
       document.getElementById('val-bin-pat-gap').textContent = `${p.patGap.toFixed(1)} mm`;
-      document.getElementById('bin-hud-dims').textContent = `${p.w} × ${p.d} × ${p.h} mm`;
+      document.getElementById('val-bin-lid-size').textContent = `${p.lidSize} mm`;
+      document.getElementById('val-bin-lid-thick').textContent = `${p.lidThick.toFixed(1)} mm`;
+      document.getElementById('val-bin-lid-lip').textContent = `${p.lidLip} mm`;
+      document.getElementById('bin-hud-dims').textContent = p.hasLid ? `${p.w} × ${p.d} × ${p.h} mm (+ pokrywka)` : `${p.w} × ${p.d} × ${p.h} mm`;
 
-      const { geometry, cellW, cellD, innerH } = buildBinGeometry(p, isPreview);
+      const { geometry, cellW, cellD, innerH, maxScoop } = buildBinGeometry(p, isPreview);
       if (currentBinGeo && currentBinGeo !== geometry) currentBinGeo.dispose();
       currentBinGeo = geometry;
+
+      document.getElementById('val-bin-scoop').textContent = p.scoop > maxScoop + 0.5
+        ? `${maxScoop.toFixed(0)} mm (maks. dla przegrody)`
+        : `${p.scoop} mm`;
 
       const totalCells = p.cols * p.rows;
       const volMl = Math.max(0, (cellW * cellD * innerH) / 1000);
       document.getElementById('bin-cell-info').innerHTML =
         `Przegródka: <strong>${cellW.toFixed(1)} × ${cellD.toFixed(1)} mm</strong> · pojemność ≈ <strong>${Math.round(volMl)} ml</strong> (× ${totalCells})`;
+
+      if (p.hasLid) {
+        const overSingle = p.w > CONFIG.bed[0] || p.d > CONFIG.bed[1];
+        binFitInfo.textContent = overSingle
+          ? `✓ Tryb ×2 z pokrywką (${p.w}×${p.d} mm · druk osobno, wys. Z maks. 260 mm)`
+          : `✓ Z pokrywką (druk osobno · maks. 512×512×260 mm)`;
+      } else {
+        binFitInfo.textContent = `✓ Mieści się w 256×256×260 mm · bez podpór`;
+      }
+
+      const desiredExtent = (p.w > CONFIG.bed[0] || p.d > CONFIG.bed[1]) ? CONFIG.bed[0] * 2 : CONFIG.bed[0];
+      if (binScene && desiredExtent !== binGridExtent) {
+        binGridExtent = desiredExtent;
+        binGridGroup = refreshSceneTheme(binScene, binGridGroup, binGridExtent, htmlEl.getAttribute('data-theme') || 'light', binGridExtent > CONFIG.bed[0]);
+      }
 
       if (binScene) {
         if (binMesh) binMesh.geometry = currentBinGeo;
@@ -3221,6 +3731,30 @@
           }));
           binMesh.castShadow = true; binMesh.receiveShadow = true;
           binScene.add(binMesh);
+        }
+
+        if (p.hasLid) {
+          const nextLidGeo = buildLidGeometry(p, isPreview);
+          if (currentLidGeo && currentLidGeo !== nextLidGeo) currentLidGeo.dispose();
+          currentLidGeo = nextLidGeo;
+
+          if (!binLidMesh) {
+            binLidMesh = new THREE.Mesh(currentLidGeo, new THREE.MeshStandardMaterial({
+              color: binColorObj.hex, roughness: 0.34, metalness: 0.06, envMapIntensity: 0.85,
+              transparent: true, opacity: 0.92, bumpMap: fdmBumpTex, bumpScale: 0.05
+            }));
+            binLidMesh.castShadow = true; binLidMesh.receiveShadow = true;
+            binLidCurrentY = p.h + 0.15;
+            binLidMesh.position.y = binLidCurrentY;
+            binScene.add(binLidMesh);
+          } else {
+            binLidMesh.geometry = currentLidGeo;
+            binLidMesh.material.color.set(binColorObj.hex);
+          }
+          binLidMesh.visible = true;
+          binLidTargetY = binLidOpen ? (p.h + Math.max(38, p.h * 0.65)) : (p.h + 0.15);
+        } else if (binLidMesh) {
+          binLidMesh.visible = false;
         }
       }
     }
@@ -3241,15 +3775,47 @@
       binRenderer.setSize(bStage.clientWidth || 600, bStage.clientHeight || 500);
       setupStudioLighting(binScene, binRenderer);
       binControls = new OrbitControls(binCamera, binRenderer.domElement);
-      binControls.enableDamping = true; binControls.dampingFactor = 0.08; binControls.target.set(0, 18, 0);
-      binGridGroup = refreshSceneTheme(binScene, binGridGroup, CONFIG.bed[0], htmlEl.getAttribute('data-theme') || 'light');
+      binControls.enableDamping = true; binControls.dampingFactor = 0.08;
+      binControls.autoRotate = false; binControls.autoRotateSpeed = 1.6;
+      binControls.maxDistance = 1600;
+      binControls.target.set(0, 18, 0);
+      binGridGroup = refreshSceneTheme(binScene, binGridGroup, binGridExtent, htmlEl.getAttribute('data-theme') || 'light', binGridExtent > CONFIG.bed[0]);
       updateBinUI(false);
     }
 
-    ['bin-w','bin-d','bin-h','bin-cols','bin-rows','bin-divt','bin-divh','bin-scoop','bin-wall','bin-floor','bin-rad','bin-pat-size','bin-pat-gap'].forEach(id => {
+    const btnAutoRotateBin = document.getElementById('btn-auto-rotate-bin');
+    btnAutoRotateBin.addEventListener('click', () => {
+      if (!binControls) return;
+      binControls.autoRotate = !binControls.autoRotate;
+      btnAutoRotateBin.classList.toggle('active', binControls.autoRotate);
+      btnAutoRotateBin.setAttribute('aria-pressed', String(binControls.autoRotate));
+      btnAutoRotateBin.textContent = binControls.autoRotate ? '⏸ Obrót' : '⟳ Obrót';
+    });
+
+    btnLidToggle.addEventListener('click', () => {
+      binLidOpen = !binLidOpen;
+      const p = getBinParams();
+      binLidTargetY = binLidOpen ? (p.h + Math.max(38, p.h * 0.65)) : (p.h + 0.15);
+      btnLidToggle.classList.toggle('active', binLidOpen);
+      btnLidToggle.setAttribute('aria-pressed', String(binLidOpen));
+      btnLidToggle.textContent = binLidOpen ? '↕ Zamknij pokrywkę' : '↕ Otwórz pokrywkę';
+    });
+
+    document.getElementById('btn-bin-cam-reset').addEventListener('click', () => {
+      if (!binControls || !binCamera) return;
+      const p = getBinParams();
+      const dist = Math.max(p.w, p.d, p.h + (p.hasLid && binLidOpen ? 45 : 0), 80) * 1.6;
+      binCamera.position.set(dist * 0.85, dist * 0.68, dist * 0.85);
+      binControls.target.set(0, p.h * 0.45, 0);
+      binControls.update();
+    });
+
+    ['bin-w','bin-d','bin-h','bin-cols','bin-rows','bin-divt','bin-divh','bin-scoop','bin-wall','bin-floor','bin-rad','bin-pat-size','bin-pat-gap','bin-lid-size','bin-lid-thick','bin-lid-lip'].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener('input', () => {
-        if (id !== 'bin-pat-size' && id !== 'bin-pat-gap') document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+        if (!['bin-pat-size','bin-pat-gap','bin-lid-size','bin-lid-thick','bin-lid-lip'].includes(id)) {
+          document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+        }
         scheduleBinUpdate();
       });
       el.addEventListener('change', () => { clearTimeout(binFinalTimer); updateBinUI(false); });
@@ -3303,10 +3869,30 @@
       setTimeout(() => { btn.textContent = old; }, 1100);
     });
 
+    btnBinDownloadLid.addEventListener('click', () => {
+      updateBinUI(false);
+      if (!currentLidGeo) return;
+      const p = getBinParams();
+      const lidExport = currentLidGeo.clone();
+      lidExport.translate(0, p.lidLip, 0);
+      const blob = new Blob([geometryToBinarySTL(lidExport)], { type: 'application/octet-stream' });
+      lidExport.dispose();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `pokrywka-${p.w}x${p.d}-${p.lidStyle}.stl`; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
     document.getElementById('btn-bin-quote').addEventListener('click', () => {
       updateBinUI(false);
       const p = getBinParams();
-      loadGeometryIntoCalculator(currentBinGeo.clone(), `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`, true, p);
+      let quoteGeo = currentBinGeo.clone();
+      if (p.hasLid && currentLidGeo) {
+        const lidClone = currentLidGeo.clone();
+        lidClone.translate(p.w + 14, Math.max(0, p.lidLip), 0);
+        quoteGeo = mergeSimpleGeometries([quoteGeo, lidClone]);
+      }
+      const fName = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}${p.hasLid ? '-z-pokrywka' : ''}.stl`;
+      loadGeometryIntoCalculator(quoteGeo, fName, true, p);
       openTab('wycena');
     });
 
@@ -3407,12 +3993,14 @@
         if (externalStlNames.length > 0 && !fileLink) {
           const subject = encodeURIComponent(`Pliki STL do zgłoszenia ${orderId}`);
           const body = encodeURIComponent(`Dzień dobry,\n\nw załączniku przesyłam pliki STL do zgłoszenia ${orderId}:\n- ${externalStlNames.join('\n- ')}\n\nPozdrawiam,\n${customerName}`);
-          mailtoBtn.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+          const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+          mailtoBtn.href = mailtoHref;
           mailtoBtn.classList.remove('hidden');
-          stlHint.textContent = 'Kliknij przycisk poniżej, aby otworzyć pocztę i dołączyć plik STL. Sprawę możesz też śledzić w zakładce Moje zamówienia.';
+          stlHint.textContent = 'Przekierowujemy Cię do wysłania pliku STL na e-mail. Jeśli poczta nie otworzy się automatycznie, kliknij przycisk poniżej.';
+          setTimeout(() => { window.location.href = mailtoHref; }, 650);
         } else {
           mailtoBtn.classList.add('hidden');
-          stlHint.textContent = 'Zgłoszenie zostało zapisane. Możesz śledzić jego status w zakładce Moje zamówienia.';
+          stlHint.textContent = 'Potwierdzenie i termin realizacji otrzymasz do 24h na podany adres e-mail.';
         }
         orderDoneEl.classList.remove('hidden');
       } else {
