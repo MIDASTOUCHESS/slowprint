@@ -464,7 +464,7 @@
     }
     .step-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1); }
     .step-visual {
-      position: relative; width: 100%; height: 112px;
+      position: relative; width: 100%; height: 68px;
       display: flex; align-items: center; justify-content: center; color: #ffffff;
       background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #60a5fa 100%);
       overflow: hidden;
@@ -477,7 +477,7 @@
                   radial-gradient(circle at 85% 85%, rgba(0, 0, 0, 0.16), transparent 55%);
       pointer-events: none;
     }
-    .step-visual svg { position: relative; z-index: 1; width: 64px; height: 64px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2)); transition: transform 0.25s ease; }
+    .step-visual svg { position: relative; z-index: 1; width: 32px; height: 32px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2)); transition: transform 0.25s ease; }
     .step-card:hover .step-visual svg { transform: scale(1.08); }
     .step-tag {
       position: absolute; top: 10px; left: 10px; z-index: 2;
@@ -932,7 +932,6 @@
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <div class="hud-pill hud-price-pill" id="hud-price">—</div>
-                <div class="hud-pill" id="hud-overhang-legend"><i class="legend-dot"></i><span>nawisy</span></div>
               </div>
             </div>
 
@@ -940,7 +939,6 @@
               <button type="button" class="tool-btn" data-rot="x" title="Obróć o 90° wokół osi X">X ↻</button>
               <button type="button" class="tool-btn" data-rot="y" title="Obróć o 90° wokół osi Y">Y ↻</button>
               <button type="button" class="tool-btn" data-rot="z" title="Obróć o 90° wokół osi Z">Z ↻</button>
-              <button type="button" class="tool-btn active" id="btn-overhang" title="Pokaż / ukryj kolorowanie nawisów">Podpory</button>
               <label class="tool-btn">Zmień plik<input type="file" id="file-input-2" accept=".stl,model/stl,application/sla" hidden /></label>
             </div>
           </div>
@@ -1795,7 +1793,8 @@
           authModal.classList.remove('open');
           updateAuthUI();
         } else {
-          const { data, error } = await supabase.auth.signUp({ email, password });
+          const redirectUrl = window.location.origin.startsWith('http') ? window.location.origin : 'https://slowprint.pl';
+          const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: redirectUrl } });
           if (error) throw error;
           if (data.session) {
             currentUser = data.user;
@@ -2406,7 +2405,7 @@
     // =========================================================================
     // 9. KALKULATOR 3D + PROJEKTOWANIE + DORADCA + SUWAK WYPEŁNIENIA 1–100%
     // =========================================================================
-    let showOverhangs = true, currentFileName = '', lastTotalGross = 0;
+    let showOverhangs = false, currentFileName = '', lastTotalGross = 0;
     let currentBinMeta = null;
     let analysis = { volumeCm3: 0, areaCm2: 0, overhangPct: 0, supportVolumeCm3: 0, dims: [0, 0, 0] };
 
@@ -2540,17 +2539,11 @@
       currentBinMeta = binMeta;
 
       const binPill = document.getElementById('bin-meta-pill');
-      const overhangLegend = document.getElementById('hud-overhang-legend');
-      const overhangBtn = document.getElementById('btn-overhang');
       if (currentBinMeta) {
         binPill.textContent = `✓ Wczytano parametry z generatora: ${formatBinSpecLine(currentBinMeta)}`;
         binPill.classList.remove('hidden');
-        overhangLegend.classList.add('hidden');
-        overhangBtn.classList.add('hidden');
       } else {
         binPill.classList.add('hidden');
-        overhangLegend.classList.remove('hidden');
-        overhangBtn.classList.remove('hidden');
       }
 
       const stlRadio = document.querySelector('input[name="serviceType"][value="stl"]');
@@ -2704,7 +2697,6 @@
       if (b.dataset.rot === 'z') baseGeometry.rotateZ(Math.PI / 2);
       rebuildAndAnalyze();
     }));
-    document.getElementById('btn-overhang').addEventListener('click', e => { showOverhangs = !showOverhangs; e.currentTarget.classList.toggle('active', showOverhangs); rebuildAndAnalyze(); });
     document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', () => { document.getElementById('mat-desc').textContent = getMat().desc; if (baseGeometry) rebuildAndAnalyze(); }));
     document.querySelectorAll('input[name="quality"], input[name="mode"]').forEach(el => el.addEventListener('change', calculateQuote));
     document.getElementById('qty').addEventListener('input', calculateQuote);
@@ -3364,25 +3356,40 @@
         status: 'Wysłano do weryfikacji'
       };
 
-      const [res] = await Promise.all([
-        sendViaWeb3Forms({
-          subject: `SlowPrint – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
-          name: customerName, email: customerEmail, phone: customerPhone,
-          message: [
-            `NUMER ZGŁOSZENIA: ${orderId}`,
-            currentUser ? `KONTO KLIENTA: ${currentUser.email}` : 'KONTO KLIENTA: Gość (bez logowania)',
-            '',
-            'POZYCJE W KOSZYKU:',
-            lines,
-            '',
-            `RAZEM: ${totalGross.toFixed(2)} zł brutto`,
-            `WYSYŁKA: ${isFreeShipping ? 'DARMOWA (zamówienie >= 250 zł brutto)' : 'płatna (poniżej 250 zł brutto – do ustalenia)'}`,
-            fileLink ? `\nLINK DO PLIKU STL: ${fileLink}` : (externalStlNames.length > 0 ? `\nPLIK STL: klient może dosłać na ${CONTACT_EMAIL} z numerem ${orderId}` : ''),
-            `\nUwagi: ${notes || 'brak'}`
-          ].filter(Boolean).join('\n')
-        }),
-        supabase.from('orders').insert([dbRecord]).catch(() => null)
-      ]);
+      const saveOrderToDb = async () => {
+        try {
+          const { error } = await supabase.from('orders').insert([dbRecord]);
+          if (error) console.warn('Supabase insert error:', error.message);
+        } catch (err) {
+          console.warn('Supabase insert exception:', err);
+        }
+      };
+
+      let res = { ok: false, message: `Błąd wysyłki. Napisz na ${CONTACT_EMAIL}.` };
+      try {
+        const [mailRes] = await Promise.all([
+          sendViaWeb3Forms({
+            subject: `SlowPrint – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
+            name: customerName, email: customerEmail, phone: customerPhone,
+            message: [
+              `NUMER ZGŁOSZENIA: ${orderId}`,
+              currentUser ? `KONTO KLIENTA: ${currentUser.email}` : 'KONTO KLIENTA: Gość (bez logowania)',
+              '',
+              'POZYCJE W KOSZYKU:',
+              lines,
+              '',
+              `RAZEM: ${totalGross.toFixed(2)} zł brutto`,
+              `WYSYŁKA: ${isFreeShipping ? 'DARMOWA (zamówienie >= 250 zł brutto)' : 'płatna (poniżej 250 zł brutto – do ustalenia)'}`,
+              fileLink ? `\nLINK DO PLIKU STL: ${fileLink}` : (externalStlNames.length > 0 ? `\nPLIK STL: klient może dosłać na ${CONTACT_EMAIL} z numerem ${orderId}` : ''),
+              `\nUwagi: ${notes || 'brak'}`
+            ].filter(Boolean).join('\n')
+          }),
+          saveOrderToDb()
+        ]);
+        res = mailRes;
+      } catch (err) {
+        console.error(err);
+      }
 
       submitBtn.disabled = false;
       if (res.ok) {
