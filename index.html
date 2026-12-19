@@ -113,8 +113,8 @@
       animation: bannerShift 9s ease infinite;
       color: #ffffff;
       text-align: center;
-      padding: 9px 16px;
-      font-size: 0.88rem;
+      padding: 8px 16px;
+      font-size: 0.86rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       z-index: 45;
@@ -146,7 +146,7 @@
       border: 1px solid rgba(255, 255, 255, 0.4);
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
     }
@@ -172,7 +172,7 @@
     }
 
     .nav-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 8px 20px;
       display: flex;
@@ -193,7 +193,7 @@
       text-decoration: none;
     }
     .brand-logo {
-      height: 60px;
+      height: 54px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -249,38 +249,49 @@
     @media (max-width: 640px) {
       .hide-xs { display: none; }
       .nav-btn { padding: 7px 9px; font-size: 0.82rem; }
-      .brand-logo { height: 44px; }
+      .brand-logo { height: 42px; }
       .shipping-banner { font-size: 0.8rem; padding: 8px 12px; }
     }
 
     .app {
-      max-width: 1240px;
+      max-width: 1280px;
       width: 100%;
       margin: 0 auto;
-      padding: 24px 20px 64px;
+      padding: 20px 20px 60px;
       flex: 1;
     }
 
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    .page-head { margin-bottom: 20px; }
-    .page-head h1 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
-    .page-head p { color: var(--muted); font-size: 0.93rem; margin-top: 4px; }
+    .page-head { margin-bottom: 16px; }
+    .page-head h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+    .page-head p { color: var(--muted); font-size: 0.91rem; margin-top: 3px; }
 
-    /* UKŁAD KALKULATORA I GENERATORA */
+    /* UKŁAD KALKULATORA I GENERATORA – DOPASOWANY DO SZEROKICH MONITORÓW */
     .calc-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: minmax(0, 1fr) 430px;
       gap: 20px;
       align-items: start;
     }
-    @media (max-width: 960px) { .calc-grid { grid-template-columns: 1fr; } }
+    @media (min-width: 1180px) {
+      .calc-grid { grid-template-columns: minmax(0, 1fr) 460px; }
+    }
+    @media (max-width: 960px) {
+      .calc-grid { grid-template-columns: 1fr; }
+    }
 
     .calc-left {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
+    }
+    @media (min-width: 961px) {
+      .calc-left {
+        position: sticky;
+        top: 84px;
+      }
     }
 
     .stage-wrap {
@@ -290,11 +301,12 @@
       box-shadow: var(--shadow);
       overflow: hidden;
       position: relative;
-      height: 590px;
+      height: clamp(460px, calc(100vh - 210px), 620px);
       transition: border-color 0.15s;
     }
     .stage-wrap.dragover { border-color: var(--accent); }
-    @media (max-width: 640px) { .stage-wrap { height: 420px; } }
+    @media (max-width: 960px) { .stage-wrap { height: 430px; } }
+    @media (max-width: 640px) { .stage-wrap { height: 370px; } }
 
     #viewer-canvas, #bin-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 
@@ -337,7 +349,7 @@
     }
     .dropzone-logo {
       max-width: 170px;
-      max-height: 110px;
+      max-height: 105px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -355,23 +367,24 @@
     .dropzone-card span { color: var(--muted); font-size: 0.88rem; }
     .dropzone-card small { color: var(--muted); font-size: 0.76rem; margin-top: 8px; opacity: 0.9; }
 
-    /* JAK ZŁOŻYĆ ZAMÓWIENIE – NOWOCZESNE KARTY Z IKONAMI */
+    /* JAK ZŁOŻYĆ ZAMÓWIENIE – PEŁNA SZEROKOŚĆ POD KALKULATOREM + DUŻE OBRAZKI NA CAŁE PROSTOKĄTY */
     .steps-box {
+      margin-top: 22px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 18px 20px;
+      padding: 20px;
     }
     .steps-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     .steps-title {
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -380,63 +393,80 @@
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 16px;
     }
-    @media (max-width: 640px) { .steps-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
     .step-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
     .step-card:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
     }
-    .step-top {
+    .step-visual {
+      position: relative;
+      width: 100%;
+      height: 112px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .step-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), #60a5fa);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-      flex-shrink: 0;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #60a5fa 100%);
+      overflow: hidden;
     }
-    .step-icon.step-2 {
-      background: linear-gradient(135deg, #f97316, #fb923c);
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    .step-visual.step-2 {
+      background: linear-gradient(135deg, #c2410c 0%, #f97316 55%, #fb923c 100%);
     }
-    .step-icon.step-3 {
-      background: linear-gradient(135deg, #16a34a, #4ade80);
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    .step-visual.step-3 {
+      background: linear-gradient(135deg, #15803d 0%, #16a34a 55%, #4ade80 100%);
+    }
+    .step-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.24), transparent 55%),
+                  radial-gradient(circle at 85% 85%, rgba(0, 0, 0, 0.16), transparent 55%);
+      pointer-events: none;
+    }
+    .step-visual svg {
+      position: relative;
+      z-index: 1;
+      width: 64px;
+      height: 64px;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+      transition: transform 0.25s ease;
+    }
+    .step-card:hover .step-visual svg {
+      transform: scale(1.08);
     }
     .step-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
       font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 3px 9px;
       border-radius: 999px;
     }
-    .step-card strong { display: block; font-size: 0.92rem; margin-bottom: 3px; color: var(--text); }
-    .step-card span { display: block; font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
+    .step-body {
+      padding: 14px 16px 16px;
+    }
+    .step-body strong { display: block; font-size: 0.96rem; margin-bottom: 4px; color: var(--text); }
+    .step-body span { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
     /* HUD i NARZĘDZIA 3D */
     .hud {
@@ -486,33 +516,34 @@
     .btn-wa { background: var(--wa); border-color: var(--wa); color: #ffffff; }
     .btn-wa:hover:not(:disabled) { background: var(--wa-hover); border-color: var(--wa-hover); }
 
-    /* PANEL BOCZNY */
+    /* PANEL BOCZNY – KOMPAKTOWY */
     .panel {
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px;
+      border-radius: var(--radius); padding: 16px 18px;
       box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 16px;
+      display: flex; flex-direction: column; gap: 13px;
     }
 
     .field-label {
-      display: block; font-size: 0.77rem; font-weight: 700;
+      display: block; font-size: 0.74rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
-    .mat-grid, .seg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .seg-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .mat-grid, .seg-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .seg-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 
-    .radio-card { position: relative; cursor: pointer; }
+    .radio-card { position: relative; cursor: pointer; display: flex; }
     .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
     .radio-card .card-body {
+      width: 100%;
       background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 6px; text-align: center;
-      display: flex; flex-direction: column; gap: 2px;
+      border-radius: 8px; padding: 7px 6px; text-align: center;
+      display: flex; flex-direction: column; justify-content: center; gap: 1px;
       transition: border-color 0.15s, background 0.15s;
     }
-    .radio-card .card-body b { font-size: 0.85rem; }
-    .radio-card .card-body small { font-size: 0.7rem; color: var(--muted); }
+    .radio-card .card-body b { font-size: 0.84rem; white-space: nowrap; }
+    .radio-card .card-body small { font-size: 0.69rem; color: var(--muted); white-space: nowrap; }
     .radio-card input:checked + .card-body {
       border-color: var(--accent);
       background: rgba(37, 99, 235, 0.12);
@@ -550,15 +581,15 @@
 
     /* DORADCA MATERIAŁU POD KAFELKAMI */
     .advisor-box {
-      margin-top: 8px;
+      margin-top: 7px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 7px 10px;
     }
     .advisor-box summary {
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--accent);
       user-select: none;
@@ -566,16 +597,16 @@
     .advisor-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 5px;
+      margin-top: 7px;
     }
     .advisor-chip {
       background: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.74rem;
+      padding: 4px 8px;
+      font-size: 0.73rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -585,17 +616,17 @@
       color: var(--accent);
     }
 
-    /* PŁYNNY KOLOROWY SUWAK WYPEŁNIENIA 1–100% (CZYSTY, BEZ NAPISÓW POD SPODEM) */
+    /* PŁYNNY KOLOROWY SUWAK WYPEŁNIENIA 1–100% */
     .infill-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .infill-badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 10px;
       border-radius: 999px;
       color: #ffffff;
       background: #22c55e;
@@ -614,8 +645,8 @@
     .infill-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       background: #ffffff;
       border: 3px solid var(--accent);
@@ -623,8 +654,8 @@
       cursor: pointer;
     }
     .infill-slider::-moz-range-thumb {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       background: #ffffff;
       border: 3px solid var(--accent);
@@ -633,30 +664,48 @@
     }
 
     /* CHECKBOX I USTAWIENIA WZORU W GENERATORZE */
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
     .pattern-subbox {
-      margin-top: 10px;
-      padding: 10px 12px;
+      margin-top: 8px;
+      padding: 9px 11px;
       border-radius: 10px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .check-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text);
       cursor: pointer;
       user-select: none;
     }
     .check-row input {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       accent-color: var(--accent);
       cursor: pointer;
+    }
+
+    /* 2-KOLUMNOWA SIATKA SUWAKÓW W GENERATORZE (MNIEJ PRZEWIJANIA W DÓŁ!) */
+    .slider-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 14px;
+    }
+    @media (max-width: 420px) {
+      .slider-grid-2 { grid-template-columns: 1fr; }
+    }
+    .slider-span-2 {
+      grid-column: 1 / -1;
     }
 
     /* BOKS PROJEKTOWANIA */
@@ -664,79 +713,81 @@
       background: rgba(37, 99, 235, 0.08);
       border: 1px solid rgba(37, 99, 235, 0.3);
       border-radius: 10px;
-      padding: 14px;
-      font-size: 0.86rem;
+      padding: 13px;
+      font-size: 0.85rem;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
-    .design-info-box strong { color: var(--accent); font-size: 0.94rem; }
-    .design-info-box p { color: var(--muted); font-size: 0.83rem; line-height: 1.45; }
+    .design-info-box strong { color: var(--accent); font-size: 0.92rem; }
+    .design-info-box p { color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
 
     .input, textarea {
       width: 100%; background: var(--panel-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px; padding: 9px 12px; font-size: 0.92rem;
+      color: var(--text); border-radius: 8px; padding: 8px 11px; font-size: 0.9rem;
     }
     .input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
     textarea { font-family: inherit; resize: vertical; }
 
     .qty-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .qty-row .input { width: 110px; text-align: right; font-weight: 600; }
+    .qty-row .input { width: 100px; text-align: right; font-weight: 600; }
 
     /* UPROSZCZONE WYNIKI NA GÓRZE PANELU */
     .result-box {
       background: var(--panel-2);
       border: 1.5px solid var(--accent);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 12px 14px;
     }
     .stats-grid-simple {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
     }
     @media (max-width: 440px) { .stats-grid-simple { grid-template-columns: repeat(2, 1fr); } }
-    .stat span { display: block; font-size: 0.72rem; color: var(--muted); }
-    .stat b { font-size: 0.9rem; }
+    .stat span { display: block; font-size: 0.7rem; color: var(--muted); }
+    .stat b { font-size: 0.88rem; }
     .badge-yes { color: var(--danger); }
     .badge-no { color: var(--ok); }
 
     .price-main { display: flex; align-items: baseline; gap: 8px; }
-    .price-main .amount { font-size: 1.95rem; font-weight: 800; color: var(--accent); }
-    .price-sub { font-size: 0.82rem; color: var(--muted); }
+    .price-main .amount { font-size: 1.85rem; font-weight: 800; color: var(--accent); line-height: 1.15; }
+    .price-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
     .bin-meta-pill {
       margin-top: 8px;
-      padding: 7px 10px;
+      padding: 6px 9px;
       border-radius: 8px;
       background: rgba(37, 99, 235, 0.09);
       border: 1px solid rgba(37, 99, 235, 0.28);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text);
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .warning-msg {
-      margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 0.8rem;
+      margin-top: 8px; padding: 7px 10px; border-radius: 6px; font-size: 0.79rem;
       background: rgba(234, 88, 12, 0.12); border: 1px solid rgba(234, 88, 12, 0.35); color: var(--danger);
     }
 
-    .disclaimer { font-size: 0.75rem; color: var(--muted); line-height: 1.45; }
+    .disclaimer { font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
     .hidden { display: none !important; }
 
     /* GENERATOR POJEMNIKÓW */
-    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .preset-btn {
       flex: 1;
-      min-width: 82px;
+      min-width: 78px;
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 8px 8px;
+      padding: 7px 6px;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
+      white-space: nowrap;
+      text-align: center;
     }
     .preset-btn:hover { border-color: var(--accent); }
     .preset-btn.active {
@@ -745,26 +796,26 @@
       color: var(--accent);
     }
 
-    .slider-group { display: flex; flex-direction: column; gap: 11px; }
     .slider-row label {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.84rem;
-      margin-bottom: 4px;
+      font-size: 0.79rem;
+      margin-bottom: 2px;
+      gap: 6px;
     }
     .slider-row label span { color: var(--muted); }
-    .slider-row label strong { font-size: 0.86rem; color: var(--text); }
+    .slider-row label strong { font-size: 0.81rem; color: var(--text); white-space: nowrap; }
     .slider-row input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
       cursor: pointer;
     }
-    .slider-hint { font-size: 0.73rem; color: var(--muted); margin-top: 4px; }
+    .slider-hint { font-size: 0.72rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
 
-    .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .swatch-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 3px; }
     .swatch {
-      width: 28px; height: 28px; border-radius: 50%;
+      width: 26px; height: 26px; border-radius: 50%;
       border: 2px solid var(--border); cursor: pointer;
       transition: transform 0.15s, border-color 0.15s;
     }
@@ -775,8 +826,8 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 16px;
-      font-size: 0.86rem;
+      padding: 11px 15px;
+      font-size: 0.84rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -978,7 +1029,7 @@
       color: var(--muted);
     }
     .footer-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -1163,7 +1214,7 @@
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <div class="hud-pill hud-price-pill" id="hud-price">—</div>
-                <div class="hud-pill"><i class="legend-dot"></i><span>nawisy</span></div>
+                <div class="hud-pill" id="hud-overhang-legend"><i class="legend-dot"></i><span>nawisy</span></div>
               </div>
             </div>
 
@@ -1173,63 +1224,6 @@
               <button type="button" class="tool-btn" data-rot="z" title="Obróć o 90° wokół osi Z">Z ↻</button>
               <button type="button" class="tool-btn active" id="btn-overhang" title="Pokaż / ukryj kolorowanie nawisów">Podpory</button>
               <label class="tool-btn">Zmień plik<input type="file" id="file-input-2" accept=".stl,model/stl,application/sla" hidden /></label>
-            </div>
-          </div>
-
-          <!-- JAK ZŁOŻYĆ ZAMÓWIENIE -->
-          <div class="steps-box" aria-label="Jak złożyć zamówienie">
-            <div class="steps-head">
-              <div class="steps-title">Jak złożyć zamówienie</div>
-            </div>
-            <div class="steps-grid">
-              <div class="step-card">
-                <div class="step-top">
-                  <span class="step-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-                      <path d="m3.3 7 8.7 5 8.7-5"/>
-                      <path d="M12 22V12"/>
-                    </svg>
-                  </span>
-                  <span class="step-tag">Krok 01</span>
-                </div>
-                <div>
-                  <strong>Wybierz tryb</strong>
-                  <span>Wgraj plik STL, zaprojektuj pojemnik albo zaznacz „Projektowanie 3D”.</span>
-                </div>
-              </div>
-
-              <div class="step-card">
-                <div class="step-top">
-                  <span class="step-icon step-2" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="m22 2-7 20-4-9-9-4Z"/>
-                      <path d="M22 2 11 13"/>
-                    </svg>
-                  </span>
-                  <span class="step-tag">Krok 02</span>
-                </div>
-                <div>
-                  <strong>Wyślij zapytanie</strong>
-                  <span>Złóż wycenę przez koszyk lub wyślij opis i zdjęcia e-mailem.</span>
-                </div>
-              </div>
-
-              <div class="step-card">
-                <div class="step-top">
-                  <span class="step-icon step-3" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                      <path d="m9 11 3 3L22 4"/>
-                    </svg>
-                  </span>
-                  <span class="step-tag">Krok 03</span>
-                </div>
-                <div>
-                  <strong>Potwierdzenie do 24h</strong>
-                  <span>Sprawdzimy model i potwierdzimy ostateczną cenę oraz termin druku.</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -1275,7 +1269,7 @@
           <div>
             <span class="field-label">Materiał <span style="font-weight:400; text-transform:none;">(najedź, aby sprawdzić)</span></span>
             <div class="mat-grid" id="mat-grid"></div>
-            <p id="mat-desc" style="font-size:0.78rem; color:var(--muted); margin-top:6px;"></p>
+            <p id="mat-desc" style="font-size:0.76rem; color:var(--muted); margin-top:5px;"></p>
 
             <details class="advisor-box">
               <summary>Nie wiesz jaki materiał wybrać? Kliknij zastosowanie</summary>
@@ -1291,8 +1285,7 @@
           </div>
 
           <!-- SEKCJA TYLKO DLA TRYBU STL -->
-          <div id="stl-options" style="display:flex; flex-direction:column; gap:16px;">
-            <!-- PŁYNNY SUWAK WYPEŁNIENIA 1–100% (BEZ NAPISÓW I KRESEK POD SPODEM) -->
+          <div id="stl-options" style="display:flex; flex-direction:column; gap:13px;">
             <div>
               <div class="infill-header">
                 <span class="field-label" style="margin:0;">Wypełnienie (1–100%)</span>
@@ -1310,17 +1303,18 @@
               </div>
             </div>
 
-            <div>
-              <span class="field-label">Tryb realizacji</span>
-              <div class="seg-grid-2">
-                <label class="radio-card"><input type="radio" name="mode" value="std" checked /><div class="card-body"><b>Standard</b><small>kolejka</small></div></label>
-                <label class="radio-card"><input type="radio" name="mode" value="exp" /><div class="card-body"><b>Express</b><small>priorytet · +20%</small></div></label>
+            <div class="slider-grid-2" style="align-items:end;">
+              <div>
+                <span class="field-label">Tryb realizacji</span>
+                <div class="seg-grid-2">
+                  <label class="radio-card"><input type="radio" name="mode" value="std" checked /><div class="card-body"><b>Standard</b><small>kolejka</small></div></label>
+                  <label class="radio-card"><input type="radio" name="mode" value="exp" /><div class="card-body"><b>Express</b><small>+20%</small></div></label>
+                </div>
               </div>
-            </div>
-
-            <div class="qty-row">
-              <span class="field-label" style="margin:0;">Liczba sztuk</span>
-              <input type="number" id="qty" class="input" value="1" min="1" max="5000" step="1" autocomplete="off" />
+              <div>
+                <label class="field-label" for="qty">Liczba sztuk</label>
+                <input type="number" id="qty" class="input" value="1" min="1" max="5000" step="1" autocomplete="off" style="text-align:right; font-weight:700; height:46px;" />
+              </div>
             </div>
           </div>
 
@@ -1337,15 +1331,66 @@
           </p>
         </aside>
       </div>
+
+      <!-- JAK ZŁOŻYĆ ZAMÓWIENIE – PEŁNA SZEROKOŚĆ Z DUŻYMI OBRAZKAMI NA CAŁE PROSTOKĄTY -->
+      <div class="steps-box" aria-label="Jak złożyć zamówienie">
+        <div class="steps-head">
+          <div class="steps-title">Jak złożyć zamówienie</div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-visual" aria-hidden="true">
+              <span class="step-tag">Krok 01</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <strong>Wybierz tryb i model</strong>
+              <span>Wgraj plik STL, zaprojektuj własny pojemnik w generatorze albo zaznacz „Projektowanie 3D”.</span>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-visual step-2" aria-hidden="true">
+              <span class="step-tag">Krok 02</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+                <path d="M22 2 11 13"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <strong>Wyślij zapytanie</strong>
+              <span>Dodaj wycenę do koszyka i wyślij zgłoszenie — albo opisz projekt i załącz zdjęcia w e-mailu.</span>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-visual step-3" aria-hidden="true">
+              <span class="step-tag">Krok 03</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <path d="m9 11 3 3L22 4"/>
+              </svg>
+            </div>
+            <div class="step-body">
+              <strong>Potwierdzenie do 24h</strong>
+              <span>Sprawdzimy model w slicerze i potwierdzimy ostateczną cenę oraz termin realizacji druku.</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D (MAX 256×256×260 MM + WZORY)      -->
+    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D (KOMPAKTOWY UKŁAD + NOWE WZORY)   -->
     <!-- ===================================================================== -->
     <section id="tab-generator" class="tab-view">
       <div class="page-head">
         <h1>Generator pojemników i organizerów 3D</h1>
-        <p>Ustaw wymiary (maks. pole druku 256 × 256 × 260 mm), liczbę przegródek oraz wzór ścianek. Pobierz plik STL albo wyceń wydruk jednym kliknięciem.</p>
+        <p>Ustaw wymiary (maks. pole druku 256 × 256 × 260 mm), przegródki i wzór ścianek. Pobierz plik STL albo wyceń wydruk jednym kliknięciem.</p>
       </div>
 
       <div class="calc-grid">
@@ -1362,7 +1407,7 @@
 
           <div class="bin-info-bar">
             <span id="bin-cell-info">Przegródka: <strong>28.3 × 28.1 mm</strong> · pojemność ≈ <strong>27 ml</strong> (× 12)</span>
-            <span style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w polu druku 256×256×260 mm</span>
+            <span style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w 256×256×260 mm · bez podpór</span>
           </div>
         </div>
 
@@ -1377,86 +1422,87 @@
           </div>
 
           <div>
-            <span class="field-label">Wzór ścianek</span>
-            <div class="preset-row" id="pattern-row">
+            <span class="field-label">Wzór ścianek (6 wzorów bez podpór)</span>
+            <div class="pattern-grid" id="pattern-row">
               <button type="button" class="preset-btn active" data-pattern="solid">Pełne</button>
               <button type="button" class="preset-btn" data-pattern="hex">Plastry miodu</button>
               <button type="button" class="preset-btn" data-pattern="diamond">Romby</button>
               <button type="button" class="preset-btn" data-pattern="slots">Szczeliny</button>
+              <button type="button" class="preset-btn" data-pattern="hearts">♥ Serca</button>
+              <button type="button" class="preset-btn" data-pattern="stars">★ Gwiazdki</button>
             </div>
 
-            <!-- ROZWIJANE USTAWIENIA GĘSTOŚCI I ODSTĘPU WZORU (WIDOCZNE PO WYBRANIU WZORU) -->
             <div class="pattern-subbox hidden" id="pattern-subbox">
-              <div class="slider-row">
-                <label for="bin-pat-size"><span>Wielkość oczek wzoru</span><strong id="val-bin-pat-size">6.0 mm</strong></label>
-                <input type="range" id="bin-pat-size" min="3.5" max="12.0" step="0.5" value="6.0" />
-              </div>
-              <div class="slider-row">
-                <label for="bin-pat-gap"><span>Odstęp wzoru (żebra)</span><strong id="val-bin-pat-gap">1.8 mm</strong></label>
-                <input type="range" id="bin-pat-gap" min="1.0" max="3.6" step="0.2" value="1.8" />
+              <div class="slider-grid-2">
+                <div class="slider-row">
+                  <label for="bin-pat-size"><span>Wielkość wzoru</span><strong id="val-bin-pat-size">6.0 mm</strong></label>
+                  <input type="range" id="bin-pat-size" min="3.5" max="12.0" step="0.5" value="6.0" />
+                </div>
+                <div class="slider-row">
+                  <label for="bin-pat-gap"><span>Odstęp (żebra)</span><strong id="val-bin-pat-gap">1.8 mm</strong></label>
+                  <input type="range" id="bin-pat-gap" min="1.0" max="3.6" step="0.2" value="1.8" />
+                </div>
               </div>
               <label class="check-row">
                 <input type="checkbox" id="bin-pattern-dividers" />
                 <span>Wzór także na przegrodach wewnętrznych</span>
               </label>
-              <div class="slider-hint" style="margin-top:0;">Zmniejsz wielkość lub odstęp, aby uzyskać więcej drobnych oczek w każdej komorze.</div>
             </div>
           </div>
 
-          <div class="slider-group">
-            <span class="field-label" style="margin-bottom:0;">Wymiary zewnętrzne (maks. 256 × 256 × 260 mm)</span>
-            <div class="slider-row">
-              <label for="bin-w"><span>Szerokość</span><strong id="val-bin-w">120 mm</strong></label>
-              <input type="range" id="bin-w" min="25" max="256" step="1" value="120" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-d"><span>Głębokość</span><strong id="val-bin-d">90 mm</strong></label>
-              <input type="range" id="bin-d" min="25" max="256" step="1" value="90" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-h"><span>Wysokość</span><strong id="val-bin-h">35 mm</strong></label>
-              <input type="range" id="bin-h" min="10" max="260" step="1" value="35" />
-            </div>
-          </div>
-
-          <div class="slider-group">
-            <span class="field-label" style="margin-bottom:0;">Przegródki</span>
-            <div class="slider-row">
-              <label for="bin-cols"><span>Kolumny</span><strong id="val-bin-cols">4</strong></label>
-              <input type="range" id="bin-cols" min="1" max="10" step="1" value="4" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-rows"><span>Rzędy</span><strong id="val-bin-rows">3</strong></label>
-              <input type="range" id="bin-rows" min="1" max="10" step="1" value="3" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-divt"><span>Grubość przegrody</span><strong id="val-bin-divt">1.2 mm</strong></label>
-              <input type="range" id="bin-divt" min="0.8" max="4.0" step="0.2" value="1.2" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-divh"><span>Wysokość przegród</span><strong id="val-bin-divh">100%</strong></label>
-              <input type="range" id="bin-divh" min="25" max="100" step="5" value="100" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-scoop"><span>Zaokrąglone dno (wybieranie palcem)</span><strong id="val-bin-scoop">0 mm</strong></label>
-              <input type="range" id="bin-scoop" min="0" max="20" step="1" value="0" />
-              <div class="slider-hint">Łuk płynnie dopasowany do zaokrąglonych narożników – ułatwia wygarnianie śrubek palcem.</div>
+          <div>
+            <span class="field-label">Wymiary zewnętrzne (maks. 256×256×260 mm)</span>
+            <div class="slider-grid-2">
+              <div class="slider-row">
+                <label for="bin-w"><span>Szerokość</span><strong id="val-bin-w">120 mm</strong></label>
+                <input type="range" id="bin-w" min="25" max="256" step="1" value="120" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-d"><span>Głębokość</span><strong id="val-bin-d">90 mm</strong></label>
+                <input type="range" id="bin-d" min="25" max="256" step="1" value="90" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-h"><span>Wysokość</span><strong id="val-bin-h">35 mm</strong></label>
+                <input type="range" id="bin-h" min="10" max="260" step="1" value="35" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-rad"><span>Narożniki (R)</span><strong id="val-bin-rad">5 mm</strong></label>
+                <input type="range" id="bin-rad" min="0" max="20" step="1" value="5" />
+              </div>
             </div>
           </div>
 
-          <div class="slider-group">
-            <span class="field-label" style="margin-bottom:0;">Ścianki i narożniki</span>
-            <div class="slider-row">
-              <label for="bin-wall"><span>Grubość ścianki</span><strong id="val-bin-wall">1.6 mm</strong></label>
-              <input type="range" id="bin-wall" min="0.8" max="5.0" step="0.2" value="1.6" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-floor"><span>Grubość dna</span><strong id="val-bin-floor">1.2 mm</strong></label>
-              <input type="range" id="bin-floor" min="0.8" max="5.0" step="0.2" value="1.2" />
-            </div>
-            <div class="slider-row">
-              <label for="bin-rad"><span>Promień narożników</span><strong id="val-bin-rad">5 mm</strong></label>
-              <input type="range" id="bin-rad" min="0" max="20" step="1" value="5" />
+          <div>
+            <span class="field-label">Przegródki i dno</span>
+            <div class="slider-grid-2">
+              <div class="slider-row">
+                <label for="bin-cols"><span>Kolumny</span><strong id="val-bin-cols">4</strong></label>
+                <input type="range" id="bin-cols" min="1" max="10" step="1" value="4" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-rows"><span>Rzędy</span><strong id="val-bin-rows">3</strong></label>
+                <input type="range" id="bin-rows" min="1" max="10" step="1" value="3" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-divt"><span>Grub. przegrody</span><strong id="val-bin-divt">1.2 mm</strong></label>
+                <input type="range" id="bin-divt" min="0.8" max="4.0" step="0.2" value="1.2" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-divh"><span>Wys. przegród</span><strong id="val-bin-divh">100%</strong></label>
+                <input type="range" id="bin-divh" min="25" max="100" step="5" value="100" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-wall"><span>Grub. ścianki</span><strong id="val-bin-wall">1.6 mm</strong></label>
+                <input type="range" id="bin-wall" min="0.8" max="5.0" step="0.2" value="1.6" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-floor"><span>Grub. dna</span><strong id="val-bin-floor">1.2 mm</strong></label>
+                <input type="range" id="bin-floor" min="0.8" max="5.0" step="0.2" value="1.2" />
+              </div>
+              <div class="slider-row slider-span-2">
+                <label for="bin-scoop"><span>Zaokrąglone dno (wybieranie palcem)</span><strong id="val-bin-scoop">0 mm</strong></label>
+                <input type="range" id="bin-scoop" min="0" max="20" step="1" value="0" />
+              </div>
             </div>
           </div>
 
@@ -1465,11 +1511,11 @@
             <div class="swatch-row" id="bin-swatches"></div>
           </div>
 
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <button type="button" id="btn-bin-quote" class="tool-btn btn-primary" style="width:100%; padding:12px; font-size:0.95rem;">
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button type="button" id="btn-bin-quote" class="tool-btn btn-primary" style="width:100%; padding:11px; font-size:0.93rem;">
               Wyceń ten pojemnik w SlowPrint →
             </button>
-            <button type="button" id="btn-bin-download" class="tool-btn" style="width:100%; padding:11px; font-size:0.9rem;">
+            <button type="button" id="btn-bin-download" class="tool-btn" style="width:100%; padding:10px; font-size:0.88rem;">
               ⬇ Pobierz darmowy plik STL
             </button>
           </div>
@@ -1775,7 +1821,9 @@
       solid: 'Pełne',
       hex: 'Plastry miodu',
       diamond: 'Romby',
-      slots: 'Szczeliny'
+      slots: 'Szczeliny',
+      hearts: 'Serca',
+      stars: 'Gwiazdki'
     };
 
     const CONFIG = {
@@ -1815,9 +1863,9 @@
           tip: 'Temp. do ~95°C · Pełna odporność na słońce (UV) i deszcz. Najlepszy wybór na zewnątrz i do auta.'
         },
         {
-          id: 'tpu', name: 'TPU 95A', price: 149, density: 1.22, speed: 0.4, power: 0.15, color: '#d6336c',
-          desc: 'Elastyczny, gumopodobny, odporny na ścieranie i uderzenia.',
-          tip: 'Elastyczny jak twarda guma · Odporny na uderzenia, oleje i ścieranie. Uszczelki, odbojniki, osłony.'
+          id: 'tpu', name: 'TPU', price: 149, density: 1.22, speed: 0.4, power: 0.15, color: '#d6336c',
+          desc: 'Elastyczny (95A), gumopodobny, odporny na ścieranie i uderzenia.',
+          tip: 'TPU 95A – elastyczny jak twarda guma · Odporny na uderzenia, oleje i ścieranie. Uszczelki, odbojniki, osłony.'
         }
       ]
     };
@@ -1878,7 +1926,6 @@
     let scene, camera, renderer, controls, mesh, baseGeometry, gridGroup;
     let binScene, binCamera, binRenderer, binControls, binMesh, binGridGroup;
 
-    // Lekka proceduralna tekstura mikrowarstw FDM (4x64 px, tworzona raz)
     function createLayerBumpTexture() {
       const c = document.createElement('canvas');
       c.width = 4;
@@ -1911,9 +1958,7 @@
         const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         targetScene.environment = envTex;
         pmrem.dispose();
-      } catch (e) {
-        // Fallback jeśli RoomEnvironment nie jest dostępny
-      }
+      } catch (e) {}
 
       const hemi = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.55);
       targetScene.add(hemi);
@@ -1943,7 +1988,6 @@
       const group = new THREE.Group();
       const isDark = theme === 'dark';
 
-      // Subtelna płaszczyzna stołu roboczego z miękkim cieniem kontaktowym
       const plateGeo = new THREE.PlaneGeometry(bedSize, bedSize);
       plateGeo.rotateX(-Math.PI / 2);
       const plateMat = new THREE.MeshStandardMaterial({
@@ -1956,7 +2000,6 @@
       plate.receiveShadow = true;
       group.add(plate);
 
-      // Siatka stołu
       const grid = new THREE.GridHelper(
         bedSize, 16,
         isDark ? 0x3b82f6 : 0x2563eb,
@@ -1965,7 +2008,6 @@
       grid.position.y = -0.05;
       group.add(grid);
 
-      // Ramka pola roboczego 256×256 mm
       const half = bedSize / 2;
       const borderPts = [
         new THREE.Vector3(-half, 0.02, -half),
@@ -2344,7 +2386,6 @@
         }
       });
 
-      // Renderujemy TYLKO aktywną zakładkę – zero niepotrzebnego obciążenia GPU!
       (function animate() {
         requestAnimationFrame(animate);
         if (activeTab === 'wycena' && renderer && scene && camera) {
@@ -2385,11 +2426,18 @@
       currentBinMeta = binMeta;
 
       const binPill = document.getElementById('bin-meta-pill');
+      const overhangLegend = document.getElementById('hud-overhang-legend');
+      const overhangBtn = document.getElementById('btn-overhang');
+
       if (currentBinMeta) {
         binPill.textContent = `✓ Wczytano parametry z generatora: ${formatBinSpecLine(currentBinMeta)}`;
         binPill.classList.remove('hidden');
+        overhangLegend.classList.add('hidden');
+        overhangBtn.classList.add('hidden');
       } else {
         binPill.classList.add('hidden');
+        overhangLegend.classList.remove('hidden');
+        overhangBtn.classList.remove('hidden');
       }
 
       const stlRadio = document.querySelector('input[name="serviceType"][value="stl"]');
@@ -2633,7 +2681,7 @@
     });
 
     // =========================================================================
-    // 8. GENERATOR POJEMNIKÓW 3D (SZYBKI, REALISTYCZNY, ZOPTYMALIZOWANY)
+    // 8. GENERATOR POJEMNIKÓW 3D (6 WZORÓW: PLASTRY, ROMBY, SZCZELINY, SERCA, GWIAZDKI)
     // =========================================================================
     const BIN_COLORS = [
       { name: 'Niebieski', hex: '#2e86de' },
@@ -2641,6 +2689,8 @@
       { name: 'Biały', hex: '#e8edf2' },
       { name: 'Pomarańczowy', hex: '#ef7c33' },
       { name: 'Czerwony', hex: '#d7263d' },
+      { name: 'Różowy', hex: '#ec4899' },
+      { name: 'Fioletowy', hex: '#8b5cf6' },
       { name: 'Zielony', hex: '#27ae60' },
       { name: 'Żółty', hex: '#f4c430' },
       { name: 'Szary', hex: '#7f8c8d' }
@@ -2651,6 +2701,36 @@
       screws: { w: 120, d: 90,  h: 35, cols: 4, rows: 3, divt: 1.2, divh: 100, scoop: 0, wall: 1.6, floor: 1.2, rad: 5 },
       tray:   { w: 150, d: 110, h: 24, cols: 3, rows: 2, divt: 1.2, divh: 90,  scoop: 10, wall: 1.6, floor: 1.2, rad: 6 }
     };
+
+    // Pre-obliczony kształt serca znormalizowany do [-1, 1] (CW dla otworu)
+    const HEART_UNIT_PTS = (() => {
+      const segs = 16;
+      const raw = [];
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (let i = 0; i < segs; i++) {
+        const t = (2 * Math.PI * i) / segs;
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        raw.push([x, y]);
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+      const mx = 0.5 * (minX + maxX), my = 0.5 * (minY + maxY);
+      const scale = 1 / Math.max(0.5 * (maxX - minX), 0.5 * (maxY - minY));
+      return raw.map(([x, y]) => [(x - mx) * scale, (y - my) * scale]);
+    })();
+
+    // Pre-obliczony kształt 5-ramiennej gwiazdki znormalizowany do [-1, 1] (CW dla otworu)
+    const STAR_UNIT_PTS = (() => {
+      const pts = [];
+      const rIn = 0.44;
+      for (let i = 0; i < 10; i++) {
+        const ang = Math.PI / 2 - (i * Math.PI) / 5;
+        const rad = (i % 2 === 0) ? 1.0 : rIn;
+        pts.push([rad * Math.cos(ang), rad * Math.sin(ang)]);
+      }
+      return pts;
+    })();
 
     let binColorObj = BIN_COLORS[0];
     let binPattern = 'solid';
@@ -2714,7 +2794,7 @@
       return shape;
     }
 
-    // Panel ścianki ze wzorem wyśrodkowanym OSOBNO w każdej strefie + regulacja rozmiaru i odstępu
+    // Panel ścianki ze wzorem wyśrodkowanym OSOBNO w każdej strefie (komorze)
     function createZonedPatternWall(totalLen, totalH, thickness, pattern, zones, yMin, yMax, patSize, patGap, isPreview = false) {
       const shape = new THREE.Shape();
       const hw = totalLen / 2;
@@ -2725,10 +2805,9 @@
       shape.closePath();
 
       const usableH = yMax - yMin;
-      const maxHolesPanel = isPreview ? 110 : 240;
+      const maxHolesPanel = isPreview ? 95 : 220;
 
       if (pattern !== 'solid' && usableH >= 5.5 && zones.length > 0) {
-        // Automatyczny bezpiecznik wydajności przy ogromnych ścianach + mikro-oczkach
         let totalZoneArea = 0;
         for (const [a, b] of zones) totalZoneArea += Math.max(0, b - a) * usableH;
         let R = patSize;
@@ -2815,6 +2894,42 @@
                 holeCount++;
               }
             }
+          } else if (pattern === 'hearts' || pattern === 'stars') {
+            const unitPts = (pattern === 'hearts') ? HEART_UNIT_PTS : STAR_UNIT_PTS;
+            const rEff = Math.min(R, usableW / 2.05, usableH / 2.05);
+            if (rEff < 3.0) continue;
+            const stepX = 2 * rEff + rib + 0.6;
+            const stepY = 2 * rEff + rib + 0.6;
+
+            const nRows = Math.floor((usableH - 2 * rEff) / stepY) + 1;
+            const nColsEven = Math.floor((usableW - 2 * rEff) / stepX) + 1;
+            if (nRows < 1 || nColsEven < 1) continue;
+
+            const spanY = 2 * rEff + (nRows - 1) * stepY;
+            const startCy = yMin + (usableH - spanY) / 2 + rEff;
+            const startCxEven = xMid - ((nColsEven - 1) * stepX) / 2;
+
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
+              const cy = startCy + row * stepY;
+              const isOdd = (row % 2 === 1) && nColsEven > 1;
+              const startK = isOdd ? -1 : 0;
+              const endK = isOdd ? nColsEven : nColsEven - 1;
+
+              for (let k = startK; k <= endK && holeCount < maxHolesPanel; k++) {
+                const cx = startCxEven + (isOdd ? (k + 0.5) : k) * stepX;
+                if (cx - rEff < xA - 0.02 || cx + rEff > xB + 0.02) continue;
+                const hole = new THREE.Path();
+                for (let v = 0; v < unitPts.length; v++) {
+                  const px = cx + unitPts[v][0] * rEff;
+                  const py = cy + unitPts[v][1] * rEff;
+                  if (v === 0) hole.moveTo(px, py);
+                  else hole.lineTo(px, py);
+                }
+                hole.closePath();
+                shape.holes.push(hole);
+                holeCount++;
+              }
+            }
           } else if (pattern === 'slots') {
             const slotW = Math.max(3.0, Math.min(R * 1.15, usableW * 0.7));
             const pitch = slotW + rib;
@@ -2875,7 +2990,6 @@
       return g;
     }
 
-    // DOKŁADNY, SZCZELNY ŁUK DNA DOPASOWANY DO ZAOKRĄGLONYCH NAROŻNIKÓW (Z GŁADKIMI NORMALNYMI)
     function createCornerFittedScoopGeo(x0, x1, floor, zFront, R, innerW, innerD, innerR, isFrontRow, isLeftCol, isRightCol, segs) {
       const halfW = innerW / 2;
       const halfD = innerD / 2;
@@ -2934,55 +3048,21 @@
         pushTri(ax, ay, az, bx, by, bz, cx, cy, cz, nx, ny, nz, nx, ny, nz, nx, ny, nz);
       };
 
-      // 1. Gładka wklęsła powierzchnia łuku
       for (let i = 0; i < segs; i++) {
         const ny0 = nys[i], nz0 = nzs[i];
         const ny1 = nys[i + 1], nz1 = nzs[i + 1];
-        pushTri(
-          xls[i], ys[i], zs[i],
-          xls[i + 1], ys[i + 1], zs[i + 1],
-          xrs[i + 1], ys[i + 1], zs[i + 1],
-          0, ny0, nz0, 0, ny1, nz1, 0, ny1, nz1
-        );
-        pushTri(
-          xls[i], ys[i], zs[i],
-          xrs[i + 1], ys[i + 1], zs[i + 1],
-          xrs[i], ys[i], zs[i],
-          0, ny0, nz0, 0, ny1, nz1, 0, ny0, nz0
-        );
+        pushTri(xls[i], ys[i], zs[i], xls[i + 1], ys[i + 1], zs[i + 1], xrs[i + 1], ys[i + 1], zs[i + 1], 0, ny0, nz0, 0, ny1, nz1, 0, ny1, nz1);
+        pushTri(xls[i], ys[i], zs[i], xrs[i + 1], ys[i + 1], zs[i + 1], xrs[i], ys[i], zs[i], 0, ny0, nz0, 0, ny1, nz1, 0, ny0, nz0);
       }
 
-      // 2. Spód (y = floor)
       for (let i = 0; i < segs; i++) {
-        pushTri(
-          xls[i], floor, zs[i],
-          xrs[i], floor, zs[i],
-          xrs[i + 1], floor, zs[i + 1],
-          0, -1, 0, 0, -1, 0, 0, -1, 0
-        );
-        pushTri(
-          xls[i], floor, zs[i],
-          xrs[i + 1], floor, zs[i + 1],
-          xls[i + 1], floor, zs[i + 1],
-          0, -1, 0, 0, -1, 0, 0, -1, 0
-        );
+        pushTri(xls[i], floor, zs[i], xrs[i], floor, zs[i], xrs[i + 1], floor, zs[i + 1], 0, -1, 0, 0, -1, 0, 0, -1, 0);
+        pushTri(xls[i], floor, zs[i], xrs[i + 1], floor, zs[i + 1], xls[i + 1], floor, zs[i + 1], 0, -1, 0, 0, -1, 0, 0, -1, 0);
       }
 
-      // 3. Przednia ścianka przylegająca do ściany (z = zFront)
-      pushTri(
-        xls[segs], floor, zFront,
-        xrs[segs], floor, zFront,
-        xrs[segs], ys[segs], zFront,
-        0, 0, 1, 0, 0, 1, 0, 0, 1
-      );
-      pushTri(
-        xls[segs], floor, zFront,
-        xrs[segs], ys[segs], zFront,
-        xls[segs], ys[segs], zFront,
-        0, 0, 1, 0, 0, 1, 0, 0, 1
-      );
+      pushTri(xls[segs], floor, zFront, xrs[segs], floor, zFront, xrs[segs], ys[segs], zFront, 0, 0, 1, 0, 0, 1, 0, 0, 1);
+      pushTri(xls[segs], floor, zFront, xrs[segs], ys[segs], zFront, xls[segs], ys[segs], zFront, 0, 0, 1, 0, 0, 1, 0, 0, 1);
 
-      // 4. Lewa i prawa ścianka boczna (ściśle przylegają do krzywizny narożnika!)
       for (let i = 0; i < segs; i++) {
         pushFlatTri(xls[i], floor, zs[i], xls[i + 1], floor, zs[i + 1], xls[i + 1], ys[i + 1], zs[i + 1]);
         if (i > 0) pushFlatTri(xls[i], floor, zs[i], xls[i + 1], ys[i + 1], zs[i + 1], xls[i], ys[i], zs[i]);
@@ -2997,7 +3077,6 @@
       return geo;
     }
 
-    // Łączenie geometrii Z ZACHOWANIEM GŁADKICH NORMALNYCH + światowe UV dla tekstury warstw FDM
     function mergeSimpleGeometries(geoms) {
       let totalVerts = 0;
       const list = geoms.map(g => {
@@ -3087,7 +3166,7 @@
       floorGeo.rotateX(-Math.PI / 2);
       parts.push(floorGeo);
 
-      // 2. Ścianki zewnętrzne (z klonowaniem identycznych paneli = 2x szybciej!)
+      // 2. Ścianki zewnętrzne
       const rimBot = 3.0;
       const rimTop = 4.0;
       const midH = innerH - rimBot - rimTop;
@@ -3106,7 +3185,6 @@
         wallGeo.translate(0, floor, 0);
         parts.push(wallGeo);
       } else {
-        // Dolny pełny rant
         const botShape = createRoundedRectPath(p.w, p.d, outerR, false);
         botShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
         const botGeo = new THREE.ExtrudeGeometry(botShape, { depth: rimBot, bevelEnabled: false, curveSegments: curveSegs });
@@ -3114,7 +3192,6 @@
         botGeo.translate(0, floor, 0);
         parts.push(botGeo);
 
-        // Górny pełny rant
         const topShape = createRoundedRectPath(p.w, p.d, outerR, false);
         topShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
         const topGeo = new THREE.ExtrudeGeometry(topShape, { depth: rimTop, bevelEnabled: false, curveSegments: curveSegs });
@@ -3122,7 +3199,6 @@
         topGeo.translate(0, p.h - rimTop, 0);
         parts.push(topGeo);
 
-        // 4 pełne narożniki (budujemy RAZ i klonujemy 4x!)
         const yBot = floor + rimBot;
         const cornerTemplate = createCornerPillarGeo(outerR, wall, cSpan, midH, curveSegs);
         const cornerPlacements = [
@@ -3139,7 +3215,6 @@
         }
         cornerTemplate.dispose();
 
-        // Strefy wzoru dla przedniej i tylnej ściany (pełne słupki w miejscach przegródek!)
         const xZones = [];
         for (let c = 0; c < cols; c++) {
           const x0 = -innerW / 2 + c * (cellW + p.divt);
@@ -3171,7 +3246,6 @@
           }
         }
         if (flatD > 0.5) {
-          // Lewa i prawa ścianka są identyczne – triangulujemy RAZ i klonujemy!
           const zPanelTemplate = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax, p.patSize, p.patGap, isPreview);
           zPanelTemplate.rotateY(Math.PI / 2);
           const leftP = zPanelTemplate.clone(); leftP.translate(-p.w / 2, yBot, 0); parts.push(leftP);
@@ -3179,13 +3253,12 @@
         }
       }
 
-      // 3. Przegródki wewnętrzne (przycinane pod zaokrąglone narożniki + klonowanie wzoru!)
+      // 3. Przegródki wewnętrzne
       if (cellW > 1.5 && cellD > 1.5) {
         const divYMin = Math.max(2.2, maxScoop >= 1.5 ? maxScoop + 1.4 : 2.2);
         const divYMax = divH - 2.2;
         const patternOnDivs = p.patternDividers && (divYMax - divYMin) >= 6.0;
 
-        // Kolumnowe przegrody (wzdłuż Z)
         let colDivTemplate = null;
         if (patternOnDivs && cols > 1) {
           const colDivZones = [];
@@ -3204,7 +3277,6 @@
 
         for (let c = 1; c < cols; c++) {
           const xPos = -innerW / 2 + c * cellW + (c - 0.5) * p.divt;
-          // Długość cięciwy w zaokrąglonym narożniku
           const distEdgeX = innerW / 2 - Math.abs(xPos);
           let trimZ = 0;
           if (distEdgeX < innerR) {
@@ -3225,7 +3297,6 @@
         }
         if (colDivTemplate) colDivTemplate.dispose();
 
-        // Rzędowe przegrody (wzdłuż X) – triangulacja wzoru RAZ na wszystkie segmenty!
         let rowSegTemplate = null;
         if (patternOnDivs && rows > 1 && cellW >= 9.0) {
           const segZones = [[-cellW / 2 + 1.4, cellW / 2 - 1.4]];
@@ -3261,7 +3332,7 @@
         }
         if (rowSegTemplate) rowSegTemplate.dispose();
 
-        // 4. ZAOKRĄGLONE DNO (FAZA/ŁUK) – IDEALNIE DOPASOWANE DO ZAOKRĄGLONYCH ROGÓW!
+        // 4. Zaokrąglone dno dopasowane do narożników
         if (maxScoop >= 1.5) {
           for (let r = 0; r < rows; r++) {
             const zFront = -innerD / 2 + (r + 1) * cellD + r * p.divt;
@@ -3331,7 +3402,6 @@
       }
     }
 
-    // Płynne odświeżanie w trakcie przesuwania suwaka (rAF + podgląd szybki, po puszczeniu pełna jakość!)
     function scheduleBinUpdate() {
       if (!binRafId) {
         binRafId = requestAnimationFrame(() => {
@@ -3398,7 +3468,6 @@
       });
     });
 
-    // Eksport binarny STL (konwersja Y-up -> Z-up dla slicerów)
     function geometryToBinarySTL(geometry) {
       const geo = geometry.index ? geometry.toNonIndexed() : geometry.clone();
       geo.rotateX(Math.PI / 2);
@@ -3448,7 +3517,6 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
-    // Przeniesienie wygenerowanego pojemnika + WSZYSTKICH parametrów do kalkulatora
     document.getElementById('btn-bin-quote').addEventListener('click', () => {
       updateBinUI(false);
       const p = getBinParams();
