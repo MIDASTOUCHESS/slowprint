@@ -355,21 +355,27 @@
     .dropzone-card span { color: var(--muted); font-size: 0.88rem; }
     .dropzone-card small { color: var(--muted); font-size: 0.76rem; margin-top: 8px; opacity: 0.9; }
 
-    /* INSTRUKCJA 3 KROKI */
+    /* JAK ZŁOŻYĆ ZAMÓWIENIE – NOWOCZESNE KARTY Z IKONAMI */
     .steps-box {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 16px 18px;
+      padding: 18px 20px;
+    }
+    .steps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
     }
     .steps-title {
-      font-size: 0.78rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 12px;
+      letter-spacing: 0.06em;
+      color: var(--text);
     }
     .steps-grid {
       display: grid;
@@ -380,28 +386,57 @@
     .step-card {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 14px;
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
       gap: 10px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--accent);
+    .step-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.08);
+    }
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #60a5fa);
       color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
       flex-shrink: 0;
-      margin-top: 1px;
     }
-    .step-card strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
-    .step-card span { display: block; font-size: 0.79rem; color: var(--muted); line-height: 1.4; }
+    .step-icon.step-2 {
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
+    }
+    .step-icon.step-3 {
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+    .step-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .step-card strong { display: block; font-size: 0.92rem; margin-bottom: 3px; color: var(--text); }
+    .step-card span { display: block; font-size: 0.79rem; color: var(--muted); line-height: 1.45; }
 
     /* HUD i NARZĘDZIA 3D */
     .hud {
@@ -550,7 +585,7 @@
       color: var(--accent);
     }
 
-    /* PŁYNNY KOLOROWY SUWAK WYPEŁNIENIA 1–100% Z KRESECZKAMI */
+    /* PŁYNNY KOLOROWY SUWAK WYPEŁNIENIA 1–100% (CZYSTY, BEZ NAPISÓW POD SPODEM) */
     .infill-header {
       display: flex;
       justify-content: space-between;
@@ -560,7 +595,7 @@
     .infill-badge {
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       color: #ffffff;
       background: #22c55e;
@@ -596,48 +631,22 @@
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       cursor: pointer;
     }
-    .infill-ticks {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 6px;
-      gap: 2px;
-    }
-    .infill-tick {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
+
+    /* CHECKBOX I USTAWIENIA WZORU W GENERATORZE */
+    .pattern-subbox {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 2px 0;
-      transition: color 0.15s;
+      gap: 10px;
     }
-    .infill-tick::before {
-      content: "";
-      width: 2px;
-      height: 6px;
-      background: var(--border);
-      border-radius: 2px;
-    }
-    .infill-tick.active {
-      color: var(--text);
-      font-weight: 800;
-    }
-    .infill-tick.active::before {
-      background: var(--accent);
-      height: 8px;
-    }
-
-    /* CHECKBOX W GENERATORZE */
     .check-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-top: 8px;
       font-size: 0.82rem;
       color: var(--text);
       cursor: pointer;
@@ -1167,29 +1176,58 @@
             </div>
           </div>
 
-          <!-- 3 KROKI -->
-          <div class="steps-box" aria-label="Jak zamówić w 3 krokach">
-            <div class="steps-title">Jak to działa – 3 proste kroki</div>
+          <!-- JAK ZŁOŻYĆ ZAMÓWIENIE -->
+          <div class="steps-box" aria-label="Jak złożyć zamówienie">
+            <div class="steps-head">
+              <div class="steps-title">Jak złożyć zamówienie</div>
+            </div>
             <div class="steps-grid">
               <div class="step-card">
-                <span class="step-num">1</span>
+                <div class="step-top">
+                  <span class="step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                      <path d="m3.3 7 8.7 5 8.7-5"/>
+                      <path d="M12 22V12"/>
+                    </svg>
+                  </span>
+                  <span class="step-tag">Krok 01</span>
+                </div>
                 <div>
                   <strong>Wybierz tryb</strong>
-                  <span>Wgraj plik STL albo zaznacz „Projektowanie 3D”.</span>
+                  <span>Wgraj plik STL, zaprojektuj pojemnik albo zaznacz „Projektowanie 3D”.</span>
                 </div>
               </div>
+
               <div class="step-card">
-                <span class="step-num">2</span>
+                <div class="step-top">
+                  <span class="step-icon step-2" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m22 2-7 20-4-9-9-4Z"/>
+                      <path d="M22 2 11 13"/>
+                    </svg>
+                  </span>
+                  <span class="step-tag">Krok 02</span>
+                </div>
                 <div>
                   <strong>Wyślij zapytanie</strong>
                   <span>Złóż wycenę przez koszyk lub wyślij opis i zdjęcia e-mailem.</span>
                 </div>
               </div>
+
               <div class="step-card">
-                <span class="step-num">3</span>
+                <div class="step-top">
+                  <span class="step-icon step-3" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                      <path d="m9 11 3 3L22 4"/>
+                    </svg>
+                  </span>
+                  <span class="step-tag">Krok 03</span>
+                </div>
                 <div>
                   <strong>Potwierdzenie do 24h</strong>
-                  <span>Sprawdzimy plik i potwierdzimy ostateczną cenę oraz termin.</span>
+                  <span>Sprawdzimy model i potwierdzimy ostateczną cenę oraz termin druku.</span>
                 </div>
               </div>
             </div>
@@ -1254,19 +1292,13 @@
 
           <!-- SEKCJA TYLKO DLA TRYBU STL -->
           <div id="stl-options" style="display:flex; flex-direction:column; gap:16px;">
-            <!-- PŁYNNY SUWAK WYPEŁNIENIA 1–100% -->
+            <!-- PŁYNNY SUWAK WYPEŁNIENIA 1–100% (BEZ NAPISÓW I KRESEK POD SPODEM) -->
             <div>
               <div class="infill-header">
                 <span class="field-label" style="margin:0;">Wypełnienie (1–100%)</span>
                 <span class="infill-badge" id="infill-badge">Podstawowe · 15%</span>
               </div>
               <input type="range" id="infill-slider" class="infill-slider" min="1" max="100" step="1" value="15" aria-label="Wypełnienie procentowe" />
-              <div class="infill-ticks" id="infill-ticks">
-                <button type="button" class="infill-tick active" data-infill-val="15">Podstawowe</button>
-                <button type="button" class="infill-tick" data-infill-val="35">Średnie</button>
-                <button type="button" class="infill-tick" data-infill-val="65">Wysokie</button>
-                <button type="button" class="infill-tick" data-infill-val="100">Pełne</button>
-              </div>
             </div>
 
             <div>
@@ -1352,11 +1384,23 @@
               <button type="button" class="preset-btn" data-pattern="diamond">Romby</button>
               <button type="button" class="preset-btn" data-pattern="slots">Szczeliny</button>
             </div>
-            <label class="check-row" id="pattern-dividers-wrap" style="opacity:0.55;">
-              <input type="checkbox" id="bin-pattern-dividers" disabled />
-              <span>Wzór także na przegrodach wewnętrznych</span>
-            </label>
-            <div class="slider-hint">W miejscach przegródek zostają pełne słupki – wzór dopasowuje się równo do każdej komory i drukuje się bez podpór.</div>
+
+            <!-- ROZWIJANE USTAWIENIA GĘSTOŚCI I ODSTĘPU WZORU (WIDOCZNE PO WYBRANIU WZORU) -->
+            <div class="pattern-subbox hidden" id="pattern-subbox">
+              <div class="slider-row">
+                <label for="bin-pat-size"><span>Wielkość oczek wzoru</span><strong id="val-bin-pat-size">6.0 mm</strong></label>
+                <input type="range" id="bin-pat-size" min="3.5" max="12.0" step="0.5" value="6.0" />
+              </div>
+              <div class="slider-row">
+                <label for="bin-pat-gap"><span>Odstęp wzoru (żebra)</span><strong id="val-bin-pat-gap">1.8 mm</strong></label>
+                <input type="range" id="bin-pat-gap" min="1.0" max="3.6" step="0.2" value="1.8" />
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="bin-pattern-dividers" />
+                <span>Wzór także na przegrodach wewnętrznych</span>
+              </label>
+              <div class="slider-hint" style="margin-top:0;">Zmniejsz wielkość lub odstęp, aby uzyskać więcej drobnych oczek w każdej komorze.</div>
+            </div>
           </div>
 
           <div class="slider-group">
@@ -1396,7 +1440,7 @@
             <div class="slider-row">
               <label for="bin-scoop"><span>Zaokrąglone dno (wybieranie palcem)</span><strong id="val-bin-scoop">0 mm</strong></label>
               <input type="range" id="bin-scoop" min="0" max="20" step="1" value="0" />
-              <div class="slider-hint">Łuk przy przedniej ściance każdej przegródki ułatwia wygarnianie śrubek palcem.</div>
+              <div class="slider-hint">Łuk płynnie dopasowany do zaokrąglonych narożników – ułatwia wygarnianie śrubek palcem.</div>
             </div>
           </div>
 
@@ -1717,6 +1761,7 @@
     import * as THREE from 'three';
     import { STLLoader } from 'three/addons/loaders/STLLoader.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
     // =========================================================================
     // 1. KONFIGURACJA (Web3Forms, cennik druku 3D, darmowa wysyłka, sklep)
@@ -1824,38 +1869,149 @@
     }
 
     // =========================================================================
-    // 3. MOTYW LIGHT / DARK
+    // 3. REALISTYCZNA SCENA 3D (STUDIO OŚWIETLENIE, CIENIE, MIKRO-WARSTWY FDM)
     // =========================================================================
     const htmlEl = document.documentElement;
     const themeToggle = document.getElementById('theme-toggle');
     const themeIcon = document.getElementById('theme-icon');
-    let scene, camera, renderer, controls, mesh, baseGeometry, gridHelper;
-    let binScene, binCamera, binRenderer, binControls, binMesh, binGrid;
+    let activeTab = 'wycena';
+    let scene, camera, renderer, controls, mesh, baseGeometry, gridGroup;
+    let binScene, binCamera, binRenderer, binControls, binMesh, binGridGroup;
 
-    function refreshSceneTheme(targetScene, currentGrid, bedSize, theme) {
-      if (!targetScene) return currentGrid;
-      targetScene.background = new THREE.Color(theme === 'dark' ? 0x11141b : 0xf4f7fb);
-      if (currentGrid) {
-        currentGrid.geometry.dispose();
-        if (Array.isArray(currentGrid.material)) currentGrid.material.forEach(m => m.dispose());
-        else currentGrid.material.dispose();
-        targetScene.remove(currentGrid);
+    // Lekka proceduralna tekstura mikrowarstw FDM (4x64 px, tworzona raz)
+    function createLayerBumpTexture() {
+      const c = document.createElement('canvas');
+      c.width = 4;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 64);
+      grad.addColorStop(0.0, '#6a6a6a');
+      grad.addColorStop(0.25, '#dcdcdc');
+      grad.addColorStop(0.5, '#ffffff');
+      grad.addColorStop(0.75, '#dcdcdc');
+      grad.addColorStop(1.0, '#6a6a6a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 4, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.needsUpdate = true;
+      return tex;
+    }
+    const fdmBumpTex = createLayerBumpTexture();
+
+    function setupStudioLighting(targetScene, targetRenderer) {
+      targetRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      targetRenderer.toneMappingExposure = 1.04;
+      targetRenderer.shadowMap.enabled = true;
+      targetRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      try {
+        const pmrem = new THREE.PMREMGenerator(targetRenderer);
+        const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        targetScene.environment = envTex;
+        pmrem.dispose();
+      } catch (e) {
+        // Fallback jeśli RoomEnvironment nie jest dostępny
       }
-      const nextGrid = new THREE.GridHelper(
+
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.55);
+      targetScene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
+      keyLight.position.set(170, 270, 150);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 1024;
+      keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.camera.near = 20;
+      keyLight.shadow.camera.far = 750;
+      const sCam = 185;
+      keyLight.shadow.camera.left = -sCam;
+      keyLight.shadow.camera.right = sCam;
+      keyLight.shadow.camera.top = sCam;
+      keyLight.shadow.camera.bottom = -sCam;
+      keyLight.shadow.bias = -0.0005;
+      keyLight.shadow.radius = 2.5;
+      targetScene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.42);
+      rimLight.position.set(-170, 110, -160);
+      targetScene.add(rimLight);
+    }
+
+    function createBuildPlateGroup(bedSize, theme) {
+      const group = new THREE.Group();
+      const isDark = theme === 'dark';
+
+      // Subtelna płaszczyzna stołu roboczego z miękkim cieniem kontaktowym
+      const plateGeo = new THREE.PlaneGeometry(bedSize, bedSize);
+      plateGeo.rotateX(-Math.PI / 2);
+      const plateMat = new THREE.MeshStandardMaterial({
+        color: isDark ? 0x161b26 : 0xe9eef6,
+        roughness: 0.88,
+        metalness: 0.05
+      });
+      const plate = new THREE.Mesh(plateGeo, plateMat);
+      plate.position.y = -0.18;
+      plate.receiveShadow = true;
+      group.add(plate);
+
+      // Siatka stołu
+      const grid = new THREE.GridHelper(
         bedSize, 16,
-        theme === 'dark' ? 0x3b82f6 : 0x2563eb,
-        theme === 'dark' ? 0x262d3d : 0xd0d9e6
+        isDark ? 0x3b82f6 : 0x2563eb,
+        isDark ? 0x262f42 : 0xcbd5e1
       );
-      targetScene.add(nextGrid);
-      return nextGrid;
+      grid.position.y = -0.05;
+      group.add(grid);
+
+      // Ramka pola roboczego 256×256 mm
+      const half = bedSize / 2;
+      const borderPts = [
+        new THREE.Vector3(-half, 0.02, -half),
+        new THREE.Vector3( half, 0.02, -half),
+        new THREE.Vector3( half, 0.02,  half),
+        new THREE.Vector3(-half, 0.02,  half),
+        new THREE.Vector3(-half, 0.02, -half)
+      ];
+      const borderGeo = new THREE.BufferGeometry().setFromPoints(borderPts);
+      const borderMat = new THREE.LineBasicMaterial({
+        color: isDark ? 0x3b82f6 : 0x2563eb,
+        transparent: true,
+        opacity: 0.55
+      });
+      group.add(new THREE.Line(borderGeo, borderMat));
+
+      return group;
+    }
+
+    function disposeGroup(targetScene, grp) {
+      if (!targetScene || !grp) return;
+      grp.traverse(obj => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+          else obj.material.dispose();
+        }
+      });
+      targetScene.remove(grp);
+    }
+
+    function refreshSceneTheme(targetScene, currentGrp, bedSize, theme) {
+      if (!targetScene) return currentGrp;
+      targetScene.background = new THREE.Color(theme === 'dark' ? 0x10131a : 0xf2f6fc);
+      disposeGroup(targetScene, currentGrp);
+      const nextGrp = createBuildPlateGroup(bedSize, theme);
+      targetScene.add(nextGrp);
+      return nextGrp;
     }
 
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
       try { localStorage.setItem('sp_theme_v2', theme); } catch (e) {}
       themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-      gridHelper = refreshSceneTheme(scene, gridHelper, CONFIG.bed[0], theme);
-      binGrid = refreshSceneTheme(binScene, binGrid, CONFIG.bed[0], theme);
+      gridGroup = refreshSceneTheme(scene, gridGroup, CONFIG.bed[0], theme);
+      binGridGroup = refreshSceneTheme(binScene, binGridGroup, CONFIG.bed[0], theme);
     }
 
     themeToggle.addEventListener('click', () => {
@@ -2007,6 +2163,7 @@
 
     function openTab(tabName, updateHash = true) {
       const target = validTabs.includes(tabName) ? tabName : 'wycena';
+      activeTab = target;
       tabViews.forEach(v => v.classList.toggle('active', v.id === `tab-${target}`));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
       if (updateHash && window.location.hash !== `#${target}`) {
@@ -2016,7 +2173,7 @@
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
         if (target === 'generator' && !binRenderer) initBin3D();
-      }, 40);
+      }, 30);
     }
 
     document.querySelectorAll('[data-tab]').forEach(btn => {
@@ -2094,14 +2251,13 @@
     // Płynny suwak wypełnienia 1–100%
     const infillSlider = document.getElementById('infill-slider');
     const infillBadge = document.getElementById('infill-badge');
-    const infillTicks = document.querySelectorAll('[data-infill-val]');
 
     function getInfillInfo(pctRaw) {
       const pct = Math.max(1, Math.min(100, parseInt(pctRaw, 10) || 15));
-      if (pct < 25) return { label: 'Podstawowe', pct, val: pct / 100, color: '#22c55e', tier: 0 };
-      if (pct < 50) return { label: 'Średnie',    pct, val: pct / 100, color: '#3b82f6', tier: 1 };
-      if (pct < 90) return { label: 'Wysokie',    pct, val: pct / 100, color: '#f97316', tier: 2 };
-      return               { label: 'Pełne',      pct, val: pct / 100, color: '#ef4444', tier: 3 };
+      if (pct < 25) return { label: 'Podstawowe', pct, val: pct / 100, color: '#22c55e' };
+      if (pct < 50) return { label: 'Średnie',    pct, val: pct / 100, color: '#3b82f6' };
+      if (pct < 90) return { label: 'Wysokie',    pct, val: pct / 100, color: '#f97316' };
+      return               { label: 'Pełne',      pct, val: pct / 100, color: '#ef4444' };
     }
 
     const getInfillLevel = () => getInfillInfo(infillSlider.value);
@@ -2110,15 +2266,10 @@
       const info = getInfillLevel();
       infillBadge.textContent = `${info.label} · ${info.pct}%`;
       infillBadge.style.background = info.color;
-      infillTicks.forEach((t, idx) => t.classList.toggle('active', idx === info.tier));
       calculateQuote();
     }
 
     infillSlider.addEventListener('input', updateInfillUI);
-    infillTicks.forEach(t => t.addEventListener('click', () => {
-      infillSlider.value = t.dataset.infillVal;
-      updateInfillUI();
-    }));
 
     // Doradca materiału
     document.querySelectorAll('[data-pick-mat]').forEach(btn => {
@@ -2170,15 +2321,15 @@
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(45, (stage.clientWidth || 600) / (stage.clientHeight || 500), 0.1, 5000);
       camera.position.set(185, 145, 185);
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       renderer.setSize(stage.clientWidth || 600, stage.clientHeight || 500);
+      setupStudioLighting(scene, renderer);
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
-      scene.add(new THREE.AmbientLight(0xffffff, 0.78));
-      const d1 = new THREE.DirectionalLight(0xffffff, 0.85); d1.position.set(150, 250, 150); scene.add(d1);
-      const d2 = new THREE.DirectionalLight(0xffffff, 0.35); d2.position.set(-150, -80, -120); scene.add(d2);
+      controls.dampingFactor = 0.08;
       applyTheme(htmlEl.getAttribute('data-theme') || 'light');
+
       window.addEventListener('resize', () => {
         if (stage.clientWidth && stage.clientHeight) {
           camera.aspect = stage.clientWidth / stage.clientHeight;
@@ -2192,11 +2343,14 @@
           binRenderer.setSize(bStage.clientWidth, bStage.clientHeight);
         }
       });
+
+      // Renderujemy TYLKO aktywną zakładkę – zero niepotrzebnego obciążenia GPU!
       (function animate() {
         requestAnimationFrame(animate);
-        controls.update();
-        renderer.render(scene, camera);
-        if (binRenderer && binScene && binCamera) {
+        if (activeTab === 'wycena' && renderer && scene && camera) {
+          controls.update();
+          renderer.render(scene, camera);
+        } else if (activeTab === 'generator' && binRenderer && binScene && binCamera) {
           binControls.update();
           binRenderer.render(binScene, binCamera);
         }
@@ -2215,7 +2369,7 @@
     function formatBinSpecLine(m) {
       const patDesc = m.pattern === 'solid'
         ? 'Pełne'
-        : `${PATTERN_LABELS[m.pattern] || m.pattern}${m.patternDividers ? ' (również na przegrodach)' : ' (tylko boki)'}`;
+        : `${PATTERN_LABELS[m.pattern] || m.pattern} (oczko ${m.patSize.toFixed(1)} mm, odstęp ${m.patGap.toFixed(1)} mm${m.patternDividers ? ', także na przegrodach' : ''})`;
       return `Wymiary: ${m.w}×${m.d}×${m.h} mm | Przegródki: ${m.cols}×${m.rows} (gr. ${m.divt.toFixed(1)} mm, wys. ${m.divh}%) | Zaokr. dno: ${m.scoop} mm | Ścianka: ${m.wall.toFixed(1)} mm | Dno: ${m.floor.toFixed(1)} mm | Narożniki: R${m.rad} mm | Wzór: ${patDesc} | Kolor: ${m.colorName}`;
     }
 
@@ -2278,10 +2432,11 @@
       geo.boundingBox.getSize(size);
       geo.boundingBox.getCenter(center);
       geo.translate(-center.x, -geo.boundingBox.min.y, -center.z);
-      geo.computeVertexNormals();
+      if (!geo.attributes.normal) geo.computeVertexNormals();
 
       const pos = geo.attributes.position, norm = geo.attributes.normal;
       const colors = new Float32Array(pos.count * 3);
+      const uvs = new Float32Array(pos.count * 2);
       const mc = new THREE.Color(getMat().color), oc = new THREE.Color(0xf97316);
       const thr = -Math.cos(THREE.MathUtils.degToRad(CONFIG.overhangAngleDeg));
 
@@ -2300,14 +2455,32 @@
         if (isOv) { ovArea += ta; supVol += (ta * Math.abs(ny)) * avgY * 0.15; }
         const c = (showOverhangs && isOv && !currentBinMeta) ? oc : mc;
         for (let k = 0; k < 3; k++) {
-          colors[(i + k) * 3] = c.r;
-          colors[(i + k) * 3 + 1] = c.g;
-          colors[(i + k) * 3 + 2] = c.b;
+          const idx = i + k;
+          colors[idx * 3] = c.r;
+          colors[idx * 3 + 1] = c.g;
+          colors[idx * 3 + 2] = c.b;
+          if (Math.abs(norm.getY(idx)) < 0.78) {
+            uvs[idx * 2] = (pos.getX(idx) + pos.getZ(idx)) * 0.05;
+            uvs[idx * 2 + 1] = pos.getY(idx) * 0.55;
+          } else {
+            uvs[idx * 2] = 0;
+            uvs[idx * 2 + 1] = 0;
+          }
         }
       }
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
       if (mesh) { mesh.geometry.dispose(); mesh.material.dispose(); scene.remove(mesh); }
-      mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45 }));
+      mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+        vertexColors: true,
+        roughness: 0.38,
+        metalness: 0.04,
+        envMapIntensity: 0.72,
+        bumpMap: fdmBumpTex,
+        bumpScale: 0.06
+      }));
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
       scene.add(mesh);
 
       analysis = {
@@ -2442,7 +2615,7 @@
 
       const binSpec = currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
       const itemId = currentBinMeta
-        ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${currentBinMeta.patternDividers ? 'div' : 'sol'}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
+        ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${currentBinMeta.patSize}-${currentBinMeta.patGap}-${currentBinMeta.patternDividers ? 'div' : 'sol'}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
         : `stl-${currentFileName}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`;
 
       addToCart({
@@ -2460,11 +2633,11 @@
     });
 
     // =========================================================================
-    // 8. GENERATOR POJEMNIKÓW 3D (SŁUPKI PRZY PRZEGRODACH + POPRAWIONY ŁUK DNA)
+    // 8. GENERATOR POJEMNIKÓW 3D (SZYBKI, REALISTYCZNY, ZOPTYMALIZOWANY)
     // =========================================================================
     const BIN_COLORS = [
       { name: 'Niebieski', hex: '#2e86de' },
-      { name: 'Czarny', hex: '#1e242b' },
+      { name: 'Czarny', hex: '#232830' },
       { name: 'Biały', hex: '#e8edf2' },
       { name: 'Pomarańczowy', hex: '#ef7c33' },
       { name: 'Czerwony', hex: '#d7263d' },
@@ -2482,7 +2655,8 @@
     let binColorObj = BIN_COLORS[0];
     let binPattern = 'solid';
     let currentBinGeo = null;
-    let binDebounceTimer = null;
+    let binRafId = null;
+    let binFinalTimer = null;
 
     const swatchesEl = document.getElementById('bin-swatches');
     BIN_COLORS.forEach((c, idx) => {
@@ -2501,21 +2675,19 @@
       swatchesEl.appendChild(btn);
     });
 
+    const patternSubbox = document.getElementById('pattern-subbox');
     const patternDividersCb = document.getElementById('bin-pattern-dividers');
-    const patternDividersWrap = document.getElementById('pattern-dividers-wrap');
 
     document.querySelectorAll('[data-pattern]').forEach(btn => {
       btn.addEventListener('click', () => {
         binPattern = btn.dataset.pattern;
         document.querySelectorAll('[data-pattern]').forEach(b => b.classList.toggle('active', b === btn));
-        const isSolid = binPattern === 'solid';
-        patternDividersCb.disabled = isSolid;
-        patternDividersWrap.style.opacity = isSolid ? '0.55' : '1';
-        updateBinUI();
+        patternSubbox.classList.toggle('hidden', binPattern === 'solid');
+        updateBinUI(false);
       });
     });
 
-    patternDividersCb.addEventListener('change', () => updateBinUI());
+    patternDividersCb.addEventListener('change', () => updateBinUI(false));
 
     function createRoundedRectPath(w, d, r, isHole = false) {
       const shape = isHole ? new THREE.Path() : new THREE.Shape();
@@ -2542,8 +2714,8 @@
       return shape;
     }
 
-    // Panel ścianki ze wzorem wyśrodkowanym OSOBNO w każdej strefie (komorze między przegrodami)
-    function createZonedPatternWall(totalLen, totalH, thickness, pattern, zones, yMin, yMax) {
+    // Panel ścianki ze wzorem wyśrodkowanym OSOBNO w każdej strefie + regulacja rozmiaru i odstępu
+    function createZonedPatternWall(totalLen, totalH, thickness, pattern, zones, yMin, yMax, patSize, patGap, isPreview = false) {
       const shape = new THREE.Shape();
       const hw = totalLen / 2;
       shape.moveTo(-hw, 0);
@@ -2553,83 +2725,98 @@
       shape.closePath();
 
       const usableH = yMax - yMin;
-      if (pattern !== 'solid' && usableH >= 8.5) {
+      const maxHolesPanel = isPreview ? 110 : 240;
+
+      if (pattern !== 'solid' && usableH >= 5.5 && zones.length > 0) {
+        // Automatyczny bezpiecznik wydajności przy ogromnych ścianach + mikro-oczkach
+        let totalZoneArea = 0;
+        for (const [a, b] of zones) totalZoneArea += Math.max(0, b - a) * usableH;
+        let R = patSize;
+        let rib = patGap;
+        const approxCellArea = (2 * R + rib) * (2 * R + rib) * 0.85;
+        if (approxCellArea > 0 && totalZoneArea / approxCellArea > maxHolesPanel) {
+          const scale = Math.sqrt((totalZoneArea / maxHolesPanel) / approxCellArea);
+          R = Math.min(14, R * scale);
+        }
+
+        let holeCount = 0;
         for (const [xA, xB] of zones) {
           const usableW = xB - xA;
-          if (usableW < 9.0) continue;
+          if (usableW < Math.max(5.5, R * 1.4)) continue;
           const xMid = (xA + xB) / 2;
 
           if (pattern === 'hex') {
-            const R = Math.max(4.5, Math.min(8.5, Math.min(usableW, usableH) / 3.0));
-            const rib = 2.2;
-            const halfHexW = (Math.sqrt(3) / 2) * R;
-            const dx = Math.sqrt(3) * R + rib;
-            const dy = 1.5 * R + rib * 0.866;
+            const rEff = Math.min(R, usableW / 1.85, usableH / 2.05);
+            if (rEff < 2.6) continue;
+            const halfHexW = (Math.sqrt(3) / 2) * rEff;
+            const dx = Math.sqrt(3) * rEff + rib;
+            const dy = 1.5 * rEff + rib * 0.866;
 
-            const nRows = Math.floor((usableH - 2 * R) / dy) + 1;
+            const nRows = Math.floor((usableH - 2 * rEff) / dy) + 1;
             const nColsEven = Math.floor((usableW - 2 * halfHexW) / dx) + 1;
             if (nRows < 1 || nColsEven < 1) continue;
 
-            const spanY = 2 * R + (nRows - 1) * dy;
-            const startCy = yMin + (usableH - spanY) / 2 + R;
+            const spanY = 2 * rEff + (nRows - 1) * dy;
+            const startCy = yMin + (usableH - spanY) / 2 + rEff;
             const startCxEven = xMid - ((nColsEven - 1) * dx) / 2;
 
-            for (let row = 0; row < nRows; row++) {
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
               const cy = startCy + row * dy;
               const isOdd = row % 2 === 1;
               const startK = isOdd ? -1 : 0;
               const endK = isOdd ? nColsEven : nColsEven - 1;
 
-              for (let k = startK; k <= endK; k++) {
+              for (let k = startK; k <= endK && holeCount < maxHolesPanel; k++) {
                 const cx = startCxEven + (isOdd ? (k + 0.5) : k) * dx;
                 if (cx - halfHexW < xA - 0.02 || cx + halfHexW > xB + 0.02) continue;
                 const hole = new THREE.Path();
                 for (let v = 0; v < 6; v++) {
                   const ang = Math.PI / 2 - (v * Math.PI) / 3;
-                  const px = cx + R * Math.cos(ang);
-                  const py = cy + R * Math.sin(ang);
+                  const px = cx + rEff * Math.cos(ang);
+                  const py = cy + rEff * Math.sin(ang);
                   if (v === 0) hole.moveTo(px, py);
                   else hole.lineTo(px, py);
                 }
                 hole.closePath();
                 shape.holes.push(hole);
+                holeCount++;
               }
             }
           } else if (pattern === 'diamond') {
-            const R = Math.max(4.5, Math.min(8.5, Math.min(usableW, usableH) / 3.0));
-            const rib = 2.4;
-            const step = 2 * R + rib;
+            const rEff = Math.min(R, usableW / 2.05, usableH / 2.05);
+            if (rEff < 2.6) continue;
+            const step = 2 * rEff + rib;
             const dy = step / 2;
 
-            const nRows = Math.floor((usableH - 2 * R) / dy) + 1;
-            const nColsEven = Math.floor((usableW - 2 * R) / step) + 1;
+            const nRows = Math.floor((usableH - 2 * rEff) / dy) + 1;
+            const nColsEven = Math.floor((usableW - 2 * rEff) / step) + 1;
             if (nRows < 1 || nColsEven < 1) continue;
 
-            const spanY = 2 * R + (nRows - 1) * dy;
-            const startCy = yMin + (usableH - spanY) / 2 + R;
+            const spanY = 2 * rEff + (nRows - 1) * dy;
+            const startCy = yMin + (usableH - spanY) / 2 + rEff;
             const startCxEven = xMid - ((nColsEven - 1) * step) / 2;
 
-            for (let row = 0; row < nRows; row++) {
+            for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
               const cy = startCy + row * dy;
               const isOdd = row % 2 === 1;
               const startK = isOdd ? -1 : 0;
               const endK = isOdd ? nColsEven : nColsEven - 1;
 
-              for (let k = startK; k <= endK; k++) {
+              for (let k = startK; k <= endK && holeCount < maxHolesPanel; k++) {
                 const cx = startCxEven + (isOdd ? (k + 0.5) : k) * step;
-                if (cx - R < xA - 0.02 || cx + R > xB + 0.02) continue;
+                if (cx - rEff < xA - 0.02 || cx + rEff > xB + 0.02) continue;
                 const hole = new THREE.Path();
-                hole.moveTo(cx, cy + R);
-                hole.lineTo(cx + R, cy);
-                hole.lineTo(cx, cy - R);
-                hole.lineTo(cx - R, cy);
+                hole.moveTo(cx, cy + rEff);
+                hole.lineTo(cx + rEff, cy);
+                hole.lineTo(cx, cy - rEff);
+                hole.lineTo(cx - rEff, cy);
                 hole.closePath();
                 shape.holes.push(hole);
+                holeCount++;
               }
             }
           } else if (pattern === 'slots') {
-            const slotW = Math.max(4.0, Math.min(7.0, usableW / 4.2));
-            const rib = 2.8;
+            const slotW = Math.max(3.0, Math.min(R * 1.15, usableW * 0.7));
             const pitch = slotW + rib;
             const count = Math.floor((usableW + rib) / pitch);
             if (count < 1) continue;
@@ -2637,9 +2824,9 @@
             const totalSpan = count * slotW + (count - 1) * rib;
             const startX = xMid - totalSpan / 2;
             const halfW = slotW / 2;
-            const tipH = Math.min(halfW, usableH * 0.28);
+            const tipH = Math.min(halfW, usableH * 0.3);
 
-            for (let i = 0; i < count; i++) {
+            for (let i = 0; i < count && holeCount < maxHolesPanel; i++) {
               const xL = startX + i * pitch;
               const xR = xL + slotW;
               const xM = xL + halfW;
@@ -2652,6 +2839,7 @@
               hole.lineTo(xL, yMax - tipH);
               hole.closePath();
               shape.holes.push(hole);
+              holeCount++;
             }
           }
         }
@@ -2660,7 +2848,7 @@
       return new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 1 });
     }
 
-    function createCornerPillarGeo(outerR, wall, cSpan, midH) {
+    function createCornerPillarGeo(outerR, wall, cSpan, midH, curveSegs) {
       const r = Math.min(outerR, cSpan - 0.2);
       const innerR = Math.max(0, r - wall);
       const s = new THREE.Shape();
@@ -2682,29 +2870,173 @@
       s.lineTo(-cSpan, -wall);
       s.closePath();
 
-      const g = new THREE.ExtrudeGeometry(s, { depth: midH, bevelEnabled: false, curveSegments: 14 });
+      const g = new THREE.ExtrudeGeometry(s, { depth: midH, bevelEnabled: false, curveSegments: curveSegs });
       g.rotateX(-Math.PI / 2);
       return g;
     }
 
+    // DOKŁADNY, SZCZELNY ŁUK DNA DOPASOWANY DO ZAOKRĄGLONYCH NAROŻNIKÓW (Z GŁADKIMI NORMALNYMI)
+    function createCornerFittedScoopGeo(x0, x1, floor, zFront, R, innerW, innerD, innerR, isFrontRow, isLeftCol, isRightCol, segs) {
+      const halfW = innerW / 2;
+      const halfD = innerD / 2;
+      const zCornerStart = halfD - innerR;
+
+      const clampX = (z) => {
+        let xl = x0;
+        let xr = x1;
+        if (isFrontRow && innerR > 0.05 && z > zCornerStart) {
+          const dz = Math.min(innerR, z - zCornerStart);
+          const dx = Math.sqrt(Math.max(0, innerR * innerR - dz * dz));
+          if (isLeftCol) xl = Math.max(xl, -halfW + innerR - dx);
+          if (isRightCol) xr = Math.min(xr, halfW - innerR + dx);
+        }
+        if (xl > xr - 0.04) {
+          const mid = 0.5 * (xl + xr);
+          xl = mid - 0.02;
+          xr = mid + 0.02;
+        }
+        return [xl, xr];
+      };
+
+      const zs = new Float32Array(segs + 1);
+      const ys = new Float32Array(segs + 1);
+      const xls = new Float32Array(segs + 1);
+      const xrs = new Float32Array(segs + 1);
+      const nys = new Float32Array(segs + 1);
+      const nzs = new Float32Array(segs + 1);
+
+      for (let i = 0; i <= segs; i++) {
+        const ang = -Math.PI / 2 + (Math.PI / 2) * (i / segs);
+        const z = zFront - R + R * Math.cos(ang);
+        const y = floor + R + R * Math.sin(ang);
+        const [xl, xr] = clampX(z);
+        zs[i] = z; ys[i] = y; xls[i] = xl; xrs[i] = xr;
+        nys[i] = -Math.sin(ang);
+        nzs[i] = -Math.cos(ang);
+      }
+
+      const posArr = [];
+      const normArr = [];
+
+      const pushTri = (ax, ay, az, bx, by, bz, cx, cy, cz, nax, nay, naz, nbx, nby, nbz, ncx, ncy, ncz) => {
+        posArr.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+        normArr.push(nax, nay, naz, nbx, nby, nbz, ncx, ncy, ncz);
+      };
+
+      const pushFlatTri = (ax, ay, az, bx, by, bz, cx, cy, cz) => {
+        const ux = bx - ax, uy = by - ay, uz = bz - az;
+        const vx = cx - ax, vy = cy - ay, vz = cz - az;
+        let nx = uy * vz - uz * vy;
+        let ny = uz * vx - ux * vz;
+        let nz = ux * vy - uy * vx;
+        const len = Math.hypot(nx, ny, nz) || 1;
+        nx /= len; ny /= len; nz /= len;
+        pushTri(ax, ay, az, bx, by, bz, cx, cy, cz, nx, ny, nz, nx, ny, nz, nx, ny, nz);
+      };
+
+      // 1. Gładka wklęsła powierzchnia łuku
+      for (let i = 0; i < segs; i++) {
+        const ny0 = nys[i], nz0 = nzs[i];
+        const ny1 = nys[i + 1], nz1 = nzs[i + 1];
+        pushTri(
+          xls[i], ys[i], zs[i],
+          xls[i + 1], ys[i + 1], zs[i + 1],
+          xrs[i + 1], ys[i + 1], zs[i + 1],
+          0, ny0, nz0, 0, ny1, nz1, 0, ny1, nz1
+        );
+        pushTri(
+          xls[i], ys[i], zs[i],
+          xrs[i + 1], ys[i + 1], zs[i + 1],
+          xrs[i], ys[i], zs[i],
+          0, ny0, nz0, 0, ny1, nz1, 0, ny0, nz0
+        );
+      }
+
+      // 2. Spód (y = floor)
+      for (let i = 0; i < segs; i++) {
+        pushTri(
+          xls[i], floor, zs[i],
+          xrs[i], floor, zs[i],
+          xrs[i + 1], floor, zs[i + 1],
+          0, -1, 0, 0, -1, 0, 0, -1, 0
+        );
+        pushTri(
+          xls[i], floor, zs[i],
+          xrs[i + 1], floor, zs[i + 1],
+          xls[i + 1], floor, zs[i + 1],
+          0, -1, 0, 0, -1, 0, 0, -1, 0
+        );
+      }
+
+      // 3. Przednia ścianka przylegająca do ściany (z = zFront)
+      pushTri(
+        xls[segs], floor, zFront,
+        xrs[segs], floor, zFront,
+        xrs[segs], ys[segs], zFront,
+        0, 0, 1, 0, 0, 1, 0, 0, 1
+      );
+      pushTri(
+        xls[segs], floor, zFront,
+        xrs[segs], ys[segs], zFront,
+        xls[segs], ys[segs], zFront,
+        0, 0, 1, 0, 0, 1, 0, 0, 1
+      );
+
+      // 4. Lewa i prawa ścianka boczna (ściśle przylegają do krzywizny narożnika!)
+      for (let i = 0; i < segs; i++) {
+        pushFlatTri(xls[i], floor, zs[i], xls[i + 1], floor, zs[i + 1], xls[i + 1], ys[i + 1], zs[i + 1]);
+        if (i > 0) pushFlatTri(xls[i], floor, zs[i], xls[i + 1], ys[i + 1], zs[i + 1], xls[i], ys[i], zs[i]);
+
+        pushFlatTri(xrs[i], floor, zs[i], xrs[i + 1], ys[i + 1], zs[i + 1], xrs[i + 1], floor, zs[i + 1]);
+        if (i > 0) pushFlatTri(xrs[i], floor, zs[i], xrs[i], ys[i], zs[i], xrs[i + 1], ys[i + 1], zs[i + 1]);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
+      geo.setAttribute('normal', new THREE.Float32BufferAttribute(normArr, 3));
+      return geo;
+    }
+
+    // Łączenie geometrii Z ZACHOWANIEM GŁADKICH NORMALNYCH + światowe UV dla tekstury warstw FDM
     function mergeSimpleGeometries(geoms) {
       let totalVerts = 0;
       const list = geoms.map(g => {
+        if (!g.attributes.normal) g.computeVertexNormals();
         const ni = g.index ? g.toNonIndexed() : g;
+        if (ni !== g) g.dispose();
         totalVerts += ni.attributes.position.count;
         return ni;
       });
       const positions = new Float32Array(totalVerts * 3);
-      let offset = 0;
+      const normals = new Float32Array(totalVerts * 3);
+      const uvs = new Float32Array(totalVerts * 2);
+
+      let vOffset = 0;
       for (const g of list) {
-        const arr = g.attributes.position.array;
-        positions.set(arr, offset);
-        offset += arr.length;
+        const pArr = g.attributes.position.array;
+        const nArr = g.attributes.normal.array;
+        const count = g.attributes.position.count;
+        positions.set(pArr, vOffset * 3);
+        normals.set(nArr, vOffset * 3);
+
+        for (let i = 0; i < count; i++) {
+          const pi = i * 3;
+          const ui = (vOffset + i) * 2;
+          if (Math.abs(nArr[pi + 1]) < 0.78) {
+            uvs[ui] = (pArr[pi] + pArr[pi + 2]) * 0.05;
+            uvs[ui + 1] = pArr[pi + 1] * 0.55;
+          } else {
+            uvs[ui] = 0;
+            uvs[ui + 1] = 0;
+          }
+        }
+        vOffset += count;
         g.dispose();
       }
       const merged = new THREE.BufferGeometry();
       merged.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      merged.computeVertexNormals();
+      merged.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+      merged.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
       return merged;
     }
 
@@ -2722,13 +3054,18 @@
         floor: parseFloat(document.getElementById('bin-floor').value),
         rad: parseFloat(document.getElementById('bin-rad').value),
         pattern: binPattern,
+        patSize: parseFloat(document.getElementById('bin-pat-size').value),
+        patGap: parseFloat(document.getElementById('bin-pat-gap').value),
         patternDividers: patternDividersCb.checked && binPattern !== 'solid',
         colorName: binColorObj.name
       };
     }
 
-    function buildBinGeometry(p) {
+    function buildBinGeometry(p, isPreview = false) {
       const parts = [];
+      const curveSegs = isPreview ? 10 : 16;
+      const scoopSegs = isPreview ? 8 : 14;
+
       const wall = Math.min(p.wall, p.w * 0.25, p.d * 0.25);
       const floor = Math.min(p.floor, p.h - 2);
       const innerW = Math.max(4, p.w - 2 * wall);
@@ -2746,11 +3083,11 @@
 
       // 1. Dno
       const floorShape = createRoundedRectPath(p.w, p.d, outerR, false);
-      const floorGeo = new THREE.ExtrudeGeometry(floorShape, { depth: floor, bevelEnabled: false, curveSegments: 16 });
+      const floorGeo = new THREE.ExtrudeGeometry(floorShape, { depth: floor, bevelEnabled: false, curveSegments: curveSegs });
       floorGeo.rotateX(-Math.PI / 2);
       parts.push(floorGeo);
 
-      // 2. Ścianki zewnętrzne (z pełnymi słupkami przy przegrodach!)
+      // 2. Ścianki zewnętrzne (z klonowaniem identycznych paneli = 2x szybciej!)
       const rimBot = 3.0;
       const rimTop = 4.0;
       const midH = innerH - rimBot - rimTop;
@@ -2759,12 +3096,12 @@
       const flatD = p.d - 2 * cSpan;
       const wallYMin = Math.max(0.8, (maxScoop >= 1.5 ? maxScoop - rimBot + 1.6 : 0.8));
       const wallYMax = midH - 0.8;
-      const usePattern = p.pattern !== 'solid' && (wallYMax - wallYMin) >= 8.5 && (flatW >= 12 || flatD >= 12);
+      const usePattern = p.pattern !== 'solid' && (wallYMax - wallYMin) >= 6.0 && (flatW >= 10 || flatD >= 10);
 
       if (!usePattern) {
         const wallShape = createRoundedRectPath(p.w, p.d, outerR, false);
         wallShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
-        const wallGeo = new THREE.ExtrudeGeometry(wallShape, { depth: innerH, bevelEnabled: false, curveSegments: 16 });
+        const wallGeo = new THREE.ExtrudeGeometry(wallShape, { depth: innerH, bevelEnabled: false, curveSegments: curveSegs });
         wallGeo.rotateX(-Math.PI / 2);
         wallGeo.translate(0, floor, 0);
         parts.push(wallGeo);
@@ -2772,7 +3109,7 @@
         // Dolny pełny rant
         const botShape = createRoundedRectPath(p.w, p.d, outerR, false);
         botShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
-        const botGeo = new THREE.ExtrudeGeometry(botShape, { depth: rimBot, bevelEnabled: false, curveSegments: 16 });
+        const botGeo = new THREE.ExtrudeGeometry(botShape, { depth: rimBot, bevelEnabled: false, curveSegments: curveSegs });
         botGeo.rotateX(-Math.PI / 2);
         botGeo.translate(0, floor, 0);
         parts.push(botGeo);
@@ -2780,13 +3117,14 @@
         // Górny pełny rant
         const topShape = createRoundedRectPath(p.w, p.d, outerR, false);
         topShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
-        const topGeo = new THREE.ExtrudeGeometry(topShape, { depth: rimTop, bevelEnabled: false, curveSegments: 16 });
+        const topGeo = new THREE.ExtrudeGeometry(topShape, { depth: rimTop, bevelEnabled: false, curveSegments: curveSegs });
         topGeo.rotateX(-Math.PI / 2);
         topGeo.translate(0, p.h - rimTop, 0);
         parts.push(topGeo);
 
-        // 4 pełne narożniki
+        // 4 pełne narożniki (budujemy RAZ i klonujemy 4x!)
         const yBot = floor + rimBot;
+        const cornerTemplate = createCornerPillarGeo(outerR, wall, cSpan, midH, curveSegs);
         const cornerPlacements = [
           { rot: 0,            x:  p.w / 2, z: -p.d / 2 },
           { rot: -Math.PI / 2, x:  p.w / 2, z:  p.d / 2 },
@@ -2794,125 +3132,149 @@
           { rot: Math.PI / 2,  x: -p.w / 2, z: -p.d / 2 }
         ];
         for (const cp of cornerPlacements) {
-          const cg = createCornerPillarGeo(outerR, wall, cSpan, midH);
+          const cg = cornerTemplate.clone();
           if (cp.rot !== 0) cg.rotateY(cp.rot);
           cg.translate(cp.x, yBot, cp.z);
           parts.push(cg);
         }
+        cornerTemplate.dispose();
 
-        // Strefy wzoru dla przedniej i tylnej ściany (osobna komora między przegrodami!)
+        // Strefy wzoru dla przedniej i tylnej ściany (pełne słupki w miejscach przegródek!)
         const xZones = [];
         for (let c = 0; c < cols; c++) {
           const x0 = -innerW / 2 + c * (cellW + p.divt);
           const x1 = x0 + cellW;
-          const zA = Math.max(-flatW / 2 + 1.4, x0 + 1.6);
-          const zB = Math.min( flatW / 2 - 1.4, x1 - 1.6);
-          if (zB - zA >= 9.0) xZones.push([zA, zB]);
+          const zA = Math.max(-flatW / 2 + 1.2, x0 + 1.4);
+          const zB = Math.min( flatW / 2 - 1.2, x1 - 1.4);
+          if (zB - zA >= 6.0) xZones.push([zA, zB]);
         }
 
-        // Strefy wzoru dla lewej i prawej ściany (localX = -worldZ po rotateY(+pi/2))
         const zZonesLocal = [];
         for (let r = 0; r < rows; r++) {
           const z0 = -innerD / 2 + r * (cellD + p.divt);
           const z1 = z0 + cellD;
-          const lxA = Math.max(-flatD / 2 + 1.4, -z1 + 1.6);
-          const lxB = Math.min( flatD / 2 - 1.4, -z0 - 1.6);
-          if (lxB - lxA >= 9.0) zZonesLocal.push([lxA, lxB]);
+          const lxA = Math.max(-flatD / 2 + 1.2, -z1 + 1.4);
+          const lxB = Math.min( flatD / 2 - 1.2, -z0 - 1.4);
+          if (lxB - lxA >= 6.0) zZonesLocal.push([lxA, lxB]);
         }
 
         if (flatW > 0.5) {
-          const backPanel = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax);
-          backPanel.translate(0, yBot, -p.d / 2);
-          parts.push(backPanel);
-
-          const frontPanel = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, wallYMin, wallYMax);
-          frontPanel.translate(0, yBot, p.d / 2 - wall);
-          parts.push(frontPanel);
+          if (Math.abs(wallYMin - 0.8) < 0.05) {
+            const xPanelTemplate = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax, p.patSize, p.patGap, isPreview);
+            const backP = xPanelTemplate.clone(); backP.translate(0, yBot, -p.d / 2); parts.push(backP);
+            const frontP = xPanelTemplate; frontP.translate(0, yBot, p.d / 2 - wall); parts.push(frontP);
+          } else {
+            const backP = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax, p.patSize, p.patGap, isPreview);
+            backP.translate(0, yBot, -p.d / 2); parts.push(backP);
+            const frontP = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, wallYMin, wallYMax, p.patSize, p.patGap, isPreview);
+            frontP.translate(0, yBot, p.d / 2 - wall); parts.push(frontP);
+          }
         }
         if (flatD > 0.5) {
-          const leftPanel = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax);
-          leftPanel.rotateY(Math.PI / 2);
-          leftPanel.translate(-p.w / 2, yBot, 0);
-          parts.push(leftPanel);
-
-          const rightPanel = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax);
-          rightPanel.rotateY(Math.PI / 2);
-          rightPanel.translate(p.w / 2 - wall, yBot, 0);
-          parts.push(rightPanel);
+          // Lewa i prawa ścianka są identyczne – triangulujemy RAZ i klonujemy!
+          const zPanelTemplate = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax, p.patSize, p.patGap, isPreview);
+          zPanelTemplate.rotateY(Math.PI / 2);
+          const leftP = zPanelTemplate.clone(); leftP.translate(-p.w / 2, yBot, 0); parts.push(leftP);
+          const rightP = zPanelTemplate; rightP.translate(p.w / 2 - wall, yBot, 0); parts.push(rightP);
         }
       }
 
-      // 3. Przegródki wewnętrzne (pełne lub ze wzorem z pełnymi słupkami na skrzyżowaniach)
+      // 3. Przegródki wewnętrzne (przycinane pod zaokrąglone narożniki + klonowanie wzoru!)
       if (cellW > 1.5 && cellD > 1.5) {
-        const divYMin = Math.max(2.5, maxScoop >= 1.5 ? maxScoop + 1.6 : 2.5);
-        const divYMax = divH - 2.5;
-        const patternOnDivs = p.patternDividers && (divYMax - divYMin) >= 8.5;
+        const divYMin = Math.max(2.2, maxScoop >= 1.5 ? maxScoop + 1.4 : 2.2);
+        const divYMax = divH - 2.2;
+        const patternOnDivs = p.patternDividers && (divYMax - divYMin) >= 6.0;
 
-        // Przegródki wzdłuż osi Z (między kolumnami)
-        const colDivZones = [];
-        if (patternOnDivs) {
+        // Kolumnowe przegrody (wzdłuż Z)
+        let colDivTemplate = null;
+        if (patternOnDivs && cols > 1) {
+          const colDivZones = [];
           for (let r = 0; r < rows; r++) {
             const z0 = -innerD / 2 + r * (cellD + p.divt);
             const z1 = z0 + cellD;
-            const lxA = -z1 + 1.6;
-            const lxB = -z0 - 1.6;
-            if (lxB - lxA >= 9.0) colDivZones.push([lxA, lxB]);
+            const lxA = -z1 + 1.4;
+            const lxB = -z0 - 1.4;
+            if (lxB - lxA >= 6.0) colDivZones.push([lxA, lxB]);
+          }
+          if (colDivZones.length > 0) {
+            colDivTemplate = createZonedPatternWall(innerD, divH, p.divt, p.pattern, colDivZones, divYMin, divYMax, p.patSize, p.patGap, isPreview);
+            colDivTemplate.rotateY(Math.PI / 2);
           }
         }
 
         for (let c = 1; c < cols; c++) {
           const xPos = -innerW / 2 + c * cellW + (c - 0.5) * p.divt;
-          if (patternOnDivs && colDivZones.length > 0) {
-            const dg = createZonedPatternWall(innerD, divH, p.divt, p.pattern, colDivZones, divYMin, divYMax);
-            dg.rotateY(Math.PI / 2);
+          // Długość cięciwy w zaokrąglonym narożniku
+          const distEdgeX = innerW / 2 - Math.abs(xPos);
+          let trimZ = 0;
+          if (distEdgeX < innerR) {
+            const dx = innerR - distEdgeX;
+            trimZ = innerR - Math.sqrt(Math.max(0, innerR * innerR - dx * dx));
+          }
+          const spanD = Math.max(1, innerD - 2 * trimZ);
+
+          if (colDivTemplate && trimZ < 0.2) {
+            const dg = colDivTemplate.clone();
             dg.translate(xPos - p.divt / 2, floor, 0);
             parts.push(dg);
           } else {
-            const g = new THREE.BoxGeometry(p.divt, divH, innerD);
+            const g = new THREE.BoxGeometry(p.divt, divH, spanD);
             g.translate(xPos, floor + divH / 2, 0);
             parts.push(g);
           }
         }
+        if (colDivTemplate) colDivTemplate.dispose();
 
-        // Przegródki wzdłuż osi X (między rzędami)
+        // Rzędowe przegrody (wzdłuż X) – triangulacja wzoru RAZ na wszystkie segmenty!
+        let rowSegTemplate = null;
+        if (patternOnDivs && rows > 1 && cellW >= 9.0) {
+          const segZones = [[-cellW / 2 + 1.4, cellW / 2 - 1.4]];
+          rowSegTemplate = createZonedPatternWall(cellW, divH, p.divt, p.pattern, segZones, divYMin, divYMax, p.patSize, p.patGap, isPreview);
+        }
+
         for (let r = 1; r < rows; r++) {
           const zPos = -innerD / 2 + r * cellD + (r - 0.5) * p.divt;
+          const distEdgeZ = innerD / 2 - Math.abs(zPos);
+          let trimX = 0;
+          if (distEdgeZ < innerR) {
+            const dz = innerR - distEdgeZ;
+            trimX = innerR - Math.sqrt(Math.max(0, innerR * innerR - dz * dz));
+          }
+
           for (let c = 0; c < cols; c++) {
-            const xCenter = -innerW / 2 + c * (cellW + p.divt) + cellW / 2;
-            if (patternOnDivs && cellW >= 12.2) {
-              const segZones = [[-cellW / 2 + 1.6, cellW / 2 - 1.6]];
-              const dg = createZonedPatternWall(cellW, divH, p.divt, p.pattern, segZones, divYMin, divYMax);
+            const xA = Math.max(-innerW / 2 + trimX, -innerW / 2 + c * (cellW + p.divt));
+            const xB = Math.min( innerW / 2 - trimX, -innerW / 2 + c * (cellW + p.divt) + cellW);
+            const segW = xB - xA;
+            if (segW < 0.8) continue;
+            const xCenter = 0.5 * (xA + xB);
+
+            if (rowSegTemplate && Math.abs(segW - cellW) < 0.2) {
+              const dg = rowSegTemplate.clone();
               dg.translate(xCenter, floor, zPos - p.divt / 2);
               parts.push(dg);
             } else {
-              const g = new THREE.BoxGeometry(cellW, divH, p.divt);
+              const g = new THREE.BoxGeometry(segW, divH, p.divt);
               g.translate(xCenter, floor + divH / 2, zPos);
               parts.push(g);
             }
           }
         }
+        if (rowSegTemplate) rowSegTemplate.dispose();
 
-        // 4. POPRAWIONE Zaokrąglone dno (przy przedniej ściance +Z każdej przegródki!)
+        // 4. ZAOKRĄGLONE DNO (FAZA/ŁUK) – IDEALNIE DOPASOWANE DO ZAOKRĄGLONYCH ROGÓW!
         if (maxScoop >= 1.5) {
-          const scoopShape = new THREE.Shape();
-          // Kształt CCW: pionowa ścianka przy x=0 (po rotateY(+pi/2) -> z=zFront), płaskie dno przy y=0 (z od zFront-R do zFront)
-          scoopShape.moveTo(0, 0);
-          scoopShape.lineTo(maxScoop, 0);
-          scoopShape.absarc(maxScoop, maxScoop, maxScoop, -Math.PI / 2, -Math.PI, true);
-          scoopShape.closePath();
-
           for (let r = 0; r < rows; r++) {
             const zFront = -innerD / 2 + (r + 1) * cellD + r * p.divt;
+            const isFrontRow = (r === rows - 1);
             for (let c = 0; c < cols; c++) {
-              const xLeftTrim = (r === rows - 1 && c === 0) ? innerR : 0;
-              const xRightTrim = (r === rows - 1 && c === cols - 1) ? innerR : 0;
-              const spanX = cellW - xLeftTrim - xRightTrim;
-              if (spanX < 1.0) continue;
-
-              const xStart = -innerW / 2 + c * (cellW + p.divt) + xLeftTrim;
-              const sg = new THREE.ExtrudeGeometry(scoopShape, { depth: spanX, bevelEnabled: false, curveSegments: 14 });
-              sg.rotateY(Math.PI / 2);
-              sg.translate(xStart, floor, zFront);
+              const x0 = -innerW / 2 + c * (cellW + p.divt);
+              const x1 = x0 + cellW;
+              const sg = createCornerFittedScoopGeo(
+                x0, x1, floor, zFront, maxScoop,
+                innerW, innerD, innerR,
+                isFrontRow, c === 0, c === cols - 1,
+                scoopSegs
+              );
               parts.push(sg);
             }
           }
@@ -2923,7 +3285,7 @@
       return { geometry: merged, cellW: Math.max(0, cellW), cellD: Math.max(0, cellD), innerH };
     }
 
-    function updateBinUI() {
+    function updateBinUI(isPreview = false) {
       const p = getBinParams();
       document.getElementById('val-bin-w').textContent = `${p.w} mm`;
       document.getElementById('val-bin-d').textContent = `${p.d} mm`;
@@ -2936,10 +3298,12 @@
       document.getElementById('val-bin-wall').textContent = `${p.wall.toFixed(1)} mm`;
       document.getElementById('val-bin-floor').textContent = `${p.floor.toFixed(1)} mm`;
       document.getElementById('val-bin-rad').textContent = `${p.rad} mm`;
+      document.getElementById('val-bin-pat-size').textContent = `${p.patSize.toFixed(1)} mm`;
+      document.getElementById('val-bin-pat-gap').textContent = `${p.patGap.toFixed(1)} mm`;
       document.getElementById('bin-hud-dims').textContent = `${p.w} × ${p.d} × ${p.h} mm`;
 
-      const { geometry, cellW, cellD, innerH } = buildBinGeometry(p);
-      if (currentBinGeo) currentBinGeo.dispose();
+      const { geometry, cellW, cellD, innerH } = buildBinGeometry(p, isPreview);
+      if (currentBinGeo && currentBinGeo !== geometry) currentBinGeo.dispose();
       currentBinGeo = geometry;
 
       const totalCells = p.cols * p.rows;
@@ -2949,23 +3313,36 @@
 
       if (binScene) {
         if (binMesh) {
-          binMesh.geometry.dispose();
-          binMesh.geometry = currentBinGeo.clone();
+          binMesh.geometry = currentBinGeo;
         } else {
-          const mat = new THREE.MeshStandardMaterial({ color: binColorObj.hex, roughness: 0.42, metalness: 0.05 });
-          binMesh = new THREE.Mesh(currentBinGeo.clone(), mat);
+          const mat = new THREE.MeshStandardMaterial({
+            color: binColorObj.hex,
+            roughness: 0.36,
+            metalness: 0.04,
+            envMapIntensity: 0.78,
+            bumpMap: fdmBumpTex,
+            bumpScale: 0.06
+          });
+          binMesh = new THREE.Mesh(currentBinGeo, mat);
+          binMesh.castShadow = true;
+          binMesh.receiveShadow = true;
           binScene.add(binMesh);
         }
       }
     }
 
+    // Płynne odświeżanie w trakcie przesuwania suwaka (rAF + podgląd szybki, po puszczeniu pełna jakość!)
     function scheduleBinUpdate() {
-      if (binPattern === 'solid') {
-        updateBinUI();
-      } else {
-        clearTimeout(binDebounceTimer);
-        binDebounceTimer = setTimeout(updateBinUI, 45);
+      if (!binRafId) {
+        binRafId = requestAnimationFrame(() => {
+          binRafId = null;
+          updateBinUI(true);
+        });
       }
+      clearTimeout(binFinalTimer);
+      binFinalTimer = setTimeout(() => {
+        updateBinUI(false);
+      }, 140);
     }
 
     function initBin3D() {
@@ -2974,23 +3351,30 @@
       binScene = new THREE.Scene();
       binCamera = new THREE.PerspectiveCamera(45, (bStage.clientWidth || 600) / (bStage.clientHeight || 500), 0.1, 5000);
       binCamera.position.set(170, 140, 170);
-      binRenderer = new THREE.WebGLRenderer({ canvas: bCanvas, antialias: true });
-      binRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      binRenderer = new THREE.WebGLRenderer({ canvas: bCanvas, antialias: true, powerPreference: 'high-performance' });
+      binRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       binRenderer.setSize(bStage.clientWidth || 600, bStage.clientHeight || 500);
+      setupStudioLighting(binScene, binRenderer);
       binControls = new OrbitControls(binCamera, binRenderer.domElement);
       binControls.enableDamping = true;
+      binControls.dampingFactor = 0.08;
       binControls.target.set(0, 18, 0);
-      binScene.add(new THREE.AmbientLight(0xffffff, 0.78));
-      const d1 = new THREE.DirectionalLight(0xffffff, 0.85); d1.position.set(150, 260, 140); binScene.add(d1);
-      const d2 = new THREE.DirectionalLight(0xffffff, 0.35); d2.position.set(-140, -60, -140); binScene.add(d2);
-      binGrid = refreshSceneTheme(binScene, binGrid, CONFIG.bed[0], htmlEl.getAttribute('data-theme') || 'light');
-      updateBinUI();
+      binGridGroup = refreshSceneTheme(binScene, binGridGroup, CONFIG.bed[0], htmlEl.getAttribute('data-theme') || 'light');
+      updateBinUI(false);
     }
 
-    ['bin-w','bin-d','bin-h','bin-cols','bin-rows','bin-divt','bin-divh','bin-scoop','bin-wall','bin-floor','bin-rad'].forEach(id => {
-      document.getElementById(id).addEventListener('input', () => {
-        document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+    const binSliderIds = ['bin-w','bin-d','bin-h','bin-cols','bin-rows','bin-divt','bin-divh','bin-scoop','bin-wall','bin-floor','bin-rad','bin-pat-size','bin-pat-gap'];
+    binSliderIds.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        if (id !== 'bin-pat-size' && id !== 'bin-pat-gap') {
+          document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+        }
         scheduleBinUpdate();
+      });
+      el.addEventListener('change', () => {
+        clearTimeout(binFinalTimer);
+        updateBinUI(false);
       });
     });
 
@@ -3010,7 +3394,7 @@
         document.getElementById('bin-floor').value = pr.floor;
         document.getElementById('bin-rad').value = pr.rad;
         document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b === btn));
-        updateBinUI();
+        updateBinUI(false);
       });
     });
 
@@ -3052,7 +3436,7 @@
     }
 
     document.getElementById('btn-bin-download').addEventListener('click', () => {
-      if (!currentBinGeo) updateBinUI();
+      updateBinUI(false);
       const p = getBinParams();
       const stlBuf = geometryToBinarySTL(currentBinGeo);
       const blob = new Blob([stlBuf], { type: 'application/octet-stream' });
@@ -3066,7 +3450,7 @@
 
     // Przeniesienie wygenerowanego pojemnika + WSZYSTKICH parametrów do kalkulatora
     document.getElementById('btn-bin-quote').addEventListener('click', () => {
-      updateBinUI();
+      updateBinUI(false);
       const p = getBinParams();
       const fileName = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`;
       loadGeometryIntoCalculator(currentBinGeo.clone(), fileName, true, p);
