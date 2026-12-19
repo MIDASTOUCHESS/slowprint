@@ -9,7 +9,7 @@
   <meta property="og:title" content="SlowPrint – Wycena projektu 3D, generator pojemników i usługi" />
   <meta property="og:description" content="Automatyczna wycena plików STL w przeglądarce, projektowanie 3D, generator pojemników oraz sklep." />
   <meta property="og:url" content="https://slowprint.pl/" />
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link id="site-favicon" rel="icon" type="image/png" href="logo.png" />
 
   <script>
     (function () {
@@ -21,6 +21,24 @@
           document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (e) {}
+
+      window.handleLogoError = function (img) {
+        var candidates = ['logo.png', 'logo.jpg', 'Logo.png', 'Logo.jpg', 'logo.webp', 'https://slowprint.pl/logo.png', 'https://slowprint.pl/logo.jpg'];
+        var step = parseInt(img.dataset.logoStep || '0', 10) + 1;
+        if (step < candidates.length) {
+          img.dataset.logoStep = String(step);
+          img.src = candidates[step];
+        } else {
+          img.style.display = 'none';
+          if (img.nextElementSibling && img.nextElementSibling.classList.contains('brand-fallback')) {
+            img.nextElementSibling.style.display = 'inline';
+          }
+        }
+      };
+      window.handleLogoLoad = function (img) {
+        var fav = document.getElementById('site-favicon');
+        if (fav && img.src) fav.href = img.src;
+      };
     })();
   </script>
 
@@ -179,6 +197,7 @@
       width: auto;
       display: block;
       object-fit: contain;
+      border-radius: 8px;
     }
     .brand-fallback { display: none; }
     .brand-fallback span { color: var(--accent); }
@@ -322,6 +341,7 @@
       width: auto;
       height: auto;
       object-fit: contain;
+      border-radius: 10px;
       margin-bottom: 14px;
       animation: floatLogo 4.2s ease-in-out infinite;
       filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.14));
@@ -530,7 +550,7 @@
       color: var(--accent);
     }
 
-    /* KOLOROWY SUWAK WYPEŁNIENIA Z KRESECZKAMI */
+    /* PŁYNNY KOLOROWY SUWAK WYPEŁNIENIA 1–100% Z KRESECZKAMI */
     .infill-header {
       display: flex;
       justify-content: space-between;
@@ -610,6 +630,24 @@
     .infill-tick.active::before {
       background: var(--accent);
       height: 8px;
+    }
+
+    /* CHECKBOX W GENERATORZE */
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
     }
 
     /* BOKS PROJEKTOWANIA */
@@ -713,7 +751,7 @@
       accent-color: var(--accent);
       cursor: pointer;
     }
-    .slider-hint { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+    .slider-hint { font-size: 0.73rem; color: var(--muted); margin-top: 4px; }
 
     .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     .swatch {
@@ -1062,7 +1100,7 @@
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#wycena" class="brand" data-tab="wycena">
-        <img src="logo.png" alt="SlowPrint – Druk 3D" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+        <img src="logo.png" alt="SlowPrint – Druk 3D" class="brand-logo" data-logo-step="0" onload="handleLogoLoad(this)" onerror="handleLogoError(this)" />
         <span class="brand-fallback">Slow<span>Print</span></span>
       </a>
       <div class="nav-right">
@@ -1102,7 +1140,7 @@
             <label class="dropzone" id="dropzone">
               <input type="file" id="file-input" accept=".stl,model/stl,application/sla" hidden />
               <div class="dropzone-card">
-                <img src="logo.png" alt="SlowPrint" class="dropzone-logo" onerror="this.style.display='none'" />
+                <img src="logo.png" alt="SlowPrint" class="dropzone-logo" data-logo-step="0" onerror="handleLogoError(this)" />
                 <strong>Upuść plik STL tutaj</strong>
                 <span>lub kliknij, aby wybrać z dysku</span>
                 <small>Plik analizowany jest lokalnie w przeglądarce.</small>
@@ -1174,7 +1212,7 @@
             </div>
           </div>
 
-          <!-- CENA NA GÓRZE PANELU (OD RAZU WIDOCZNA PO KLIKNIĘCIU WYCEŃ) -->
+          <!-- CENA NA GÓRZE PANELU -->
           <div class="result-box" id="result-box">
             <div class="price-main"><span class="amount" id="price-gross">—</span><small>brutto</small></div>
             <div class="price-sub" id="price-sub">Wgraj plik STL, aby zobaczyć wycenę.</div>
@@ -1216,18 +1254,18 @@
 
           <!-- SEKCJA TYLKO DLA TRYBU STL -->
           <div id="stl-options" style="display:flex; flex-direction:column; gap:16px;">
-            <!-- SUWAK WYPEŁNIENIA Z KOLORAMI I KRESECZKAMI -->
+            <!-- PŁYNNY SUWAK WYPEŁNIENIA 1–100% -->
             <div>
               <div class="infill-header">
-                <span class="field-label" style="margin:0;">Wypełnienie</span>
+                <span class="field-label" style="margin:0;">Wypełnienie (1–100%)</span>
                 <span class="infill-badge" id="infill-badge">Podstawowe · 15%</span>
               </div>
-              <input type="range" id="infill-slider" class="infill-slider" min="0" max="3" step="1" value="0" aria-label="Wypełnienie" />
+              <input type="range" id="infill-slider" class="infill-slider" min="1" max="100" step="1" value="15" aria-label="Wypełnienie procentowe" />
               <div class="infill-ticks" id="infill-ticks">
-                <button type="button" class="infill-tick active" data-infill-idx="0">Podstawowe</button>
-                <button type="button" class="infill-tick" data-infill-idx="1">Średnie</button>
-                <button type="button" class="infill-tick" data-infill-idx="2">Wysokie</button>
-                <button type="button" class="infill-tick" data-infill-idx="3">Pełne</button>
+                <button type="button" class="infill-tick active" data-infill-val="15">Podstawowe</button>
+                <button type="button" class="infill-tick" data-infill-val="35">Średnie</button>
+                <button type="button" class="infill-tick" data-infill-val="65">Wysokie</button>
+                <button type="button" class="infill-tick" data-infill-val="100">Pełne</button>
               </div>
             </div>
 
@@ -1307,14 +1345,18 @@
           </div>
 
           <div>
-            <span class="field-label">Wzór ścianek zewnętrznych</span>
+            <span class="field-label">Wzór ścianek</span>
             <div class="preset-row" id="pattern-row">
               <button type="button" class="preset-btn active" data-pattern="solid">Pełne</button>
               <button type="button" class="preset-btn" data-pattern="hex">Plastry miodu</button>
               <button type="button" class="preset-btn" data-pattern="diamond">Romby</button>
               <button type="button" class="preset-btn" data-pattern="slots">Szczeliny</button>
             </div>
-            <div class="slider-hint">Wzory drukują się bez podpór i zmniejszają wagę oraz koszt wydruku.</div>
+            <label class="check-row" id="pattern-dividers-wrap" style="opacity:0.55;">
+              <input type="checkbox" id="bin-pattern-dividers" disabled />
+              <span>Wzór także na przegrodach wewnętrznych</span>
+            </label>
+            <div class="slider-hint">W miejscach przegródek zostają pełne słupki – wzór dopasowuje się równo do każdej komory i drukuje się bez podpór.</div>
           </div>
 
           <div class="slider-group">
@@ -1354,7 +1396,7 @@
             <div class="slider-row">
               <label for="bin-scoop"><span>Zaokrąglone dno (wybieranie palcem)</span><strong id="val-bin-scoop">0 mm</strong></label>
               <input type="range" id="bin-scoop" min="0" max="20" step="1" value="0" />
-              <div class="slider-hint">Łuk przy przedniej ściance ułatwia wygarnianie śrubek palcem.</div>
+              <div class="slider-hint">Łuk przy przedniej ściance każdej przegródki ułatwia wygarnianie śrubek palcem.</div>
             </div>
           </div>
 
@@ -1683,13 +1725,6 @@
     const CONTACT_EMAIL = 'kontakt@slowprint.pl';
     const WHATSAPP_NUMBER = '48539057972';
     const FREE_SHIPPING_MIN_GROSS = 250;
-
-    const INFILL_LEVELS = [
-      { label: 'Podstawowe', pct: 15,  val: 0.15, color: '#22c55e' },
-      { label: 'Średnie',    pct: 35,  val: 0.35, color: '#3b82f6' },
-      { label: 'Wysokie',    pct: 65,  val: 0.65, color: '#f97316' },
-      { label: 'Pełne',      pct: 100, val: 1.00, color: '#ef4444' }
-    ];
 
     const PATTERN_LABELS = {
       solid: 'Pełne',
@@ -2034,10 +2069,10 @@
     renderShop();
 
     // =========================================================================
-    // 7. KALKULATOR 3D + PROJEKTOWANIE + DORADCA + SUWAK WYPEŁNIENIA
+    // 7. KALKULATOR 3D + PROJEKTOWANIE + DORADCA + SUWAK WYPEŁNIENIA 1–100%
     // =========================================================================
     let showOverhangs = true, currentFileName = '', lastTotalGross = 0;
-    let currentBinMeta = null; // Pełne parametry jeśli model pochodzi z generatora
+    let currentBinMeta = null;
     let analysis = { volumeCm3: 0, areaCm2: 0, overhangPct: 0, supportVolumeCm3: 0, dims: [0, 0, 0] };
 
     const matGrid = document.getElementById('mat-grid');
@@ -2054,26 +2089,34 @@
 
     const getMat = () => CONFIG.materials.find(m => m.id === document.querySelector('input[name="material"]:checked')?.value) || CONFIG.materials[0];
     const getServiceType = () => document.querySelector('input[name="serviceType"]:checked')?.value || 'stl';
-    const getInfillLevel = () => INFILL_LEVELS[parseInt(document.getElementById('infill-slider').value, 10) || 0] || INFILL_LEVELS[0];
     document.getElementById('mat-desc').textContent = getMat().desc;
 
-    // Suwak wypełnienia
+    // Płynny suwak wypełnienia 1–100%
     const infillSlider = document.getElementById('infill-slider');
     const infillBadge = document.getElementById('infill-badge');
-    const infillTicks = document.querySelectorAll('[data-infill-idx]');
+    const infillTicks = document.querySelectorAll('[data-infill-val]');
+
+    function getInfillInfo(pctRaw) {
+      const pct = Math.max(1, Math.min(100, parseInt(pctRaw, 10) || 15));
+      if (pct < 25) return { label: 'Podstawowe', pct, val: pct / 100, color: '#22c55e', tier: 0 };
+      if (pct < 50) return { label: 'Średnie',    pct, val: pct / 100, color: '#3b82f6', tier: 1 };
+      if (pct < 90) return { label: 'Wysokie',    pct, val: pct / 100, color: '#f97316', tier: 2 };
+      return               { label: 'Pełne',      pct, val: pct / 100, color: '#ef4444', tier: 3 };
+    }
+
+    const getInfillLevel = () => getInfillInfo(infillSlider.value);
 
     function updateInfillUI() {
-      const idx = parseInt(infillSlider.value, 10) || 0;
-      const lvl = INFILL_LEVELS[idx] || INFILL_LEVELS[0];
-      infillBadge.textContent = `${lvl.label} · ${lvl.pct}%`;
-      infillBadge.style.background = lvl.color;
-      infillTicks.forEach(t => t.classList.toggle('active', Number(t.dataset.infillIdx) === idx));
+      const info = getInfillLevel();
+      infillBadge.textContent = `${info.label} · ${info.pct}%`;
+      infillBadge.style.background = info.color;
+      infillTicks.forEach((t, idx) => t.classList.toggle('active', idx === info.tier));
       calculateQuote();
     }
 
     infillSlider.addEventListener('input', updateInfillUI);
     infillTicks.forEach(t => t.addEventListener('click', () => {
-      infillSlider.value = t.dataset.infillIdx;
+      infillSlider.value = t.dataset.infillVal;
       updateInfillUI();
     }));
 
@@ -2170,7 +2213,10 @@
     }
 
     function formatBinSpecLine(m) {
-      return `Wymiary: ${m.w}×${m.d}×${m.h} mm | Przegródki: ${m.cols}×${m.rows} (gr. ${m.divt.toFixed(1)} mm, wys. ${m.divh}%) | Zaokr. dno: ${m.scoop} mm | Ścianka: ${m.wall.toFixed(1)} mm | Dno: ${m.floor.toFixed(1)} mm | Narożniki: R${m.rad} mm | Wzór ścian: ${PATTERN_LABELS[m.pattern] || m.pattern} | Kolor: ${m.colorName}`;
+      const patDesc = m.pattern === 'solid'
+        ? 'Pełne'
+        : `${PATTERN_LABELS[m.pattern] || m.pattern}${m.patternDividers ? ' (również na przegrodach)' : ' (tylko boki)'}`;
+      return `Wymiary: ${m.w}×${m.d}×${m.h} mm | Przegródki: ${m.cols}×${m.rows} (gr. ${m.divt.toFixed(1)} mm, wys. ${m.divh}%) | Zaokr. dno: ${m.scoop} mm | Ścianka: ${m.wall.toFixed(1)} mm | Dno: ${m.floor.toFixed(1)} mm | Narożniki: R${m.rad} mm | Wzór: ${patDesc} | Kolor: ${m.colorName}`;
     }
 
     function loadGeometryIntoCalculator(geo, fileName, alreadyYup = false, binMeta = null) {
@@ -2252,7 +2298,7 @@
         const avgY = (v0.y + v1.y + v2.y) / 3;
         const isOv = ny < thr && avgY > 0.6;
         if (isOv) { ovArea += ta; supVol += (ta * Math.abs(ny)) * avgY * 0.15; }
-        const c = (showOverhangs && isOv) ? oc : mc;
+        const c = (showOverhangs && isOv && !currentBinMeta) ? oc : mc;
         for (let k = 0; k < 3; k++) {
           colors[(i + k) * 3] = c.r;
           colors[(i + k) * 3 + 1] = c.g;
@@ -2267,7 +2313,8 @@
       analysis = {
         volumeCm3: Math.abs(vol) / 1000, areaCm2: area / 100,
         overhangPct: area > 0 ? (ovArea / area) * 100 : 0,
-        supportVolumeCm3: supVol / 1000, dims: [size.x, size.z, size.y]
+        supportVolumeCm3: currentBinMeta ? 0 : supVol / 1000,
+        dims: [size.x, size.z, size.y]
       };
       document.getElementById('hud-dims').textContent = `${size.x.toFixed(1)} × ${size.z.toFixed(1)} × ${size.y.toFixed(1)} mm`;
       const dist = Math.max(size.x, size.y, size.z, 40) * 2.1;
@@ -2371,7 +2418,7 @@
     });
     document.getElementById('qty').addEventListener('input', calculateQuote);
 
-    // GŁÓWNY PRZYCISK KALKULATORA (KOSZYK DLA STL / MAILTO DLA PROJEKTOWANIA)
+    // GŁÓWNY PRZYCISK KALKULATORA
     btnMainAction.addEventListener('click', () => {
       const mode = getServiceType();
       const mat = getMat();
@@ -2395,7 +2442,7 @@
 
       const binSpec = currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
       const itemId = currentBinMeta
-        ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
+        ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${currentBinMeta.patternDividers ? 'div' : 'sol'}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
         : `stl-${currentFileName}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`;
 
       addToCart({
@@ -2413,7 +2460,7 @@
     });
 
     // =========================================================================
-    // 8. GENERATOR POJEMNIKÓW 3D (MAX 256×256×260 MM + WZORY ŚCIANEK)
+    // 8. GENERATOR POJEMNIKÓW 3D (SŁUPKI PRZY PRZEGRODACH + POPRAWIONY ŁUK DNA)
     // =========================================================================
     const BIN_COLORS = [
       { name: 'Niebieski', hex: '#2e86de' },
@@ -2454,13 +2501,21 @@
       swatchesEl.appendChild(btn);
     });
 
+    const patternDividersCb = document.getElementById('bin-pattern-dividers');
+    const patternDividersWrap = document.getElementById('pattern-dividers-wrap');
+
     document.querySelectorAll('[data-pattern]').forEach(btn => {
       btn.addEventListener('click', () => {
         binPattern = btn.dataset.pattern;
         document.querySelectorAll('[data-pattern]').forEach(b => b.classList.toggle('active', b === btn));
+        const isSolid = binPattern === 'solid';
+        patternDividersCb.disabled = isSolid;
+        patternDividersWrap.style.opacity = isSolid ? '0.55' : '1';
         updateBinUI();
       });
     });
+
+    patternDividersCb.addEventListener('change', () => updateBinUI());
 
     function createRoundedRectPath(w, d, r, isHole = false) {
       const shape = isHole ? new THREE.Path() : new THREE.Shape();
@@ -2487,100 +2542,114 @@
       return shape;
     }
 
-    // Budowanie płaskiego panelu ścianki z wzorem otworów (plastry miodu / romby / szczeliny)
-    function createPatternedWallPanel(flatLen, midH, wall, pattern) {
+    // Panel ścianki ze wzorem wyśrodkowanym OSOBNO w każdej strefie (komorze między przegrodami)
+    function createZonedPatternWall(totalLen, totalH, thickness, pattern, zones, yMin, yMax) {
       const shape = new THREE.Shape();
-      const hw = flatLen / 2;
+      const hw = totalLen / 2;
       shape.moveTo(-hw, 0);
       shape.lineTo(hw, 0);
-      shape.lineTo(hw, midH);
-      shape.lineTo(-hw, midH);
+      shape.lineTo(hw, totalH);
+      shape.lineTo(-hw, totalH);
       shape.closePath();
 
-      const marginX = 2.0;
-      const marginY = 1.6;
-      const usableW = flatLen - 2 * marginX;
-      const usableH = midH - 2 * marginY;
+      const usableH = yMax - yMin;
+      if (pattern !== 'solid' && usableH >= 8.5) {
+        for (const [xA, xB] of zones) {
+          const usableW = xB - xA;
+          if (usableW < 9.0) continue;
+          const xMid = (xA + xB) / 2;
 
-      if (usableW > 8 && usableH > 8) {
-        if (pattern === 'hex') {
-          // Sześciokąty z ostrym szczytem na górze/dole (druk bez podpór)
-          const R = Math.max(5.5, Math.min(9.5, Math.min(usableW, usableH) / 4.2));
-          const rib = 2.4;
-          const dx = Math.sqrt(3) * R + rib;
-          const dy = 1.5 * R + rib * 0.866;
-          const colsCount = Math.floor((usableW - 0.5) / dx) + 2;
-          const rowsCount = Math.floor((usableH - 0.5) / dy) + 2;
-
-          for (let row = 0; row < rowsCount; row++) {
-            const cy = marginY + R + row * dy;
-            if (cy + R > midH - marginY + 0.01) break;
-            const rowOffset = (row % 2 === 1) ? dx / 2 : 0;
+          if (pattern === 'hex') {
+            const R = Math.max(4.5, Math.min(8.5, Math.min(usableW, usableH) / 3.0));
+            const rib = 2.2;
             const halfHexW = (Math.sqrt(3) / 2) * R;
-            for (let col = -Math.ceil(colsCount / 2); col <= Math.ceil(colsCount / 2); col++) {
-              const cx = col * dx + rowOffset;
-              if (cx - halfHexW < -hw + marginX - 0.01 || cx + halfHexW > hw - marginX + 0.01) continue;
-              const hole = new THREE.Path();
-              for (let k = 0; k < 6; k++) {
-                // Zgodnie ze wskazówkami zegara dla dziury (CW)
-                const ang = Math.PI / 2 - (k * Math.PI) / 3;
-                const px = cx + R * Math.cos(ang);
-                const py = cy + R * Math.sin(ang);
-                if (k === 0) hole.moveTo(px, py);
-                else hole.lineTo(px, py);
-              }
-              hole.closePath();
-              shape.holes.push(hole);
-            }
-          }
-        } else if (pattern === 'diamond') {
-          // Romby 45° (druk bez podpór)
-          const R = Math.max(5.5, Math.min(9.5, Math.min(usableW, usableH) / 4.0));
-          const rib = 2.6;
-          const step = 2 * R + rib;
-          const colsCount = Math.floor(usableW / step) + 2;
-          const rowsCount = Math.floor(usableH / (step / 2)) + 2;
+            const dx = Math.sqrt(3) * R + rib;
+            const dy = 1.5 * R + rib * 0.866;
 
-          for (let row = 0; row < rowsCount; row++) {
-            const cy = marginY + R + row * (step / 2);
-            if (cy + R > midH - marginY + 0.01) break;
-            const rowOffset = (row % 2 === 1) ? step / 2 : 0;
-            for (let col = -Math.ceil(colsCount / 2); col <= Math.ceil(colsCount / 2); col++) {
-              const cx = col * step + rowOffset;
-              if (cx - R < -hw + marginX - 0.01 || cx + R > hw - marginX + 0.01) continue;
-              const hole = new THREE.Path();
-              hole.moveTo(cx, cy + R);
-              hole.lineTo(cx + R, cy);
-              hole.lineTo(cx, cy - R);
-              hole.lineTo(cx - R, cy);
-              hole.closePath();
-              shape.holes.push(hole);
+            const nRows = Math.floor((usableH - 2 * R) / dy) + 1;
+            const nColsEven = Math.floor((usableW - 2 * halfHexW) / dx) + 1;
+            if (nRows < 1 || nColsEven < 1) continue;
+
+            const spanY = 2 * R + (nRows - 1) * dy;
+            const startCy = yMin + (usableH - spanY) / 2 + R;
+            const startCxEven = xMid - ((nColsEven - 1) * dx) / 2;
+
+            for (let row = 0; row < nRows; row++) {
+              const cy = startCy + row * dy;
+              const isOdd = row % 2 === 1;
+              const startK = isOdd ? -1 : 0;
+              const endK = isOdd ? nColsEven : nColsEven - 1;
+
+              for (let k = startK; k <= endK; k++) {
+                const cx = startCxEven + (isOdd ? (k + 0.5) : k) * dx;
+                if (cx - halfHexW < xA - 0.02 || cx + halfHexW > xB + 0.02) continue;
+                const hole = new THREE.Path();
+                for (let v = 0; v < 6; v++) {
+                  const ang = Math.PI / 2 - (v * Math.PI) / 3;
+                  const px = cx + R * Math.cos(ang);
+                  const py = cy + R * Math.sin(ang);
+                  if (v === 0) hole.moveTo(px, py);
+                  else hole.lineTo(px, py);
+                }
+                hole.closePath();
+                shape.holes.push(hole);
+              }
             }
-          }
-        } else if (pattern === 'slots') {
-          // Pionowe szczeliny ze spiczastym zakończeniem 45° (druk bez podpór)
-          const slotW = Math.max(4.5, Math.min(7.5, usableW / 8));
-          const rib = 3.2;
-          const pitch = slotW + rib;
-          const count = Math.floor((usableW + rib) / pitch);
-          if (count >= 1) {
+          } else if (pattern === 'diamond') {
+            const R = Math.max(4.5, Math.min(8.5, Math.min(usableW, usableH) / 3.0));
+            const rib = 2.4;
+            const step = 2 * R + rib;
+            const dy = step / 2;
+
+            const nRows = Math.floor((usableH - 2 * R) / dy) + 1;
+            const nColsEven = Math.floor((usableW - 2 * R) / step) + 1;
+            if (nRows < 1 || nColsEven < 1) continue;
+
+            const spanY = 2 * R + (nRows - 1) * dy;
+            const startCy = yMin + (usableH - spanY) / 2 + R;
+            const startCxEven = xMid - ((nColsEven - 1) * step) / 2;
+
+            for (let row = 0; row < nRows; row++) {
+              const cy = startCy + row * dy;
+              const isOdd = row % 2 === 1;
+              const startK = isOdd ? -1 : 0;
+              const endK = isOdd ? nColsEven : nColsEven - 1;
+
+              for (let k = startK; k <= endK; k++) {
+                const cx = startCxEven + (isOdd ? (k + 0.5) : k) * step;
+                if (cx - R < xA - 0.02 || cx + R > xB + 0.02) continue;
+                const hole = new THREE.Path();
+                hole.moveTo(cx, cy + R);
+                hole.lineTo(cx + R, cy);
+                hole.lineTo(cx, cy - R);
+                hole.lineTo(cx - R, cy);
+                hole.closePath();
+                shape.holes.push(hole);
+              }
+            }
+          } else if (pattern === 'slots') {
+            const slotW = Math.max(4.0, Math.min(7.0, usableW / 4.2));
+            const rib = 2.8;
+            const pitch = slotW + rib;
+            const count = Math.floor((usableW + rib) / pitch);
+            if (count < 1) continue;
+
             const totalSpan = count * slotW + (count - 1) * rib;
-            const startX = -totalSpan / 2;
+            const startX = xMid - totalSpan / 2;
             const halfW = slotW / 2;
-            const tipH = Math.min(halfW, usableH * 0.25);
-            const y0 = marginY;
-            const y1 = midH - marginY;
+            const tipH = Math.min(halfW, usableH * 0.28);
+
             for (let i = 0; i < count; i++) {
               const xL = startX + i * pitch;
               const xR = xL + slotW;
               const xM = xL + halfW;
               const hole = new THREE.Path();
-              hole.moveTo(xM, y1);
-              hole.lineTo(xR, y1 - tipH);
-              hole.lineTo(xR, y0 + tipH);
-              hole.lineTo(xM, y0);
-              hole.lineTo(xL, y0 + tipH);
-              hole.lineTo(xL, y1 - tipH);
+              hole.moveTo(xM, yMax);
+              hole.lineTo(xR, yMax - tipH);
+              hole.lineTo(xR, yMin + tipH);
+              hole.lineTo(xM, yMin);
+              hole.lineTo(xL, yMin + tipH);
+              hole.lineTo(xL, yMax - tipH);
               hole.closePath();
               shape.holes.push(hole);
             }
@@ -2588,10 +2657,9 @@
         }
       }
 
-      return new THREE.ExtrudeGeometry(shape, { depth: wall, bevelEnabled: false, curveSegments: 1 });
+      return new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 1 });
     }
 
-    // Jeden narożnik (ćwiartka) do łączenia wzorzystych ścianek
     function createCornerPillarGeo(outerR, wall, cSpan, midH) {
       const r = Math.min(outerR, cSpan - 0.2);
       const innerR = Math.max(0, r - wall);
@@ -2654,6 +2722,7 @@
         floor: parseFloat(document.getElementById('bin-floor').value),
         rad: parseFloat(document.getElementById('bin-rad').value),
         pattern: binPattern,
+        patternDividers: patternDividersCb.checked && binPattern !== 'solid',
         colorName: binColorObj.name
       };
     }
@@ -2668,20 +2737,29 @@
       const outerR = Math.min(p.rad, p.w / 2 - 0.5, p.d / 2 - 0.5);
       const innerR = Math.max(0, outerR - wall);
 
+      const cols = Math.max(1, p.cols);
+      const rows = Math.max(1, p.rows);
+      const cellW = (innerW - (cols - 1) * p.divt) / cols;
+      const cellD = (innerD - (rows - 1) * p.divt) / rows;
+      const divH = Math.max(2, innerH * (p.divh / 100));
+      const maxScoop = (cellW > 1.5 && cellD > 1.5) ? Math.min(p.scoop, cellD * 0.65, divH * 0.85) : 0;
+
       // 1. Dno
       const floorShape = createRoundedRectPath(p.w, p.d, outerR, false);
       const floorGeo = new THREE.ExtrudeGeometry(floorShape, { depth: floor, bevelEnabled: false, curveSegments: 16 });
       floorGeo.rotateX(-Math.PI / 2);
       parts.push(floorGeo);
 
-      // 2. Ścianki zewnętrzne (pełne lub ze wzorem)
+      // 2. Ścianki zewnętrzne (z pełnymi słupkami przy przegrodach!)
       const rimBot = 3.0;
       const rimTop = 4.0;
       const midH = innerH - rimBot - rimTop;
       const cSpan = Math.max(outerR, wall) + 1.5;
       const flatW = p.w - 2 * cSpan;
       const flatD = p.d - 2 * cSpan;
-      const usePattern = p.pattern !== 'solid' && midH >= 12 && (flatW >= 14 || flatD >= 14);
+      const wallYMin = Math.max(0.8, (maxScoop >= 1.5 ? maxScoop - rimBot + 1.6 : 0.8));
+      const wallYMax = midH - 0.8;
+      const usePattern = p.pattern !== 'solid' && (wallYMax - wallYMin) >= 8.5 && (flatW >= 12 || flatD >= 12);
 
       if (!usePattern) {
         const wallShape = createRoundedRectPath(p.w, p.d, outerR, false);
@@ -2707,7 +2785,7 @@
         topGeo.translate(0, p.h - rimTop, 0);
         parts.push(topGeo);
 
-        // 4 pełne narożne słupki
+        // 4 pełne narożniki
         const yBot = floor + rimBot;
         const cornerPlacements = [
           { rot: 0,            x:  p.w / 2, z: -p.d / 2 },
@@ -2722,70 +2800,119 @@
           parts.push(cg);
         }
 
-        // 4 wzorzyste panele boczne
+        // Strefy wzoru dla przedniej i tylnej ściany (osobna komora między przegrodami!)
+        const xZones = [];
+        for (let c = 0; c < cols; c++) {
+          const x0 = -innerW / 2 + c * (cellW + p.divt);
+          const x1 = x0 + cellW;
+          const zA = Math.max(-flatW / 2 + 1.4, x0 + 1.6);
+          const zB = Math.min( flatW / 2 - 1.4, x1 - 1.6);
+          if (zB - zA >= 9.0) xZones.push([zA, zB]);
+        }
+
+        // Strefy wzoru dla lewej i prawej ściany (localX = -worldZ po rotateY(+pi/2))
+        const zZonesLocal = [];
+        for (let r = 0; r < rows; r++) {
+          const z0 = -innerD / 2 + r * (cellD + p.divt);
+          const z1 = z0 + cellD;
+          const lxA = Math.max(-flatD / 2 + 1.4, -z1 + 1.6);
+          const lxB = Math.min( flatD / 2 - 1.4, -z0 - 1.6);
+          if (lxB - lxA >= 9.0) zZonesLocal.push([lxA, lxB]);
+        }
+
         if (flatW > 0.5) {
-          const backPanel = createPatternedWallPanel(flatW, midH, wall, p.pattern);
+          const backPanel = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax);
           backPanel.translate(0, yBot, -p.d / 2);
           parts.push(backPanel);
 
-          const frontPanel = createPatternedWallPanel(flatW, midH, wall, p.pattern);
+          const frontPanel = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, wallYMin, wallYMax);
           frontPanel.translate(0, yBot, p.d / 2 - wall);
           parts.push(frontPanel);
         }
         if (flatD > 0.5) {
-          const leftPanel = createPatternedWallPanel(flatD, midH, wall, p.pattern);
+          const leftPanel = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax);
           leftPanel.rotateY(Math.PI / 2);
           leftPanel.translate(-p.w / 2, yBot, 0);
           parts.push(leftPanel);
 
-          const rightPanel = createPatternedWallPanel(flatD, midH, wall, p.pattern);
+          const rightPanel = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax);
           rightPanel.rotateY(Math.PI / 2);
           rightPanel.translate(p.w / 2 - wall, yBot, 0);
           parts.push(rightPanel);
         }
       }
 
-      // 3. Przegródki
-      const divH = Math.max(2, innerH * (p.divh / 100));
-      const cols = Math.max(1, p.cols);
-      const rows = Math.max(1, p.rows);
-      const cellW = (innerW - (cols - 1) * p.divt) / cols;
-      const cellD = (innerD - (rows - 1) * p.divt) / rows;
-
+      // 3. Przegródki wewnętrzne (pełne lub ze wzorem z pełnymi słupkami na skrzyżowaniach)
       if (cellW > 1.5 && cellD > 1.5) {
+        const divYMin = Math.max(2.5, maxScoop >= 1.5 ? maxScoop + 1.6 : 2.5);
+        const divYMax = divH - 2.5;
+        const patternOnDivs = p.patternDividers && (divYMax - divYMin) >= 8.5;
+
+        // Przegródki wzdłuż osi Z (między kolumnami)
+        const colDivZones = [];
+        if (patternOnDivs) {
+          for (let r = 0; r < rows; r++) {
+            const z0 = -innerD / 2 + r * (cellD + p.divt);
+            const z1 = z0 + cellD;
+            const lxA = -z1 + 1.6;
+            const lxB = -z0 - 1.6;
+            if (lxB - lxA >= 9.0) colDivZones.push([lxA, lxB]);
+          }
+        }
+
         for (let c = 1; c < cols; c++) {
           const xPos = -innerW / 2 + c * cellW + (c - 0.5) * p.divt;
-          const g = new THREE.BoxGeometry(p.divt, divH, innerD);
-          g.translate(xPos, floor + divH / 2, 0);
-          parts.push(g);
-        }
-        for (let r = 1; r < rows; r++) {
-          const zPos = -innerD / 2 + r * cellD + (r - 0.5) * p.divt;
-          for (let c = 0; c < cols; c++) {
-            const xCenter = -innerW / 2 + c * (cellW + p.divt) + cellW / 2;
-            const g = new THREE.BoxGeometry(cellW, divH, p.divt);
-            g.translate(xCenter, floor + divH / 2, zPos);
+          if (patternOnDivs && colDivZones.length > 0) {
+            const dg = createZonedPatternWall(innerD, divH, p.divt, p.pattern, colDivZones, divYMin, divYMax);
+            dg.rotateY(Math.PI / 2);
+            dg.translate(xPos - p.divt / 2, floor, 0);
+            parts.push(dg);
+          } else {
+            const g = new THREE.BoxGeometry(p.divt, divH, innerD);
+            g.translate(xPos, floor + divH / 2, 0);
             parts.push(g);
           }
         }
 
-        // 4. Zaokrąglone dno (wybieranie palcem przy przedniej ściance)
-        const maxScoop = Math.min(p.scoop, cellD * 0.65, divH * 0.85);
+        // Przegródki wzdłuż osi X (między rzędami)
+        for (let r = 1; r < rows; r++) {
+          const zPos = -innerD / 2 + r * cellD + (r - 0.5) * p.divt;
+          for (let c = 0; c < cols; c++) {
+            const xCenter = -innerW / 2 + c * (cellW + p.divt) + cellW / 2;
+            if (patternOnDivs && cellW >= 12.2) {
+              const segZones = [[-cellW / 2 + 1.6, cellW / 2 - 1.6]];
+              const dg = createZonedPatternWall(cellW, divH, p.divt, p.pattern, segZones, divYMin, divYMax);
+              dg.translate(xCenter, floor, zPos - p.divt / 2);
+              parts.push(dg);
+            } else {
+              const g = new THREE.BoxGeometry(cellW, divH, p.divt);
+              g.translate(xCenter, floor + divH / 2, zPos);
+              parts.push(g);
+            }
+          }
+        }
+
+        // 4. POPRAWIONE Zaokrąglone dno (przy przedniej ściance +Z każdej przegródki!)
         if (maxScoop >= 1.5) {
           const scoopShape = new THREE.Shape();
+          // Kształt CCW: pionowa ścianka przy x=0 (po rotateY(+pi/2) -> z=zFront), płaskie dno przy y=0 (z od zFront-R do zFront)
           scoopShape.moveTo(0, 0);
           scoopShape.lineTo(maxScoop, 0);
-          scoopShape.lineTo(maxScoop, maxScoop);
-          scoopShape.absarc(0, maxScoop, maxScoop, 0, -Math.PI / 2, true);
+          scoopShape.absarc(maxScoop, maxScoop, maxScoop, -Math.PI / 2, -Math.PI, true);
           scoopShape.closePath();
 
           for (let r = 0; r < rows; r++) {
             const zFront = -innerD / 2 + (r + 1) * cellD + r * p.divt;
             for (let c = 0; c < cols; c++) {
-              const xStart = -innerW / 2 + c * (cellW + p.divt);
-              const sg = new THREE.ExtrudeGeometry(scoopShape, { depth: cellW, bevelEnabled: false, curveSegments: 12 });
+              const xLeftTrim = (r === rows - 1 && c === 0) ? innerR : 0;
+              const xRightTrim = (r === rows - 1 && c === cols - 1) ? innerR : 0;
+              const spanX = cellW - xLeftTrim - xRightTrim;
+              if (spanX < 1.0) continue;
+
+              const xStart = -innerW / 2 + c * (cellW + p.divt) + xLeftTrim;
+              const sg = new THREE.ExtrudeGeometry(scoopShape, { depth: spanX, bevelEnabled: false, curveSegments: 14 });
               sg.rotateY(Math.PI / 2);
-              sg.translate(xStart, floor, zFront - maxScoop);
+              sg.translate(xStart, floor, zFront);
               parts.push(sg);
             }
           }
@@ -2837,7 +2964,7 @@
         updateBinUI();
       } else {
         clearTimeout(binDebounceTimer);
-        binDebounceTimer = setTimeout(updateBinUI, 40);
+        binDebounceTimer = setTimeout(updateBinUI, 45);
       }
     }
 
