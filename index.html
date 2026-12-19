@@ -161,7 +161,7 @@
       55%, 100% { left: 130%; }
     }
 
-    /* NAWIGACJA */
+    /* NAWIGACJA W STYLU ZALANDO (CZYSTE IKONY SVG + POPOVER KONTA) */
     .navbar {
       position: sticky;
       top: 0;
@@ -193,7 +193,7 @@
       text-decoration: none;
     }
     .brand-logo {
-      height: 54px;
+      height: 52px;
       width: auto;
       display: block;
       object-fit: contain;
@@ -202,16 +202,16 @@
     .brand-fallback { display: none; }
     .brand-fallback span { color: var(--accent); }
 
-    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 3px; flex-wrap: wrap; margin-right: 6px; }
 
     .nav-btn {
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -219,38 +219,116 @@
     .nav-btn:hover { color: var(--text); background: var(--panel-2); }
     .nav-btn.active { color: #fff; background: var(--accent); }
 
-    .icon-action {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
+    .nav-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .z-icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--text);
-      padding: 7px 11px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .z-icon-btn:hover, .z-icon-btn.active {
+      background: var(--panel-2);
+      border-color: var(--border);
+      color: var(--accent);
+    }
+    .z-icon-btn svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+    }
+    .z-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.67rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border: 1.5px solid var(--panel);
+    }
+    .z-badge.dot-ok {
+      width: 10px;
+      min-width: 10px;
+      height: 10px;
+      padding: 0;
+      top: 6px;
+      right: 6px;
+      background: var(--ok);
+    }
+
+    /* ROZWIJANE MENU KONTA (STYL ZALANDO) */
+    .account-wrap { position: relative; }
+    .account-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 260px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
+      padding: 14px;
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .account-dropdown.open { display: flex; }
+    .account-dd-head {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .account-dd-head strong { display: block; font-size: 0.9rem; color: var(--text); word-break: break-word; }
+    .account-dd-head small { display: block; font-size: 0.76rem; color: var(--muted); }
+    .account-dd-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
       transition: 0.15s;
     }
-    .icon-action:hover { border-color: var(--accent); }
-
-    .cart-badge {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      min-width: 20px;
-      text-align: center;
+    .account-dd-item:hover {
+      background: var(--panel-2);
+      color: var(--accent);
     }
+    .account-dd-item.danger { color: var(--danger); }
+    .account-dd-item svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     @media (max-width: 640px) {
-      .hide-xs { display: none; }
-      .nav-btn { padding: 7px 9px; font-size: 0.82rem; }
-      .brand-logo { height: 42px; }
+      .nav-btn { padding: 6px 8px; font-size: 0.8rem; }
+      .brand-logo { height: 40px; }
       .shipping-banner { font-size: 0.8rem; padding: 8px 12px; }
+      .z-icon-btn { width: 36px; height: 36px; }
     }
 
     .app {
@@ -264,11 +342,11 @@
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    .page-head { margin-bottom: 16px; }
+    .page-head { margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
     .page-head h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
     .page-head p { color: var(--muted); font-size: 0.91rem; margin-top: 3px; }
 
-    /* UKŁAD KALKULATORA I GENERATORA – DOPASOWANY DO SZEROKICH MONITORÓW */
+    /* UKŁAD KALKULATORA I GENERATORA */
     .calc-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 430px;
@@ -310,7 +388,6 @@
 
     #viewer-canvas, #bin-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
 
-    /* PRZEZROCZYSTA NAKŁADKA WRZUCANIA PLIKU (WIDAĆ SIATKĘ STOŁU 3D) */
     .dropzone {
       position: absolute;
       inset: 0;
@@ -367,7 +444,7 @@
     .dropzone-card span { color: var(--muted); font-size: 0.88rem; }
     .dropzone-card small { color: var(--muted); font-size: 0.76rem; margin-top: 8px; opacity: 0.9; }
 
-    /* JAK ZŁOŻYĆ ZAMÓWIENIE – PEŁNA SZEROKOŚĆ POD KALKULATOREM + DUŻE OBRAZKI NA CAŁE PROSTOKĄTY */
+    /* JAK ZŁOŻYĆ ZAMÓWIENIE */
     .steps-box {
       margin-top: 22px;
       background: var(--panel);
@@ -376,95 +453,39 @@
       box-shadow: var(--shadow);
       padding: 20px;
     }
-    .steps-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .steps-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text);
-    }
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+    .steps-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+    .steps-title { font-size: 0.88rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     @media (max-width: 720px) { .steps-grid { grid-template-columns: 1fr; } }
     .step-card {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
       transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
-    .step-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1);
-    }
+    .step-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 10px 24px rgba(37, 99, 235, 0.1); }
     .step-visual {
-      position: relative;
-      width: 100%;
-      height: 112px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
+      position: relative; width: 100%; height: 112px;
+      display: flex; align-items: center; justify-content: center; color: #ffffff;
       background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #60a5fa 100%);
       overflow: hidden;
     }
-    .step-visual.step-2 {
-      background: linear-gradient(135deg, #c2410c 0%, #f97316 55%, #fb923c 100%);
-    }
-    .step-visual.step-3 {
-      background: linear-gradient(135deg, #15803d 0%, #16a34a 55%, #4ade80 100%);
-    }
+    .step-visual.step-2 { background: linear-gradient(135deg, #c2410c 0%, #f97316 55%, #fb923c 100%); }
+    .step-visual.step-3 { background: linear-gradient(135deg, #15803d 0%, #16a34a 55%, #4ade80 100%); }
     .step-visual::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.24), transparent 55%),
                   radial-gradient(circle at 85% 85%, rgba(0, 0, 0, 0.16), transparent 55%);
       pointer-events: none;
     }
-    .step-visual svg {
-      position: relative;
-      z-index: 1;
-      width: 64px;
-      height: 64px;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
-      transition: transform 0.25s ease;
-    }
-    .step-card:hover .step-visual svg {
-      transform: scale(1.08);
-    }
+    .step-visual svg { position: relative; z-index: 1; width: 64px; height: 64px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2)); transition: transform 0.25s ease; }
+    .step-card:hover .step-visual svg { transform: scale(1.08); }
     .step-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      z-index: 2;
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #ffffff;
-      background: rgba(15, 23, 42, 0.28);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 3px 9px;
-      border-radius: 999px;
+      position: absolute; top: 10px; left: 10px; z-index: 2;
+      font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #ffffff; background: rgba(15, 23, 42, 0.28); backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.28); padding: 3px 9px; border-radius: 999px;
     }
-    .step-body {
-      padding: 14px 16px 16px;
-    }
+    .step-body { padding: 14px 16px 16px; }
     .step-body strong { display: block; font-size: 0.96rem; margin-bottom: 4px; color: var(--text); }
     .step-body span { display: block; font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
 
@@ -481,12 +502,8 @@
     }
     .hud-pill strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 220px; }
     .hud-price-pill {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-      font-weight: 800;
-      font-size: 0.88rem;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+      font-weight: 800; font-size: 0.88rem; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
     }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--danger); display: inline-block; flex-shrink: 0; }
 
@@ -516,7 +533,7 @@
     .btn-wa { background: var(--wa); border-color: var(--wa); color: #ffffff; }
     .btn-wa:hover:not(:disabled) { background: var(--wa-hover); border-color: var(--wa-hover); }
 
-    /* PANEL BOCZNY – KOMPAKTOWY */
+    /* PANEL BOCZNY */
     .panel {
       background: var(--panel); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px 18px;
@@ -536,213 +553,71 @@
     .radio-card { position: relative; cursor: pointer; display: flex; }
     .radio-card input { position: absolute; opacity: 0; pointer-events: none; }
     .radio-card .card-body {
-      width: 100%;
-      background: var(--panel-2); border: 1px solid var(--border);
+      width: 100%; background: var(--panel-2); border: 1px solid var(--border);
       border-radius: 8px; padding: 7px 6px; text-align: center;
       display: flex; flex-direction: column; justify-content: center; gap: 1px;
       transition: border-color 0.15s, background 0.15s;
     }
     .radio-card .card-body b { font-size: 0.84rem; white-space: nowrap; }
     .radio-card .card-body small { font-size: 0.69rem; color: var(--muted); white-space: nowrap; }
-    .radio-card input:checked + .card-body {
-      border-color: var(--accent);
-      background: rgba(37, 99, 235, 0.12);
-    }
+    .radio-card input:checked + .card-body { border-color: var(--accent); background: rgba(37, 99, 235, 0.12); }
 
     /* TOOLTIP PO NAJECHANIU NA MATERIAŁ */
     .mat-card { position: relative; }
     .mat-tooltip {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%) translateY(4px);
-      width: 210px;
-      background: var(--tooltip-bg);
-      color: var(--tooltip-text);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      line-height: 1.4;
-      text-align: left;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.15s, transform 0.15s;
-      z-index: 25;
+      position: absolute; bottom: calc(100% + 8px); left: 50%;
+      transform: translateX(-50%) translateY(4px); width: 210px;
+      background: var(--tooltip-bg); color: var(--tooltip-text);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.74rem; line-height: 1.4;
+      text-align: left; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.15s, transform 0.15s; z-index: 25;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
     .mat-tooltip strong { display: block; font-size: 0.78rem; margin-bottom: 2px; }
-    .mat-card:hover .mat-tooltip,
-    .mat-card:focus-within .mat-tooltip {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0);
-    }
+    .mat-card:hover .mat-tooltip, .mat-card:focus-within .mat-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
-    /* DORADCA MATERIAŁU POD KAFELKAMI */
-    .advisor-box {
-      margin-top: 7px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-    }
-    .advisor-box summary {
-      cursor: pointer;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
-      user-select: none;
-    }
-    .advisor-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 7px;
-    }
-    .advisor-chip {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 4px 8px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .advisor-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .advisor-box { margin-top: 7px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+    .advisor-box summary { cursor: pointer; font-size: 0.76rem; font-weight: 600; color: var(--accent); user-select: none; }
+    .advisor-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .advisor-chip { background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 4px 8px; font-size: 0.73rem; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .advisor-chip:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* PŁYNNY KOLOROWY SUWAK WYPEŁNIENIA 1–100% */
-    .infill-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .infill-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 999px;
-      color: #ffffff;
-      background: #22c55e;
-      transition: background 0.2s;
-    }
+    /* SUWAK WYPEŁNIENIA */
+    .infill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .infill-badge { font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; color: #ffffff; background: #22c55e; transition: background 0.2s; }
     .infill-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px;
       background: linear-gradient(90deg, #22c55e 0%, #3b82f6 35%, #f97316 70%, #ef4444 100%);
-      outline: none;
-      cursor: pointer;
+      outline: none; cursor: pointer;
     }
     .infill-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid var(--accent);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 19px; height: 19px; border-radius: 50%;
+      background: #ffffff; border: 3px solid var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: pointer;
     }
     .infill-slider::-moz-range-thumb {
-      width: 19px;
-      height: 19px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid var(--accent);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      cursor: pointer;
+      width: 19px; height: 19px; border-radius: 50%; background: #ffffff; border: 3px solid var(--accent);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); cursor: pointer;
     }
 
-    /* CHECKBOX I USTAWIENIA WZORU W GENERATORZE */
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .pattern-subbox {
-      margin-top: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--text);
-      cursor: pointer;
-      user-select: none;
-    }
-    .check-row input {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
+    /* GENERATOR */
+    .pattern-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pattern-subbox { margin-top: 8px; padding: 9px 11px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: var(--text); cursor: pointer; user-select: none; }
+    .check-row input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+    .slider-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px; }
+    @media (max-width: 420px) { .slider-grid-2 { grid-template-columns: 1fr; } }
+    .slider-span-2 { grid-column: 1 / -1; }
 
-    /* 2-KOLUMNOWA SIATKA SUWAKÓW W GENERATORZE (MNIEJ PRZEWIJANIA W DÓŁ!) */
-    .slider-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 14px;
-    }
-    @media (max-width: 420px) {
-      .slider-grid-2 { grid-template-columns: 1fr; }
-    }
-    .slider-span-2 {
-      grid-column: 1 / -1;
-    }
-
-    /* BOKS PROJEKTOWANIA */
-    .design-info-box {
-      background: rgba(37, 99, 235, 0.08);
-      border: 1px solid rgba(37, 99, 235, 0.3);
-      border-radius: 10px;
-      padding: 13px;
-      font-size: 0.85rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .design-info-box { background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.3); border-radius: 10px; padding: 13px; font-size: 0.85rem; display: flex; flex-direction: column; gap: 6px; }
     .design-info-box strong { color: var(--accent); font-size: 0.92rem; }
     .design-info-box p { color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
 
-    .input, textarea {
-      width: 100%; background: var(--panel-2); border: 1px solid var(--border);
-      color: var(--text); border-radius: 8px; padding: 8px 11px; font-size: 0.9rem;
-    }
+    .input, textarea { width: 100%; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 8px 11px; font-size: 0.9rem; }
     .input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
     textarea { font-family: inherit; resize: vertical; }
 
-    .qty-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .qty-row .input { width: 100px; text-align: right; font-weight: 600; }
-
-    /* UPROSZCZONE WYNIKI NA GÓRZE PANELU */
-    .result-box {
-      background: var(--panel-2);
-      border: 1.5px solid var(--accent);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .stats-grid-simple {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);
-    }
+    .result-box { background: var(--panel-2); border: 1.5px solid var(--accent); border-radius: 10px; padding: 12px 14px; }
+    .stats-grid-simple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
     @media (max-width: 440px) { .stats-grid-simple { grid-template-columns: repeat(2, 1fr); } }
     .stat span { display: block; font-size: 0.7rem; color: var(--muted); }
     .stat b { font-size: 0.88rem; }
@@ -753,388 +628,175 @@
     .price-main .amount { font-size: 1.85rem; font-weight: 800; color: var(--accent); line-height: 1.15; }
     .price-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
-    .bin-meta-pill {
-      margin-top: 8px;
-      padding: 6px 9px;
-      border-radius: 8px;
-      background: rgba(37, 99, 235, 0.09);
-      border: 1px solid rgba(37, 99, 235, 0.28);
-      font-size: 0.74rem;
-      color: var(--text);
-      line-height: 1.38;
-    }
-
-    .warning-msg {
-      margin-top: 8px; padding: 7px 10px; border-radius: 6px; font-size: 0.79rem;
-      background: rgba(234, 88, 12, 0.12); border: 1px solid rgba(234, 88, 12, 0.35); color: var(--danger);
-    }
-
+    .bin-meta-pill { margin-top: 8px; padding: 6px 9px; border-radius: 8px; background: rgba(37, 99, 235, 0.09); border: 1px solid rgba(37, 99, 235, 0.28); font-size: 0.74rem; color: var(--text); line-height: 1.38; }
+    .warning-msg { margin-top: 8px; padding: 7px 10px; border-radius: 6px; font-size: 0.79rem; background: rgba(234, 88, 12, 0.12); border: 1px solid rgba(234, 88, 12, 0.35); color: var(--danger); }
     .disclaimer { font-size: 0.74rem; color: var(--muted); line-height: 1.4; }
     .hidden { display: none !important; }
 
-    /* GENERATOR POJEMNIKÓW */
     .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .preset-btn {
-      flex: 1;
-      min-width: 78px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 7px 6px;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-      white-space: nowrap;
-      text-align: center;
+      flex: 1; min-width: 78px; background: var(--panel-2); border: 1px solid var(--border);
+      color: var(--text); padding: 7px 6px; border-radius: 8px; font-size: 0.79rem; font-weight: 600;
+      cursor: pointer; transition: 0.15s; white-space: nowrap; text-align: center;
     }
     .preset-btn:hover { border-color: var(--accent); }
-    .preset-btn.active {
-      background: rgba(37, 99, 235, 0.12);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .preset-btn.active { background: rgba(37, 99, 235, 0.12); border-color: var(--accent); color: var(--accent); }
 
-    .slider-row label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.79rem;
-      margin-bottom: 2px;
-      gap: 6px;
-    }
+    .slider-row label { display: flex; justify-content: space-between; align-items: center; font-size: 0.79rem; margin-bottom: 2px; gap: 6px; }
     .slider-row label span { color: var(--muted); }
     .slider-row label strong { font-size: 0.81rem; color: var(--text); white-space: nowrap; }
-    .slider-row input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-    .slider-hint { font-size: 0.72rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .slider-row input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
     .swatch-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 3px; }
-    .swatch {
-      width: 26px; height: 26px; border-radius: 50%;
-      border: 2px solid var(--border); cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
-    }
+    .swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border); cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
     .swatch:hover { transform: scale(1.08); }
     .swatch.active { border-color: var(--accent); transform: scale(1.12); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); }
 
     .bin-info-bar {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 11px 15px;
-      font-size: 0.84rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      box-shadow: var(--shadow);
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 11px 15px; font-size: 0.84rem; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 8px; box-shadow: var(--shadow);
     }
 
-    /* SKLEP */
+    /* SKLEP + SERDUSZKO ULUBIONYCH */
     .cat-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-    .cat-btn {
-      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
-    }
+    .cat-btn { background: var(--panel); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
     .cat-btn:hover { color: var(--text); border-color: var(--accent); }
     .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-    .products-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px;
-    }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
     .product-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; gap: 10px;
     }
+    .product-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .product-tag {
-      align-self: flex-start; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px;
-      background: rgba(37, 99, 235, 0.12); color: var(--accent);
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 3px 9px; border-radius: 999px; background: rgba(37, 99, 235, 0.12); color: var(--accent);
     }
+    .wish-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; transition: 0.15s;
+    }
+    .wish-btn:hover { border-color: #ef4444; color: #ef4444; }
+    .wish-btn.saved { background: rgba(239, 68, 68, 0.12); border-color: #ef4444; color: #ef4444; }
     .product-card h3 { font-size: 1.04rem; }
     .product-card p { font-size: 0.86rem; color: var(--muted); flex-grow: 1; }
-    .product-footer {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 10px; border-top: 1px solid var(--border);
-    }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); }
     .product-price { font-size: 1.12rem; font-weight: 800; }
     .product-price small { font-size: 0.74rem; font-weight: 500; color: var(--muted); }
 
-    /* INNE USŁUGI */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    /* MOJE ZAMÓWIENIA (STYL ZALANDO) */
+    .orders-list { display: flex; flex-direction: column; gap: 14px; }
+    .order-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
     }
-    @media (max-width: 960px) { .services-grid { grid-template-columns: 1fr; } }
-    .service-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    .order-card-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .order-code { font-size: 1.02rem; font-weight: 800; }
+    .order-date { font-size: 0.8rem; color: var(--muted); margin-left: 8px; }
+    .order-status-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: rgba(37, 99, 235, 0.12); color: var(--accent);
+    }
+    .order-status-pill.ok { background: rgba(22, 163, 74, 0.14); color: var(--ok); }
+    .order-status-pill.warn { background: rgba(234, 88, 12, 0.14); color: var(--danger); }
+    .order-items-ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.86rem; }
+    .order-items-ul li { background: var(--panel-2); padding: 8px 11px; border-radius: 8px; border: 1px solid var(--border); }
+    .order-items-ul small { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+    .order-card-foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .empty-state-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
       box-shadow: var(--shadow);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
     }
-    .service-icon {
-      width: 44px; height: 44px; border-radius: 10px;
-      background: rgba(37, 99, 235, 0.12);
-      color: var(--accent);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.35rem;
-    }
-    .service-region {
-      align-self: flex-start;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(22, 163, 74, 0.12);
-      color: var(--ok);
-    }
+    .empty-state-box p { color: var(--muted); max-width: 440px; font-size: 0.9rem; }
+
+    /* INNE USŁUGI */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 960px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .service-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(37, 99, 235, 0.12); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 1.35rem; }
+    .service-region { align-self: flex-start; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(22, 163, 74, 0.12); color: var(--ok); }
     .service-card h2 { font-size: 1.15rem; font-weight: 800; }
     .service-card p { font-size: 0.88rem; color: var(--muted); }
-    .service-list {
-      padding-left: 18px;
-      font-size: 0.85rem;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex-grow: 1;
-    }
-    .service-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
+    .service-list { padding-left: 18px; font-size: 0.85rem; color: var(--text); display: flex; flex-direction: column; gap: 5px; flex-grow: 1; }
+    .service-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
     .service-actions .tool-btn { flex: 1; min-width: 110px; padding: 9px 10px; }
 
     /* KONTAKT */
     .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; }
     @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
-
-    .contact-info-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 20px; display: flex; flex-direction: column; gap: 14px;
-    }
+    .contact-info-card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
     .info-row strong { display: block; font-size: 0.9rem; }
     .info-row span, .info-row a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
     .info-row a:hover { color: var(--accent); }
 
     /* MODALE */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      z-index: 60; align-items: center; justify-content: center; padding: 16px;
-    }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
     .modal-bg.open { display: flex; }
-    .modal-card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      max-width: 580px; width: 100%; padding: 24px; max-height: 92vh; overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-    }
+    .modal-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; max-width: 560px; width: 100%; padding: 22px 24px; max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
 
-    .cart-shipping-box {
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .auth-tab-btn {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 9px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
     }
-    .cart-shipping-box.free {
-      background: rgba(22, 163, 74, 0.12);
-      border-color: rgba(22, 163, 74, 0.4);
-      color: var(--ok);
-    }
-    .shipping-progress-track {
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 7px;
-    }
-    .shipping-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f97316, #2563eb);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .auth-tab-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .cart-shipping-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 0.84rem; }
+    .cart-shipping-box.free { background: rgba(22, 163, 74, 0.12); border-color: rgba(22, 163, 74, 0.4); color: var(--ok); }
+    .shipping-progress-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 7px; }
+    .shipping-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f97316, #2563eb); border-radius: 999px; transition: width 0.25s ease; }
     .cart-shipping-box.free .shipping-progress-fill { background: var(--ok); }
 
-    .cart-list {
-      display: flex; flex-direction: column; gap: 10px;
-      margin-bottom: 14px; max-height: 240px; overflow-y: auto;
-    }
-    .cart-item {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 12px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
+    .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; max-height: 240px; overflow-y: auto; }
+    .cart-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .cart-item-info strong { display: block; font-size: 0.9rem; word-break: break-word; }
     .cart-item-info small { color: var(--muted); font-size: 0.77rem; display: block; line-height: 1.35; }
     .cart-item-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .cart-qty-btn {
-      width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer;
-    }
-    .cart-total {
-      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px;
-      padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .status-msg { padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; margin-top: 8px; }
+    .cart-qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer; }
+    .cart-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .status-msg { padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; margin-top: 8px; }
     .status-ok { background: rgba(22, 163, 74, 0.14); border: 1px solid rgba(22, 163, 74, 0.4); color: var(--ok); }
     .status-err { background: rgba(234, 88, 12, 0.14); border: 1px solid rgba(234, 88, 12, 0.4); color: var(--danger); }
 
-    .order-done-box {
-      background: rgba(22, 163, 74, 0.1);
-      border: 1px solid rgba(22, 163, 74, 0.35);
-      border-radius: 10px;
-      padding: 16px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .order-done-box { background: rgba(22, 163, 74, 0.1); border: 1px solid rgba(22, 163, 74, 0.35); border-radius: 10px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
     .order-done-box h3 { color: var(--ok); font-size: 1.05rem; }
     .order-done-box p { font-size: 0.88rem; color: var(--text); }
 
-    .terms-body {
-      font-size: 0.87rem; color: var(--text);
-      display: flex; flex-direction: column; gap: 12px; line-height: 1.55;
-    }
+    .terms-body { font-size: 0.87rem; color: var(--text); display: flex; flex-direction: column; gap: 12px; line-height: 1.55; }
     .terms-body h3 { font-size: 0.96rem; color: var(--accent); margin-top: 4px; }
     .terms-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--muted); }
     .terms-body p { color: var(--muted); }
 
-    /* STOPKA */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      background: var(--panel);
-      padding: 20px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .site-footer { border-top: 1px solid var(--border); background: var(--panel); padding: 20px; font-size: 0.82rem; color: var(--muted); }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .link-btn {
-      background: none; border: none; color: var(--accent);
-      font-size: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;
-    }
+    .link-btn { background: none; border: none; color: var(--accent); font-size: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0; }
     .link-btn:hover { color: var(--accent-hover); }
 
-    /* PŁYWAJĄCY WIDGET CZATU WHATSAPP (1 NIEODEBRANA WIADOMOŚĆ) */
-    .wa-widget {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 55;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-    }
-    .wa-popup {
-      width: 310px;
-      max-width: calc(100vw - 32px);
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
-      overflow: hidden;
-      display: none;
-      flex-direction: column;
-    }
+    /* PŁYWAJĄCY WIDGET WHATSAPP */
+    .wa-widget { position: fixed; right: 20px; bottom: 20px; z-index: 55; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .wa-popup { width: 310px; max-width: calc(100vw - 32px); background: var(--panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22); overflow: hidden; display: none; flex-direction: column; }
     .wa-popup.open { display: flex; }
-    .wa-popup-head {
-      background: #16a34a;
-      color: #ffffff;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .wa-popup-head { background: #16a34a; color: #ffffff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
     .wa-popup-head strong { display: block; font-size: 0.92rem; }
     .wa-popup-head small { display: block; font-size: 0.74rem; opacity: 0.92; }
-    .wa-close-btn {
-      background: rgba(255, 255, 255, 0.2);
-      border: none; color: #fff; width: 26px; height: 26px;
-      border-radius: 50%; cursor: pointer; font-weight: 700;
-    }
-    .wa-popup-body {
-      padding: 14px;
-      background: var(--panel-2);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .wa-bubble {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px 12px 12px 2px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      color: var(--text);
-      line-height: 1.45;
-    }
-    .wa-fab {
-      position: relative;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #22c55e;
-      color: #ffffff;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.42);
-      transition: transform 0.15s, background 0.15s;
-    }
+    .wa-close-btn { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font-weight: 700; }
+    .wa-popup-body { padding: 14px; background: var(--panel-2); display: flex; flex-direction: column; gap: 10px; }
+    .wa-bubble { background: var(--panel); border: 1px solid var(--border); border-radius: 12px 12px 12px 2px; padding: 10px 12px; font-size: 0.85rem; color: var(--text); line-height: 1.45; }
+    .wa-fab { position: relative; width: 56px; height: 56px; border-radius: 50%; background: #22c55e; color: #ffffff; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(34, 197, 94, 0.42); transition: transform 0.15s, background 0.15s; }
     .wa-fab:hover { transform: scale(1.06); background: #16a34a; }
-    .wa-unread {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--bg);
-      animation: pulseBadge 2s infinite;
-    }
-    @keyframes pulseBadge {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
+    .wa-unread { position: absolute; top: -3px; right: -3px; width: 22px; height: 22px; border-radius: 50%; background: #ef4444; color: #ffffff; font-size: 0.75rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--bg); animation: pulseBadge 2s infinite; }
+    @keyframes pulseBadge { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
   </style>
 
   <script type="importmap">
@@ -1156,7 +818,7 @@
     </div>
   </div>
 
-  <!-- NAWIGACJA -->
+  <!-- NAWIGACJA (ZALANDO-STYLE IKONY SVG: MOTYW, KONTO, SERCE, TORBA) -->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="#wycena" class="brand" data-tab="wycena">
@@ -1171,12 +833,66 @@
           <button type="button" class="nav-btn" data-tab="inne-uslugi">Inne usługi</button>
           <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
         </div>
-        <button type="button" id="theme-toggle" class="icon-action" title="Zmień motyw jasny / ciemny" aria-label="Zmień motyw">
-          <span id="theme-icon">🌙</span>
-        </button>
-        <button type="button" id="open-cart" class="icon-action" title="Otwórz koszyk">
-          🛒 <span class="hide-xs">Koszyk</span> <span class="cart-badge" id="cart-count">0</span>
-        </button>
+
+        <div class="nav-icons">
+          <!-- MOTYW -->
+          <button type="button" id="theme-toggle" class="z-icon-btn" title="Zmień motyw jasny / ciemny" aria-label="Zmień motyw">
+            <svg id="theme-svg-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="theme-svg-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <!-- KONTO + POPOVER -->
+          <div class="account-wrap">
+            <button type="button" id="account-btn" class="z-icon-btn" title="Twoje konto" aria-label="Twoje konto" aria-haspopup="menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="7.5" r="4.5"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+              <span class="z-badge dot-ok hidden" id="account-online-dot"></span>
+            </button>
+
+            <div class="account-dropdown" id="account-dropdown" role="menu">
+              <div class="account-dd-head">
+                <strong id="acc-dd-title">Twoje konto</strong>
+                <small id="acc-dd-sub">Zaloguj się, aby śledzić swoje zamówienia</small>
+              </div>
+              <button type="button" class="account-dd-item" id="acc-dd-login">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                Zaloguj się / Załóż konto
+              </button>
+              <button type="button" class="account-dd-item" id="acc-dd-orders">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                Moje zamówienia
+              </button>
+              <button type="button" class="account-dd-item" id="acc-dd-saved">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                Ulubione i zapisane
+              </button>
+              <button type="button" class="account-dd-item danger hidden" id="acc-dd-logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                Wyloguj się
+              </button>
+            </div>
+          </div>
+
+          <!-- ULUBIONE / ZAPISANE (SERCE) -->
+          <button type="button" id="open-wishlist" class="z-icon-btn" title="Ulubione i zapisane projekty" aria-label="Ulubione">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span class="z-badge hidden" id="wish-count">0</span>
+          </button>
+
+          <!-- KOSZYK (TORBA) -->
+          <button type="button" id="open-cart" class="z-icon-btn" title="Otwórz koszyk" aria-label="Koszyk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="z-badge" id="cart-count">0</span>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
@@ -1188,8 +904,10 @@
     <!-- ===================================================================== -->
     <section id="tab-wycena" class="tab-view active">
       <div class="page-head">
-        <h1>Wycena projektu 3D</h1>
-        <p>Wgraj gotowy plik STL, aby poznać orientacyjną cenę brutto — albo wybierz opcję projektowania, jeśli dopiero masz pomysł lub uszkodzoną część.</p>
+        <div>
+          <h1>Wycena projektu 3D</h1>
+          <p>Wgraj gotowy plik STL, aby poznać orientacyjną cenę brutto — albo wybierz opcję projektowania, jeśli dopiero masz pomysł lub uszkodzoną część.</p>
+        </div>
       </div>
 
       <div class="calc-grid">
@@ -1229,7 +947,6 @@
         </div>
 
         <aside class="panel">
-          <!-- PRZEŁĄCZNIK: GOTOWY PLIK / PROJEKTOWANIE -->
           <div>
             <span class="field-label">Rodzaj zlecenia</span>
             <div class="seg-grid-2">
@@ -1244,7 +961,6 @@
             </div>
           </div>
 
-          <!-- CENA NA GÓRZE PANELU -->
           <div class="result-box" id="result-box">
             <div class="price-main"><span class="amount" id="price-gross">—</span><small>brutto</small></div>
             <div class="price-sub" id="price-sub">Wgraj plik STL, aby zobaczyć wycenę.</div>
@@ -1257,7 +973,6 @@
             <div class="warning-msg hidden" id="warning-msg"></div>
           </div>
 
-          <!-- SEKCJA TYLKO DLA TRYBU PROJEKTOWANIA -->
           <div id="design-section" class="hidden">
             <div class="design-info-box">
               <strong>Projektowanie CAD / odtworzenie części</strong>
@@ -1265,7 +980,6 @@
             </div>
           </div>
 
-          <!-- MATERIAŁ + PODGLĄD PO NAJECHANIU + DORADCA -->
           <div>
             <span class="field-label">Materiał <span style="font-weight:400; text-transform:none;">(najedź, aby sprawdzić)</span></span>
             <div class="mat-grid" id="mat-grid"></div>
@@ -1284,7 +998,6 @@
             </details>
           </div>
 
-          <!-- SEKCJA TYLKO DLA TRYBU STL -->
           <div id="stl-options" style="display:flex; flex-direction:column; gap:13px;">
             <div>
               <div class="infill-header">
@@ -1332,7 +1045,7 @@
         </aside>
       </div>
 
-      <!-- JAK ZŁOŻYĆ ZAMÓWIENIE – PEŁNA SZEROKOŚĆ Z DUŻYMI OBRAZKAMI NA CAŁE PROSTOKĄTY -->
+      <!-- JAK ZŁOŻYĆ ZAMÓWIENIE -->
       <div class="steps-box" aria-label="Jak złożyć zamówienie">
         <div class="steps-head">
           <div class="steps-title">Jak złożyć zamówienie</div>
@@ -1377,7 +1090,7 @@
             </div>
             <div class="step-body">
               <strong>Potwierdzenie do 24h</strong>
-              <span>Sprawdzimy model w slicerze i potwierdzimy ostateczną cenę oraz termin realizacji druku.</span>
+              <span>Sprawdzimy model w slicerze, a aktualny status sprawy zobaczysz w zakładce Moje zamówienia.</span>
             </div>
           </div>
         </div>
@@ -1385,12 +1098,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D (KOMPAKTOWY UKŁAD + NOWE WZORY)   -->
+    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
     <!-- ===================================================================== -->
     <section id="tab-generator" class="tab-view">
       <div class="page-head">
-        <h1>Generator pojemników i organizerów 3D</h1>
-        <p>Ustaw wymiary (maks. pole druku 256 × 256 × 260 mm), przegródki i wzór ścianek. Pobierz plik STL albo wyceń wydruk jednym kliknięciem.</p>
+        <div>
+          <h1>Generator pojemników i organizerów 3D</h1>
+          <p>Ustaw wymiary (maks. pole druku 256 × 256 × 260 mm), przegródki i wzór ścianek. Pobierz plik STL albo wyceń wydruk jednym kliknięciem.</p>
+        </div>
       </div>
 
       <div class="calc-grid">
@@ -1515,21 +1230,28 @@
             <button type="button" id="btn-bin-quote" class="tool-btn btn-primary" style="width:100%; padding:11px; font-size:0.93rem;">
               Wyceń ten pojemnik w SlowPrint →
             </button>
-            <button type="button" id="btn-bin-download" class="tool-btn" style="width:100%; padding:10px; font-size:0.88rem;">
-              ⬇ Pobierz darmowy plik STL
-            </button>
+            <div class="seg-grid-2">
+              <button type="button" id="btn-bin-download" class="tool-btn" style="padding:9px; font-size:0.84rem;">
+                ⬇ Pobierz STL
+              </button>
+              <button type="button" id="btn-bin-save" class="tool-btn" style="padding:9px; font-size:0.84rem;">
+                ♥ Zapisz projekt
+              </button>
+            </div>
           </div>
         </aside>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ZAKŁADKA 3: SKLEP (CENY BRUTTO)                                       -->
+    <!-- ZAKŁADKA 3: SKLEP (CENY BRUTTO + ULUBIONE)                            -->
     <!-- ===================================================================== -->
     <section id="tab-sklep" class="tab-view">
       <div class="page-head">
-        <h1>Sklep</h1>
-        <p>Wybierz kategorię produktów i dodaj wybrane pozycje do koszyka. Wszystkie podane ceny są cenami brutto.</p>
+        <div>
+          <h1>Sklep</h1>
+          <p>Wybierz kategorię produktów i dodaj wybrane pozycje do koszyka lub ulubionych. Wszystkie podane ceny są cenami brutto.</p>
+        </div>
       </div>
 
       <div class="cat-filters" id="cat-filters"></div>
@@ -1537,12 +1259,14 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ZAKŁADKA 4: INNE USŁUGI (STRONY WWW, MYCIE, SPRZĄTANIE AUT)           -->
+    <!-- ZAKŁADKA 4: INNE USŁUGI                                               -->
     <!-- ===================================================================== -->
     <section id="tab-inne-uslugi" class="tab-view">
       <div class="page-head">
-        <h1>Inne usługi</h1>
-        <p>Poza drukiem i projektowaniem 3D realizujemy również poniższe zlecenia. Skontaktuj się z nami po szybką wycenę.</p>
+        <div>
+          <h1>Inne usługi</h1>
+          <p>Poza drukiem i projektowaniem 3D realizujemy również poniższe zlecenia. Skontaktuj się z nami po szybką wycenę.</p>
+        </div>
       </div>
 
       <div class="services-grid">
@@ -1606,8 +1330,10 @@
     <!-- ===================================================================== -->
     <section id="tab-kontakt" class="tab-view">
       <div class="page-head">
-        <h1>Kontakt</h1>
-        <p>Masz plik STEP, rysunek techniczny, zapytanie o projekt 3D albo inną usługę? Napisz lub zadzwoń.</p>
+        <div>
+          <h1>Kontakt</h1>
+          <p>Masz plik STEP, rysunek techniczny, zapytanie o projekt 3D albo inną usługę? Napisz lub zadzwoń.</p>
+        </div>
       </div>
 
       <div class="contact-grid">
@@ -1640,6 +1366,24 @@
           <div id="contact-status" class="status-msg hidden"></div>
         </form>
       </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 6: MOJE ZAMÓWIENIA (SUPABASE + HISTORIA SPRAW)               -->
+    <!-- ===================================================================== -->
+    <section id="tab-zamowienia" class="tab-view">
+      <div class="page-head">
+        <div>
+          <h1>Moje zamówienia</h1>
+          <p>Śledź wysłane zapytania o wycenę i aktualne statusy realizacji swoich spraw.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btn-refresh-orders" class="tool-btn hidden">↻ Odśwież statusy</button>
+          <button type="button" id="btn-orders-login" class="tool-btn btn-primary">Zaloguj się</button>
+        </div>
+      </div>
+
+      <div id="orders-container" class="orders-list"></div>
     </section>
 
   </main>
@@ -1683,6 +1427,47 @@
     </button>
   </div>
 
+  <!-- MODAL LOGOWANIA / REJESTRACJI (SUPABASE AUTH) -->
+  <div class="modal-bg" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card" style="max-width:430px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="auth-modal-title" style="font-size:1.18rem;">Konto SlowPrint</h2>
+        <button type="button" id="close-auth" class="tool-btn" aria-label="Zamknij">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="auth-tab-login">Logowanie</button>
+        <button type="button" class="auth-tab-btn" id="auth-tab-register">Rejestracja</button>
+      </div>
+
+      <form id="auth-form" style="display:flex; flex-direction:column; gap:11px;">
+        <div>
+          <label class="field-label" for="auth-email">E-mail *</label>
+          <input type="email" id="auth-email" class="input" required autocomplete="email" placeholder="jan@example.com" />
+        </div>
+        <div>
+          <label class="field-label" for="auth-pass">Hasło (min. 6 znaków) *</label>
+          <input type="password" id="auth-pass" class="input" required minlength="6" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="auth-submit" class="tool-btn btn-primary" style="padding:11px; font-size:0.94rem;">
+          Zaloguj się
+        </button>
+        <div id="auth-status" class="status-msg hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ULUBIONYCH I ZAPISANYCH PROJEKTÓW -->
+  <div class="modal-bg" id="wishlist-modal" role="dialog" aria-modal="true" aria-labelledby="wishlist-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="wishlist-modal-title" style="font-size:1.2rem;">Ulubione i zapisane projekty</h2>
+        <button type="button" id="close-wishlist" class="tool-btn" aria-label="Zamknij">✕</button>
+      </div>
+      <div id="wishlist-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
   <!-- MODAL KOSZYKA -->
   <div class="modal-bg" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
     <div class="modal-card">
@@ -1704,6 +1489,9 @@
         <a id="done-mailto-btn" href="mailto:kontakt@slowprint.pl" class="tool-btn btn-primary" style="padding:12px; width:100%;">
           Wyślij plik STL na kontakt@slowprint.pl
         </a>
+        <button type="button" id="done-view-orders" class="tool-btn btn-ok" style="width:100%; padding:10px;">
+          Przejdź do Moje zamówienia
+        </button>
         <button type="button" id="done-close-btn" class="tool-btn" style="width:100%;">Zamknij</button>
       </div>
 
@@ -1794,8 +1582,8 @@
           <li>Wszelkie reklamacje dotyczące wad fizycznych lub niezgodności towaru z umową należy zgłaszać na adres <strong>kontakt@slowprint.pl</strong>. Reklamacje rozpatrywane są w terminie do 14 dni.</li>
         </ul>
 
-        <h3>§ 6. Dane osobowe (RODO)</h3>
-        <p>Administratorem danych osobowych przekazanych w formularzach jest Krzysztof Słowicki (SlowPrint). Dane przetwarzane są wyłącznie w celu obsługi zapytania, przygotowania wyceny, realizacji zamówienia i kontaktu zwrotnego. Klient ma prawo do wglądu w swoje dane, ich poprawiania oraz żądania ich usunięcia poprzez kontakt na adres kontakt@slowprint.pl.</p>
+        <h3>§ 6. Dane osobowe (RODO) i konto klienta</h3>
+        <p>Administratorem danych osobowych przekazanych w formularzach i przy rejestracji konta jest Krzysztof Słowicki (SlowPrint). Dane przetwarzane są wyłącznie w celu obsługi zapytania, przygotowania wyceny, prowadzenia historii zamówień i kontaktu zwrotnego. Klient ma prawo do wglądu w swoje dane, ich poprawiania oraz żądania ich usunięcia poprzez kontakt na adres kontakt@slowprint.pl.</p>
       </div>
       <div style="margin-top:18px; text-align:right;">
         <button type="button" id="close-terms-bottom" class="tool-btn btn-primary">Zamknij</button>
@@ -1808,10 +1596,15 @@
     import { STLLoader } from 'three/addons/loaders/STLLoader.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
     // =========================================================================
-    // 1. KONFIGURACJA (Web3Forms, cennik druku 3D, darmowa wysyłka, sklep)
+    // 1. KONFIGURACJA (Supabase, Web3Forms, cennik druku 3D, sklep)
     // =========================================================================
+    const SUPABASE_URL = 'https://lbbnwqaumxjfjlyflucq.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_9RreQfaiVxrUAUh_TW9BDQ_hL_qJyKA';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
     const WEB3FORMS_ACCESS_KEY = '5d80442a-040a-4107-98b9-031e6bd86b13';
     const CONTACT_EMAIL = 'kontakt@slowprint.pl';
     const WHATSAPP_NUMBER = '48539057972';
@@ -1888,7 +1681,368 @@
     }
 
     // =========================================================================
-    // 2. WYSYŁKA PRZEZ WEB3FORMS
+    // 2. KONTO KLIENTA (SUPABASE AUTH) + MOJE ZAMÓWIENIA
+    // =========================================================================
+    let currentUser = null;
+    let authMode = 'login';
+
+    const accountBtn = document.getElementById('account-btn');
+    const accountDropdown = document.getElementById('account-dropdown');
+    const accountOnlineDot = document.getElementById('account-online-dot');
+    const accDdTitle = document.getElementById('acc-dd-title');
+    const accDdSub = document.getElementById('acc-dd-sub');
+    const accDdLogin = document.getElementById('acc-dd-login');
+    const accDdLogout = document.getElementById('acc-dd-logout');
+    const authModal = document.getElementById('auth-modal');
+    const authForm = document.getElementById('auth-form');
+    const authStatus = document.getElementById('auth-status');
+    const authSubmit = document.getElementById('auth-submit');
+    const authTabLogin = document.getElementById('auth-tab-login');
+    const authTabRegister = document.getElementById('auth-tab-register');
+    const ordersContainer = document.getElementById('orders-container');
+    const btnRefreshOrders = document.getElementById('btn-refresh-orders');
+    const btnOrdersLogin = document.getElementById('btn-orders-login');
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      authTabLogin.classList.toggle('active', mode === 'login');
+      authTabRegister.classList.toggle('active', mode === 'register');
+      authSubmit.textContent = mode === 'login' ? 'Zaloguj się' : 'Załóż konto';
+      document.getElementById('auth-pass').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+      authStatus.classList.add('hidden');
+    }
+
+    authTabLogin.addEventListener('click', () => setAuthMode('login'));
+    authTabRegister.addEventListener('click', () => setAuthMode('register'));
+
+    function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      accountDropdown.classList.remove('open');
+      authModal.classList.add('open');
+      setTimeout(() => document.getElementById('auth-email').focus(), 40);
+    }
+
+    function updateAuthUI() {
+      if (currentUser) {
+        accountOnlineDot.classList.remove('hidden');
+        accDdTitle.textContent = currentUser.email || 'Zalogowano';
+        accDdSub.textContent = 'Konto aktywne · zamówienia zsynchronizowane';
+        accDdLogin.classList.add('hidden');
+        accDdLogout.classList.remove('hidden');
+        btnRefreshOrders.classList.remove('hidden');
+        btnOrdersLogin.classList.add('hidden');
+        const ordEmail = document.getElementById('ord-email');
+        if (ordEmail && !ordEmail.value) ordEmail.value = currentUser.email || '';
+      } else {
+        accountOnlineDot.classList.add('hidden');
+        accDdTitle.textContent = 'Twoje konto';
+        accDdSub.textContent = 'Zaloguj się, aby śledzić swoje zamówienia';
+        accDdLogin.classList.remove('hidden');
+        accDdLogout.classList.add('hidden');
+        btnRefreshOrders.classList.add('hidden');
+        btnOrdersLogin.classList.remove('hidden');
+      }
+      if (activeTab === 'zamowienia') loadOrders();
+    }
+
+    accountBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = accountDropdown.classList.toggle('open');
+      accountBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.account-wrap')) {
+        accountDropdown.classList.remove('open');
+        accountBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    accDdLogin.addEventListener('click', () => openAuthModal('login'));
+    btnOrdersLogin.addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('acc-dd-orders').addEventListener('click', () => {
+      accountDropdown.classList.remove('open');
+      openTab('zamowienia');
+    });
+    document.getElementById('acc-dd-saved').addEventListener('click', () => {
+      accountDropdown.classList.remove('open');
+      openWishlistModal();
+    });
+    accDdLogout.addEventListener('click', async () => {
+      accountDropdown.classList.remove('open');
+      await supabase.auth.signOut();
+      currentUser = null;
+      updateAuthUI();
+    });
+
+    document.getElementById('close-auth').addEventListener('click', () => authModal.classList.remove('open'));
+    authModal.addEventListener('click', e => { if (e.target === authModal) authModal.classList.remove('open'); });
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-pass').value;
+      authSubmit.disabled = true;
+      authStatus.className = 'status-msg';
+      authStatus.textContent = authMode === 'login' ? 'Logowanie...' : 'Zakładanie konta...';
+      authStatus.classList.remove('hidden');
+
+      try {
+        if (authMode === 'login') {
+          const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          currentUser = data.user;
+          authForm.reset();
+          authModal.classList.remove('open');
+          updateAuthUI();
+        } else {
+          const { data, error } = await supabase.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session) {
+            currentUser = data.user;
+            authForm.reset();
+            authModal.classList.remove('open');
+            updateAuthUI();
+          } else {
+            authStatus.className = 'status-msg status-ok';
+            authStatus.textContent = 'Konto utworzone! Sprawdź skrzynkę e-mail i kliknij link potwierdzający, a potem zaloguj się.';
+          }
+        }
+      } catch (err) {
+        authStatus.className = 'status-msg status-err';
+        authStatus.textContent = err?.message === 'Invalid login credentials'
+          ? 'Nieprawidłowy e-mail lub hasło.'
+          : (err?.message || 'Wystąpił błąd logowania.');
+      } finally {
+        authSubmit.disabled = false;
+      }
+    });
+
+    // Nasłuchiwanie sesji Supabase
+    supabase.auth.getSession().then(({ data }) => {
+      currentUser = data?.session?.user || null;
+      updateAuthUI();
+    });
+    supabase.auth.onAuthStateChange((_event, session) => {
+      currentUser = session?.user || null;
+      updateAuthUI();
+    });
+
+    // Lokalna kopia zapytań (dla gości, którzy jeszcze się nie zalogowali)
+    let localOrders = [];
+    try { localOrders = JSON.parse(localStorage.getItem('sp_local_orders') || '[]'); } catch (e) { localOrders = []; }
+    function saveLocalOrder(ord) {
+      localOrders.unshift(ord);
+      if (localOrders.length > 20) localOrders.pop();
+      try { localStorage.setItem('sp_local_orders', JSON.stringify(localOrders)); } catch (e) {}
+    }
+
+    function statusPillClass(st) {
+      const s = String(st || '').toLowerCase();
+      if (s.includes('gotow') || s.includes('wysłan') && !s.includes('weryfikacj') || s.includes('zakończ') || s.includes('potwierdz')) return 'ok';
+      if (s.includes('anulow') || s.includes('uwag') || s.includes('brak')) return 'warn';
+      return '';
+    }
+
+    function renderOrderCards(list, isCloud) {
+      if (!list || list.length === 0) {
+        ordersContainer.innerHTML = `
+          <div class="empty-state-box">
+            <strong>Brak zapisanych zamówień</strong>
+            <p>Gdy wyślesz wycenę z koszyka, pojawi się tutaj z numerem sprawy i aktualnym statusem realizacji.</p>
+            <button type="button" class="tool-btn btn-primary" onclick="document.querySelector('[data-tab=wycena]').click()">Przejdź do wyceny</button>
+          </div>
+        `;
+        return;
+      }
+
+      ordersContainer.innerHTML = list.map(o => {
+        const dt = o.created_at ? new Date(o.created_at).toLocaleString('pl-PL', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+        const items = Array.isArray(o.items) ? o.items : [];
+        const waText = encodeURIComponent(`Dzień dobry, pytam o status zgłoszenia ${o.order_code}.`);
+        return `
+          <article class="order-card">
+            <div class="order-card-head">
+              <div>
+                <span class="order-code">${esc(o.order_code)}</span>
+                <span class="order-date">${esc(dt)}</span>
+              </div>
+              <span class="order-status-pill ${statusPillClass(o.status)}">${esc(o.status || 'Wysłano do weryfikacji')}</span>
+            </div>
+            <ul class="order-items-ul">
+              ${items.map(it => `
+                <li>
+                  <strong>${esc(it.name)}</strong> × ${it.qty} szt. — <strong>${(Number(it.unitPriceGross || 0) * Number(it.qty || 1)).toFixed(2)} zł brutto</strong>
+                  ${it.details ? `<small>${esc(it.details)}</small>` : ''}
+                  ${it.binSpec ? `<small style="color:var(--accent);">${esc(it.binSpec)}</small>` : ''}
+                </li>
+              `).join('')}
+            </ul>
+            <div class="order-card-foot">
+              <div>
+                <span style="font-size:0.8rem; color:var(--muted);">Suma orientacyjna: </span>
+                <strong style="font-size:1.05rem;">${Number(o.total_gross || 0).toFixed(2)} zł brutto</strong>
+                ${!isCloud ? '<span style="font-size:0.74rem; color:var(--muted); margin-left:6px;">(zapis lokalny)</span>' : ''}
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="tool-btn btn-wa">💬 Zapytaj o sprawę</a>
+                <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Pytanie o zgłoszenie ' + o.order_code)}" class="tool-btn">E-mail</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadOrders() {
+      if (!currentUser) {
+        if (localOrders.length > 0) {
+          ordersContainer.innerHTML = `
+            <div class="bin-meta-pill" style="margin-top:0; margin-bottom:4px;">
+              Zaloguj się, aby synchronizować zamówienia między urządzeniami i widzieć aktualizacje statusów od SlowPrint. Poniżej widzisz zapytania wysłane z tej przeglądarki:
+            </div>
+          `;
+          const wrap = document.createElement('div');
+          wrap.className = 'orders-list';
+          ordersContainer.appendChild(wrap);
+          const prev = ordersContainer.innerHTML;
+          renderOrderCards(localOrders, false);
+          ordersContainer.innerHTML = `
+            <div class="bin-meta-pill" style="margin-top:0;">
+              Zaloguj się, aby synchronizować zamówienia między telefonem a komputerem i widzieć aktualizacje statusów na żywo.
+            </div>
+          ` + ordersContainer.innerHTML;
+        } else {
+          ordersContainer.innerHTML = `
+            <div class="empty-state-box">
+              <strong>Zaloguj się, aby zobaczyć swoje zamówienia</strong>
+              <p>Po zalogowaniu wszystkie Twoje zapytania o wycenę i wydruki zapisują się na koncie, a po naszej weryfikacji zobaczysz tutaj aktualny status sprawy.</p>
+              <button type="button" class="tool-btn btn-primary" id="empty-login-cta">Zaloguj się / Załóż konto</button>
+            </div>
+          `;
+          document.getElementById('empty-login-cta')?.addEventListener('click', () => openAuthModal('login'));
+        }
+        return;
+      }
+
+      ordersContainer.innerHTML = '<div class="empty-state-box"><p>Ładowanie Twoich zamówień...</p></div>';
+      const { data, error } = await supabase
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        ordersContainer.innerHTML = `<div class="status-msg status-err">Nie udało się pobrać zamówień (${esc(error.message)}).</div>`;
+        return;
+      }
+      renderOrderCards(data || [], true);
+    }
+
+    btnRefreshOrders.addEventListener('click', loadOrders);
+
+    // =========================================================================
+    // 3. ULUBIONE PRODUKTY I ZAPISANE PROJEKTY POJEMNIKÓW (SERCE)
+    // =========================================================================
+    let wishlist = { products: [], bins: [] };
+    try {
+      const rawW = JSON.parse(localStorage.getItem('sp_wishlist_v1') || '{}');
+      wishlist = {
+        products: Array.isArray(rawW.products) ? rawW.products : [],
+        bins: Array.isArray(rawW.bins) ? rawW.bins : []
+      };
+    } catch (e) {}
+
+    const wishCountEl = document.getElementById('wish-count');
+    const wishlistModal = document.getElementById('wishlist-modal');
+    const wishlistBody = document.getElementById('wishlist-body');
+
+    function saveWishlist() {
+      try { localStorage.setItem('sp_wishlist_v1', JSON.stringify(wishlist)); } catch (e) {}
+      const total = wishlist.products.length + wishlist.bins.length;
+      wishCountEl.textContent = total;
+      wishCountEl.classList.toggle('hidden', total === 0);
+    }
+
+    function toggleProductWish(prodId) {
+      const idx = wishlist.products.indexOf(prodId);
+      if (idx >= 0) wishlist.products.splice(idx, 1);
+      else wishlist.products.push(prodId);
+      saveWishlist();
+      renderShop();
+    }
+
+    function openWishlistModal() {
+      const prodItems = wishlist.products.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      const binItems = wishlist.bins;
+
+      if (prodItems.length === 0 && binItems.length === 0) {
+        wishlistBody.innerHTML = '<p style="color:var(--muted); text-align:center; padding:18px 0;">Nie masz jeszcze zapisanych produktów ani projektów pojemników. Kliknij ♥ w Sklepie lub w Generatorze pojemników.</p>';
+      } else {
+        let html = '';
+        if (binItems.length > 0) {
+          html += '<span class="field-label" style="margin-bottom:2px;">Zapisane pojemniki z generatora</span>';
+          html += binItems.map((b, idx) => `
+            <div class="cart-item">
+              <div class="cart-item-info">
+                <strong>Pojemnik ${b.w}×${b.d}×${b.h} mm (${b.cols}×${b.rows})</strong>
+                <small>Wzór: ${esc(PATTERN_LABELS[b.pattern] || b.pattern)} · Kolor: ${esc(b.colorName || 'Niebieski')}</small>
+              </div>
+              <div class="cart-item-ctrl">
+                <button type="button" class="tool-btn btn-primary" data-load-bin="${idx}" style="padding:5px 9px; font-size:0.78rem;">Otwórz</button>
+                <button type="button" class="cart-qty-btn" data-del-bin="${idx}" style="color:var(--danger);" aria-label="Usuń">✕</button>
+              </div>
+            </div>
+          `).join('');
+        }
+        if (prodItems.length > 0) {
+          html += '<span class="field-label" style="margin-top:6px; margin-bottom:2px;">Ulubione produkty ze sklepu</span>';
+          html += prodItems.map(p => `
+            <div class="cart-item">
+              <div class="cart-item-info">
+                <strong>${esc(p.name)}</strong>
+                <small>${esc(p.category)} · ${p.price.toFixed(2)} zł brutto</small>
+              </div>
+              <div class="cart-item-ctrl">
+                <button type="button" class="tool-btn btn-primary" data-wish-buy="${esc(p.id)}" style="padding:5px 9px; font-size:0.78rem;">+ Koszyk</button>
+                <button type="button" class="cart-qty-btn" data-wish-del="${esc(p.id)}" style="color:var(--danger);" aria-label="Usuń">✕</button>
+              </div>
+            </div>
+          `).join('');
+        }
+        wishlistBody.innerHTML = html;
+
+        wishlistBody.querySelectorAll('[data-load-bin]').forEach(btn => btn.addEventListener('click', () => {
+          const b = wishlist.bins[Number(btn.dataset.loadBin)];
+          if (!b) return;
+          applyBinParamsToUI(b);
+          wishlistModal.classList.remove('open');
+          openTab('generator');
+        }));
+        wishlistBody.querySelectorAll('[data-del-bin]').forEach(btn => btn.addEventListener('click', () => {
+          wishlist.bins.splice(Number(btn.dataset.delBin), 1);
+          saveWishlist();
+          openWishlistModal();
+        }));
+        wishlistBody.querySelectorAll('[data-wish-buy]').forEach(btn => btn.addEventListener('click', () => {
+          const item = PRODUCTS.find(x => x.id === btn.dataset.wishBuy);
+          if (!item) return;
+          addToCart({ id: item.id, name: item.name, details: item.category, unitPriceGross: item.price, qty: 1 });
+          btn.textContent = '✓ Dodano';
+        }));
+        wishlistBody.querySelectorAll('[data-wish-del]').forEach(btn => btn.addEventListener('click', () => {
+          toggleProductWish(btn.dataset.wishDel);
+          openWishlistModal();
+        }));
+      }
+      wishlistModal.classList.add('open');
+    }
+
+    document.getElementById('open-wishlist').addEventListener('click', openWishlistModal);
+    document.getElementById('close-wishlist').addEventListener('click', () => wishlistModal.classList.remove('open'));
+    wishlistModal.addEventListener('click', e => { if (e.target === wishlistModal) wishlistModal.classList.remove('open'); });
+    saveWishlist();
+
+    // =========================================================================
+    // 4. WYSYŁKA PRZEZ WEB3FORMS
     // =========================================================================
     function trackLead(valuePln = 0) {
       if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { value: Number(valuePln.toFixed(2)), currency: 'PLN' });
@@ -1917,31 +2071,27 @@
     }
 
     // =========================================================================
-    // 3. REALISTYCZNA SCENA 3D (STUDIO OŚWIETLENIE, CIENIE, MIKRO-WARSTWY FDM)
+    // 5. REALISTYCZNA SCENA 3D + MOTYW LIGHT / DARK
     // =========================================================================
     const htmlEl = document.documentElement;
     const themeToggle = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
+    const themeSvgMoon = document.getElementById('theme-svg-moon');
+    const themeSvgSun = document.getElementById('theme-svg-sun');
     let activeTab = 'wycena';
     let scene, camera, renderer, controls, mesh, baseGeometry, gridGroup;
     let binScene, binCamera, binRenderer, binControls, binMesh, binGridGroup;
 
     function createLayerBumpTexture() {
       const c = document.createElement('canvas');
-      c.width = 4;
-      c.height = 64;
+      c.width = 4; c.height = 64;
       const ctx = c.getContext('2d');
       const grad = ctx.createLinearGradient(0, 0, 0, 64);
-      grad.addColorStop(0.0, '#6a6a6a');
-      grad.addColorStop(0.25, '#dcdcdc');
-      grad.addColorStop(0.5, '#ffffff');
-      grad.addColorStop(0.75, '#dcdcdc');
+      grad.addColorStop(0.0, '#6a6a6a'); grad.addColorStop(0.25, '#dcdcdc');
+      grad.addColorStop(0.5, '#ffffff'); grad.addColorStop(0.75, '#dcdcdc');
       grad.addColorStop(1.0, '#6a6a6a');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 4, 64);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 4, 64);
       const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
       tex.needsUpdate = true;
       return tex;
     }
@@ -1960,23 +2110,16 @@
         pmrem.dispose();
       } catch (e) {}
 
-      const hemi = new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.55);
-      targetScene.add(hemi);
-
+      targetScene.add(new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.55));
       const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
       keyLight.position.set(170, 270, 150);
       keyLight.castShadow = true;
-      keyLight.shadow.mapSize.width = 1024;
-      keyLight.shadow.mapSize.height = 1024;
-      keyLight.shadow.camera.near = 20;
-      keyLight.shadow.camera.far = 750;
+      keyLight.shadow.mapSize.width = 1024; keyLight.shadow.mapSize.height = 1024;
+      keyLight.shadow.camera.near = 20; keyLight.shadow.camera.far = 750;
       const sCam = 185;
-      keyLight.shadow.camera.left = -sCam;
-      keyLight.shadow.camera.right = sCam;
-      keyLight.shadow.camera.top = sCam;
-      keyLight.shadow.camera.bottom = -sCam;
-      keyLight.shadow.bias = -0.0005;
-      keyLight.shadow.radius = 2.5;
+      keyLight.shadow.camera.left = -sCam; keyLight.shadow.camera.right = sCam;
+      keyLight.shadow.camera.top = sCam; keyLight.shadow.camera.bottom = -sCam;
+      keyLight.shadow.bias = -0.0005; keyLight.shadow.radius = 2.5;
       targetScene.add(keyLight);
 
       const rimLight = new THREE.DirectionalLight(0xdbeafe, 0.42);
@@ -1987,43 +2130,25 @@
     function createBuildPlateGroup(bedSize, theme) {
       const group = new THREE.Group();
       const isDark = theme === 'dark';
-
       const plateGeo = new THREE.PlaneGeometry(bedSize, bedSize);
       plateGeo.rotateX(-Math.PI / 2);
-      const plateMat = new THREE.MeshStandardMaterial({
-        color: isDark ? 0x161b26 : 0xe9eef6,
-        roughness: 0.88,
-        metalness: 0.05
-      });
-      const plate = new THREE.Mesh(plateGeo, plateMat);
-      plate.position.y = -0.18;
-      plate.receiveShadow = true;
+      const plate = new THREE.Mesh(plateGeo, new THREE.MeshStandardMaterial({
+        color: isDark ? 0x161b26 : 0xe9eef6, roughness: 0.88, metalness: 0.05
+      }));
+      plate.position.y = -0.18; plate.receiveShadow = true;
       group.add(plate);
 
-      const grid = new THREE.GridHelper(
-        bedSize, 16,
-        isDark ? 0x3b82f6 : 0x2563eb,
-        isDark ? 0x262f42 : 0xcbd5e1
-      );
+      const grid = new THREE.GridHelper(bedSize, 16, isDark ? 0x3b82f6 : 0x2563eb, isDark ? 0x262f42 : 0xcbd5e1);
       grid.position.y = -0.05;
       group.add(grid);
 
       const half = bedSize / 2;
-      const borderPts = [
-        new THREE.Vector3(-half, 0.02, -half),
-        new THREE.Vector3( half, 0.02, -half),
-        new THREE.Vector3( half, 0.02,  half),
-        new THREE.Vector3(-half, 0.02,  half),
+      const borderGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-half, 0.02, -half), new THREE.Vector3( half, 0.02, -half),
+        new THREE.Vector3( half, 0.02,  half), new THREE.Vector3(-half, 0.02,  half),
         new THREE.Vector3(-half, 0.02, -half)
-      ];
-      const borderGeo = new THREE.BufferGeometry().setFromPoints(borderPts);
-      const borderMat = new THREE.LineBasicMaterial({
-        color: isDark ? 0x3b82f6 : 0x2563eb,
-        transparent: true,
-        opacity: 0.55
-      });
-      group.add(new THREE.Line(borderGeo, borderMat));
-
+      ]);
+      group.add(new THREE.Line(borderGeo, new THREE.LineBasicMaterial({ color: isDark ? 0x3b82f6 : 0x2563eb, transparent: true, opacity: 0.55 })));
       return group;
     }
 
@@ -2051,7 +2176,9 @@
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
       try { localStorage.setItem('sp_theme_v2', theme); } catch (e) {}
-      themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      const isDark = theme === 'dark';
+      themeSvgMoon.classList.toggle('hidden', isDark);
+      themeSvgSun.classList.toggle('hidden', !isDark);
       gridGroup = refreshSceneTheme(scene, gridGroup, CONFIG.bed[0], theme);
       binGridGroup = refreshSceneTheme(binScene, binGridGroup, CONFIG.bed[0], theme);
     }
@@ -2061,7 +2188,7 @@
     });
 
     // =========================================================================
-    // 4. KOSZYK ZAKUPOWY (UJEDNOLICONE CENY BRUTTO) + DARMOWA WYSYŁKA
+    // 6. KOSZYK ZAKUPOWY + DARMOWA WYSYŁKA
     // =========================================================================
     let cart = [];
     try { cart = JSON.parse(localStorage.getItem('sp_cart_v2') || '[]'); } catch (e) { cart = []; }
@@ -2084,13 +2211,9 @@
       const missing = Math.max(0, FREE_SHIPPING_MIN_GROSS - totalGross);
       const pct = Math.min(100, (totalGross / FREE_SHIPPING_MIN_GROSS) * 100);
 
-      if (totalGross <= 0) {
-        promoBarTextEl.textContent = `Wysyłka 0 zł dla zamówień od ${FREE_SHIPPING_MIN_GROSS} zł brutto!`;
-      } else if (missing > 0) {
-        promoBarTextEl.textContent = `Do darmowej wysyłki brakuje tylko ${missing.toFixed(2)} zł brutto (minimum ${FREE_SHIPPING_MIN_GROSS} zł)!`;
-      } else {
-        promoBarTextEl.textContent = `Gratulacje! Twój koszyk kwalifikuje się do DARMOWEJ WYSYŁKI (0 zł)!`;
-      }
+      if (totalGross <= 0) promoBarTextEl.textContent = `Wysyłka 0 zł dla zamówień od ${FREE_SHIPPING_MIN_GROSS} zł brutto!`;
+      else if (missing > 0) promoBarTextEl.textContent = `Do darmowej wysyłki brakuje tylko ${missing.toFixed(2)} zł brutto (minimum ${FREE_SHIPPING_MIN_GROSS} zł)!`;
+      else promoBarTextEl.textContent = `Gratulacje! Twój koszyk kwalifikuje się do DARMOWEJ WYSYŁKI (0 zł)!`;
 
       cartShippingFillEl.style.width = `${pct.toFixed(1)}%`;
       if (missing <= 0 && totalGross > 0) {
@@ -2104,7 +2227,9 @@
 
     function saveCart() {
       try { localStorage.setItem('sp_cart_v2', JSON.stringify(cart)); } catch (e) {}
-      cartCountEl.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      cartCountEl.textContent = totalQty;
+      cartCountEl.classList.toggle('hidden', totalQty === 0);
       updateShippingUI();
     }
 
@@ -2157,27 +2282,25 @@
       cartTotalGrossEl.textContent = `${totalGross.toFixed(2)} zł brutto`;
       updateShippingUI();
 
-      cartListEl.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => {
-        cart[Number(b.dataset.inc)].qty += 1; saveCart(); renderCart();
-      }));
-      cartListEl.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => {
-        const i = Number(b.dataset.dec);
-        if (cart[i].qty > 1) cart[i].qty -= 1;
-        else cart.splice(i, 1);
-        saveCart(); renderCart();
-      }));
-      cartListEl.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
-        cart.splice(Number(b.dataset.del), 1); saveCart(); renderCart();
-      }));
+      cartListEl.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => { cart[Number(b.dataset.inc)].qty += 1; saveCart(); renderCart(); }));
+      cartListEl.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.dec); if (cart[i].qty > 1) cart[i].qty -= 1; else cart.splice(i, 1); saveCart(); renderCart(); }));
+      cartListEl.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { cart.splice(Number(b.dataset.del), 1); saveCart(); renderCart(); }));
     }
 
     document.getElementById('open-cart').addEventListener('click', () => {
       document.getElementById('order-status').classList.add('hidden');
       renderCart();
+      if (currentUser && !document.getElementById('ord-email').value) {
+        document.getElementById('ord-email').value = currentUser.email || '';
+      }
       cartModal.classList.add('open');
     });
     document.getElementById('close-cart').addEventListener('click', () => cartModal.classList.remove('open'));
     document.getElementById('done-close-btn').addEventListener('click', () => cartModal.classList.remove('open'));
+    document.getElementById('done-view-orders').addEventListener('click', () => {
+      cartModal.classList.remove('open');
+      openTab('zamowienia');
+    });
     cartModal.addEventListener('click', e => { if (e.target === cartModal) cartModal.classList.remove('open'); });
 
     function openTerms() { termsModal.classList.add('open'); }
@@ -2191,16 +2314,21 @@
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         if (termsModal.classList.contains('open')) closeTerms();
+        else if (authModal.classList.contains('open')) authModal.classList.remove('open');
+        else if (wishlistModal.classList.contains('open')) wishlistModal.classList.remove('open');
         else if (cartModal.classList.contains('open')) cartModal.classList.remove('open');
-        else document.getElementById('wa-popup').classList.remove('open');
+        else {
+          accountDropdown.classList.remove('open');
+          document.getElementById('wa-popup').classList.remove('open');
+        }
       }
     });
     saveCart();
 
     // =========================================================================
-    // 5. ZAKŁADKI I OBSŁUGA HASH
+    // 7. ZAKŁADKI I OBSŁUGA HASH
     // =========================================================================
-    const validTabs = ['wycena', 'generator', 'sklep', 'inne-uslugi', 'kontakt'];
+    const validTabs = ['wycena', 'generator', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
     const tabViews = document.querySelectorAll('.tab-view');
 
     function openTab(tabName, updateHash = true) {
@@ -2212,6 +2340,7 @@
         history.replaceState(null, '', `#${target}`);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (target === 'zamowienia') loadOrders();
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
         if (target === 'generator' && !binRenderer) initBin3D();
@@ -2229,7 +2358,7 @@
     window.addEventListener('hashchange', syncTabFromHash);
 
     // =========================================================================
-    // 6. SKLEP (BRUTTO)
+    // 8. SKLEP (BRUTTO + ULUBIONE)
     // =========================================================================
     let activeCategory = 'Wszystkie';
     const catFiltersEl = document.getElementById('cat-filters');
@@ -2241,21 +2370,28 @@
       ).join('');
 
       const list = activeCategory === 'Wszystkie' ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
-      productsGridEl.innerHTML = list.map(p => `
-        <article class="product-card">
-          <span class="product-tag">${esc(p.category)}</span>
-          <h3>${esc(p.name)}</h3>
-          <p>${esc(p.desc)}</p>
-          <div class="product-footer">
-            <span class="product-price">${p.price.toFixed(2)} zł <small>brutto</small></span>
-            <button type="button" class="tool-btn btn-primary" data-buy="${esc(p.id)}">+ Do koszyka</button>
-          </div>
-        </article>
-      `).join('');
+      productsGridEl.innerHTML = list.map(p => {
+        const isSaved = wishlist.products.includes(p.id);
+        return `
+          <article class="product-card">
+            <div class="product-head">
+              <span class="product-tag">${esc(p.category)}</span>
+              <button type="button" class="wish-btn ${isSaved ? 'saved' : ''}" data-wish="${esc(p.id)}" title="Dodaj do ulubionych" aria-label="Dodaj do ulubionych">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </button>
+            </div>
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.desc)}</p>
+            <div class="product-footer">
+              <span class="product-price">${p.price.toFixed(2)} zł <small>brutto</small></span>
+              <button type="button" class="tool-btn btn-primary" data-buy="${esc(p.id)}">+ Do koszyka</button>
+            </div>
+          </article>
+        `;
+      }).join('');
 
-      catFiltersEl.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => {
-        activeCategory = btn.dataset.cat; renderShop();
-      }));
+      catFiltersEl.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderShop(); }));
+      productsGridEl.querySelectorAll('[data-wish]').forEach(btn => btn.addEventListener('click', () => toggleProductWish(btn.dataset.wish)));
       productsGridEl.querySelectorAll('[data-buy]').forEach(btn => btn.addEventListener('click', () => {
         const item = PRODUCTS.find(x => x.id === btn.dataset.buy);
         if (!item) return;
@@ -2268,7 +2404,7 @@
     renderShop();
 
     // =========================================================================
-    // 7. KALKULATOR 3D + PROJEKTOWANIE + DORADCA + SUWAK WYPEŁNIENIA 1–100%
+    // 9. KALKULATOR 3D + PROJEKTOWANIE + DORADCA + SUWAK WYPEŁNIENIA 1–100%
     // =========================================================================
     let showOverhangs = true, currentFileName = '', lastTotalGross = 0;
     let currentBinMeta = null;
@@ -2290,10 +2426,8 @@
     const getServiceType = () => document.querySelector('input[name="serviceType"]:checked')?.value || 'stl';
     document.getElementById('mat-desc').textContent = getMat().desc;
 
-    // Płynny suwak wypełnienia 1–100%
     const infillSlider = document.getElementById('infill-slider');
     const infillBadge = document.getElementById('infill-badge');
-
     function getInfillInfo(pctRaw) {
       const pct = Math.max(1, Math.min(100, parseInt(pctRaw, 10) || 15));
       if (pct < 25) return { label: 'Podstawowe', pct, val: pct / 100, color: '#22c55e' };
@@ -2301,30 +2435,21 @@
       if (pct < 90) return { label: 'Wysokie',    pct, val: pct / 100, color: '#f97316' };
       return               { label: 'Pełne',      pct, val: pct / 100, color: '#ef4444' };
     }
-
     const getInfillLevel = () => getInfillInfo(infillSlider.value);
-
-    function updateInfillUI() {
+    infillSlider.addEventListener('input', () => {
       const info = getInfillLevel();
       infillBadge.textContent = `${info.label} · ${info.pct}%`;
       infillBadge.style.background = info.color;
       calculateQuote();
-    }
+    });
 
-    infillSlider.addEventListener('input', updateInfillUI);
-
-    // Doradca materiału
     document.querySelectorAll('[data-pick-mat]').forEach(btn => {
       btn.addEventListener('click', () => {
         const radio = document.querySelector(`input[name="material"][value="${btn.dataset.pickMat}"]`);
-        if (radio) {
-          radio.checked = true;
-          radio.dispatchEvent(new Event('change', { bubbles: true }));
-        }
+        if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
       });
     });
 
-    // Przełącznik: Mam plik STL / Projektowanie 3D
     const stlOptionsEl = document.getElementById('stl-options');
     const resultBoxEl = document.getElementById('result-box');
     const designSectionEl = document.getElementById('design-section');
@@ -2352,10 +2477,7 @@
         calcDisclaimerEl.textContent = 'Wycena jest orientacyjna (cena brutto). Ostateczną cenę i termin potwierdzamy bezpłatnie po weryfikacji pliku w slicerze przed drukiem.';
       }
     }
-
-    document.querySelectorAll('input[name="serviceType"]').forEach(el => {
-      el.addEventListener('change', updateServiceModeUI);
-    });
+    document.querySelectorAll('input[name="serviceType"]').forEach(el => el.addEventListener('change', updateServiceModeUI));
 
     function init3D() {
       const stage = document.getElementById('stage');
@@ -2368,8 +2490,7 @@
       renderer.setSize(stage.clientWidth || 600, stage.clientHeight || 500);
       setupStudioLighting(scene, renderer);
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      controls.dampingFactor = 0.08;
+      controls.enableDamping = true; controls.dampingFactor = 0.08;
       applyTheme(htmlEl.getAttribute('data-theme') || 'light');
 
       window.addEventListener('resize', () => {
@@ -2388,13 +2509,8 @@
 
       (function animate() {
         requestAnimationFrame(animate);
-        if (activeTab === 'wycena' && renderer && scene && camera) {
-          controls.update();
-          renderer.render(scene, camera);
-        } else if (activeTab === 'generator' && binRenderer && binScene && binCamera) {
-          binControls.update();
-          binRenderer.render(binScene, binCamera);
-        }
+        if (activeTab === 'wycena' && renderer && scene && camera) { controls.update(); renderer.render(scene, camera); }
+        else if (activeTab === 'generator' && binRenderer && binScene && binCamera) { binControls.update(); binRenderer.render(binScene, binCamera); }
       })();
     }
     init3D();
@@ -2416,9 +2532,7 @@
 
     function loadGeometryIntoCalculator(geo, fileName, alreadyYup = false, binMeta = null) {
       const nonIdx = geo.index ? geo.toNonIndexed() : geo.clone();
-      if (!nonIdx.attributes.position || nonIdx.attributes.position.count < 3) {
-        throw new Error('Pusty model');
-      }
+      if (!nonIdx.attributes.position || nonIdx.attributes.position.count < 3) throw new Error('Pusty model');
       if (baseGeometry) baseGeometry.dispose();
       baseGeometry = nonIdx;
       if (!alreadyYup) baseGeometry.rotateX(-Math.PI / 2);
@@ -2428,7 +2542,6 @@
       const binPill = document.getElementById('bin-meta-pill');
       const overhangLegend = document.getElementById('hud-overhang-legend');
       const overhangBtn = document.getElementById('btn-overhang');
-
       if (currentBinMeta) {
         binPill.textContent = `✓ Wczytano parametry z generatora: ${formatBinSpecLine(currentBinMeta)}`;
         binPill.classList.remove('hidden');
@@ -2441,9 +2554,7 @@
       }
 
       const stlRadio = document.querySelector('input[name="serviceType"][value="stl"]');
-      if (stlRadio && !stlRadio.checked) {
-        stlRadio.checked = true;
-      }
+      if (stlRadio && !stlRadio.checked) stlRadio.checked = true;
 
       rebuildAndAnalyze();
       document.getElementById('dropzone').classList.add('hidden');
@@ -2461,13 +2572,8 @@
       }
       const reader = new FileReader();
       reader.onload = (e) => {
-        try {
-          const g = loader.parse(e.target.result);
-          loadGeometryIntoCalculator(g, file.name, false, null);
-        } catch (err) {
-          showCalcWarning('Nie udało się odczytać pliku STL. Upewnij się, że plik nie jest uszkodzony.');
-          console.error(err);
-        }
+        try { loadGeometryIntoCalculator(loader.parse(e.target.result), file.name, false, null); }
+        catch (err) { showCalcWarning('Nie udało się odczytać pliku STL. Upewnij się, że plik nie jest uszkodzony.'); }
       };
       reader.readAsArrayBuffer(file);
     }
@@ -2477,8 +2583,7 @@
       const geo = baseGeometry.clone();
       geo.computeBoundingBox();
       const size = new THREE.Vector3(), center = new THREE.Vector3();
-      geo.boundingBox.getSize(size);
-      geo.boundingBox.getCenter(center);
+      geo.boundingBox.getSize(size); geo.boundingBox.getCenter(center);
       geo.translate(-center.x, -geo.boundingBox.min.y, -center.z);
       if (!geo.attributes.normal) geo.computeVertexNormals();
 
@@ -2504,31 +2609,18 @@
         const c = (showOverhangs && isOv && !currentBinMeta) ? oc : mc;
         for (let k = 0; k < 3; k++) {
           const idx = i + k;
-          colors[idx * 3] = c.r;
-          colors[idx * 3 + 1] = c.g;
-          colors[idx * 3 + 2] = c.b;
-          if (Math.abs(norm.getY(idx)) < 0.78) {
-            uvs[idx * 2] = (pos.getX(idx) + pos.getZ(idx)) * 0.05;
-            uvs[idx * 2 + 1] = pos.getY(idx) * 0.55;
-          } else {
-            uvs[idx * 2] = 0;
-            uvs[idx * 2 + 1] = 0;
-          }
+          colors[idx * 3] = c.r; colors[idx * 3 + 1] = c.g; colors[idx * 3 + 2] = c.b;
+          if (Math.abs(norm.getY(idx)) < 0.78) { uvs[idx * 2] = (pos.getX(idx) + pos.getZ(idx)) * 0.05; uvs[idx * 2 + 1] = pos.getY(idx) * 0.55; }
+          else { uvs[idx * 2] = 0; uvs[idx * 2 + 1] = 0; }
         }
       }
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
       geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
       if (mesh) { mesh.geometry.dispose(); mesh.material.dispose(); scene.remove(mesh); }
       mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-        vertexColors: true,
-        roughness: 0.38,
-        metalness: 0.04,
-        envMapIntensity: 0.72,
-        bumpMap: fdmBumpTex,
-        bumpScale: 0.06
+        vertexColors: true, roughness: 0.38, metalness: 0.04, envMapIntensity: 0.72, bumpMap: fdmBumpTex, bumpScale: 0.06
       }));
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
+      mesh.castShadow = true; mesh.receiveShadow = true;
       scene.add(mesh);
 
       analysis = {
@@ -2548,8 +2640,7 @@
     function calculateQuote() {
       if (!baseGeometry) return;
       const mat = getMat();
-      const infillObj = getInfillLevel();
-      const infill = infillObj.val;
+      const infill = getInfillLevel().val;
       const qKey = document.querySelector('input[name="quality"]:checked').value;
       const q = CONFIG.quality[qKey];
       const isExp = document.querySelector('input[name="mode"]:checked').value === 'exp';
@@ -2577,20 +2668,15 @@
       const totalMassG = massG * qty;
       const needsSupports = currentBinMeta ? false : (analysis.overhangPct > 1.2);
 
-      document.getElementById('stat-mass').textContent = totalMassG >= 1000
-        ? `${(totalMassG / 1000).toFixed(2)} kg`
-        : `${totalMassG.toFixed(1)} g`;
+      document.getElementById('stat-mass').textContent = totalMassG >= 1000 ? `${(totalMassG / 1000).toFixed(2)} kg` : `${totalMassG.toFixed(1)} g`;
       document.getElementById('stat-time').textContent = timeStr;
-
       const supEl = document.getElementById('stat-sup');
       supEl.textContent = needsSupports ? 'Tak' : 'Nie';
       supEl.className = needsSupports ? 'badge-yes' : 'badge-no';
 
       document.getElementById('price-gross').textContent = `${gross.toFixed(2)} zł`;
       document.getElementById('hud-price').textContent = `${gross.toFixed(2)} zł brutto`;
-      document.getElementById('price-sub').textContent = qty > 1
-        ? `${(gross / qty).toFixed(2)} zł brutto / szt. (${qty} szt.)`
-        : `Szacowana cena brutto za 1 szt.`;
+      document.getElementById('price-sub').textContent = qty > 1 ? `${(gross / qty).toFixed(2)} zł brutto / szt. (${qty} szt.)` : `Szacowana cena brutto za 1 szt.`;
 
       const [dx, dy, dz] = analysis.dims;
       if (dx > CONFIG.bed[0] + 0.5 || dy > CONFIG.bed[1] + 0.5 || dz > CONFIG.bed[2] + 0.5) {
@@ -2603,20 +2689,13 @@
     }
 
     ['file-input', 'file-input-2'].forEach(id => {
-      document.getElementById(id).addEventListener('change', e => {
-        if (e.target.files[0]) handleFile(e.target.files[0]);
-        e.target.value = '';
-      });
+      document.getElementById(id).addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]); e.target.value = ''; });
     });
 
     const stage = document.getElementById('stage');
     stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('dragover'); });
     stage.addEventListener('dragleave', () => stage.classList.remove('dragover'));
-    stage.addEventListener('drop', e => {
-      e.preventDefault();
-      stage.classList.remove('dragover');
-      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
-    });
+    stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('dragover'); if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
 
     document.querySelectorAll('[data-rot]').forEach(b => b.addEventListener('click', () => {
       if (!baseGeometry) return;
@@ -2625,30 +2704,17 @@
       if (b.dataset.rot === 'z') baseGeometry.rotateZ(Math.PI / 2);
       rebuildAndAnalyze();
     }));
-    document.getElementById('btn-overhang').addEventListener('click', e => {
-      showOverhangs = !showOverhangs;
-      e.currentTarget.classList.toggle('active', showOverhangs);
-      rebuildAndAnalyze();
-    });
-    document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', () => {
-      document.getElementById('mat-desc').textContent = getMat().desc;
-      if (baseGeometry) rebuildAndAnalyze();
-    }));
-    document.querySelectorAll('input[name="quality"], input[name="mode"]').forEach(el => {
-      el.addEventListener('change', calculateQuote);
-    });
+    document.getElementById('btn-overhang').addEventListener('click', e => { showOverhangs = !showOverhangs; e.currentTarget.classList.toggle('active', showOverhangs); rebuildAndAnalyze(); });
+    document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', () => { document.getElementById('mat-desc').textContent = getMat().desc; if (baseGeometry) rebuildAndAnalyze(); }));
+    document.querySelectorAll('input[name="quality"], input[name="mode"]').forEach(el => el.addEventListener('change', calculateQuote));
     document.getElementById('qty').addEventListener('input', calculateQuote);
 
-    // GŁÓWNY PRZYCISK KALKULATORA
     btnMainAction.addEventListener('click', () => {
       const mode = getServiceType();
       const mat = getMat();
-
       if (mode === 'design') {
         const subject = encodeURIComponent(`SlowPrint – zapytanie o projektowanie 3D (${mat.name})`);
-        const body = encodeURIComponent(
-          `Dzień dobry,\n\nchciałbym zlecić zaprojektowanie i wydruk modelu 3D.\n\nPreferowany materiał: ${mat.name}\nOpis projektu / zastosowanie:\nPrzybliżone wymiary:\nLiczba sztuk:\n\n(W załączniku dodaję zdjęcia / szkice / rysunki)\n\nPozdrawiam,`
-        );
+        const body = encodeURIComponent(`Dzień dobry,\n\nchciałbym zlecić zaprojektowanie i wydruk modelu 3D.\n\nPreferowany materiał: ${mat.name}\nOpis projektu / zastosowanie:\nPrzybliżone wymiary:\nLiczba sztuk:\n\n(W załączniku dodaję zdjęcia / szkice / rysunki)\n\nPozdrawiam,`);
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
         return;
       }
@@ -2660,7 +2726,6 @@
       const qty = Math.max(1, parseInt(document.getElementById('qty').value, 10) || 1);
       const unitPriceGross = lastTotalGross / qty;
       const details = `${mat.name}, wyp. ${infillObj.label} (${infillObj.pct}%), ${CONFIG.quality[qKey].label}, ${modeKey === 'exp' ? 'Express' : 'Standard'}, ${analysis.dims.map(d => d.toFixed(0)).join('×')} mm`;
-
       const binSpec = currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
       const itemId = currentBinMeta
         ? `bin-${currentBinMeta.w}x${currentBinMeta.d}x${currentBinMeta.h}-${currentBinMeta.cols}x${currentBinMeta.rows}-${currentBinMeta.pattern}-${currentBinMeta.patSize}-${currentBinMeta.patGap}-${currentBinMeta.patternDividers ? 'div' : 'sol'}-${mat.id}-${infillObj.pct}-${qKey}-${modeKey}`
@@ -2669,31 +2734,23 @@
       addToCart({
         id: itemId,
         name: currentBinMeta ? `Pojemnik z generatora (${currentBinMeta.w}×${currentBinMeta.d}×${currentBinMeta.h} mm)` : `Druk 3D: ${currentFileName}`,
-        details,
-        binSpec,
-        isExternalStl: !currentBinMeta,
-        unitPriceGross,
-        qty
+        details, binSpec, isExternalStl: !currentBinMeta, unitPriceGross, qty
       });
       renderCart();
       document.getElementById('order-status').classList.add('hidden');
+      if (currentUser && !document.getElementById('ord-email').value) document.getElementById('ord-email').value = currentUser.email || '';
       cartModal.classList.add('open');
     });
 
     // =========================================================================
-    // 8. GENERATOR POJEMNIKÓW 3D (6 WZORÓW: PLASTRY, ROMBY, SZCZELINY, SERCA, GWIAZDKI)
+    // 10. GENERATOR POJEMNIKÓW 3D (6 WZORÓW + ZAPISYWANIE DO ULUBIONYCH)
     // =========================================================================
     const BIN_COLORS = [
-      { name: 'Niebieski', hex: '#2e86de' },
-      { name: 'Czarny', hex: '#232830' },
-      { name: 'Biały', hex: '#e8edf2' },
-      { name: 'Pomarańczowy', hex: '#ef7c33' },
-      { name: 'Czerwony', hex: '#d7263d' },
-      { name: 'Różowy', hex: '#ec4899' },
-      { name: 'Fioletowy', hex: '#8b5cf6' },
-      { name: 'Zielony', hex: '#27ae60' },
-      { name: 'Żółty', hex: '#f4c430' },
-      { name: 'Szary', hex: '#7f8c8d' }
+      { name: 'Niebieski', hex: '#2e86de' }, { name: 'Czarny', hex: '#232830' },
+      { name: 'Biały', hex: '#e8edf2' }, { name: 'Pomarańczowy', hex: '#ef7c33' },
+      { name: 'Czerwony', hex: '#d7263d' }, { name: 'Różowy', hex: '#ec4899' },
+      { name: 'Fioletowy', hex: '#8b5cf6' }, { name: 'Zielony', hex: '#27ae60' },
+      { name: 'Żółty', hex: '#f4c430' }, { name: 'Szary', hex: '#7f8c8d' }
     ];
 
     const BIN_PRESETS = {
@@ -2702,10 +2759,8 @@
       tray:   { w: 150, d: 110, h: 24, cols: 3, rows: 2, divt: 1.2, divh: 90,  scoop: 10, wall: 1.6, floor: 1.2, rad: 6 }
     };
 
-    // Pre-obliczony kształt serca znormalizowany do [-1, 1] (CW dla otworu)
     const HEART_UNIT_PTS = (() => {
-      const segs = 16;
-      const raw = [];
+      const segs = 16, raw = [];
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       for (let i = 0; i < segs; i++) {
         const t = (2 * Math.PI * i) / segs;
@@ -2720,10 +2775,8 @@
       return raw.map(([x, y]) => [(x - mx) * scale, (y - my) * scale]);
     })();
 
-    // Pre-obliczony kształt 5-ramiennej gwiazdki znormalizowany do [-1, 1] (CW dla otworu)
     const STAR_UNIT_PTS = (() => {
-      const pts = [];
-      const rIn = 0.44;
+      const pts = [], rIn = 0.44;
       for (let i = 0; i < 10; i++) {
         const ang = Math.PI / 2 - (i * Math.PI) / 5;
         const rad = (i % 2 === 0) ? 1.0 : rIn;
@@ -2745,6 +2798,7 @@
       btn.className = `swatch ${idx === 0 ? 'active' : ''}`;
       btn.style.background = c.hex;
       btn.title = c.name;
+      btn.dataset.colorName = c.name;
       btn.setAttribute('aria-label', `Kolor: ${c.name}`);
       btn.addEventListener('click', () => {
         binColorObj = c;
@@ -2766,56 +2820,69 @@
         updateBinUI(false);
       });
     });
-
     patternDividersCb.addEventListener('change', () => updateBinUI(false));
+
+    function applyBinParamsToUI(pr) {
+      document.getElementById('bin-w').value = pr.w;
+      document.getElementById('bin-d').value = pr.d;
+      document.getElementById('bin-h').value = pr.h;
+      document.getElementById('bin-cols').value = pr.cols;
+      document.getElementById('bin-rows').value = pr.rows;
+      document.getElementById('bin-divt').value = pr.divt;
+      document.getElementById('bin-divh').value = pr.divh;
+      document.getElementById('bin-scoop').value = pr.scoop;
+      document.getElementById('bin-wall').value = pr.wall;
+      document.getElementById('bin-floor').value = pr.floor;
+      document.getElementById('bin-rad').value = pr.rad;
+      if (pr.patSize) document.getElementById('bin-pat-size').value = pr.patSize;
+      if (pr.patGap) document.getElementById('bin-pat-gap').value = pr.patGap;
+      if (typeof pr.patternDividers === 'boolean') patternDividersCb.checked = pr.patternDividers;
+      if (pr.pattern) {
+        binPattern = pr.pattern;
+        document.querySelectorAll('[data-pattern]').forEach(b => b.classList.toggle('active', b.dataset.pattern === binPattern));
+        patternSubbox.classList.toggle('hidden', binPattern === 'solid');
+      }
+      if (pr.colorName) {
+        const found = BIN_COLORS.find(c => c.name === pr.colorName);
+        if (found) {
+          binColorObj = found;
+          swatchesEl.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.colorName === found.name));
+          if (binMesh) binMesh.material.color.set(binColorObj.hex);
+        }
+      }
+      updateBinUI(false);
+    }
 
     function createRoundedRectPath(w, d, r, isHole = false) {
       const shape = isHole ? new THREE.Path() : new THREE.Shape();
       const hw = w / 2, hd = d / 2;
       const cr = Math.max(0, Math.min(r, hw - 0.1, hd - 0.1));
-
       if (cr < 0.05) {
-        shape.moveTo(-hw, -hd);
-        shape.lineTo(hw, -hd);
-        shape.lineTo(hw, hd);
-        shape.lineTo(-hw, hd);
-        shape.closePath();
+        shape.moveTo(-hw, -hd); shape.lineTo(hw, -hd); shape.lineTo(hw, hd); shape.lineTo(-hw, hd); shape.closePath();
       } else {
-        shape.moveTo(-hw + cr, -hd);
-        shape.lineTo(hw - cr, -hd);
+        shape.moveTo(-hw + cr, -hd); shape.lineTo(hw - cr, -hd);
         shape.absarc(hw - cr, -hd + cr, cr, -Math.PI / 2, 0, false);
-        shape.lineTo(hw, hd - cr);
-        shape.absarc(hw - cr, hd - cr, cr, 0, Math.PI / 2, false);
-        shape.lineTo(-hw + cr, hd);
-        shape.absarc(-hw + cr, hd - cr, cr, Math.PI / 2, Math.PI, false);
-        shape.lineTo(-hw, -hd + cr);
-        shape.absarc(-hw + cr, -hd + cr, cr, Math.PI, Math.PI * 1.5, false);
+        shape.lineTo(hw, hd - cr); shape.absarc(hw - cr, hd - cr, cr, 0, Math.PI / 2, false);
+        shape.lineTo(-hw + cr, hd); shape.absarc(-hw + cr, hd - cr, cr, Math.PI / 2, Math.PI, false);
+        shape.lineTo(-hw, -hd + cr); shape.absarc(-hw + cr, -hd + cr, cr, Math.PI, Math.PI * 1.5, false);
       }
       return shape;
     }
 
-    // Panel ścianki ze wzorem wyśrodkowanym OSOBNO w każdej strefie (komorze)
     function createZonedPatternWall(totalLen, totalH, thickness, pattern, zones, yMin, yMax, patSize, patGap, isPreview = false) {
       const shape = new THREE.Shape();
       const hw = totalLen / 2;
-      shape.moveTo(-hw, 0);
-      shape.lineTo(hw, 0);
-      shape.lineTo(hw, totalH);
-      shape.lineTo(-hw, totalH);
-      shape.closePath();
+      shape.moveTo(-hw, 0); shape.lineTo(hw, 0); shape.lineTo(hw, totalH); shape.lineTo(-hw, totalH); shape.closePath();
 
       const usableH = yMax - yMin;
       const maxHolesPanel = isPreview ? 95 : 220;
-
       if (pattern !== 'solid' && usableH >= 5.5 && zones.length > 0) {
         let totalZoneArea = 0;
         for (const [a, b] of zones) totalZoneArea += Math.max(0, b - a) * usableH;
-        let R = patSize;
-        let rib = patGap;
+        let R = patSize, rib = patGap;
         const approxCellArea = (2 * R + rib) * (2 * R + rib) * 0.85;
         if (approxCellArea > 0 && totalZoneArea / approxCellArea > maxHolesPanel) {
-          const scale = Math.sqrt((totalZoneArea / maxHolesPanel) / approxCellArea);
-          R = Math.min(14, R * scale);
+          R = Math.min(14, R * Math.sqrt((totalZoneArea / maxHolesPanel) / approxCellArea));
         }
 
         let holeCount = 0;
@@ -2827,250 +2894,144 @@
           if (pattern === 'hex') {
             const rEff = Math.min(R, usableW / 1.85, usableH / 2.05);
             if (rEff < 2.6) continue;
-            const halfHexW = (Math.sqrt(3) / 2) * rEff;
-            const dx = Math.sqrt(3) * rEff + rib;
-            const dy = 1.5 * rEff + rib * 0.866;
-
+            const halfHexW = (Math.sqrt(3) / 2) * rEff, dx = Math.sqrt(3) * rEff + rib, dy = 1.5 * rEff + rib * 0.866;
             const nRows = Math.floor((usableH - 2 * rEff) / dy) + 1;
             const nColsEven = Math.floor((usableW - 2 * halfHexW) / dx) + 1;
             if (nRows < 1 || nColsEven < 1) continue;
-
-            const spanY = 2 * rEff + (nRows - 1) * dy;
-            const startCy = yMin + (usableH - spanY) / 2 + rEff;
+            const startCy = yMin + (usableH - (2 * rEff + (nRows - 1) * dy)) / 2 + rEff;
             const startCxEven = xMid - ((nColsEven - 1) * dx) / 2;
-
             for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
-              const cy = startCy + row * dy;
-              const isOdd = row % 2 === 1;
-              const startK = isOdd ? -1 : 0;
-              const endK = isOdd ? nColsEven : nColsEven - 1;
-
-              for (let k = startK; k <= endK && holeCount < maxHolesPanel; k++) {
+              const cy = startCy + row * dy, isOdd = row % 2 === 1;
+              for (let k = isOdd ? -1 : 0; k <= (isOdd ? nColsEven : nColsEven - 1) && holeCount < maxHolesPanel; k++) {
                 const cx = startCxEven + (isOdd ? (k + 0.5) : k) * dx;
                 if (cx - halfHexW < xA - 0.02 || cx + halfHexW > xB + 0.02) continue;
                 const hole = new THREE.Path();
                 for (let v = 0; v < 6; v++) {
                   const ang = Math.PI / 2 - (v * Math.PI) / 3;
-                  const px = cx + rEff * Math.cos(ang);
-                  const py = cy + rEff * Math.sin(ang);
-                  if (v === 0) hole.moveTo(px, py);
-                  else hole.lineTo(px, py);
+                  const px = cx + rEff * Math.cos(ang), py = cy + rEff * Math.sin(ang);
+                  if (v === 0) hole.moveTo(px, py); else hole.lineTo(px, py);
                 }
-                hole.closePath();
-                shape.holes.push(hole);
-                holeCount++;
+                hole.closePath(); shape.holes.push(hole); holeCount++;
               }
             }
           } else if (pattern === 'diamond') {
             const rEff = Math.min(R, usableW / 2.05, usableH / 2.05);
             if (rEff < 2.6) continue;
-            const step = 2 * rEff + rib;
-            const dy = step / 2;
-
+            const step = 2 * rEff + rib, dy = step / 2;
             const nRows = Math.floor((usableH - 2 * rEff) / dy) + 1;
             const nColsEven = Math.floor((usableW - 2 * rEff) / step) + 1;
             if (nRows < 1 || nColsEven < 1) continue;
-
-            const spanY = 2 * rEff + (nRows - 1) * dy;
-            const startCy = yMin + (usableH - spanY) / 2 + rEff;
+            const startCy = yMin + (usableH - (2 * rEff + (nRows - 1) * dy)) / 2 + rEff;
             const startCxEven = xMid - ((nColsEven - 1) * step) / 2;
-
             for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
-              const cy = startCy + row * dy;
-              const isOdd = row % 2 === 1;
-              const startK = isOdd ? -1 : 0;
-              const endK = isOdd ? nColsEven : nColsEven - 1;
-
-              for (let k = startK; k <= endK && holeCount < maxHolesPanel; k++) {
+              const cy = startCy + row * dy, isOdd = row % 2 === 1;
+              for (let k = isOdd ? -1 : 0; k <= (isOdd ? nColsEven : nColsEven - 1) && holeCount < maxHolesPanel; k++) {
                 const cx = startCxEven + (isOdd ? (k + 0.5) : k) * step;
                 if (cx - rEff < xA - 0.02 || cx + rEff > xB + 0.02) continue;
                 const hole = new THREE.Path();
-                hole.moveTo(cx, cy + rEff);
-                hole.lineTo(cx + rEff, cy);
-                hole.lineTo(cx, cy - rEff);
-                hole.lineTo(cx - rEff, cy);
-                hole.closePath();
-                shape.holes.push(hole);
-                holeCount++;
+                hole.moveTo(cx, cy + rEff); hole.lineTo(cx + rEff, cy); hole.lineTo(cx, cy - rEff); hole.lineTo(cx - rEff, cy);
+                hole.closePath(); shape.holes.push(hole); holeCount++;
               }
             }
           } else if (pattern === 'hearts' || pattern === 'stars') {
             const unitPts = (pattern === 'hearts') ? HEART_UNIT_PTS : STAR_UNIT_PTS;
             const rEff = Math.min(R, usableW / 2.05, usableH / 2.05);
             if (rEff < 3.0) continue;
-            const stepX = 2 * rEff + rib + 0.6;
-            const stepY = 2 * rEff + rib + 0.6;
-
+            const stepX = 2 * rEff + rib + 0.6, stepY = 2 * rEff + rib + 0.6;
             const nRows = Math.floor((usableH - 2 * rEff) / stepY) + 1;
             const nColsEven = Math.floor((usableW - 2 * rEff) / stepX) + 1;
             if (nRows < 1 || nColsEven < 1) continue;
-
-            const spanY = 2 * rEff + (nRows - 1) * stepY;
-            const startCy = yMin + (usableH - spanY) / 2 + rEff;
+            const startCy = yMin + (usableH - (2 * rEff + (nRows - 1) * stepY)) / 2 + rEff;
             const startCxEven = xMid - ((nColsEven - 1) * stepX) / 2;
-
             for (let row = 0; row < nRows && holeCount < maxHolesPanel; row++) {
-              const cy = startCy + row * stepY;
-              const isOdd = (row % 2 === 1) && nColsEven > 1;
-              const startK = isOdd ? -1 : 0;
-              const endK = isOdd ? nColsEven : nColsEven - 1;
-
-              for (let k = startK; k <= endK && holeCount < maxHolesPanel; k++) {
+              const cy = startCy + row * stepY, isOdd = (row % 2 === 1) && nColsEven > 1;
+              for (let k = isOdd ? -1 : 0; k <= (isOdd ? nColsEven : nColsEven - 1) && holeCount < maxHolesPanel; k++) {
                 const cx = startCxEven + (isOdd ? (k + 0.5) : k) * stepX;
                 if (cx - rEff < xA - 0.02 || cx + rEff > xB + 0.02) continue;
                 const hole = new THREE.Path();
                 for (let v = 0; v < unitPts.length; v++) {
-                  const px = cx + unitPts[v][0] * rEff;
-                  const py = cy + unitPts[v][1] * rEff;
-                  if (v === 0) hole.moveTo(px, py);
-                  else hole.lineTo(px, py);
+                  const px = cx + unitPts[v][0] * rEff, py = cy + unitPts[v][1] * rEff;
+                  if (v === 0) hole.moveTo(px, py); else hole.lineTo(px, py);
                 }
-                hole.closePath();
-                shape.holes.push(hole);
-                holeCount++;
+                hole.closePath(); shape.holes.push(hole); holeCount++;
               }
             }
           } else if (pattern === 'slots') {
-            const slotW = Math.max(3.0, Math.min(R * 1.15, usableW * 0.7));
-            const pitch = slotW + rib;
+            const slotW = Math.max(3.0, Math.min(R * 1.15, usableW * 0.7)), pitch = slotW + rib;
             const count = Math.floor((usableW + rib) / pitch);
             if (count < 1) continue;
-
-            const totalSpan = count * slotW + (count - 1) * rib;
-            const startX = xMid - totalSpan / 2;
-            const halfW = slotW / 2;
-            const tipH = Math.min(halfW, usableH * 0.3);
-
+            const startX = xMid - (count * slotW + (count - 1) * rib) / 2, halfW = slotW / 2, tipH = Math.min(halfW, usableH * 0.3);
             for (let i = 0; i < count && holeCount < maxHolesPanel; i++) {
-              const xL = startX + i * pitch;
-              const xR = xL + slotW;
-              const xM = xL + halfW;
+              const xL = startX + i * pitch, xR = xL + slotW, xM = xL + halfW;
               const hole = new THREE.Path();
-              hole.moveTo(xM, yMax);
-              hole.lineTo(xR, yMax - tipH);
-              hole.lineTo(xR, yMin + tipH);
-              hole.lineTo(xM, yMin);
-              hole.lineTo(xL, yMin + tipH);
-              hole.lineTo(xL, yMax - tipH);
-              hole.closePath();
-              shape.holes.push(hole);
-              holeCount++;
+              hole.moveTo(xM, yMax); hole.lineTo(xR, yMax - tipH); hole.lineTo(xR, yMin + tipH);
+              hole.lineTo(xM, yMin); hole.lineTo(xL, yMin + tipH); hole.lineTo(xL, yMax - tipH);
+              hole.closePath(); shape.holes.push(hole); holeCount++;
             }
           }
         }
       }
-
       return new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, curveSegments: 1 });
     }
 
     function createCornerPillarGeo(outerR, wall, cSpan, midH, curveSegs) {
-      const r = Math.min(outerR, cSpan - 0.2);
-      const innerR = Math.max(0, r - wall);
+      const r = Math.min(outerR, cSpan - 0.2), innerR = Math.max(0, r - wall);
       const s = new THREE.Shape();
       s.moveTo(-cSpan, 0);
-      if (r > 0.15) {
-        s.lineTo(-r, 0);
-        s.absarc(-r, -r, r, Math.PI / 2, 0, true);
-      } else {
-        s.lineTo(0, 0);
-      }
-      s.lineTo(0, -cSpan);
-      s.lineTo(-wall, -cSpan);
-      if (innerR > 0.15) {
-        s.lineTo(-wall, -r);
-        s.absarc(-r, -r, innerR, 0, Math.PI / 2, false);
-      } else {
-        s.lineTo(-wall, -wall);
-      }
-      s.lineTo(-cSpan, -wall);
-      s.closePath();
-
+      if (r > 0.15) { s.lineTo(-r, 0); s.absarc(-r, -r, r, Math.PI / 2, 0, true); } else s.lineTo(0, 0);
+      s.lineTo(0, -cSpan); s.lineTo(-wall, -cSpan);
+      if (innerR > 0.15) { s.lineTo(-wall, -r); s.absarc(-r, -r, innerR, 0, Math.PI / 2, false); } else s.lineTo(-wall, -wall);
+      s.lineTo(-cSpan, -wall); s.closePath();
       const g = new THREE.ExtrudeGeometry(s, { depth: midH, bevelEnabled: false, curveSegments: curveSegs });
       g.rotateX(-Math.PI / 2);
       return g;
     }
 
     function createCornerFittedScoopGeo(x0, x1, floor, zFront, R, innerW, innerD, innerR, isFrontRow, isLeftCol, isRightCol, segs) {
-      const halfW = innerW / 2;
-      const halfD = innerD / 2;
-      const zCornerStart = halfD - innerR;
-
+      const halfW = innerW / 2, halfD = innerD / 2, zCornerStart = halfD - innerR;
       const clampX = (z) => {
-        let xl = x0;
-        let xr = x1;
+        let xl = x0, xr = x1;
         if (isFrontRow && innerR > 0.05 && z > zCornerStart) {
           const dz = Math.min(innerR, z - zCornerStart);
           const dx = Math.sqrt(Math.max(0, innerR * innerR - dz * dz));
           if (isLeftCol) xl = Math.max(xl, -halfW + innerR - dx);
           if (isRightCol) xr = Math.min(xr, halfW - innerR + dx);
         }
-        if (xl > xr - 0.04) {
-          const mid = 0.5 * (xl + xr);
-          xl = mid - 0.02;
-          xr = mid + 0.02;
-        }
+        if (xl > xr - 0.04) { const mid = 0.5 * (xl + xr); xl = mid - 0.02; xr = mid + 0.02; }
         return [xl, xr];
       };
-
-      const zs = new Float32Array(segs + 1);
-      const ys = new Float32Array(segs + 1);
-      const xls = new Float32Array(segs + 1);
-      const xrs = new Float32Array(segs + 1);
-      const nys = new Float32Array(segs + 1);
-      const nzs = new Float32Array(segs + 1);
-
+      const zs = new Float32Array(segs + 1), ys = new Float32Array(segs + 1), xls = new Float32Array(segs + 1), xrs = new Float32Array(segs + 1), nys = new Float32Array(segs + 1), nzs = new Float32Array(segs + 1);
       for (let i = 0; i <= segs; i++) {
         const ang = -Math.PI / 2 + (Math.PI / 2) * (i / segs);
-        const z = zFront - R + R * Math.cos(ang);
-        const y = floor + R + R * Math.sin(ang);
+        const z = zFront - R + R * Math.cos(ang), y = floor + R + R * Math.sin(ang);
         const [xl, xr] = clampX(z);
-        zs[i] = z; ys[i] = y; xls[i] = xl; xrs[i] = xr;
-        nys[i] = -Math.sin(ang);
-        nzs[i] = -Math.cos(ang);
+        zs[i] = z; ys[i] = y; xls[i] = xl; xrs[i] = xr; nys[i] = -Math.sin(ang); nzs[i] = -Math.cos(ang);
       }
-
-      const posArr = [];
-      const normArr = [];
-
+      const posArr = [], normArr = [];
       const pushTri = (ax, ay, az, bx, by, bz, cx, cy, cz, nax, nay, naz, nbx, nby, nbz, ncx, ncy, ncz) => {
         posArr.push(ax, ay, az, bx, by, bz, cx, cy, cz);
         normArr.push(nax, nay, naz, nbx, nby, nbz, ncx, ncy, ncz);
       };
-
       const pushFlatTri = (ax, ay, az, bx, by, bz, cx, cy, cz) => {
-        const ux = bx - ax, uy = by - ay, uz = bz - az;
-        const vx = cx - ax, vy = cy - ay, vz = cz - az;
-        let nx = uy * vz - uz * vy;
-        let ny = uz * vx - ux * vz;
-        let nz = ux * vy - uy * vx;
+        const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+        let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
         const len = Math.hypot(nx, ny, nz) || 1;
         nx /= len; ny /= len; nz /= len;
         pushTri(ax, ay, az, bx, by, bz, cx, cy, cz, nx, ny, nz, nx, ny, nz, nx, ny, nz);
       };
-
       for (let i = 0; i < segs; i++) {
-        const ny0 = nys[i], nz0 = nzs[i];
-        const ny1 = nys[i + 1], nz1 = nzs[i + 1];
+        const ny0 = nys[i], nz0 = nzs[i], ny1 = nys[i + 1], nz1 = nzs[i + 1];
         pushTri(xls[i], ys[i], zs[i], xls[i + 1], ys[i + 1], zs[i + 1], xrs[i + 1], ys[i + 1], zs[i + 1], 0, ny0, nz0, 0, ny1, nz1, 0, ny1, nz1);
         pushTri(xls[i], ys[i], zs[i], xrs[i + 1], ys[i + 1], zs[i + 1], xrs[i], ys[i], zs[i], 0, ny0, nz0, 0, ny1, nz1, 0, ny0, nz0);
-      }
-
-      for (let i = 0; i < segs; i++) {
         pushTri(xls[i], floor, zs[i], xrs[i], floor, zs[i], xrs[i + 1], floor, zs[i + 1], 0, -1, 0, 0, -1, 0, 0, -1, 0);
         pushTri(xls[i], floor, zs[i], xrs[i + 1], floor, zs[i + 1], xls[i + 1], floor, zs[i + 1], 0, -1, 0, 0, -1, 0, 0, -1, 0);
-      }
-
-      pushTri(xls[segs], floor, zFront, xrs[segs], floor, zFront, xrs[segs], ys[segs], zFront, 0, 0, 1, 0, 0, 1, 0, 0, 1);
-      pushTri(xls[segs], floor, zFront, xrs[segs], ys[segs], zFront, xls[segs], ys[segs], zFront, 0, 0, 1, 0, 0, 1, 0, 0, 1);
-
-      for (let i = 0; i < segs; i++) {
         pushFlatTri(xls[i], floor, zs[i], xls[i + 1], floor, zs[i + 1], xls[i + 1], ys[i + 1], zs[i + 1]);
         if (i > 0) pushFlatTri(xls[i], floor, zs[i], xls[i + 1], ys[i + 1], zs[i + 1], xls[i], ys[i], zs[i]);
-
         pushFlatTri(xrs[i], floor, zs[i], xrs[i + 1], ys[i + 1], zs[i + 1], xrs[i + 1], floor, zs[i + 1]);
         if (i > 0) pushFlatTri(xrs[i], floor, zs[i], xrs[i], ys[i], zs[i], xrs[i + 1], ys[i + 1], zs[i + 1]);
       }
-
+      pushTri(xls[segs], floor, zFront, xrs[segs], floor, zFront, xrs[segs], ys[segs], zFront, 0, 0, 1, 0, 0, 1, 0, 0, 1);
+      pushTri(xls[segs], floor, zFront, xrs[segs], ys[segs], zFront, xls[segs], ys[segs], zFront, 0, 0, 1, 0, 0, 1, 0, 0, 1);
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(posArr, 3));
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(normArr, 3));
@@ -3086,31 +3047,17 @@
         totalVerts += ni.attributes.position.count;
         return ni;
       });
-      const positions = new Float32Array(totalVerts * 3);
-      const normals = new Float32Array(totalVerts * 3);
-      const uvs = new Float32Array(totalVerts * 2);
-
+      const positions = new Float32Array(totalVerts * 3), normals = new Float32Array(totalVerts * 3), uvs = new Float32Array(totalVerts * 2);
       let vOffset = 0;
       for (const g of list) {
-        const pArr = g.attributes.position.array;
-        const nArr = g.attributes.normal.array;
-        const count = g.attributes.position.count;
-        positions.set(pArr, vOffset * 3);
-        normals.set(nArr, vOffset * 3);
-
+        const pArr = g.attributes.position.array, nArr = g.attributes.normal.array, count = g.attributes.position.count;
+        positions.set(pArr, vOffset * 3); normals.set(nArr, vOffset * 3);
         for (let i = 0; i < count; i++) {
-          const pi = i * 3;
-          const ui = (vOffset + i) * 2;
-          if (Math.abs(nArr[pi + 1]) < 0.78) {
-            uvs[ui] = (pArr[pi] + pArr[pi + 2]) * 0.05;
-            uvs[ui + 1] = pArr[pi + 1] * 0.55;
-          } else {
-            uvs[ui] = 0;
-            uvs[ui + 1] = 0;
-          }
+          const pi = i * 3, ui = (vOffset + i) * 2;
+          if (Math.abs(nArr[pi + 1]) < 0.78) { uvs[ui] = (pArr[pi] + pArr[pi + 2]) * 0.05; uvs[ui + 1] = pArr[pi + 1] * 0.55; }
+          else { uvs[ui] = 0; uvs[ui + 1] = 0; }
         }
-        vOffset += count;
-        g.dispose();
+        vOffset += count; g.dispose();
       }
       const merged = new THREE.BufferGeometry();
       merged.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -3141,219 +3088,111 @@
     }
 
     function buildBinGeometry(p, isPreview = false) {
-      const parts = [];
-      const curveSegs = isPreview ? 10 : 16;
-      const scoopSegs = isPreview ? 8 : 14;
-
-      const wall = Math.min(p.wall, p.w * 0.25, p.d * 0.25);
-      const floor = Math.min(p.floor, p.h - 2);
-      const innerW = Math.max(4, p.w - 2 * wall);
-      const innerD = Math.max(4, p.d - 2 * wall);
-      const innerH = Math.max(2, p.h - floor);
-      const outerR = Math.min(p.rad, p.w / 2 - 0.5, p.d / 2 - 0.5);
-      const innerR = Math.max(0, outerR - wall);
-
-      const cols = Math.max(1, p.cols);
-      const rows = Math.max(1, p.rows);
-      const cellW = (innerW - (cols - 1) * p.divt) / cols;
-      const cellD = (innerD - (rows - 1) * p.divt) / rows;
+      const parts = [], curveSegs = isPreview ? 10 : 16, scoopSegs = isPreview ? 8 : 14;
+      const wall = Math.min(p.wall, p.w * 0.25, p.d * 0.25), floor = Math.min(p.floor, p.h - 2);
+      const innerW = Math.max(4, p.w - 2 * wall), innerD = Math.max(4, p.d - 2 * wall), innerH = Math.max(2, p.h - floor);
+      const outerR = Math.min(p.rad, p.w / 2 - 0.5, p.d / 2 - 0.5), innerR = Math.max(0, outerR - wall);
+      const cols = Math.max(1, p.cols), rows = Math.max(1, p.rows);
+      const cellW = (innerW - (cols - 1) * p.divt) / cols, cellD = (innerD - (rows - 1) * p.divt) / rows;
       const divH = Math.max(2, innerH * (p.divh / 100));
       const maxScoop = (cellW > 1.5 && cellD > 1.5) ? Math.min(p.scoop, cellD * 0.65, divH * 0.85) : 0;
 
-      // 1. Dno
-      const floorShape = createRoundedRectPath(p.w, p.d, outerR, false);
-      const floorGeo = new THREE.ExtrudeGeometry(floorShape, { depth: floor, bevelEnabled: false, curveSegments: curveSegs });
-      floorGeo.rotateX(-Math.PI / 2);
-      parts.push(floorGeo);
+      const floorGeo = new THREE.ExtrudeGeometry(createRoundedRectPath(p.w, p.d, outerR, false), { depth: floor, bevelEnabled: false, curveSegments: curveSegs });
+      floorGeo.rotateX(-Math.PI / 2); parts.push(floorGeo);
 
-      // 2. Ścianki zewnętrzne
-      const rimBot = 3.0;
-      const rimTop = 4.0;
-      const midH = innerH - rimBot - rimTop;
-      const cSpan = Math.max(outerR, wall) + 1.5;
-      const flatW = p.w - 2 * cSpan;
-      const flatD = p.d - 2 * cSpan;
-      const wallYMin = Math.max(0.8, (maxScoop >= 1.5 ? maxScoop - rimBot + 1.6 : 0.8));
-      const wallYMax = midH - 0.8;
+      const rimBot = 3.0, rimTop = 4.0, midH = innerH - rimBot - rimTop;
+      const cSpan = Math.max(outerR, wall) + 1.5, flatW = p.w - 2 * cSpan, flatD = p.d - 2 * cSpan;
+      const wallYMin = Math.max(0.8, (maxScoop >= 1.5 ? maxScoop - rimBot + 1.6 : 0.8)), wallYMax = midH - 0.8;
       const usePattern = p.pattern !== 'solid' && (wallYMax - wallYMin) >= 6.0 && (flatW >= 10 || flatD >= 10);
 
       if (!usePattern) {
         const wallShape = createRoundedRectPath(p.w, p.d, outerR, false);
         wallShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
         const wallGeo = new THREE.ExtrudeGeometry(wallShape, { depth: innerH, bevelEnabled: false, curveSegments: curveSegs });
-        wallGeo.rotateX(-Math.PI / 2);
-        wallGeo.translate(0, floor, 0);
-        parts.push(wallGeo);
+        wallGeo.rotateX(-Math.PI / 2); wallGeo.translate(0, floor, 0); parts.push(wallGeo);
       } else {
-        const botShape = createRoundedRectPath(p.w, p.d, outerR, false);
-        botShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
+        const botShape = createRoundedRectPath(p.w, p.d, outerR, false); botShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
         const botGeo = new THREE.ExtrudeGeometry(botShape, { depth: rimBot, bevelEnabled: false, curveSegments: curveSegs });
-        botGeo.rotateX(-Math.PI / 2);
-        botGeo.translate(0, floor, 0);
-        parts.push(botGeo);
+        botGeo.rotateX(-Math.PI / 2); botGeo.translate(0, floor, 0); parts.push(botGeo);
 
-        const topShape = createRoundedRectPath(p.w, p.d, outerR, false);
-        topShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
+        const topShape = createRoundedRectPath(p.w, p.d, outerR, false); topShape.holes.push(createRoundedRectPath(innerW, innerD, innerR, true));
         const topGeo = new THREE.ExtrudeGeometry(topShape, { depth: rimTop, bevelEnabled: false, curveSegments: curveSegs });
-        topGeo.rotateX(-Math.PI / 2);
-        topGeo.translate(0, p.h - rimTop, 0);
-        parts.push(topGeo);
+        topGeo.rotateX(-Math.PI / 2); topGeo.translate(0, p.h - rimTop, 0); parts.push(topGeo);
 
         const yBot = floor + rimBot;
         const cornerTemplate = createCornerPillarGeo(outerR, wall, cSpan, midH, curveSegs);
-        const cornerPlacements = [
-          { rot: 0,            x:  p.w / 2, z: -p.d / 2 },
-          { rot: -Math.PI / 2, x:  p.w / 2, z:  p.d / 2 },
-          { rot: Math.PI,      x: -p.w / 2, z:  p.d / 2 },
-          { rot: Math.PI / 2,  x: -p.w / 2, z: -p.d / 2 }
-        ];
-        for (const cp of cornerPlacements) {
-          const cg = cornerTemplate.clone();
-          if (cp.rot !== 0) cg.rotateY(cp.rot);
-          cg.translate(cp.x, yBot, cp.z);
-          parts.push(cg);
-        }
+        [{ rot: 0, x: p.w / 2, z: -p.d / 2 }, { rot: -Math.PI / 2, x: p.w / 2, z: p.d / 2 }, { rot: Math.PI, x: -p.w / 2, z: p.d / 2 }, { rot: Math.PI / 2, x: -p.w / 2, z: -p.d / 2 }].forEach(cp => {
+          const cg = cornerTemplate.clone(); if (cp.rot !== 0) cg.rotateY(cp.rot); cg.translate(cp.x, yBot, cp.z); parts.push(cg);
+        });
         cornerTemplate.dispose();
 
-        const xZones = [];
-        for (let c = 0; c < cols; c++) {
-          const x0 = -innerW / 2 + c * (cellW + p.divt);
-          const x1 = x0 + cellW;
-          const zA = Math.max(-flatW / 2 + 1.2, x0 + 1.4);
-          const zB = Math.min( flatW / 2 - 1.2, x1 - 1.4);
-          if (zB - zA >= 6.0) xZones.push([zA, zB]);
-        }
-
-        const zZonesLocal = [];
-        for (let r = 0; r < rows; r++) {
-          const z0 = -innerD / 2 + r * (cellD + p.divt);
-          const z1 = z0 + cellD;
-          const lxA = Math.max(-flatD / 2 + 1.2, -z1 + 1.4);
-          const lxB = Math.min( flatD / 2 - 1.2, -z0 - 1.4);
-          if (lxB - lxA >= 6.0) zZonesLocal.push([lxA, lxB]);
-        }
+        const xZones = [], zZonesLocal = [];
+        for (let c = 0; c < cols; c++) { const x0 = -innerW / 2 + c * (cellW + p.divt), zA = Math.max(-flatW / 2 + 1.2, x0 + 1.4), zB = Math.min(flatW / 2 - 1.2, x0 + cellW - 1.4); if (zB - zA >= 6.0) xZones.push([zA, zB]); }
+        for (let r = 0; r < rows; r++) { const z0 = -innerD / 2 + r * (cellD + p.divt), lxA = Math.max(-flatD / 2 + 1.2, -(z0 + cellD) + 1.4), lxB = Math.min(flatD / 2 - 1.2, -z0 - 1.4); if (lxB - lxA >= 6.0) zZonesLocal.push([lxA, lxB]); }
 
         if (flatW > 0.5) {
           if (Math.abs(wallYMin - 0.8) < 0.05) {
-            const xPanelTemplate = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax, p.patSize, p.patGap, isPreview);
-            const backP = xPanelTemplate.clone(); backP.translate(0, yBot, -p.d / 2); parts.push(backP);
-            const frontP = xPanelTemplate; frontP.translate(0, yBot, p.d / 2 - wall); parts.push(frontP);
+            const xT = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax, p.patSize, p.patGap, isPreview);
+            const bP = xT.clone(); bP.translate(0, yBot, -p.d / 2); parts.push(bP);
+            xT.translate(0, yBot, p.d / 2 - wall); parts.push(xT);
           } else {
-            const backP = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax, p.patSize, p.patGap, isPreview);
-            backP.translate(0, yBot, -p.d / 2); parts.push(backP);
-            const frontP = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, wallYMin, wallYMax, p.patSize, p.patGap, isPreview);
-            frontP.translate(0, yBot, p.d / 2 - wall); parts.push(frontP);
+            const bP = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, 0.8, wallYMax, p.patSize, p.patGap, isPreview); bP.translate(0, yBot, -p.d / 2); parts.push(bP);
+            const fP = createZonedPatternWall(flatW, midH, wall, p.pattern, xZones, wallYMin, wallYMax, p.patSize, p.patGap, isPreview); fP.translate(0, yBot, p.d / 2 - wall); parts.push(fP);
           }
         }
         if (flatD > 0.5) {
-          const zPanelTemplate = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax, p.patSize, p.patGap, isPreview);
-          zPanelTemplate.rotateY(Math.PI / 2);
-          const leftP = zPanelTemplate.clone(); leftP.translate(-p.w / 2, yBot, 0); parts.push(leftP);
-          const rightP = zPanelTemplate; rightP.translate(p.w / 2 - wall, yBot, 0); parts.push(rightP);
+          const zT = createZonedPatternWall(flatD, midH, wall, p.pattern, zZonesLocal, wallYMin, wallYMax, p.patSize, p.patGap, isPreview);
+          zT.rotateY(Math.PI / 2);
+          const lP = zT.clone(); lP.translate(-p.w / 2, yBot, 0); parts.push(lP);
+          zT.translate(p.w / 2 - wall, yBot, 0); parts.push(zT);
         }
       }
 
-      // 3. Przegródki wewnętrzne
       if (cellW > 1.5 && cellD > 1.5) {
-        const divYMin = Math.max(2.2, maxScoop >= 1.5 ? maxScoop + 1.4 : 2.2);
-        const divYMax = divH - 2.2;
+        const divYMin = Math.max(2.2, maxScoop >= 1.5 ? maxScoop + 1.4 : 2.2), divYMax = divH - 2.2;
         const patternOnDivs = p.patternDividers && (divYMax - divYMin) >= 6.0;
 
         let colDivTemplate = null;
         if (patternOnDivs && cols > 1) {
           const colDivZones = [];
-          for (let r = 0; r < rows; r++) {
-            const z0 = -innerD / 2 + r * (cellD + p.divt);
-            const z1 = z0 + cellD;
-            const lxA = -z1 + 1.4;
-            const lxB = -z0 - 1.4;
-            if (lxB - lxA >= 6.0) colDivZones.push([lxA, lxB]);
-          }
-          if (colDivZones.length > 0) {
-            colDivTemplate = createZonedPatternWall(innerD, divH, p.divt, p.pattern, colDivZones, divYMin, divYMax, p.patSize, p.patGap, isPreview);
-            colDivTemplate.rotateY(Math.PI / 2);
-          }
+          for (let r = 0; r < rows; r++) { const z0 = -innerD / 2 + r * (cellD + p.divt), lxA = -(z0 + cellD) + 1.4, lxB = -z0 - 1.4; if (lxB - lxA >= 6.0) colDivZones.push([lxA, lxB]); }
+          if (colDivZones.length > 0) { colDivTemplate = createZonedPatternWall(innerD, divH, p.divt, p.pattern, colDivZones, divYMin, divYMax, p.patSize, p.patGap, isPreview); colDivTemplate.rotateY(Math.PI / 2); }
         }
-
         for (let c = 1; c < cols; c++) {
-          const xPos = -innerW / 2 + c * cellW + (c - 0.5) * p.divt;
-          const distEdgeX = innerW / 2 - Math.abs(xPos);
-          let trimZ = 0;
-          if (distEdgeX < innerR) {
-            const dx = innerR - distEdgeX;
-            trimZ = innerR - Math.sqrt(Math.max(0, innerR * innerR - dx * dx));
-          }
+          const xPos = -innerW / 2 + c * cellW + (c - 0.5) * p.divt, distEdgeX = innerW / 2 - Math.abs(xPos);
+          let trimZ = 0; if (distEdgeX < innerR) { const dx = innerR - distEdgeX; trimZ = innerR - Math.sqrt(Math.max(0, innerR * innerR - dx * dx)); }
           const spanD = Math.max(1, innerD - 2 * trimZ);
-
-          if (colDivTemplate && trimZ < 0.2) {
-            const dg = colDivTemplate.clone();
-            dg.translate(xPos - p.divt / 2, floor, 0);
-            parts.push(dg);
-          } else {
-            const g = new THREE.BoxGeometry(p.divt, divH, spanD);
-            g.translate(xPos, floor + divH / 2, 0);
-            parts.push(g);
-          }
+          if (colDivTemplate && trimZ < 0.2) { const dg = colDivTemplate.clone(); dg.translate(xPos - p.divt / 2, floor, 0); parts.push(dg); }
+          else { const g = new THREE.BoxGeometry(p.divt, divH, spanD); g.translate(xPos, floor + divH / 2, 0); parts.push(g); }
         }
         if (colDivTemplate) colDivTemplate.dispose();
 
         let rowSegTemplate = null;
-        if (patternOnDivs && rows > 1 && cellW >= 9.0) {
-          const segZones = [[-cellW / 2 + 1.4, cellW / 2 - 1.4]];
-          rowSegTemplate = createZonedPatternWall(cellW, divH, p.divt, p.pattern, segZones, divYMin, divYMax, p.patSize, p.patGap, isPreview);
-        }
-
+        if (patternOnDivs && rows > 1 && cellW >= 9.0) rowSegTemplate = createZonedPatternWall(cellW, divH, p.divt, p.pattern, [[-cellW / 2 + 1.4, cellW / 2 - 1.4]], divYMin, divYMax, p.patSize, p.patGap, isPreview);
         for (let r = 1; r < rows; r++) {
-          const zPos = -innerD / 2 + r * cellD + (r - 0.5) * p.divt;
-          const distEdgeZ = innerD / 2 - Math.abs(zPos);
-          let trimX = 0;
-          if (distEdgeZ < innerR) {
-            const dz = innerR - distEdgeZ;
-            trimX = innerR - Math.sqrt(Math.max(0, innerR * innerR - dz * dz));
-          }
-
+          const zPos = -innerD / 2 + r * cellD + (r - 0.5) * p.divt, distEdgeZ = innerD / 2 - Math.abs(zPos);
+          let trimX = 0; if (distEdgeZ < innerR) { const dz = innerR - distEdgeZ; trimX = innerR - Math.sqrt(Math.max(0, innerR * innerR - dz * dz)); }
           for (let c = 0; c < cols; c++) {
-            const xA = Math.max(-innerW / 2 + trimX, -innerW / 2 + c * (cellW + p.divt));
-            const xB = Math.min( innerW / 2 - trimX, -innerW / 2 + c * (cellW + p.divt) + cellW);
-            const segW = xB - xA;
-            if (segW < 0.8) continue;
+            const xA = Math.max(-innerW / 2 + trimX, -innerW / 2 + c * (cellW + p.divt)), xB = Math.min(innerW / 2 - trimX, -innerW / 2 + c * (cellW + p.divt) + cellW);
+            const segW = xB - xA; if (segW < 0.8) continue;
             const xCenter = 0.5 * (xA + xB);
-
-            if (rowSegTemplate && Math.abs(segW - cellW) < 0.2) {
-              const dg = rowSegTemplate.clone();
-              dg.translate(xCenter, floor, zPos - p.divt / 2);
-              parts.push(dg);
-            } else {
-              const g = new THREE.BoxGeometry(segW, divH, p.divt);
-              g.translate(xCenter, floor + divH / 2, zPos);
-              parts.push(g);
-            }
+            if (rowSegTemplate && Math.abs(segW - cellW) < 0.2) { const dg = rowSegTemplate.clone(); dg.translate(xCenter, floor, zPos - p.divt / 2); parts.push(dg); }
+            else { const g = new THREE.BoxGeometry(segW, divH, p.divt); g.translate(xCenter, floor + divH / 2, zPos); parts.push(g); }
           }
         }
         if (rowSegTemplate) rowSegTemplate.dispose();
 
-        // 4. Zaokrąglone dno dopasowane do narożników
         if (maxScoop >= 1.5) {
           for (let r = 0; r < rows; r++) {
-            const zFront = -innerD / 2 + (r + 1) * cellD + r * p.divt;
-            const isFrontRow = (r === rows - 1);
+            const zFront = -innerD / 2 + (r + 1) * cellD + r * p.divt, isFrontRow = (r === rows - 1);
             for (let c = 0; c < cols; c++) {
               const x0 = -innerW / 2 + c * (cellW + p.divt);
-              const x1 = x0 + cellW;
-              const sg = createCornerFittedScoopGeo(
-                x0, x1, floor, zFront, maxScoop,
-                innerW, innerD, innerR,
-                isFrontRow, c === 0, c === cols - 1,
-                scoopSegs
-              );
-              parts.push(sg);
+              parts.push(createCornerFittedScoopGeo(x0, x0 + cellW, floor, zFront, maxScoop, innerW, innerD, innerR, isFrontRow, c === 0, c === cols - 1, scoopSegs));
             }
           }
         }
       }
-
-      const merged = mergeSimpleGeometries(parts);
-      return { geometry: merged, cellW: Math.max(0, cellW), cellD: Math.max(0, cellD), innerH };
+      return { geometry: mergeSimpleGeometries(parts), cellW: Math.max(0, cellW), cellD: Math.max(0, cellD), innerH };
     }
 
     function updateBinUI(isPreview = false) {
@@ -3383,41 +3222,25 @@
         `Przegródka: <strong>${cellW.toFixed(1)} × ${cellD.toFixed(1)} mm</strong> · pojemność ≈ <strong>${Math.round(volMl)} ml</strong> (× ${totalCells})`;
 
       if (binScene) {
-        if (binMesh) {
-          binMesh.geometry = currentBinGeo;
-        } else {
-          const mat = new THREE.MeshStandardMaterial({
-            color: binColorObj.hex,
-            roughness: 0.36,
-            metalness: 0.04,
-            envMapIntensity: 0.78,
-            bumpMap: fdmBumpTex,
-            bumpScale: 0.06
-          });
-          binMesh = new THREE.Mesh(currentBinGeo, mat);
-          binMesh.castShadow = true;
-          binMesh.receiveShadow = true;
+        if (binMesh) binMesh.geometry = currentBinGeo;
+        else {
+          binMesh = new THREE.Mesh(currentBinGeo, new THREE.MeshStandardMaterial({
+            color: binColorObj.hex, roughness: 0.36, metalness: 0.04, envMapIntensity: 0.78, bumpMap: fdmBumpTex, bumpScale: 0.06
+          }));
+          binMesh.castShadow = true; binMesh.receiveShadow = true;
           binScene.add(binMesh);
         }
       }
     }
 
     function scheduleBinUpdate() {
-      if (!binRafId) {
-        binRafId = requestAnimationFrame(() => {
-          binRafId = null;
-          updateBinUI(true);
-        });
-      }
+      if (!binRafId) binRafId = requestAnimationFrame(() => { binRafId = null; updateBinUI(true); });
       clearTimeout(binFinalTimer);
-      binFinalTimer = setTimeout(() => {
-        updateBinUI(false);
-      }, 140);
+      binFinalTimer = setTimeout(() => updateBinUI(false), 140);
     }
 
     function initBin3D() {
-      const bStage = document.getElementById('bin-stage');
-      const bCanvas = document.getElementById('bin-canvas');
+      const bStage = document.getElementById('bin-stage'), bCanvas = document.getElementById('bin-canvas');
       binScene = new THREE.Scene();
       binCamera = new THREE.PerspectiveCamera(45, (bStage.clientWidth || 600) / (bStage.clientHeight || 500), 0.1, 5000);
       binCamera.position.set(170, 140, 170);
@@ -3426,78 +3249,42 @@
       binRenderer.setSize(bStage.clientWidth || 600, bStage.clientHeight || 500);
       setupStudioLighting(binScene, binRenderer);
       binControls = new OrbitControls(binCamera, binRenderer.domElement);
-      binControls.enableDamping = true;
-      binControls.dampingFactor = 0.08;
-      binControls.target.set(0, 18, 0);
+      binControls.enableDamping = true; binControls.dampingFactor = 0.08; binControls.target.set(0, 18, 0);
       binGridGroup = refreshSceneTheme(binScene, binGridGroup, CONFIG.bed[0], htmlEl.getAttribute('data-theme') || 'light');
       updateBinUI(false);
     }
 
-    const binSliderIds = ['bin-w','bin-d','bin-h','bin-cols','bin-rows','bin-divt','bin-divh','bin-scoop','bin-wall','bin-floor','bin-rad','bin-pat-size','bin-pat-gap'];
-    binSliderIds.forEach(id => {
+    ['bin-w','bin-d','bin-h','bin-cols','bin-rows','bin-divt','bin-divh','bin-scoop','bin-wall','bin-floor','bin-rad','bin-pat-size','bin-pat-gap'].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener('input', () => {
-        if (id !== 'bin-pat-size' && id !== 'bin-pat-gap') {
-          document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
-        }
+        if (id !== 'bin-pat-size' && id !== 'bin-pat-gap') document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
         scheduleBinUpdate();
       });
-      el.addEventListener('change', () => {
-        clearTimeout(binFinalTimer);
-        updateBinUI(false);
-      });
+      el.addEventListener('change', () => { clearTimeout(binFinalTimer); updateBinUI(false); });
     });
 
     document.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
         const pr = BIN_PRESETS[btn.dataset.preset];
         if (!pr) return;
-        document.getElementById('bin-w').value = pr.w;
-        document.getElementById('bin-d').value = pr.d;
-        document.getElementById('bin-h').value = pr.h;
-        document.getElementById('bin-cols').value = pr.cols;
-        document.getElementById('bin-rows').value = pr.rows;
-        document.getElementById('bin-divt').value = pr.divt;
-        document.getElementById('bin-divh').value = pr.divh;
-        document.getElementById('bin-scoop').value = pr.scoop;
-        document.getElementById('bin-wall').value = pr.wall;
-        document.getElementById('bin-floor').value = pr.floor;
-        document.getElementById('bin-rad').value = pr.rad;
         document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b === btn));
-        updateBinUI(false);
+        applyBinParamsToUI(pr);
       });
     });
 
     function geometryToBinarySTL(geometry) {
       const geo = geometry.index ? geometry.toNonIndexed() : geometry.clone();
       geo.rotateX(Math.PI / 2);
-      const pos = geo.attributes.position;
-      const triCount = Math.floor(pos.count / 3);
-      const buffer = new ArrayBuffer(84 + triCount * 50);
-      const view = new DataView(buffer);
-
-      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3();
-      const cb = new THREE.Vector3(), ab = new THREE.Vector3();
+      const pos = geo.attributes.position, triCount = Math.floor(pos.count / 3);
+      const buffer = new ArrayBuffer(84 + triCount * 50), view = new DataView(buffer);
+      const vA = new THREE.Vector3(), vB = new THREE.Vector3(), vC = new THREE.Vector3(), cb = new THREE.Vector3(), ab = new THREE.Vector3();
       view.setUint32(80, triCount, true);
-
       let offset = 84;
       for (let i = 0; i < triCount; i++) {
-        vA.fromBufferAttribute(pos, i * 3);
-        vB.fromBufferAttribute(pos, i * 3 + 1);
-        vC.fromBufferAttribute(pos, i * 3 + 2);
-        cb.subVectors(vC, vB);
-        ab.subVectors(vA, vB);
-        cb.cross(ab).normalize();
-
-        view.setFloat32(offset, cb.x, true); offset += 4;
-        view.setFloat32(offset, cb.y, true); offset += 4;
-        view.setFloat32(offset, cb.z, true); offset += 4;
-
-        for (const v of [vA, vB, vC]) {
-          view.setFloat32(offset, v.x, true); offset += 4;
-          view.setFloat32(offset, v.y, true); offset += 4;
-          view.setFloat32(offset, v.z, true); offset += 4;
-        }
+        vA.fromBufferAttribute(pos, i * 3); vB.fromBufferAttribute(pos, i * 3 + 1); vC.fromBufferAttribute(pos, i * 3 + 2);
+        cb.subVectors(vC, vB); ab.subVectors(vA, vB); cb.cross(ab).normalize();
+        view.setFloat32(offset, cb.x, true); offset += 4; view.setFloat32(offset, cb.y, true); offset += 4; view.setFloat32(offset, cb.z, true); offset += 4;
+        for (const v of [vA, vB, vC]) { view.setFloat32(offset, v.x, true); offset += 4; view.setFloat32(offset, v.y, true); offset += 4; view.setFloat32(offset, v.z, true); offset += 4; }
         view.setUint16(offset, 0, true); offset += 2;
       }
       geo.dispose();
@@ -3507,26 +3294,32 @@
     document.getElementById('btn-bin-download').addEventListener('click', () => {
       updateBinUI(false);
       const p = getBinParams();
-      const stlBuf = geometryToBinarySTL(currentBinGeo);
-      const blob = new Blob([stlBuf], { type: 'application/octet-stream' });
+      const blob = new Blob([geometryToBinarySTL(currentBinGeo)], { type: 'application/octet-stream' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`;
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById('btn-bin-save').addEventListener('click', (e) => {
+      const p = getBinParams();
+      wishlist.bins.unshift(p);
+      if (wishlist.bins.length > 15) wishlist.bins.pop();
+      saveWishlist();
+      const btn = e.currentTarget;
+      const old = btn.textContent;
+      btn.textContent = '✓ Zapisano w ♥';
+      setTimeout(() => { btn.textContent = old; }, 1100);
     });
 
     document.getElementById('btn-bin-quote').addEventListener('click', () => {
       updateBinUI(false);
       const p = getBinParams();
-      const fileName = `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`;
-      loadGeometryIntoCalculator(currentBinGeo.clone(), fileName, true, p);
+      loadGeometryIntoCalculator(currentBinGeo.clone(), `pojemnik-${p.w}x${p.d}x${p.h}-${p.cols}x${p.rows}-${p.pattern}.stl`, true, p);
       openTab('wycena');
     });
 
     // =========================================================================
-    // 9. WYSYŁKA KOSZYKA I KONTAKTU (Web3Forms + PEŁNE PARAMETRY POJEMNIKA)
+    // 11. WYSYŁKA KOSZYKA (WEB3FORMS + ZAPIS DO SUPABASE) I KONTAKTU
     // =========================================================================
     document.getElementById('order-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3540,43 +3333,61 @@
       const customerName = document.getElementById('ord-name').value.trim();
       const customerEmail = document.getElementById('ord-email').value.trim();
       const customerPhone = document.getElementById('ord-phone').value.trim();
+      const cartSnapshot = cart.map(i => ({ ...i }));
 
       submitBtn.disabled = true;
       status.className = 'status-msg';
       status.textContent = 'Wysyłanie wyceny do weryfikacji...';
       status.classList.remove('hidden');
 
-      const totalGross = cart.reduce((s, i) => s + i.unitPriceGross * i.qty, 0);
+      const totalGross = cartSnapshot.reduce((s, i) => s + i.unitPriceGross * i.qty, 0);
       const isFreeShipping = totalGross >= FREE_SHIPPING_MIN_GROSS;
-      const lines = cart.map(i => {
+      const lines = cartSnapshot.map(i => {
         let line = `- ${i.name} (${i.details}) × ${i.qty} szt. = ${(i.unitPriceGross * i.qty).toFixed(2)} zł brutto`;
         if (i.binSpec) line += `\n  [PARAMETRY GENERATORA]: ${i.binSpec}`;
         return line;
       }).join('\n');
 
-      const externalStlNames = cart.filter(i => i.isExternalStl).map(i => i.name.replace('Druk 3D: ', ''));
+      const externalStlNames = cartSnapshot.filter(i => i.isExternalStl).map(i => i.name.replace('Druk 3D: ', ''));
 
-      const res = await sendViaWeb3Forms({
-        subject: `SlowPrint – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
-        name: customerName,
-        email: customerEmail,
-        phone: customerPhone,
-        message: [
-          `NUMER ZGŁOSZENIA: ${orderId}`,
-          '',
-          'POZYCJE W KOSZYKU:',
-          lines,
-          '',
-          `RAZEM: ${totalGross.toFixed(2)} zł brutto`,
-          `WYSYŁKA: ${isFreeShipping ? 'DARMOWA (zamówienie >= 250 zł brutto)' : 'płatna (poniżej 250 zł brutto – do ustalenia)'}`,
-          fileLink ? `\nLINK DO PLIKU STL: ${fileLink}` : (externalStlNames.length > 0 ? `\nPLIK STL: klient może dosłać na ${CONTACT_EMAIL} z numerem ${orderId}` : ''),
-          `\nUwagi: ${notes || 'brak'}`
-        ].filter(Boolean).join('\n')
-      });
+      // 1. Zapis do bazy Supabase (równolegle z Web3Forms)
+      const dbRecord = {
+        order_code: orderId,
+        user_id: currentUser ? currentUser.id : null,
+        customer_name: customerName,
+        customer_email: customerEmail,
+        customer_phone: customerPhone || null,
+        stl_link: fileLink || null,
+        notes: notes || null,
+        items: cartSnapshot,
+        total_gross: Number(totalGross.toFixed(2)),
+        status: 'Wysłano do weryfikacji'
+      };
+
+      const [res] = await Promise.all([
+        sendViaWeb3Forms({
+          subject: `SlowPrint – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
+          name: customerName, email: customerEmail, phone: customerPhone,
+          message: [
+            `NUMER ZGŁOSZENIA: ${orderId}`,
+            currentUser ? `KONTO KLIENTA: ${currentUser.email}` : 'KONTO KLIENTA: Gość (bez logowania)',
+            '',
+            'POZYCJE W KOSZYKU:',
+            lines,
+            '',
+            `RAZEM: ${totalGross.toFixed(2)} zł brutto`,
+            `WYSYŁKA: ${isFreeShipping ? 'DARMOWA (zamówienie >= 250 zł brutto)' : 'płatna (poniżej 250 zł brutto – do ustalenia)'}`,
+            fileLink ? `\nLINK DO PLIKU STL: ${fileLink}` : (externalStlNames.length > 0 ? `\nPLIK STL: klient może dosłać na ${CONTACT_EMAIL} z numerem ${orderId}` : ''),
+            `\nUwagi: ${notes || 'brak'}`
+          ].filter(Boolean).join('\n')
+        }),
+        supabase.from('orders').insert([dbRecord]).catch(() => null)
+      ]);
 
       submitBtn.disabled = false;
       if (res.ok) {
         trackLead(totalGross);
+        saveLocalOrder({ ...dbRecord, created_at: new Date().toISOString() });
         cart = [];
         saveCart();
         e.target.reset();
@@ -3591,12 +3402,10 @@
           const body = encodeURIComponent(`Dzień dobry,\n\nw załączniku przesyłam pliki STL do zgłoszenia ${orderId}:\n- ${externalStlNames.join('\n- ')}\n\nPozdrawiam,\n${customerName}`);
           mailtoBtn.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
           mailtoBtn.classList.remove('hidden');
-          stlHint.textContent = 'Kliknij przycisk poniżej, aby otworzyć pocztę i dołączyć plik STL. Potwierdzenie otrzymasz do 24h.';
+          stlHint.textContent = 'Kliknij przycisk poniżej, aby otworzyć pocztę i dołączyć plik STL. Sprawę możesz też śledzić w zakładce Moje zamówienia.';
         } else {
           mailtoBtn.classList.add('hidden');
-          stlHint.textContent = fileLink
-            ? 'Otrzymaliśmy również link do pliku STL. Potwierdzimy wycenę i termin do 24h.'
-            : 'Otrzymaliśmy wszystkie parametry zamówienia (w tym dokładne wymiary pojemnika z generatora). Potwierdzimy wycenę i termin do 24h.';
+          stlHint.textContent = 'Zgłoszenie zostało zapisane. Możesz śledzić jego status w zakładce Moje zamówienia.';
         }
         orderDoneEl.classList.remove('hidden');
       } else {
@@ -3615,9 +3424,7 @@
 
       const res = await sendViaWeb3Forms({
         subject: 'SlowPrint – wiadomość z zakładki Kontakt',
-        name: fd.get('name'),
-        email: fd.get('email'),
-        message: fd.get('message')
+        name: fd.get('name'), email: fd.get('email'), message: fd.get('message')
       });
 
       submitBtn.disabled = false;
@@ -3633,7 +3440,7 @@
     });
 
     // =========================================================================
-    // 10. PŁYWAJĄCY WIDGET WHATSAPP (1 NIEODEBRANA WIADOMOŚĆ)
+    // 12. PŁYWAJĄCY WIDGET WHATSAPP
     // =========================================================================
     const waPopup = document.getElementById('wa-popup');
     const waFab = document.getElementById('wa-fab');
@@ -3647,11 +3454,7 @@
       waUnread.classList.add('hidden');
       if (waPopup.classList.contains('open')) waInput.focus();
     });
-
-    waClose.addEventListener('click', () => {
-      waPopup.classList.remove('open');
-    });
-
+    waClose.addEventListener('click', () => waPopup.classList.remove('open'));
     waSend.addEventListener('click', () => {
       const msg = waInput.value.trim() || 'Dzień dobry, mam pytanie odnośnie oferty SlowPrint.';
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
