@@ -1,0 +1,29 @@
+
+#bin-settings:not(.advanced) .slider-row:has(:is(#bin-wall,#bin-floor,#bin-divt,#bin-blade-curve,#bin-scoop,#bin-lid-thick,#bin-lid-pat-size,#bin-lid-pat-gap,#bin-lid-lip)),#bin-settings .has-number-entry label strong{display:none!important}
+#bin-settings.advanced .slider-row:has(:is(#bin-wall,#bin-floor,#bin-divt,#bin-blade-curve,#bin-scoop,#bin-lid-thick,#bin-lid-pat-size,#bin-lid-pat-gap,#bin-lid-lip)){background:color-mix(in srgb,var(--accent) 6%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 19%,transparent)} 
+#bin-settings.advanced .slider-row:has(:is(#bin-wall,#bin-floor,#bin-divt,#bin-blade-curve,#bin-scoop,#bin-lid-thick,#bin-lid-pat-size,#bin-lid-pat-gap,#bin-lid-lip)) label span{color:var(--text);font-weight:600}
+#bin-settings .has-number-entry label:after{content:attr(data-unit);color:var(--muted)}
+#bin-settings .pattern-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#bin-settings .seg-grid-2 button{min-width:0}
+#bin-settings details[open] .gen-acc-sum{visibility:hidden}
+#cutOptions,#cutRandom{display:grid;gap:8px}
+#cutOptions .preset-btn,#moveWall{padding:9px 5px}
+#cutRandom .variants{display:grid;grid-template-columns:40px 1fr 40px;gap:5px}
+#moveWall{width:100%}
+#wallTip{font-size:.78rem;color:var(--muted);margin:7px 0 0}
+#arcMenu,#arcRange{grid-column:1/-1}
+#arcMenu[hidden],#arcButtons button[hidden],#arcRange[hidden]{display:none!important}
+#arcButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0}
+#arcButtons button{border:1px solid #879eb44f;background:transparent;color:inherit;cursor:pointer;font-family:inherit;font-weight:600;font-size:12px;border-radius:12px;padding:6px 1px}
+#arcButtons button:is(:hover,[aria-pressed=true]){border-color:#168467;background:#16846713}
+#arcButtons svg{display:block;width:68px;max-width:95%;margin:0 auto 3px}
+#arcHint{display:block;font-size:12px;line-height:1.45;margin:6px 0 12px}
+#bin-settings .slider-row:has(#bin-divh){grid-column:1/-1}
+#tab-generator .calc-grid>*{min-width:0}
+#bin-canvas{max-width:100%}
+@media(max-width:960px){#tab-generator .calc-grid{grid-template-columns:minmax(0,1fr)}
+#bin-settings .slider-grid-2>*{min-width:0}
+#bin-settings .preset-btn{overflow-wrap:anywhere}
+#bin-settings .seg-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#bin-stage.editWalls :is(.tools,.hud-pill:last-child,#btn-lid-side){display:none!important} #bin-stage.editWalls canvas{cursor:grab}
+#bin-stage.editWalls canvas:active{cursor:grabbing}

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlowPrint – Wycena druku 3D, generator pojemników i usługi</title>
+  <meta name="description" content="Wgraj plik STL lub zamów projektowanie 3D. Podgląd 3D, darmowy generator pojemników do druku 3D, sklep oraz dodatkowe usługi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SlowPrint – Wycena projektu 3D, generator pojemników i usługi" />
+  <meta property="og:description" content="Automatyczna wycena plików STL w przeglądarce, projektowanie 3D, generator pojemników oraz sklep." />
+  <meta property="og:url" content="https://slowprint.pl/" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMzQwIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjM0MCI+PGcgZmlsbD0iIzAwMDAwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAgMjApIj48cGF0aCBkPSJNMTYwIDQgMTk5IDMyIDE4NyA3NCAxMzMgNzQgMTIxIDMyWiBNMCAxMzYgMTggODYgNjMgNzAgMTA0IDk1IDY5IDk4WiBNMzIwIDEzNiAzMDIgODYgMjU3IDcwIDIxNiA5NSAyNTEgOThaIE02MiAxMjggMTYwIDY4IDI1OCAxMjggMjQ2IDE3MSAxNjAgMTA4IDc0IDE3MVogTTgwIDE5NiAxNjAgMTQ0IDI0MCAxOTYgMjMzIDIxNSAxNjAgMTc4IDg3IDIxNVogTTg4IDIxMiAxNjAgMjQ0IDIzMiAyMTIgMjMwIDIzNyAxNjAgMjc2IDkwIDIzN1ogTTcwIDIxNCA0NiAyNTMgNjAgMjk5IDk5IDI1NCA3OCAyNDJaIE0yNTAgMjE0IDI3NCAyNTMgMjYwIDI5OSAyMjEgMjU0IDI0MiAyNDJaIiAvPjwvZz48L2c+PC9zdmc+" />
+
+  <script>{{FILE:core/branding.js}}</script>
+
+  <style>{{FILE:core/styles/01.css}}</style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+<style>{{FILE:core/styles/02.css}}</style><script>{{FILE:core/diagnostics.js}}</script>
+<style>{{FILE:core/styles/03.css}}</style><style>{{FILE:core/styles/04.css}}</style><style>{{FILE:core/styles/05.css}}</style><style>{{FILE:core/styles/06.css}}</style><style>{{FILE:core/styles/07.css}}</style></head>
+<body>
+
+  <!-- PASEK DARMOWEJ WYSYŁKI -->
+  <div class="shipping-banner" role="status" aria-live="polite">
+    <div class="shipping-banner-inner">
+      <span class="shipping-pill">Darmowa wysyłka</span>
+      <span id="promo-bar-text">Wysyłka 0 zł dla zamówień od 250 zł brutto!</span>
+    </div>
+  </div>
+
+  <!-- NAWIGACJA (ZALANDO-STYLE IKONY SVG: MOTYW, KONTO, SERCE, TORBA) -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#wycena" class="brand" data-tab="wycena">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MzAuOTg0IDE4MCIgd2lkdGg9IjYzMC45ODQiIGhlaWdodD0iMTgwIj48ZyBmaWxsPSIjMDAwMDAwIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNSAxNSkgc2NhbGUoMC41KSIgZD0iTTE2MCA0IDE5OSAzMiAxODcgNzQgMTMzIDc0IDEyMSAzMlogTTAgMTM2IDE4IDg2IDYzIDcwIDEwNCA5NSA2OSA5OFogTTMyMCAxMzYgMzAyIDg2IDI1NyA3MCAyMTYgOTUgMjUxIDk4WiBNNjIgMTI4IDE2MCA2OCAyNTggMTI4IDI0NiAxNzEgMTYwIDEwOCA3NCAxNzFaIE04MCAxOTYgMTYwIDE0NCAyNDAgMTk2IDIzMyAyMTUgMTYwIDE3OCA4NyAyMTVaIE04OCAyMTIgMTYwIDI0NCAyMzIgMjEyIDIzMCAyMzcgMTYwIDI3NiA5MCAyMzdaIE03MCAyMTQgNDYgMjUzIDYwIDI5OSA5OSAyNTQgNzggMjQyWiBNMjUwIDIxNCAyNzQgMjUzIDI2MCAyOTkgMjIxIDI1NCAyNDIgMjQyWiIgaWQ9InN5bWJvbCIgLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMDUgMTEwKSBzY2FsZSgwLjA0Mjk2ODc1IC0wLjA0Mjk2ODc1KSIgaWQ9IndvcmRtYXJrIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNTEwIC0yNUM3NTYgLTI1IDkzNiA5OSA5MzYgMzAwQzkzNiA0NTMgODQyIDU0NSA2MzYgNTkxTDQ1NiA2MzFDMzYxIDY1MyAzMDQgNjk2IDMwNCA3NjdDMzA0IDg0OCAzODAgOTEyIDUwMCA5MTJDNjI1IDkxMiA3MDcgODM3IDcwOSA3MzRIOTExQzkwNSA5NDcgNzM1IDEwNzkgNDk3IDEwNzlDMjU1IDEwNzkgOTMgOTUwIDkzIDc2M0M5MyA2MDYgMTk3IDUwNSAzOTYgNDYxTDU3MSA0MjJDNjYyIDQwMiA3MjMgMzYwIDcyMyAyODhDNzIzIDIwNCA2NDAgMTQzIDUwNiAxNDNDMzY5IDE0MyAyODkgMjA3IDI3NyAzMjFINjlDODQgOTIgMjY4IC0yNSA1MTAgLTI1WiIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAzIDApIiBkPSJNMzMwIDE0OTBIMTE5VjBIMzMwWiIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDUyIDApIiBkPSJNNTczIC0yNEM4NzUgLTI0IDEwNzggMjAxIDEwNzggNTI2QzEwNzggODUzIDg3NSAxMDgwIDU3MyAxMDgwQzI3MSAxMDgwIDY3IDg1MyA2NyA1MjZDNjcgMjAxIDI3MSAtMjQgNTczIC0yNFpNNTczIDE1OEMzOTIgMTU4IDI4MSAzMDEgMjgxIDUyNkMyODEgNzUzIDM5MyA4OTggNTczIDg5OEM3NTMgODk4IDg2NSA3NTMgODY1IDUyNkM4NjUgMzAyIDc1NCAxNTggNTczIDE1OFoiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU5OCAwKSIgZD0iTTM1MSAwSDU2OEw3MDQgNDYwQzczNSA1NjcgNzY0IDY4MCA3OTMgNzkxQzgyMiA2ODAgODUwIDU2NyA4ODAgNDYwTDEwMTQgMEgxMjM0TDE1NjEgMTA1NkgxMzM4TDEyMTYgNjI0QzExODEgNDk3IDExNDkgMzYzIDExMTYgMjM0QzEwODIgMzYzIDEwNTAgNDk4IDEwMTQgNjI0TDg5MyAxMDU2SDY5Mkw1NjkgNjI0QzUzNCA0OTYgNTAwIDM2MSA0NjYgMjMwQzQzMyAzNjEgNDAxIDQ5NiAzNjYgNjI0TDI0NSAxMDU2SDI0WiIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MTgzIDApIiBkPSJNMTE5IC00MThIMzMwVjE1OUgzMzNDNDA0IDM4IDUxNyAtMjEgNjU1IC0yMUM5MzAgLTIxIDExMTMgMjAxIDExMTMgNTI4QzExMTMgODU0IDkyOSAxMDc3IDY1NiAxMDc3QzUxOSAxMDc3IDM5NiAxMDIwIDMyOSA5MDRIMzI2VjEwNTZIMTE5Wk02MTIgMTYxQzQzMiAxNjEgMzE2IDMwNiAzMTYgNTI4QzMxNiA3NTAgNDMyIDg5NiA2MTIgODk2Qzc4MiA4OTYgODk5IDc2NyA4OTkgNTI4Qzg5OSAyOTAgNzgyIDE2MSA2MTIgMTYxWiIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MzYzIDApIiBkPSJNMTE5IDBIMzMwVjYyNEMzMzAgNzk2IDQyNyA4NzcgNTQ2IDg3N0M1OTUgODc3IDY0MSA4NzAgNjU3IDg2N1YxMDY0QzY0MCAxMDY2IDYxMiAxMDY5IDU4MCAxMDY5QzQ0NiAxMDY5IDM2NCAxMDAwIDMyNSA4ODVIMzIxVjEwNTZIMTE5WiIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MDU4IDApIiBkPSJNMTE5IDBIMzMwVjEwNTZIMTE5Wk0yMjQgMTIzOEMyOTkgMTIzOCAzNTggMTI5NSAzNTggMTM2N0MzNTggMTQ0MCAyOTkgMTQ5NyAyMjQgMTQ5N0MxNDkgMTQ5NyA5MSAxNDQwIDkxIDEzNjdDOTEgMTI5NSAxNDkgMTIzOCAyMjQgMTIzOFoiIC8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjUwNyAwKSIgZD0iTTMzMCA2MDhDMzMwIDgwNCA0NDEgODg4IDU4NSA4ODhDNzMxIDg4OCA4MTYgODAxIDgxNiA2MzJWMEgxMDI3VjY1OEMxMDI3IDkzNCA4NjIgMTA3NyA2NDUgMTA3N0M1MDYgMTA3NyAzOTggMTAxNyAzMjYgODk3VjEwNTZIMTE5VjBIMzMwWiIgLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NjUzIDApIiBkPSJNNjI4IDEwNTZINDE0VjEzNDRIMjAyVjEwNTZIMTZWODgySDIwMlYyNTJDMjAyIDgyIDI5NyAwIDQ5NSAwSDYyOFYxNzRINTI1QzQ0MSAxNzQgNDE0IDIwMSA0MTQgMjc5Vjg4Mkg2MjhaIiAvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgzMjkgMCkiIGQ9Ik01MTAgLTI1Qzc1NiAtMjUgOTM2IDk5IDkzNiAzMDBDOTM2IDQ1MyA4NDIgNTQ1IDYzNiA1OTFMNDU2IDYzMUMzNjEgNjUzIDMwNCA2OTYgMzA0IDc2N0MzMDQgODQ4IDM4MCA5MTIgNTAwIDkxMkM2MjUgOTEyIDcwNyA4MzcgNzA5IDczNEg5MTFDOTA1IDk0NyA3MzUgMTA3OSA0OTcgMTA3OUMyNTUgMTA3OSA5MyA5NTAgOTMgNzYzQzkzIDYwNiAxOTcgNTA1IDM5NiA0NjFMNTcxIDQyMkM2NjIgNDAyIDcyMyAzNjAgNzIzIDI4OEM3MjMgMjA0IDY0MCAxNDMgNTA2IDE0M0MzNjkgMTQzIDI4OSAyMDcgMjc3IDMyMUg2OUM4NCA5MiAyNjggLTI1IDUxMCAtMjVaIiAvPjwvZz48L2c+PC9zdmc+" alt="SlowPrints" class="brand-logo" data-brand-variant="horizontal" />
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <button type="button" class="nav-btn active" data-tab="wycena">Wycena projektu</button>
+          <button type="button" class="nav-btn" data-tab="generator">Generator pojemników</button>
+          <button type="button" class="nav-btn" data-tab="sklep">Sklep</button>
+          <button type="button" class="nav-btn" data-tab="inne-uslugi">Inne usługi</button>
+          <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
+        </div>
+
+        <div class="nav-icons">
+          <!-- MOTYW -->
+          <button type="button" id="theme-toggle" class="z-icon-btn" title="Zmień motyw jasny / ciemny" aria-label="Zmień motyw">
+            <svg id="theme-svg-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="theme-svg-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <!-- KONTO + POPOVER -->
+          <div class="account-wrap">
+            <button type="button" id="account-btn" class="z-icon-btn" title="Twoje konto" aria-label="Twoje konto" aria-haspopup="menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="7.5" r="4.5"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+              <span class="z-badge dot-ok hidden" id="account-online-dot"></span>
+            </button>
+
+            <div class="account-dropdown" id="account-dropdown" role="menu">
+              <div class="account-dd-head">
+                <strong id="acc-dd-title">Twoje konto</strong>
+                <small id="acc-dd-sub">Zaloguj się, aby śledzić swoje zamówienia</small>
+              </div>
+              <button type="button" class="account-dd-item" id="acc-dd-login">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                Zaloguj się / Załóż konto
+              </button>
+              <button type="button" class="account-dd-item" id="acc-dd-orders">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                Moje zamówienia
+              </button>
+              <button type="button" class="account-dd-item" id="acc-dd-saved">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                Ulubione i zapisane
+              </button>
+              <button type="button" class="account-dd-item danger hidden" id="acc-dd-logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                Wyloguj się
+              </button>
+            </div>
+          </div>
+
+          <!-- ULUBIONE / ZAPISANE (SERCE) -->
+          <button type="button" id="open-wishlist" class="z-icon-btn" title="Ulubione i zapisane projekty" aria-label="Ulubione">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span class="z-badge hidden" id="wish-count">0</span>
+          </button>
+
+          <!-- KOSZYK (TORBA) -->
+          <button type="button" id="open-cart" class="z-icon-btn" title="Otwórz koszyk" aria-label="Koszyk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="z-badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app">
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 1: WYCENA PROJEKTU (STL + PROJEKTOWANIE)                     -->
+    <!-- ===================================================================== -->
+{{FILE:views/wycena.html}}{{FILE:views/generator.html}}{{FILE:views/sklep.html}}{{FILE:views/inne-uslugi.html}}{{FILE:views/kontakt.html}}{{FILE:views/zamowienia.html}}</main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMzQwIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjM0MCI+PGcgZmlsbD0iIzAwMDAwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAgMjApIj48cGF0aCBkPSJNMTYwIDQgMTk5IDMyIDE4NyA3NCAxMzMgNzQgMTIxIDMyWiBNMCAxMzYgMTggODYgNjMgNzAgMTA0IDk1IDY5IDk4WiBNMzIwIDEzNiAzMDIgODYgMjU3IDcwIDIxNiA5NSAyNTEgOThaIE02MiAxMjggMTYwIDY4IDI1OCAxMjggMjQ2IDE3MSAxNjAgMTA4IDc0IDE3MVogTTgwIDE5NiAxNjAgMTQ0IDI0MCAxOTYgMjMzIDIxNSAxNjAgMTc4IDg3IDIxNVogTTg4IDIxMiAxNjAgMjQ0IDIzMiAyMTIgMjMwIDIzNyAxNjAgMjc2IDkwIDIzN1ogTTcwIDIxNCA0NiAyNTMgNjAgMjk5IDk5IDI1NCA3OCAyNDJaIE0yNTAgMjE0IDI3NCAyNTMgMjYwIDI5OSAyMjEgMjU0IDI0MiAyNDJaIiAvPjwvZz48L2c+PC9zdmc+" alt="SlowPrints" class="footer-brand" data-brand-variant="symbol" />
+      <span>© 2026 SlowPrint · Krzysztof Słowicki · Błogie Szlacheckie, 26-341 Mniszków</span>
+      <div class="footer-links">
+        <button type="button" id="open-terms" class="link-btn">Regulamin serwisu</button>
+        <span>·</span>
+        <span>Dane z formularzy służą wyłącznie do obsługi wyceny i kontaktu zwrotnego.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PŁYWAJĄCY WIDGET CZATU WHATSAPP -->
+  <div class="wa-widget">
+    <div class="wa-popup" id="wa-popup" role="dialog" aria-label="Szybki kontakt WhatsApp">
+      <div class="wa-popup-head">
+        <div>
+          <strong>SlowPrint – Szybki kontakt</strong>
+          <small>Odpowiadamy najszybciej jak to możliwe</small>
+        </div>
+        <button type="button" class="wa-close-btn" id="wa-close" aria-label="Zamknij okno czatu">✕</button>
+      </div>
+      <div class="wa-popup-body">
+        <div class="wa-bubble">
+          Witam! W czym mogę pomóc? Napisz, postaramy się odpowiedzieć jak najszybciej.
+        </div>
+        <textarea id="wa-input" rows="2" placeholder="Wpisz swoją wiadomość..."></textarea>
+        <button type="button" id="wa-send" class="tool-btn btn-wa" style="width:100%; padding:10px;">
+          Wyślij na WhatsApp →
+        </button>
+      </div>
+    </div>
+    <button type="button" class="wa-fab" id="wa-fab" aria-label="Otwórz szybki kontakt WhatsApp" title="Napisz na WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.13c-.24.68-1.42 1.3-1.96 1.34-.5.04-1.03.24-3.47-.72-2.94-1.17-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.29.75 1.24 1.61 2.01 1.11 1 2.04 1.31 2.33 1.46.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.63-.15.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.68-.17 1.35z"/>
+      </svg>
+      <span class="wa-unread" id="wa-unread">1</span>
+    </button>
+  </div>
+
+  <!-- MODAL LOGOWANIA / REJESTRACJI (SUPABASE AUTH) -->
+  <div class="modal-bg" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card" style="max-width:430px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="auth-modal-title" style="font-size:1.18rem;">Konto SlowPrint</h2>
+        <button type="button" id="close-auth" class="tool-btn" aria-label="Zamknij">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="auth-tab-login">Logowanie</button>
+        <button type="button" class="auth-tab-btn" id="auth-tab-register">Rejestracja</button>
+      </div>
+
+      <form id="auth-form" style="display:flex; flex-direction:column; gap:11px;">
+        <div>
+          <label class="field-label" for="auth-email">E-mail *</label>
+          <input type="email" id="auth-email" class="input" required autocomplete="email" placeholder="jan@example.com" />
+        </div>
+        <div>
+          <label class="field-label" for="auth-pass">Hasło (min. 6 znaków) *</label>
+          <input type="password" id="auth-pass" class="input" required minlength="6" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="auth-submit" class="tool-btn btn-primary" style="padding:11px; font-size:0.94rem;">
+          Zaloguj się
+        </button>
+        <div id="auth-status" class="status-msg hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ULUBIONYCH I ZAPISANYCH PROJEKTÓW -->
+  <div class="modal-bg" id="wishlist-modal" role="dialog" aria-modal="true" aria-labelledby="wishlist-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="wishlist-modal-title" style="font-size:1.2rem;">Ulubione i zapisane projekty</h2>
+        <button type="button" id="close-wishlist" class="tool-btn" aria-label="Zamknij">✕</button>
+      </div>
+      <div id="wishlist-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KOSZYKA -->
+  <div class="modal-bg" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="cart-modal-title" style="font-size:1.2rem;">Twój koszyk</h2>
+        <button type="button" id="close-cart" class="tool-btn" aria-label="Zamknij koszyk">✕</button>
+      </div>
+
+      <div id="cart-empty" style="color:var(--muted); padding:20px 0; text-align:center;">
+        Koszyk jest pusty. Dodaj produkty ze sklepu lub wyceniony plik STL.
+      </div>
+
+      <div id="order-done" class="order-done-box hidden">
+        <h3>Wycena wysłana do weryfikacji!</h3>
+        <p>Numer Twojego zgłoszenia: <strong id="done-order-id">SP-0000</strong></p>
+        <p id="done-stl-hint" style="color:var(--muted); font-size:0.84rem;">
+          Potwierdzenie otrzymasz do 24h.
+        </p>
+        <a id="done-mailto-btn" href="mailto:kontakt@slowprint.pl" class="tool-btn btn-primary" style="padding:12px; width:100%;">
+          Wyślij plik STL na kontakt@slowprint.pl
+        </a>
+        <button type="button" id="done-close-btn" class="tool-btn" style="width:100%;">Zamknij</button>
+      </div>
+
+      <div id="cart-content" class="hidden">
+        <div id="cart-shipping-box" class="cart-shipping-box">
+          <div id="cart-shipping-text">Do darmowej wysyłki brakuje 250.00 zł brutto.</div>
+          <div class="shipping-progress-track">
+            <div id="cart-shipping-fill" class="shipping-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="cart-list" id="cart-list"></div>
+
+        <div class="cart-total">
+          <span style="color:var(--muted);">Szacowana suma:</span>
+          <div style="text-align:right;">
+            <strong id="cart-total-gross" style="font-size:1.35rem;">0.00 zł brutto</strong>
+          </div>
+        </div>
+
+        <form id="order-form" autocomplete="on" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div>
+            <label class="field-label" for="ord-name">Imię i nazwisko *</label>
+            <input type="text" id="ord-name" name="name" class="input" required autocomplete="name" placeholder="Jan Kowalski" />
+          </div>
+          <div>
+            <label class="field-label" for="ord-email">E-mail *</label>
+            <input type="email" id="ord-email" name="email" class="input" required autocomplete="email" placeholder="jan@example.com" />
+          </div>
+          <div>
+            <label class="field-label" for="ord-phone">Telefon</label>
+            <input type="tel" id="ord-phone" name="tel" class="input" autocomplete="tel" placeholder="+48 500 000 000" />
+          </div>
+          <div>
+            <label class="field-label" for="ord-link">Link do pliku STL (opcjonalnie – nie wymagane dla pojemników z generatora)</label>
+            <input type="url" id="ord-link" name="stl_link" class="input" autocomplete="off" placeholder="https://..." />
+          </div>
+          <div>
+            <label class="field-label" for="ord-notes">Uwagi (np. kolor filamentu, faktura VAT)</label>
+            <textarea id="ord-notes" name="notes" rows="2" autocomplete="off" placeholder="Dodatkowe informacje..."></textarea>
+          </div>
+          <button type="submit" class="tool-btn btn-ok" style="padding:12px; font-size:0.95rem;">
+            Wyślij wycenę do weryfikacji
+          </button>
+          <p class="disclaimer">
+            * Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
+            Wysyłając zapytanie, akceptujesz <button type="button" id="open-terms-cart" class="link-btn">Regulamin serwisu</button>.
+          </p>
+          <div id="order-status" class="status-msg hidden"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGULAMINU -->
+  <div class="modal-bg" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="terms-modal-title" style="font-size:1.2rem;">Regulamin serwisu SlowPrint</h2>
+        <button type="button" id="close-terms" class="tool-btn" aria-label="Zamknij regulamin">✕</button>
+      </div>
+      <div class="terms-body">
+        <h3>§ 1. Postanowienia ogólne</h3>
+        <p>Serwis <strong>slowprint.pl</strong> prowadzony jest przez <strong>SlowPrint – Krzysztof Słowicki</strong>, Błogie Szlacheckie, 26-341 Mniszków, e-mail: <strong>kontakt@slowprint.pl</strong>, tel.: <strong>+48 539 057 972</strong>.</p>
+
+        <h3>§ 2. Wycena online i składanie zamówień</h3>
+        <ul>
+          <li>Kalkulator druku 3D działający na stronie generuje <strong>wycenę orientacyjną (brutto)</strong> na podstawie geometrii pliku STL.</li>
+          <li>Wysłanie formularza z koszyka lub wiadomości e-mail stanowi zapytanie ofertowe. Do zawarcia umowy dochodzi po indywidualnej weryfikacji pliku w slicerze oraz potwierdzeniu ostatecznej ceny, kosztów dostawy i terminu realizacji przez SlowPrint (zazwyczaj do 24h) oraz akceptacji klienta.</li>
+          <li>Pliki STL do wycenionych pozycji można przekazać w formie linku w koszyku lub w odpowiedzi mailowej na adres kontakt@slowprint.pl z podaniem numeru zgłoszenia.</li>
+        </ul>
+
+        <h3>§ 3. Dostawa i darmowa wysyłka</h3>
+        <ul>
+          <li>Dla zamówień o wartości <strong>minimum 250,00 zł brutto</strong> wysyłka na terenie Polski jest <strong>bezpłatna (0 zł)</strong>.</li>
+          <li>Dla zamówień poniżej 250,00 zł brutto koszt dostawy (kurier lub paczkomat) podawany jest w wiadomości potwierdzającej zamówienie przed jego realizacją.</li>
+          <li>Możliwy jest również odbiór osobisty po wcześniejszym ustaleniu terminu.</li>
+        </ul>
+
+        <h3>§ 4. Prawa autorskie i poufność plików</h3>
+        <p>Klient oświadcza, że posiada prawa do zlecenia wykonania wydruku 3D na podstawie przesłanych plików. Przekazane modele 3D są wykorzystywane wyłącznie w celu wyceny oraz realizacji zamówienia i nie są udostępniane osobom trzecim.</p>
+
+        <h3>§ 5. Odstąpienie od umowy i reklamacje</h3>
+        <ul>
+          <li>W przypadku gotowych produktów ze sklepu konsumentowi przysługuje prawo odstąpienia od umowy w terminie 14 dni od otrzymania przesyłki.</li>
+          <li>Zgodnie z art. 38 pkt 3 ustawy o prawach konsumenta, prawo odstąpienia od umowy nie przysługuje w odniesieniu do przedmiotów nieprefabrykowanych, wyprodukowanych według indywidualnej specyfikacji klienta (w tym wydruków 3D z przesłanych plików STL oraz generatora).</li>
+          <li>Wszelkie reklamacje dotyczące wad fizycznych lub niezgodności towaru z umową należy zgłaszać na adres <strong>kontakt@slowprint.pl</strong>. Reklamacje rozpatrywane są w terminie do 14 dni.</li>
+        </ul>
+
+        <h3>§ 6. Dane osobowe (RODO) i konto klienta</h3>
+        <p>Administratorem danych osobowych przekazanych w formularzach i przy rejestracji konta jest Krzysztof Słowicki (SlowPrint). Dane przetwarzane są wyłącznie w celu obsługi zapytania, przygotowania wyceny, prowadzenia historii zamówień i kontaktu zwrotnego. Klient ma prawo do wglądu w swoje dane, ich poprawiania oraz żądania ich usunięcia poprzez kontakt na adres kontakt@slowprint.pl.</p>
+      </div>
+      <div style="margin-top:18px; text-align:right;">
+        <button type="button" id="close-terms-bottom" class="tool-btn btn-primary">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">{{FILE:engine/manifold-and-imports.js}}{{FILE:config/settings.js}}{{FILE:modules/account.js}}{{FILE:modules/wishlist.js}}{{FILE:commerce/forms.js}}{{FILE:engine/scene-theme.js}}{{FILE:commerce/cart.js}}{{FILE:core/navigation.js}}{{FILE:commerce/shop.js}}{{FILE:commerce/quote.js}}{{FILE:generators/containers.js}}{{FILE:commerce/orders.js}}{{FILE:core/whatsapp.js}}</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+    <section id="tab-kontakt" class="tab-view">
+      <div class="page-head">
+        <div>
+          <h1>Kontakt</h1>
+          <p>Masz plik STEP, rysunek techniczny, zapytanie o projekt 3D albo inną usługę? Napisz lub zadzwoń.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div class="info-row"><strong>Właściciel</strong><span>Krzysztof Słowicki</span></div>
+          <div class="info-row"><strong>Telefon</strong><a href="tel:+48539057972">+48 539 057 972</a></div>
+          <div class="info-row"><strong>E-mail</strong><a href="mailto:kontakt@slowprint.pl">kontakt@slowprint.pl</a></div>
+          <div class="info-row"><strong>Adres / Pracownia</strong><span>Błogie Szlacheckie, 26-341 Mniszków</span></div>
+          <div class="info-row"><strong>Godziny pracy</strong><span>Pn–Pt: 8:00–16:00</span></div>
+          <a href="https://wa.me/48539057972?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20ze%20strony%20SlowPrint." target="_blank" rel="noopener" class="tool-btn btn-wa" style="padding:11px; margin-top:4px;">
+            💬 Napisz na WhatsApp
+          </a>
+        </div>
+
+        <form class="panel" id="contact-form" autocomplete="on">
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div>
+            <label class="field-label" for="cf-name">Imię i nazwisko *</label>
+            <input id="cf-name" type="text" name="name" class="input" required autocomplete="name" placeholder="Jan Kowalski" />
+          </div>
+          <div>
+            <label class="field-label" for="cf-email">E-mail *</label>
+            <input id="cf-email" type="email" name="email" class="input" required autocomplete="email" placeholder="jan@example.com" />
+          </div>
+          <div>
+            <label class="field-label" for="cf-msg">Wiadomość *</label>
+            <textarea id="cf-msg" name="message" rows="4" required autocomplete="off" placeholder="Opisz, czego potrzebujesz..."></textarea>
+          </div>
+          <button type="submit" class="tool-btn btn-primary" style="padding:12px;">Wyślij wiadomość</button>
+          <div id="contact-status" class="status-msg hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 6: MOJE ZAMÓWIENIA (SUPABASE + HISTORIA SPRAW)               -->
+    <!-- ===================================================================== -->

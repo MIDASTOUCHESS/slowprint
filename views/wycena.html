@@ -1,0 +1,197 @@
+    <section id="tab-wycena" class="tab-view active">
+      <div class="page-head">
+        <div>
+          <h1>Wycena projektu 3D</h1>
+          <p>Wgraj gotowy plik STL, aby poznać orientacyjną cenę brutto — albo wybierz opcję projektowania, jeśli dopiero masz pomysł lub uszkodzoną część.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-left">
+          <div class="stage-wrap" id="stage">
+            <canvas id="viewer-canvas"></canvas>
+
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="file-input" accept=".stl,model/stl,application/sla" hidden />
+              <div class="dropzone-card">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMzQwIiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjM0MCI+PGcgZmlsbD0iIzAwMDAwMCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAgMjApIj48cGF0aCBkPSJNMTYwIDQgMTk5IDMyIDE4NyA3NCAxMzMgNzQgMTIxIDMyWiBNMCAxMzYgMTggODYgNjMgNzAgMTA0IDk1IDY5IDk4WiBNMzIwIDEzNiAzMDIgODYgMjU3IDcwIDIxNiA5NSAyNTEgOThaIE02MiAxMjggMTYwIDY4IDI1OCAxMjggMjQ2IDE3MSAxNjAgMTA4IDc0IDE3MVogTTgwIDE5NiAxNjAgMTQ0IDI0MCAxOTYgMjMzIDIxNSAxNjAgMTc4IDg3IDIxNVogTTg4IDIxMiAxNjAgMjQ0IDIzMiAyMTIgMjMwIDIzNyAxNjAgMjc2IDkwIDIzN1ogTTcwIDIxNCA0NiAyNTMgNjAgMjk5IDk5IDI1NCA3OCAyNDJaIE0yNTAgMjE0IDI3NCAyNTMgMjYwIDI5OSAyMjEgMjU0IDI0MiAyNDJaIiAvPjwvZz48L2c+PC9zdmc+" alt="SlowPrints" class="dropzone-logo" data-brand-variant="symbol" />
+                <strong>Upuść plik STL tutaj</strong>
+                <span>lub kliknij, aby wybrać z dysku</span>
+                <small>Plik analizowany jest lokalnie w przeglądarce.</small>
+              </div>
+            </label>
+
+            <div class="hud hidden" id="hud">
+              <div class="hud-pill">
+                <strong id="hud-name">model.stl</strong>
+                <span id="hud-dims" style="color: var(--muted);">—</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <div class="hud-pill hud-price-pill" id="hud-price">—</div>
+              </div>
+            </div>
+
+            <div class="tools hidden" id="tools">
+              <button type="button" class="tool-btn" data-rot="x" title="Obróć o 90° wokół osi X">X ↻</button>
+              <button type="button" class="tool-btn" data-rot="y" title="Obróć o 90° wokół osi Y">Y ↻</button>
+              <button type="button" class="tool-btn" data-rot="z" title="Obróć o 90° wokół osi Z">Z ↻</button>
+              <button type="button" class="tool-btn" id="btn-auto-rotate-main" aria-pressed="false" title="Włącz / wyłącz automatyczny obrót kamery">⟳ Obrót</button>
+              <label class="tool-btn">Zmień plik<input type="file" id="file-input-2" accept=".stl,model/stl,application/sla" hidden /></label>
+            </div>
+          </div>
+          <div class="steps-box" aria-label="Jak złożyć zamówienie">
+            <div class="steps-head">
+              <div class="steps-title">Jak złożyć zamówienie</div>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-visual" aria-hidden="true">
+                  <span class="step-tag">01</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wybierz model</strong>
+                  <span>Wgraj STL, stwórz pojemnik w generatorze lub wybierz projektowanie 3D.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-2" aria-hidden="true">
+                  <span class="step-tag">02</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wyślij zapytanie</strong>
+                  <span>Dodaj wycenę do koszyka i wyślij — własny plik STL dołączysz w mailu.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-3" aria-hidden="true">
+                  <span class="step-tag">03</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Potwierdzenie 24h</strong>
+                  <span>Zweryfikujemy model w slicerze, a status sprawdzisz w Moje zamówienia.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div>
+            <span class="field-label">Rodzaj zlecenia</span>
+            <div class="seg-grid-2">
+              <label class="radio-card">
+                <input type="radio" name="serviceType" value="stl" checked />
+                <div class="card-body"><b>Mam plik STL</b><small>Wycena druku</small></div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="serviceType" value="design" />
+                <div class="card-body"><b>Projektowanie 3D</b><small>Nie mam pliku</small></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="result-box" id="result-box">
+            <div class="price-main"><span class="amount" id="price-gross">—</span><small>brutto</small></div>
+            <div class="price-sub" id="price-sub">Wgraj plik STL, aby zobaczyć wycenę.</div>
+            <div class="stats-grid-simple">
+              <div class="stat"><span>Szacowana waga</span><b id="stat-mass">—</b></div>
+              <div class="stat"><span>Czas druku</span><b id="stat-time">—</b></div>
+              <div class="stat"><span>Wymaga podpór</span><b id="stat-sup">—</b></div>
+            </div>
+            <div class="bin-meta-pill hidden" id="bin-meta-pill"></div>
+            <div class="warning-msg hidden" id="warning-msg"></div>
+          </div>
+
+          <div id="design-section" class="hidden">
+            <div class="design-info-box">
+              <strong>Projektowanie CAD / odtworzenie części</strong>
+              <p>Nie musisz wgrywać pliku STL. Kliknij przycisk poniżej — otworzy się Twoja poczta z gotowym adresem. Opisz co potrzebujesz i załącz zdjęcia, szkic lub wymiary.</p>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Materiał <span style="font-weight:400; text-transform:none;">(najedź, aby sprawdzić)</span></span>
+            <div class="mat-grid" id="mat-grid"></div>
+            <p id="mat-desc" style="font-size:0.76rem; color:var(--muted); margin-top:5px;"></p><label class="material71">Kolor<select id="quote-color" class="input"></select></label>
+
+            <details class="advisor-box">
+              <summary>Nie wiesz jaki materiał wybrać? Kliknij zastosowanie</summary>
+              <div class="advisor-chips">
+                <button type="button" class="advisor-chip" data-pick-mat="pla">🏠 Do domu / prototyp</button>
+                <button type="button" class="advisor-chip" data-pick-mat="petg">🔧 Warsztat / wilgoć</button>
+                <button type="button" class="advisor-chip" data-pick-mat="asa">☀️ Na zewnątrz / UV</button>
+                <button type="button" class="advisor-chip" data-pick-mat="abs">🔥 Wyższa temp.</button>
+                <button type="button" class="advisor-chip" data-pick-mat="absplus">⚙️ Mocne części techniczne</button>
+                <button type="button" class="advisor-chip" data-pick-mat="tpu">🛞 Elastyczne / guma</button>
+              </div>
+            </details>
+          </div>
+
+          <div id="stl-options" style="display:flex; flex-direction:column; gap:13px;">
+            <div>
+              <div class="infill-header">
+                <span class="field-label" style="margin:0;">Wypełnienie (1–100%)</span>
+                <span class="infill-badge" id="infill-badge">Podstawowe · 15%</span>
+              </div>
+              <input type="range" id="infill-slider" class="infill-slider" min="1" max="100" step="1" value="15" aria-label="Wypełnienie procentowe" />
+            </div>
+
+            <div>
+              <span class="field-label">Jakość (wysokość warstwy)</span>
+              <div class="seg-grid-3">
+                <label class="radio-card"><input type="radio" name="quality" value="draft" /><div class="card-body"><b>Draft</b><small>0.3 mm</small></div></label>
+                <label class="radio-card"><input type="radio" name="quality" value="std" checked /><div class="card-body"><b>Standard</b><small>0.2 mm</small></div></label>
+                <label class="radio-card"><input type="radio" name="quality" value="fine" /><div class="card-body"><b>Fine</b><small>0.14 mm</small></div></label>
+              </div>
+            </div>
+
+            <div class="slider-grid-2" style="align-items:end;">
+              <div>
+                <span class="field-label">Tryb realizacji</span>
+                <div class="seg-grid-2">
+                  <label class="radio-card"><input type="radio" name="mode" value="std" checked /><div class="card-body"><b>Standard</b><small>kolejka</small></div></label>
+                  <label class="radio-card"><input type="radio" name="mode" value="exp" /><div class="card-body"><b>Express</b><small>+20%</small></div></label>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="qty">Liczba sztuk</label>
+                <input type="number" id="qty" class="input" value="1" min="1" max="5000" step="1" autocomplete="off" style="text-align:right; font-weight:700; height:46px;" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-main-action" class="tool-btn btn-primary" style="width:100%; padding:12px; font-size:0.95rem;" disabled>
+            Wyślij wycenę do weryfikacji
+          </button>
+
+          <a id="btn-design-wa" href="https://wa.me/48539057972?text=Dzie%C5%84%20dobry%2C%20potrzebuj%C4%99%20projektu%203D%20i%20wyceny." target="_blank" rel="noopener" class="tool-btn btn-wa hidden" style="width:100%; padding:11px; font-size:0.9rem;">
+            💬 Wyślij zdjęcia / opis na WhatsApp
+          </a>
+
+          <p class="disclaimer" id="calc-disclaimer">
+            Wycena jest orientacyjna (cena brutto). Ostateczną cenę i termin potwierdzamy bezpłatnie po weryfikacji pliku w slicerze przed drukiem.
+          </p>
+        </aside>
+      </div>
+
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
+    <!-- ===================================================================== -->

@@ -1,0 +1,1 @@
+#bin-settings:not(.advanced) #box-step-opts{display:none!important} #bin-settings.advanced #box-step-opts{border-left:2px solid var(--border);padding-left:6px} #bin-settings:not(.advanced) #manualCut{display:none!important}
