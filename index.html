@@ -901,7 +901,7 @@
     .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; max-height: 240px; overflow-y: auto; }
     .cart-item { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .cart-item-info strong { display: block; font-size: 0.9rem; word-break: break-word; }
-    .cart-item-info small { color: var(--muted); font-size: 0.77rem; display: block; line-height: 1.35; }
+    .cart-item-info small { overflow-wrap:anywhere;white-space:pre-wrap; color: var(--muted); font-size: 0.77rem; display: block; line-height: 1.35; }
     .cart-item-ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .cart-qty-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer; }
     .cart-total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; padding: 12px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 14px; }
@@ -981,7 +981,7 @@
   try {
    if (!reportingEnabled()) return Promise.resolve(false);
    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) return Promise.resolve(false);
-   const payload={version:'V6.50',kind,details:{...details,build:'V6.50'},params:safeParams(params)};
+   const payload={version:'V6.51',kind,details:{...details,build:'V6.51'},params:safeParams(params)};
    return fetch(endpoint,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
      .then(()=>true).catch(()=>{console.warn('SlowPrint: nie udało się przesłać diagnostyki');return false;});
   } catch (_) {return Promise.resolve(false);}
@@ -1033,6 +1033,7 @@
         <div class="nav-links">
           <button type="button" class="nav-btn active" data-tab="wycena">Wycena projektu</button>
           <button type="button" class="nav-btn" data-tab="generator">Generator pojemników</button>
+          <button type="button" class="nav-btn" data-tab="szuflada">Wypełnij szufladę</button>
           <button type="button" class="nav-btn" data-tab="sklep">Sklep</button>
           <button type="button" class="nav-btn" data-tab="inne-uslugi">Inne usługi</button>
           <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
@@ -1221,7 +1222,7 @@
               <div class="stat"><span>Czas druku</span><b id="stat-time">—</b></div>
               <div class="stat"><span>Wymaga podpór</span><b id="stat-sup">—</b></div>
             </div>
-            <div class="bin-meta-pill hidden" id="bin-meta-pill"></div>
+            <div class="bin-meta-pill hidden" id="bin-meta-pill"></div><button id="drawer-return" class="tool-btn hidden" type="button" data-tab="szuflada">← Edytuj szufladę</button>
             <div class="warning-msg hidden" id="warning-msg"></div>
           </div>
 
@@ -1303,10 +1304,367 @@
     <!-- ===================================================================== -->
     <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
     <!-- ===================================================================== -->
+    <section id="tab-szuflada" class="tab-view"><iframe id="drawer-editor" title="Wypełnij swoją szufladę" style="border:0;width:100%;height:1000px;display:block" data-editor="&lt;!doctype html&gt;&lt;html lang=&quot;pl&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;SlowPrint · Wypełnij swoją szufladę&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203938;font:15px system-ui,sans-serif}main{max-width:1410px;margin:auto;padding:24px 4vw}header,.bar,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #d5dad4;padding-bottom:19px}b.logo{font-size:23px;letter-spacing:-1.3px}.logo i{color:#d75b32;font-style:normal}small,label,p{color:#526764}small{font-size:13px}h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.05em;margin:28px 0 20px}section{display:grid;grid-template-columns:1fr 330px;gap:20px}article,aside{border-radius:20px;background:white;border:1px solid #dedfd9;min-width:0}article{display:flex;flex-direction:column;background:#eeefe9;overflow:hidden}.bar{padding:16px}.tabs{display:flex;gap:4px;padding:4px;background:#dfe4df;border-radius:12px}button,input,select{font:inherit;color:inherit;border:1px solid #d5dbd6;border-radius:9px;padding:10px;background:white;min-width:0;cursor:pointer}button{font-weight:600;font-size:13px}button:hover{border-color:#216b60}.tabs button{background:transparent;border:0;padding:9px}.tabs .on,.on{background:#154f47;color:white}canvas{width:100%;display:block;cursor:pointer}#stage{margin:auto 0}aside{padding:22px}h3{margin:0 0 14px;font-size:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:13px;display:block}input,select{width:100%;margin-top:5px;font-weight:600;font-size:15px;color:#213b39}input{cursor:text}hr{border:0;border-top:1px solid #e6e8e3;margin:20px 0}p{font-size:13px;line-height:1.55;margin:9px 0 0}#info{background:#fff;padding:19px 22px;display:flex;gap:24px;flex-wrap:wrap}#info b{display:block;font-size:18px;margin-top:3px}#colors{display:flex;gap:11px;margin:14px 0}#colors button{width:29px;height:29px;border-radius:50%;border:1px solid #0002}#colors .sel{outline:2px solid #2e5449;outline-offset:3px}#hint{padding:0 16px 18px;text-align:center}#note{margin:15px 0}#note strong{color:#a2451e}#edit{color:#17665c;font-weight:bold}footer{margin:24px 0;line-height:1.6}#all{border:0;text-decoration:underline;padding:4px 0;color:#24655c} @media(max-width:900px){section{grid-template-columns:1fr}main{padding:14px}#info{gap:15px;padding:14px}#info b{font-size:15px}.bar{padding:10px}aside{padding:17px}}
+#cv{touch-action:none}.tabs{flex-wrap:wrap}#stl{background:#154f47;color:white;width:100%;margin-top:12px}#baseinfo,#clear{background:#eff5f1;padding:10px;border-radius:8px}#extra{margin:12px 0}#ratio{accent-color:#154f47}#move{margin:9px 0}#move button{width:100%}#viewbox{min-width:0}article{position:sticky;top:10px;align-self:start}#stage{margin:0}#hint{padding:10px 18px 16px}#info{gap:16px}#edit{margin-bottom:6px}#note{margin:8px 0}.pair{gap:8px}hr{margin:15px 0}#bottom{margin-top:18px}#bottom p{max-width:76ch}#back{margin-top:8px} @media(max-width:900px){article{position:static}} #hybrid{padding:14px 18px;background:white;border-bottom:1px solid #d5dad4}#hybrid button{margin:2px}button:disabled{opacity:.42;cursor:default}#feedback{min-height:40px}#zone{margin:0 0 10px}#hybrid select{max-width:320px}#hybrid button.on{background:#154f47;color:white} @media(min-width:901px){#stage{max-width:min(100%,85vh);margin:auto;width:100%}} body{background:#f5f7fb;color:#111827;font-family:Arial,sans-serif}main{max-width:none;padding:0 0 16px}article,aside{border-color:#d6deed;border-radius:13px}h1{font-size:26px;margin:6px 0 16px}article{background:#eeefe9}.tabs .on,button.on,#hybrid button.on,#quote,#stl{background:#265efa;color:white}#kit{padding:14px;background:white;border-top:1px solid #d6deed}#kitError{color:#ac321c}#kit button{margin:2px 3px;padding:12px}#quote{font-size:15px}button{border-radius:8px}#kit p:empty{display:none}#kit small{display:block;margin:6px 3px}aside{align-self:start} @media(min-width:901px){aside{max-height:820px;overflow-y:auto}#stage{max-width:740px}}@media(max-width:600px){#views button{font-size:12px;padding:7px}.bar{gap:4px}#hybrid button{padding:8px}h1{font-size:22px}} &lt;/style&gt;
+&lt;main&gt;&lt;h1&gt;Wypełnij swoją szufladę&lt;/h1&gt;
+&lt;section&gt;&lt;article&gt;&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;tabs&quot; id=&quot;views&quot;&gt;&lt;button class=&quot;on&quot;&gt;Perspektywa&lt;/button&gt;&lt;button&gt;Od góry&lt;/button&gt;&lt;button&gt;Rozsunięcie&lt;/button&gt;&lt;button&gt;Od spodu&lt;/button&gt;&lt;/div&gt;&lt;button id=&quot;project&quot;&gt;Zapisz projekt HTML&lt;/button&gt;&lt;button id=&quot;save&quot;&gt;Zapisz widok PNG ↓&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;hybrid&quot;&gt;&lt;button id=&quot;merge&quot;&gt;Scal&lt;/button&gt;&lt;button id=&quot;separate&quot;&gt;Rozdziel&lt;/button&gt;&lt;button id=&quot;swap&quot;&gt;Zamień miejscami&lt;/button&gt;&lt;button id=&quot;undo&quot;&gt;↶ Cofnij&lt;/button&gt;&lt;button id=&quot;cancel&quot;&gt;Anuluj&lt;/button&gt;&lt;p id=&quot;feedback&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;&lt;select id=&quot;targets&quot; aria-label=&quot;Drugi moduł&quot;&gt;&lt;/select&gt;&lt;/div&gt;&lt;div id=&quot;stage&quot;&gt;&lt;canvas id=&quot;cv&quot; width=&quot;1800&quot; height=&quot;1170&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;small id=&quot;hint&quot;&gt;Kliknij dowolny moduł, aby zmienić jego wnętrze lub kolor.&lt;/small&gt;&lt;div id=&quot;info&quot;&gt;&lt;/div&gt;&lt;div id=&quot;kit&quot;&gt;&lt;button id=&quot;quote&quot;&gt;Wyceń całą szufladę →&lt;/button&gt;&lt;button id=&quot;zip&quot;&gt;Pobierz komplet STL (ZIP)&lt;/button&gt;&lt;small&gt;Wycena obejmuje wydruki bez maty i pasków. Kolory do potwierdzenia przy zamówieniu.&lt;/small&gt;&lt;p id=&quot;kitError&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;
+&lt;aside&gt;&lt;h3&gt;Wnętrze szuflady &lt;small&gt;mm&lt;/small&gt;&lt;/h3&gt;&lt;div class=&quot;pair&quot;&gt;
+&lt;label&gt;Szerokość X&lt;input id=&quot;w&quot; type=&quot;number&quot; min=&quot;60&quot; max=&quot;2000&quot; value=&quot;440&quot;&gt;&lt;/label&gt;&lt;label&gt;Głębokość Y&lt;input id=&quot;d&quot; type=&quot;number&quot; min=&quot;60&quot; max=&quot;2000&quot; value=&quot;360&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Wysokość wkładu&lt;input id=&quot;h&quot; type=&quot;number&quot; min=&quot;18&quot; max=&quot;260&quot; value=&quot;55&quot;&gt;&lt;/label&gt;&lt;label&gt;Luz na stronę&lt;input id=&quot;m&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;.1&quot; value=&quot;1&quot;&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;hr&gt;&lt;h3&gt;Dno i montaż&lt;/h3&gt;&lt;select id=&quot;base&quot; aria-label=&quot;Montaż&quot;&gt;&lt;option&gt;Luźne pojemniki&lt;/option&gt;&lt;option selected&gt;Wspólna mata antypoślizgowa&lt;/option&gt;&lt;option&gt;Paski łączące od spodu&lt;/option&gt;&lt;/select&gt;
+&lt;div class=&quot;pair&quot; id=&quot;extra&quot;&gt;&lt;label&gt;Dno · mm&lt;select id=&quot;floor&quot;&gt;&lt;option&gt;1.2&lt;/option&gt;&lt;option selected&gt;1.5&lt;/option&gt;&lt;option&gt;1.8&lt;/option&gt;&lt;option&gt;2.1&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label id=&quot;padlabel&quot;&gt;&lt;span id=&quot;padname&quot;&gt;Mata · mm&lt;/span&gt;&lt;input id=&quot;pad&quot; type=&quot;number&quot; step=&quot;.1&quot; min=&quot;.1&quot; max=&quot;5&quot; value=&quot;1&quot;&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;p id=&quot;baseinfo&quot;&gt;&lt;/p&gt;&lt;button id=&quot;back&quot;&gt;Pokaż spód&lt;/button&gt;
+&lt;hr&gt;&lt;h3&gt;Podział na wydruki&lt;/h3&gt;&lt;select id=&quot;mode&quot; aria-label=&quot;Podział&quot;&gt;&lt;option&gt;Równe moduły&lt;/option&gt;&lt;option&gt;Asymetryczny&lt;/option&gt;&lt;option&gt;Co 240 mm (min. 45 mm)&lt;/option&gt;&lt;option selected&gt;Hybryda · drobna siatka&lt;/option&gt;&lt;/select&gt;&lt;div id=&quot;move&quot;&gt;&lt;button id=&quot;manual&quot;&gt;Przesuń granice w widoku z góry&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;note&quot;&gt;&lt;/p&gt;
+&lt;label&gt;Odstęp między modułami · mm&lt;input id=&quot;gap&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;3&quot; step=&quot;.1&quot; value=&quot;0.4&quot;&gt;&lt;/label&gt;&lt;hr&gt;
+&lt;h3 id=&quot;edit&quot;&gt;&lt;/h3&gt;&lt;select id=&quot;pick&quot; aria-label=&quot;Wybór modułu&quot;&gt;&lt;/select&gt;&lt;div class=&quot;pair&quot; style=&quot;margin:10px 0&quot;&gt;&lt;label&gt;Wysokość · mm&lt;input id=&quot;localH&quot; type=&quot;number&quot; min=&quot;18&quot; max=&quot;260&quot; value=&quot;55&quot;&gt;&lt;/label&gt;&lt;label&gt;Ścianki · mm&lt;select id=&quot;wall&quot;&gt;&lt;option&gt;1.2&lt;/option&gt;&lt;option selected&gt;1.6&lt;/option&gt;&lt;option&gt;1.8&lt;/option&gt;&lt;option&gt;2&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;select id=&quot;zone&quot; aria-label=&quot;Pole do edycji&quot;&gt;&lt;/select&gt;&lt;label&gt;Przegrody wewnętrzne&lt;select id=&quot;split&quot;&gt;&lt;option&gt;Bez przegród&lt;/option&gt;&lt;option&gt;Dwie kolumny&lt;/option&gt;&lt;option&gt;Dwa rzędy&lt;/option&gt;&lt;option&gt;Cztery komory&lt;/option&gt;&lt;option&gt;Trzy kolumny&lt;/option&gt;&lt;option&gt;Układ T&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label id=&quot;ratioBox&quot; style=&quot;margin-top:10px&quot;&gt;Położenie przegrody &lt;b id=&quot;pct&quot;&gt;&lt;/b&gt;&lt;input type=&quot;range&quot; min=&quot;20&quot; max=&quot;80&quot; step=&quot;1&quot; value=&quot;50&quot; id=&quot;ratio&quot;&gt;&lt;/label&gt;&lt;p id=&quot;clear&quot;&gt;&lt;/p&gt;&lt;div id=&quot;colors&quot;&gt;&lt;/div&gt;&lt;button id=&quot;all&quot;&gt;Zastosuj do wszystkich&lt;/button&gt;&lt;p id=&quot;warn&quot;&gt;&lt;/p&gt;&lt;button id=&quot;stl&quot;&gt;Pobierz moduł STL&lt;/button&gt;
+&lt;/aside&gt;&lt;/section&gt;&lt;footer&gt;&lt;small&gt;Model poglądowy · Wymiary zewnętrzne modułów w mm. Luz i odstęp są propozycją do próby druku. Sprawdź prześwit nad wkładem oraz najmniejsze wymiary szuflady. Widok upraszcza grubości i zaokrąglenia. STL ma proste narożniki i zawiera tylko wybrany pojemnik z przegrodami. Matę lub paski dodaje się po wydruku. Zmiana wymiarów podstawy, luzu, odstępu lub siatki resetuje układ po potwierdzeniu. Cofanie obejmuje scalanie, rozdzielanie, zamianę i przesuwanie granic, wraz z późniejszą edycją. Rozdzielenie przywraca pierwotne kolory, wysokości i grubości pól. Zmiana wysokości wkładu ustawia wszystkie wysokości. Zapisz projekt jako HTML, aby później otworzyć go w przeglądarce i kontynuować edycję.&lt;/small&gt;&lt;/footer&gt;&lt;/main&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;state&quot;&gt;null&lt;/script&gt;&lt;script&gt;
+const $=s=&gt;document.getElementById(s),c=$(&#x27;cv&#x27;),g=c.getContext(&#x27;2d&#x27;,{willReadFrequently:true}),pal=[&#x27;#256c67&#x27;,&#x27;#e2dac6&#x27;,&#x27;#da7449&#x27;,&#x27;#43505a&#x27;,&#x27;#88a59a&#x27;],names=[&#x27;Morski&#x27;,&#x27;Piaskowy&#x27;,&#x27;Terakota&#x27;,&#x27;Grafit&#x27;,&#x27;Szałwia&#x27;];
+let view=0,selected=0,options={},hits=[],parts=[],W,D,H,M,G,scale,dx,dy,A,B,C;
+const fmt=n=&gt;+(n.toFixed(1))+&#x27;&#x27;,dim=n=&gt;fmt(n).replace(&#x27;.&#x27;,&#x27;,&#x27;),num=id=&gt;Math.round(10*+$ (id).value);
+function axis(total){
+ let n=Math.ceil((total+G)/(2400+G));
+ if($(&#x27;mode&#x27;).selectedIndex===3)n=Math.min(14,Math.ceil(total/1180));
+ let free=total-G*(n-1),q=Math.floor(free/n),a=Array.from({length:n},(_,i)=&gt;q+(i&lt;free%n?1:0));
+ if($(&#x27;mode&#x27;).selectedIndex===1&amp;&amp;n&gt;1){let shift=Math.min(2400-a[0],a[n-1]-500,Math.round(q*.28));a[0]+=shift;a[n-1]-=shift}
+ if($(&#x27;mode&#x27;).selectedIndex===2&amp;&amp;n&gt;1){a.fill(2400);a[n-1]=free-2400*(n-1);if(a[n-1]&lt;450){a[n-2]-=450-a[n-1];a[n-1]=450}}
+ return a.map(x=&gt;x/10)
+}
+function project(x,y,z){return [dx+scale*(A*x-B*y),dy+scale*((B*x+A*y)*C-z*Math.sqrt(1-C*C))]}
+function path(x,y,w,d,h,r=0){let p=new Path2D();r=Math.min(r,w/2,d/2);p.moveTo(...project(x+r,y,h));for(let [i,j,u,v] of [[w,0,0,r],[w,d,-r,0],[0,d,0,-r],[0,0,r,0]]){p.lineTo(...project(x+i+(v?(i?-r:r):0),y+j+(u?(j?-r:r):0),h));p.quadraticCurveTo(...project(x+i,y+j,h),...project(x+i+u,y+j+v,h))}p.closePath();return p}
+function fill(p,col){g.fillStyle=col;g.fill(p)}
+function shade(hex,k){return &#x27;rgb(&#x27;+[1,3,5].map(i=&gt;Math.min(255,Math.round(parseInt(hex.slice(i,i+2),16)*k))).join(&#x27;,&#x27;)+&#x27;)&#x27;}
+function block(x,y,w,d,z,r,col,base=0){
+ let steps=Math.ceil((z-base)*scale*Math.sqrt(1-C*C)/1.4);
+ for(let i=0;i&lt;steps;i++)fill(path(x,y,w,d,base+(z-base)*i/steps,r),shade(col,.63+.13*i/steps));
+ let p=path(x,y,w,d,z,r);fill(p,shade(col,1.14));return p
+}
+function well(x,y,w,d,z,col,r){
+ let p=path(x,y,w,d,z,r);g.save();g.clip(p);fill(p,shade(col,.58));
+ let depth=Math.max(0,z-Number($(&quot;floor&quot;).value));
+ fill(path(x,y,w,d,z-depth,r),col);
+ g.lineWidth=view===1?6:2;g.strokeStyle=view===1?&#x27;#00000066&#x27;:&#x27;#00000033&#x27;;g.shadowColor=&#x27;#101513bb&#x27;;g.shadowBlur=14;g.shadowOffsetY=6;g.stroke(p);g.stroke(p);g.restore()
+}
+let xs=[],ys=[],last=&#x27;&#x27;,manual=false,handles=[],drag=null,skip=false;
+let boxes=[],action=&#x27;&#x27;,historyStack=[],zone=0;
+const span=(arr,i,n)=&gt;+fmt(arr.slice(i,i+n).reduce((a,b)=&gt;a+b,0)+(n-1)*G/10);
+function layout(){
+ boxes=[];options={};selected=zone=0;action=&#x27;&#x27;;
+ ys.forEach((d,j)=&gt;xs.forEach((w,i)=&gt;{
+ let id=boxes.length;boxes.push({i,j,n:1,m:1});options[id]={s:0,k:[0,1,2,4,0,1][(i+j*2)%6],t:1.2}
+ }))
+}
+function snapshot(){return JSON.stringify({boxes,options,selected,xs,ys,manual,zone})}
+function remember(){historyStack.push(snapshot());if(historyStack.length&gt;40)historyStack.shift()}
+function loadState(state){({boxes,options,selected,xs,ys,manual,zone}=JSON.parse(state));action=&#x27;&#x27;;render()}
+function fit(){return boxes.every(b=&gt;span(xs,b.i,b.n)&lt;=240&amp;&amp;span(ys,b.j,b.m)&lt;=240)}
+function candidate(a,b){
+ if(!a||!b||a===b)return null;
+ if(action===&#x27;swap&#x27;)return a.w===b.w&amp;&amp;a.d===b.d&amp;&amp;a.n===b.n&amp;&amp;a.m===b.m;
+ let x=a.j===b.j&amp;&amp;a.m===b.m&amp;&amp;(a.i+a.n===b.i||b.i+b.n===a.i);
+ let y=a.i===b.i&amp;&amp;a.n===b.n&amp;&amp;(a.j+a.m===b.j||b.j+b.m===a.j);
+ if(!x&amp;&amp;!y)return null;
+ let box={i:Math.min(a.i,b.i),j:Math.min(a.j,b.j),n:x?a.n+b.n:a.n,m:y?a.m+b.m:a.m};
+ return span(xs,box.i,box.n)&lt;=240&amp;&amp;span(ys,box.j,box.m)&lt;=240?box:null
+}
+function sub(o,id){return o.zones?o.zones[id]:o}
+function choose(id){
+ if(!action){selected=id;zone=0;render();return}
+ let a=parts[selected],b=parts[id],box=candidate(a,b);
+ if(!box){$(&#x27;feedback&#x27;).textContent=action===&#x27;swap&#x27;?&#x27;Wybierz inny moduł o identycznych wymiarach i tym samym układzie pól.&#x27;:&#x27;Wybierz sąsiada z całą wspólną krawędzią. Po scaleniu każda oś może mieć do 240 mm.&#x27;;return}
+ remember();
+ if(action===&#x27;swap&#x27;){[options[selected],options[id]]=[options[id],options[selected]];selected=id}
+ else{
+ let opts=parts.map(p=&gt;p.opt),o={k:a.opt.k,t:a.opt.t||1.6,height:a.opt.height,zones:[]};
+ for(let j=box.j;j&lt;box.j+box.m;j++)for(let i=box.i;i&lt;box.i+box.n;i++){
+ let src=i&gt;=a.i&amp;&amp;i&lt;a.i+a.n&amp;&amp;j&gt;=a.j&amp;&amp;j&lt;a.j+a.m?a:b;
+ o.zones.push({...sub(src.opt,(j-src.j)*src.n+i-src.i)})
+ }
+ boxes[selected]=box;opts[selected]=o;boxes.splice(id,1);opts.splice(id,1);if(id&lt;selected)selected--;
+ options={...opts}
+ }
+ zone=0;action=&#x27;&#x27;;render()
+}
+function separate(){
+ let p=parts[selected];if(!p.opt.zones)return;
+ remember();let opts=parts.map(b=&gt;b.opt),newBoxes=[];
+ for(let j=0;j&lt;p.m;j++)for(let i=0;i&lt;p.n;i++)newBoxes.push({i:p.i+i,j:p.j+j,n:1,m:1});
+ boxes.splice(selected,1,...newBoxes);opts.splice(selected,1,...p.opt.zones.map(o=&gt;({...o})));options={...opts};zone=0;action=&#x27;&#x27;;render()
+}
+function cells(w,d,o){
+ if(!o.zones)return plain(w,d,o);
+ let t=o.t||1.6,out=[],n=o.cols,m=o.rows;
+ let x=0,y=0;
+ for(let j=0;j&lt;m;j++){
+ x=0;
+ for(let i=0;i&lt;n;i++){
+ let l=i?x-G/20-t/2:0,top=j?y-G/20-t/2:0;
+ let right=i===n-1?w:x+o.X[i]+G/20+t/2,bot=j===m-1?d:y+o.Y[j]+G/20+t/2;
+ l=+fmt(l);top=+fmt(top);right=+fmt(right);bot=+fmt(bot);
+ for(let [a,b,c,e] of plain(right-l,bot-top,{...o.zones[j*n+i],t}))out.push([a+l,b+top,c,e]);
+ x+=o.X[i]+G/10
+ }y+=o.Y[j]+G/10
+ }return out
+}
+function toolsUI(){
+ let p=parts[selected],o=p.opt;
+ zone=Math.min(zone,(o.zones?.length||1)-1);
+ $(&#x27;zone&#x27;).hidden=!o.zones;
+ $(&#x27;zone&#x27;).innerHTML=(o.zones||[]).map((_,i)=&gt;&#x27;&lt;option&gt;Pole &#x27;+(i+1)+&#x27; · rząd &#x27;+(1+Math.floor(i/p.n))+&#x27;, kolumna &#x27;+(i%p.n+1)+&#x27;&lt;/option&gt;&#x27;).join(&#x27;&#x27;);
+ $(&#x27;zone&#x27;).selectedIndex=zone;
+ $(&#x27;separate&#x27;).disabled=!o.zones;$(&#x27;undo&#x27;).disabled=!historyStack.length;
+ $(&#x27;merge&#x27;).classList.toggle(&#x27;on&#x27;,action===&#x27;merge&#x27;);$(&#x27;swap&#x27;).classList.toggle(&#x27;on&#x27;,action===&#x27;swap&#x27;);
+ $(&#x27;cancel&#x27;).hidden=!action;
+ let possible=action?parts.filter(b=&gt;candidate(p,b)):[];
+ $(&#x27;targets&#x27;).hidden=!action||!possible.length;
+ $(&#x27;targets&#x27;).innerHTML=&#x27;&lt;option value=&quot;&quot;&gt;Wybierz drugi moduł…&lt;/option&gt;&#x27;+possible.map(b=&gt;&#x27;&lt;option value=&quot;&#x27;+b.id+&#x27;&quot;&gt;Moduł &#x27;+(b.id+1)+&#x27; · &#x27;+dim(b.w)+&#x27; × &#x27;+dim(b.d)+&#x27; mm&lt;/option&gt;&#x27;).join(&#x27;&#x27;);
+ $(&#x27;feedback&#x27;).textContent=!action?&#x27;Wybrano moduł &#x27;+(selected+1)+&#x27; · &#x27;+dim(p.w)+&#x27; × &#x27;+dim(p.d)+&#x27; mm. &#x27;+(o.zones?&#x27;Wspólne dno i pojedyncze przegrody. Rozdzielenie przywraca osobne pola.&#x27;:&#x27;Wybierz operację i kliknij drugi moduł.&#x27;):(action===&#x27;merge&#x27;?(possible.length?&#x27;Kliknij podświetlonego sąsiada. Wspólny wydruk przejmie kolor, wysokość i grubość ścian wybranego modułu.&#x27;:&#x27;Brak sąsiada z pasującą krawędzią w limicie 240 × 240 mm.&#x27;):(possible.length?&#x27;Kliknij podświetlony moduł, aby zamienić je miejscami.&#x27;:&#x27;Brak innego modułu o tych samych wymiarach i liczbie pól w obu osiach.&#x27;));
+}
+for(let id of [&#x27;merge&#x27;,&#x27;swap&#x27;,&#x27;cancel&#x27;])$(id).onclick=()=&gt;{action=action===id||id===&#x27;cancel&#x27;?&#x27;&#x27;:id;if(action)view=1;$(&#x27;views&#x27;).children[view].click()};
+$(&#x27;targets&#x27;).onchange=()=&gt;{if($(&#x27;targets&#x27;).value!==&#x27;&#x27;)choose(+$(&#x27;targets&#x27;).value)};
+$(&#x27;undo&#x27;).onclick=()=&gt;{if(historyStack.length)loadState(historyStack.pop())};
+$(&#x27;separate&#x27;).onclick=separate;
+$(&#x27;zone&#x27;).onchange=()=&gt;{zone=$(&#x27;zone&#x27;).selectedIndex;render()};
+
+function plain(w,d,o){
+ const t=o.t||1.6,s=o.s,ratio=(o.r||50)/100,out=[];
+ let rows=[2,3,5].includes(s)?2:1,top=t;
+ for(let j=0;j&lt;rows;j++){
+ let n=s===4?3:s===1||s===3||(s===5&amp;&amp;j===1)?2:1;
+ let y=j===rows-1?d-t:t+Math.round((d-3*t)*ratio*10)/10;
+ let x=t,free=w-(n+1)*t;
+ for(let i=0;i&lt;n;i++){
+ let end=i===n-1?w-t:x+Math.round((i===0?free*ratio:(w-t-x-t)/2)*10)/10;
+ out.push([x,top,end-x,y-top]);x=end+t
+ }top=y+t
+ }return out
+}
+function decorate(){
+ let base=$(&#x27;base&#x27;).selectedIndex,add=base?Number($(&#x27;pad&#x27;).value):0;
+ $(&#x27;padlabel&#x27;).hidden=!base;$(&#x27;padname&#x27;).textContent=base===1?&#x27;Mata · mm&#x27;:&#x27;Pasek · mm&#x27;;
+ let links=0;handles=[];
+ function rect(x,y,w,d,col){let p=path(x,y,w,d,0,1.5);fill(p,col);g.strokeStyle=&#x27;#20393788&#x27;;g.lineWidth=1.5;g.stroke(p)}
+ for(let p of parts){
+  let {x,y,w,d,i,j}=p;
+  for(let vertical of [true,false]){
+   let idx=vertical?i+p.n-1:j+p.m-1,arr=vertical?xs:ys;
+   if(idx&gt;=arr.length-1)continue;
+   let cx=x+(vertical?w+G/20:w/2),cy=y+(vertical?d/2:d+G/20);
+   if(view===1&amp;&amp;!action){
+    let [u,v]=project(cx,cy,0);
+    if(!handles.some(h=&gt;h.vertical===vertical&amp;&amp;h.idx===idx)){
+     handles.push({u,v,idx,arr,vertical});
+     g.beginPath();g.arc(u,v,23,0,7);g.fillStyle=&#x27;#ffcb6b&#x27;;g.fill();g.strokeStyle=&#x27;#604927&#x27;;g.lineWidth=2;g.stroke();g.font=&#x27;bold 33px Arial&#x27;;g.textAlign=&#x27;center&#x27;;g.textBaseline=&#x27;middle&#x27;;g.fillStyle=&#x27;#263630&#x27;;g.fillText(vertical?&#x27;↔&#x27;:&#x27;↕&#x27;,u,v)
+    }
+   }
+   for(let q of parts){
+    if(vertical?q.i!==p.i+p.n:q.j!==p.j+p.m)continue;
+    let low=vertical?Math.max(y,q.y):Math.max(x,q.x);
+    let high=vertical?Math.min(y+d,q.y+q.d):Math.min(x+w,q.x+q.w);
+    let start=Math.max(vertical?p.j:p.i,vertical?q.j:q.i),end=Math.min(vertical?p.j+p.m:p.i+p.n,vertical?q.j+q.m:q.i+q.n);if(end&lt;=start)continue;
+    links++;if(vertical)cy=(low+high)/2;else cx=(low+high)/2;
+    if(base===2&amp;&amp;view===3)rect(cx-(vertical?12:6),cy-(vertical?6:12),vertical?24:12,vertical?12:24,&#x27;#ffc669&#x27;)
+   }
+  }
+  if(base===2&amp;&amp;view===3)for(let a of [x+4,x+w-12])for(let b of [y+4,y+d-12])rect(a,b,8,8,&#x27;#faf1dc&#x27;)
+ }
+ if(view===3&amp;&amp;base===1){
+  let mask=path(M,M,W-2*M,D-2*M,0,2);g.save();g.clip(mask);fill(mask,&#x27;#20353188&#x27;);g.fillStyle=&#x27;#ffffff88&#x27;;
+  for(let i=0;i&lt;1800;i+=16)for(let j=0;j&lt;1170;j+=16)g.fillRect(i,j,4,4);g.restore()
+ }
+ let z=Math.max(...parts.map(p=&gt;p.opt.height||H))+add;
+ $(&#x27;baseinfo&#x27;).textContent=[&#x27;Każdy pojemnik można wyjąć osobno. Przy większym luzie moduły mogą się przesuwać.&#x27;,
+ &#x27;Mata &#x27;+dim(W-2*M)+&#x27; × &#x27;+dim(D-2*M)+&#x27; mm pod całym zestawem. Wytnij z arkusza. Moduły pozostają wyjmowane.&#x27;,
+ links+&#x27; samoprzylepnych pasków 24 × 12 mm przez styki (żółte) i &#x27;+parts.length*4+&#x27; podkładek 8 × 8 mm tej samej grubości (jasne). Sklejaj na płasko. Do rozdzielenia odklej paski.&#x27;][base]+&#x27; Wysokość z montażem &#x27;+dim(z)+&#x27; mm.&#x27;;
+ $(&#x27;hint&#x27;).textContent=action?&#x27;Żółty obrys wskazuje wybrany moduł. Zielony oznacza dostępne połączenie lub zamianę.&#x27;:[&#x27;Kliknij pojemnik, aby edytować go osobno.&#x27;,handles.length?&#x27;Przeciągnij żółty uchwyt. Granica przesuwa się przez cały rząd lub kolumnę.&#x27;:&#x27;Kliknij moduł, aby edytować jego wnętrze.&#x27;,&#x27;Części rozsunięto dla czytelności. Wymiary podano w mm.&#x27;,&#x27;Rzut od spodu w układzie planu · &#x27;+[&#x27;płaskie dna&#x27;,&#x27;wspólna mata&#x27;,&#x27;paski i podkładki&#x27;][base]][view];
+}
+const screen=e=&gt;{let b=c.getBoundingClientRect();return [(e.clientX-b.left)*1800/b.width,(e.clientY-b.top)*1170/b.height]};
+c.onpointerdown=e=&gt;{
+ skip=false;let [x,y]=screen(e);
+ drag=handles.find(h=&gt;Math.hypot(h.u-x,h.v-y)&lt;38);
+ if(drag){remember();skip=true;c.setPointerCapture(e.pointerId);drag.start=drag.vertical?x:y;drag.a=drag.arr[drag.idx];drag.sum=drag.a+drag.arr[drag.idx+1]}
+};
+c.onpointermove=e=&gt;{
+ if(!drag)return;
+ let {vertical,idx,arr,start,a,sum}=drag;
+ let val=a+(screen(e)[vertical?0:1]-start)/scale;
+ let lo=Math.max(45,sum-240),hi=Math.min(240,sum-45);
+ for(let p of parts){let start=vertical?p.i:p.j,end=start+(vertical?p.n:p.m)-1,room=240-(vertical?p.w:p.d);
+ if(end===idx)hi=Math.min(hi,arr[idx]+room);
+ if(start===idx+1)lo=Math.max(lo,arr[idx]-room)}
+ arr[idx]=+fmt(Math.max(lo,Math.min(hi,val)));arr[idx+1]=+fmt(sum-arr[idx]);
+ manual=true;render()
+};
+c.onpointerup=c.onpointercancel=()=&gt;{drag=null};
+$(&#x27;manual&#x27;).onclick=()=&gt;{if(manual){let prev=[xs,ys];remember();xs=axis(Math.round((W-2*M)*10));ys=axis(Math.round((D-2*M)*10));if(!fit()){[xs,ys]=prev;historyStack.pop();alert(&#x27;Najpierw rozdziel moduły, które po przywróceniu przekroczą 240 mm.&#x27;)}else manual=false;}$(&#x27;views&#x27;).children[1].click()};
+$(&#x27;back&#x27;).onclick=()=&gt;$(&#x27;views&#x27;).children[3].click();
+$(&#x27;base&#x27;).onchange=()=&gt;{$(&#x27;pad&#x27;).value=$(&#x27;base&#x27;).selectedIndex===2?.3:1;$(&#x27;back&#x27;).click()};
+$(&#x27;floor&#x27;).onchange=render;
+$(&#x27;pick&#x27;).onchange=()=&gt;{selected=$(&#x27;pick&#x27;).selectedIndex;zone=0;action=&#x27;&#x27;;render()};
+$(&#x27;localH&#x27;).onchange=()=&gt;{options[selected].height=Math.min(260,Math.max(18,Math.round(+$(&#x27;localH&#x27;).value)));render()};
+$(&#x27;wall&#x27;).onchange=()=&gt;{options[selected].t=+$(&#x27;wall&#x27;).value;render()};
+$(&#x27;ratio&#x27;).oninput=()=&gt;{sub(options[selected],zone).r=+$(&#x27;ratio&#x27;).value;render()};
+function mesh(p){
+ let holes=cells(p.w,p.d,p.opt),edges=(n,k)=&gt;[...new Set([0,n,...holes.flatMap(a=&gt;[a[k],a[k]+a[k+2]])].map(x=&gt;+fmt(x)))].sort((a,b)=&gt;a-b);
+ let axes=[edges(p.w,0),edges(p.d,1),[0,+$(&#x27;floor&#x27;).value,p.opt.height||H]],faces=[];
+ function solid(q){
+ if(q.some((a,i)=&gt;a&lt;0||a&gt;=axes[i].length-1))return false;
+ if(!q[2])return true;
+ let [x,y]=q.map((v,i)=&gt;(axes[i][v]+axes[i][v+1])/2);
+ return !holes.some(([a,b,w,d])=&gt;x&gt;a&amp;&amp;x&lt;a+w&amp;&amp;y&gt;b&amp;&amp;y&lt;b+d)
+ }
+ for(let x=0;x&lt;axes[0].length-1;x++)for(let y=0;y&lt;axes[1].length-1;y++)for(let z=0;z&lt;2;z++){
+ let q=[x,y,z];if(!solid(q))continue;
+ for(let k=0;k&lt;3;k++)for(let sign of [-1,1]){
+ let near=q.slice();near[k]+=sign;if(solid(near))continue;
+ let n=[0,0,0];n[k]=sign;
+ let pts=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=&gt;{
+ let r=q.slice();if(sign&gt;0)r[k]++;r[(k+1)%3]+=u;r[(k+2)%3]+=v;
+ return r.map((idx,j)=&gt;axes[j][idx])});
+ if(sign&lt;0)pts.reverse();
+ for(let i of [1,2])faces.push([...n,...pts[0],...pts[i],...pts[i+1]])
+ }}
+ let buf=new ArrayBuffer(84+50*faces.length),dv=new DataView(buf);dv.setUint32(80,faces.length,true);
+ faces.forEach((f,i)=&gt;f.forEach((v,j)=&gt;dv.setFloat32(84+50*i+4*j,v,true)));return buf
+}
+$(&#x27;stl&#x27;).onclick=()=&gt;{
+ let a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([mesh(parts[selected])],{type:&#x27;model/stl&#x27;}));a.download=&#x27;SlowPrint-modul-&#x27;+(selected+1)+&#x27;.stl&#x27;;a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),30000)
+};
+
+function render(){c.style.touchAction=view===1?&#x27;none&#x27;:&#x27;pan-y&#x27;;
+ W=num(&#x27;w&#x27;)/10;D=num(&#x27;d&#x27;)/10;H=num(&#x27;h&#x27;)/10;M=num(&#x27;m&#x27;)/10;G=num(&#x27;gap&#x27;);
+ let key=[W,D,M,G,$(&#x27;mode&#x27;).selectedIndex].join(&#x27;/&#x27;);
+ if(key!==last){if(last&amp;&amp; !restoring &amp;&amp; !confirm(&#x27;Zmiana siatki przywróci domyślne moduły. Kontynuować?&#x27;)){let old=last.split(&#x27;/&#x27;);[&#x27;w&#x27;,&#x27;d&#x27;,&#x27;m&#x27;,&#x27;gap&#x27;].forEach((k,i)=&gt;$(k).value=old[i]/(i===3?10:1));$(&#x27;mode&#x27;).selectedIndex=+old[4];return render()}
+ last=key;xs=axis(Math.round((W-2*M)*10));ys=axis(Math.round((D-2*M)*10));manual=false;layout();historyStack=[]}
+ let X=xs,Y=ys,sp=view===2?Math.max(W,D)*.072:0;
+ let width=W+sp*(X.length-1),depth=D+sp*(Y.length-1);
+ A=view%2?1:.944;B=view%2?0:.33;C=view%2?1:.75;
+ let rise=Math.max(H,...Object.values(options).map(o=&gt;o.height||0))*Math.sqrt(1-C*C);scale=Math.min(1630/(A*width+B*depth+40),1030/((B*width+A*depth)*C+rise+40));
+ dx=900-scale*(A*width-B*depth)/2;dy=585-scale*((B*width+A*depth)*C-rise)/2;
+ g.fillStyle=&#x27;#eeefe9&#x27;;g.fillRect(0,0,c.width,c.height);hits=[];parts=[];
+ if(view&lt;2){
+ g.save();g.shadowColor=&#x27;#18251e55&#x27;;g.shadowBlur=36;g.shadowOffsetY=24;fill(path(-13,-13,W+26,D+26,-7,7),&#x27;#ab835f&#x27;);g.restore();
+ block(-13,-13,W+26,D+26,Math.min(18,H*.73),6,&#x27;#ca9f73&#x27;,-7);well(0,0,W,D,Math.min(18,H*.73),&#x27;#b68b65&#x27;,2)
+ }
+ boxes.forEach(({i,j,n,m},id)=&gt;{
+ let opt=options[id],w=span(X,i,n),d=span(Y,j,m);
+ if(opt.zones)Object.assign(opt,{cols:n,rows:m,X:X.slice(i,i+n),Y:Y.slice(j,j+m)});
+ let x=M+X.slice(0,i).reduce((a,b)=&gt;a+b,0)+i*G/10+sp*(i+(n-1)/2);
+ let y=M+Y.slice(0,j).reduce((a,b)=&gt;a+b,0)+j*G/10+sp*(j+(m-1)/2);
+ parts.push({x,y,w,d,opt,id,i,j,n,m})});
+ selected=Math.min(parts.length-1,selected);
+ for(let {x,y,w,d,opt,id} of parts){
+ let col=pal[opt.k],r=Math.min(6,w*.1,d*.1),t=Math.min(w/8,d/8,Math.max(1.6,4/scale)),s=opt.s;
+ if(view===2){g.save();g.shadowBlur=25;g.shadowColor=&#x27;#0004&#x27;;g.shadowOffsetY=12;fill(path(x,y,w,d,0,r),&#x27;#888&#x27;);g.restore()}
+ let z=opt.height||H;
+ let p=block(x,y,w,d,view===3?0:z,r,col);hits.push(p);
+ if(view!==3)for(let [u,v,l,f] of cells(w,d,opt))well(x+u,y+v,l,f,z,col,Math.min(3,r));
+ else fill(p,col);
+ if(action&amp;&amp;candidate(parts[selected],parts[id])){g.lineWidth=10;g.strokeStyle=&#x27;#37f4ac&#x27;;g.stroke(p)}
+ if(id===selected){g.lineWidth=8;g.strokeStyle=&#x27;#f9b743&#x27;;g.stroke(p)}
+ if(view!==0&amp;&amp;view!==3&amp;&amp;w*scale&gt;75&amp;&amp;d*scale&gt;40){
+ let [cx,cy]=project(x+w/2,y+d/2,H),txt=(id+1)+&#x27; · &#x27;+dim(w)+&#x27; × &#x27;+dim(d),size=Math.min(35,w*scale/(txt.length*.69));g.font=&#x27;600 &#x27;+size+&#x27;px system-ui&#x27;;g.textAlign=&#x27;center&#x27;;g.textBaseline=&#x27;middle&#x27;;let l=g.measureText(txt).width+18;g.fillStyle=&#x27;#193736ed&#x27;;g.beginPath();g.roundRect(cx-l/2,cy-size*.85,l,size*1.7,8);g.fill();g.fillStyle=&#x27;white&#x27;;g.fillText(txt,cx,cy)}
+ }
+ decorate();
+ toolsUI();let part=parts[selected],o=part.opt,cell=sub(o,zone);
+ $(&#x27;pick&#x27;).innerHTML=parts.map(p=&gt;&#x27;&lt;option&gt;Moduł &#x27;+(p.id+1)+&#x27; · &#x27;+dim(p.w)+&#x27; × &#x27;+dim(p.d)+&#x27;&lt;/option&gt;&#x27;).join(&#x27;&#x27;);
+ $(&#x27;pick&#x27;).selectedIndex=selected;
+ $(&#x27;wall&#x27;).value=String(o.t||1.6);$(&#x27;localH&#x27;).value=o.height||H;$(&#x27;ratio&#x27;).value=cell.r||50;$(&#x27;pct&#x27;).textContent=(cell.r||50)+&#x27;%&#x27;;$(&#x27;ratioBox&#x27;).hidden=!cell.s;
+ $(&#x27;clear&#x27;).textContent=&#x27;Wnętrze · &#x27;+cells(part.w,part.d,o).map(v=&gt;dim(v[2])+&#x27; × &#x27;+dim(v[3])).join(&#x27; / &#x27;)+&#x27; mm. Głębokość &#x27;+dim((o.height||H)-Number($(&#x27;floor&#x27;).value))+&#x27; mm.&#x27;;
+ $(&#x27;stl&#x27;).textContent=&#x27;Pobierz STL · moduł &#x27;+(selected+1);
+ $(&#x27;manual&#x27;).textContent=manual?&#x27;Przywróć podział automatyczny&#x27;:&#x27;Przesuń granice w widoku z góry&#x27;;
+ $(&#x27;manual&#x27;).disabled=parts.length===1;
+ 
+ $(&#x27;edit&#x27;).textContent=&#x27;Moduł &#x27;+(selected+1)+&#x27; · &#x27;+dim(part.w)+&#x27; × &#x27;+dim(part.d)+&#x27; mm&#x27;;$(&#x27;split&#x27;).selectedIndex=cell.s;
+ [...$(&#x27;colors&#x27;).children].forEach((el,k)=&gt;el.classList.toggle(&#x27;sel&#x27;,k===o.k));
+ $(&#x27;note&#x27;).textContent=&#x27;Kolumny X · &#x27;+X.map(dim).join(&#x27; / &#x27;)+&#x27; mm. Rzędy Y · &#x27;+Y.map(dim).join(&#x27; / &#x27;)+&#x27; mm.&#x27;;
+ if(Math.min(...X,...Y)&lt;75)$(&#x27;note&#x27;).innerHTML+=&#x27; &lt;strong&gt;Wąski moduł. Sprawdź, co się w nim zmieści.&lt;/strong&gt;&#x27;;
+ $(&#x27;warn&#x27;).textContent=parts.some(({w,d,opt})=&gt;cells(w,d,opt).some(a=&gt;Math.min(a[2],a[3])&lt;28))?&#x27;Niektóre komory mają mniej niż 28 mm po odjęciu ścianek.&#x27;:&#x27;&#x27;;
+ $(&#x27;info&#x27;).innerHTML=[[&#x27;Do wydruku&#x27;,parts.length+&#x27; szt.&#x27;],[&#x27;Maks. X i Y&#x27;,dim(Math.max(...parts.map(p=&gt;p.w)))+&#x27; × &#x27;+dim(Math.max(...parts.map(p=&gt;p.d)))+&#x27; mm&#x27;],[&#x27;Komory&#x27;,parts.reduce((n,p)=&gt;n+cells(p.w,p.d,p.opt).length,0)]].map(([l,v])=&gt;&#x27;&lt;div&gt;&lt;small&gt;&#x27;+l+&#x27;&lt;/small&gt;&lt;b&gt;&#x27;+v+&#x27;&lt;/b&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)
+}
+document.querySelectorAll(&#x27;input:not(#ratio):not(#localH)&#x27;).forEach(el=&gt;el.onchange=()=&gt;{el.value=Math.round(Math.min(+el.max,Math.max(+el.min,+el.value))/(+el.step||1))*(+el.step||1);el.value=fmt(+el.value);if(el.id===&#x27;h&#x27;){historyStack=[];Object.values(options).forEach(o=&gt;{delete o.height;for(let z of o.zones||[])delete z.height})};render()});
+$(&#x27;mode&#x27;).onchange=render;$(&#x27;split&#x27;).onchange=()=&gt;{sub(options[selected],zone).s=$(&#x27;split&#x27;).selectedIndex;render()};
+pal.forEach((col,k)=&gt;{let btn=document.createElement(&#x27;button&#x27;);btn.style.background=col;btn.title=names[k];btn.setAttribute(&#x27;aria-label&#x27;,names[k]);btn.onclick=()=&gt;{options[selected].k=k;render()};$(&#x27;colors&#x27;).append(btn)});
+$(&#x27;all&#x27;).onclick=()=&gt;{remember();let a=options[selected],q=sub(a,zone);for(let {opt} of parts){Object.assign(opt,{height:a.height,k:a.k,t:a.t});for(let b of opt.zones||[opt])Object.assign(b,{s:q.s,r:q.r})}render()};
+[...$(&#x27;views&#x27;).children].forEach((b,i)=&gt;b.onclick=()=&gt;{view=i;[...$(&#x27;views&#x27;).children].forEach(el=&gt;el.classList.toggle(&#x27;on&#x27;,b===el));render()});
+c.onclick=e=&gt;{if(skip){skip=false;return}let r=c.getBoundingClientRect();for(let i=hits.length-1;i&gt;=0;i--)if(g.isPointInPath(hits[i],(e.clientX-r.left)*1800/r.width,(e.clientY-r.top)*1170/r.height)){choose(i);break}};
+$(&#x27;save&#x27;).onclick=()=&gt;{let a=document.createElement(&#x27;a&#x27;);a.download=&#x27;SlowPrint-&#x27;+W+&#x27;x&#x27;+D+&#x27;.png&#x27;;a.href=c.toDataURL();a.click()};
+const prefs=[&#x27;w&#x27;,&#x27;d&#x27;,&#x27;h&#x27;,&#x27;m&#x27;,&#x27;floor&#x27;,&#x27;base&#x27;,&#x27;pad&#x27;,&#x27;gap&#x27;,&#x27;mode&#x27;];
+function projectText(){
+ const data={values:prefs.map(k=&gt;$(k).value),xs,ys,options,selected,manual,view,boxes,zone};
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelector(&#x27;#colors&#x27;).replaceChildren();clone.querySelector(&#x27;#state&#x27;).textContent=JSON.stringify(data).replaceAll(&#x27;&lt;&#x27;,&#x27;\\u003c&#x27;);
+ return &#x27;&lt;!doctype html&gt;&#x27;+clone.outerHTML
+}
+$(&#x27;project&#x27;).onclick=()=&gt;{
+ const a=document.createElement(&#x27;a&#x27;);a.download=&#x27;SlowPrint-projekt-&#x27;+W+&#x27;x&#x27;+D+&#x27;.html&#x27;;
+ a.href=URL.createObjectURL(new Blob([projectText()],{type:&#x27;text/html;charset=utf-8&#x27;}));a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),30000)
+};
+let restoring=true;let saved=JSON.parse($(&#x27;state&#x27;).textContent);
+if(saved){
+ prefs.forEach((k,i)=&gt;$(k).value=saved.values[i]);render();
+ ({xs,ys,options,selected,manual,view,boxes,zone}=saved);
+ $(&#x27;views&#x27;).children[view].click()
+}else {
+ render();
+ for(let [a,b] of [[0,1],[2,3],[8,9]]){
+ let p=parts.find(x=&gt;x.i===a%4&amp;&amp;x.j===Math.floor(a/4)),q=parts.find(x=&gt;x.i===b%4&amp;&amp;x.j===Math.floor(b/4));if(p&amp;&amp;q){selected=p.id;action=&#x27;merge&#x27;;choose(q.id)}
+ }
+ selected=2;historyStack=[];render()
+}
+restoring=false;
+function makeKit(){
+ if(!fit()||!parts.length)throw Error(&#x27;Sprawdź wymiary części.&#x27;);
+ const list=parts.map(p=&gt;{
+ const x=+fmt(M+xs.slice(0,p.i).reduce((a,b)=&gt;a+b,0)+p.i*G/10);
+ const y=+fmt(M+ys.slice(0,p.j).reduce((a,b)=&gt;a+b,0)+p.j*G/10);
+ const holes=cells(p.w,p.d,p.opt).map(r=&gt;r.map(v=&gt;+fmt(v)));
+ if(holes.some(r=&gt;r.some(v=&gt;!Number.isFinite(v)||v&lt;=0)))throw Error(&#x27;Sprawdź wnętrze modułu &#x27;+(p.id+1));
+ return {id:p.id+1,x,y,w:p.w,d:p.d,h:p.opt.height||H,t:p.opt.t||1.6,color:pal[p.opt.k],name:names[p.opt.k],holes,buffer:mesh(p)}
+ });
+ const title=&#x27;Szuflada &#x27;+W+&#x27; × &#x27;+D+&#x27; mm · &#x27;+list.length+&#x27; modułów&#x27;;
+ const spec=[title+&#x27; · dno &#x27;+$(&#x27;floor&#x27;).value+&#x27; mm · luz &#x27;+M+&#x27; mm · odstęp &#x27;+G/10+&#x27; mm · &#x27;+$(&#x27;base&#x27;).value+&#x27; (wycena samego druku)&#x27;,
+ &#x27;mm | nr: X,Y od lewego tylnego rogu; szer.×gł.×wys.; ścianka; kolor; komory [X,Y,szer.,gł.] względem modułu&#x27;,
+ ...list.map(p=&gt;p.id+&#x27;: &#x27;+p.x+&#x27;,&#x27;+p.y+&#x27;; &#x27;+[p.w,p.d,p.h].join(&#x27;×&#x27;)+&#x27;; &#x27;+p.t+&#x27;; &#x27;+p.name+&#x27; &#x27;+p.color+&#x27;; &#x27;+JSON.stringify(p.holes))].join(&#x27;\n&#x27;);
+ return {list,title,spec,w:W,d:D,h:Math.max(...list.map(p=&gt;p.h))}
+}
+function zipKit(){
+ const kit=makeKit(),enc=new TextEncoder(),chunks=[],central=[];let offset=0;
+ const files=kit.list.map(p=&gt;[&#x27;modul-&#x27;+String(p.id).padStart(3,&#x27;0&#x27;)+&#x27;-&#x27;+p.w+&#x27;x&#x27;+p.d+&#x27;x&#x27;+p.h+&#x27;.stl&#x27;,new Uint8Array(p.buffer)]);
+ files.push([&#x27;plan.txt&#x27;,enc.encode(kit.spec)],[&#x27;projekt.html&#x27;,enc.encode(projectText())]);
+ const table=Array.from({length:256},(_,v)=&gt;{for(let i=0;i&lt;8;i++)v=(v&gt;&gt;&gt;1)^((v&amp;1)?0xedb88320:0);return v});
+ for(let [name,data] of files){
+ let crc=-1;for(let b of data)crc=(crc&gt;&gt;&gt;8)^table[(crc^b)&amp;255];crc^=-1;
+ const filename=enc.encode(name);
+ function record(center){
+ let size=center?46:30,buf=new Uint8Array(size+filename.length),dv=new DataView(buf.buffer);
+ let u=(i,n)=&gt;dv.setUint16(i,n,true),l=(i,n)=&gt;dv.setUint32(i,n,true),k=center?6:4;
+ l(0,center?0x02014b50:0x04034b50);if(center){u(4,20);l(42,offset)}
+ u(k,20);u(k+8,33);l(k+10,crc);l(k+14,data.length);l(k+18,data.length);u(k+22,filename.length);buf.set(filename,size);return buf
+ }
+ let head=record(false);chunks.push(head,data);central.push(record(true));offset+=head.length+data.length
+ }
+ let end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);for(let i of [8,10])end.setUint16(i,files.length,true);
+ end.setUint32(12,central.reduce((a,b)=&gt;a+b.length,0),true);end.setUint32(16,offset,true);
+ let a=document.createElement(&#x27;a&#x27;);a.download=&#x27;SlowPrint-szuflada-&#x27;+W+&#x27;x&#x27;+D+&#x27;.zip&#x27;;a.href=URL.createObjectURL(new Blob([...chunks,...central,end.buffer],{type:&#x27;application/zip&#x27;}));a.click();setTimeout(()=&gt;URL.revokeObjectURL(a.href),30000)
+}
+function runKit(fn){$(&#x27;kitError&#x27;).textContent=&#x27;&#x27;;try{fn()}catch(err){$(&#x27;kitError&#x27;).textContent=&#x27;Nie udało się przygotować zestawu. &#x27;+err.message}}
+$(&#x27;zip&#x27;).onclick=()=&gt;runKit(zipKit);
+$(&#x27;quote&#x27;).hidden=window===parent;
+$(&#x27;quote&#x27;).onclick=()=&gt;runKit(()=&gt;parent.slowPrintDrawerQuote(makeKit()));
+if(window!==parent){
+ new ResizeObserver(()=&gt;{if(document.body.offsetHeight&amp;&amp;frameElement)frameElement.style.height=(document.body.offsetHeight+6)+&#x27;px&#x27;}).observe(document.body);
+}
+
+&lt;/script&gt;&lt;/html&gt;
+"></iframe></section>
     <section id="tab-generator" class="tab-view">
       <div class="page-head">
         <div>
-          <h1>Generator pojemników i organizerów 3D</h1>
+          <button type="button" class="tool-btn btn-primary" data-tab="szuflada" style="float:right;margin:0 0 8px 10px;padding:9px 14px">Wypełnij swoją szufladę →</button><h1>Generator pojemników i organizerów 3D</h1>
           <p>Wybierz kształt, przegrody i przykrywkę. Kliknij element na podglądzie 3D, aby zmienić jego kolor. Pojedynczy element maks. <strong>240×240×260 mm</strong> (komplet na stole może być szerszy – druk pojedynczo).</p>
         </div>
       </div>
@@ -2845,10 +3203,13 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
       targetRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
       try {
+        const gl=targetRenderer.getContext(), dbg=gl.getExtension('WEBGL_debug_renderer_info');
+        if(!dbg||!/swiftshader|llvmpipe|software rasterizer/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))){
         const pmrem = new THREE.PMREMGenerator(targetRenderer);
         const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         targetScene.environment = envTex;
         pmrem.dispose();
+        }
       } catch (e) {}
 
       targetScene.add(new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.55));
@@ -3019,7 +3380,7 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
             <div class="cart-item-info">
               <strong>${esc(item.name)}</strong>
               <small>${esc(item.details)}</small>
-              ${item.binSpec ? `<small style="color:var(--accent);">${esc(item.binSpec)}</small>` : ''}
+              ${item.binSpec ? (item.id.startsWith('drawer-') ? `<details><summary style="cursor:pointer">Plan modułów</summary><small>${esc(item.binSpec)}</small></details>` : `<small style="color:var(--accent);">${esc(item.binSpec)}</small>`) : ''}
               <small style="color:var(--text); font-weight:600; margin-top:2px;">${lineTotal.toFixed(2)} zł brutto</small>
             </div>
             <div class="cart-item-ctrl">
@@ -3078,12 +3439,16 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
     // =========================================================================
     // 7. ZAKŁADKI I OBSŁUGA HASH
     // =========================================================================
-    const validTabs = ['wycena', 'generator', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
+    const validTabs = ['wycena', 'generator', 'szuflada', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
     const tabViews = document.querySelectorAll('.tab-view');
 
     function openTab(tabName, updateHash = true) {
       const target = validTabs.includes(tabName) ? tabName : 'wycena';
       activeTab = target;
+      if(target==='szuflada'){
+        const frame=document.getElementById('drawer-editor');
+        if(!frame.hasAttribute('srcdoc'))frame.srcdoc=frame.dataset.editor;
+      }
       tabViews.forEach(v => v.classList.toggle('active', v.id === `tab-${target}`));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
       if (updateHash && window.location.hash !== `#${target}`) {
@@ -3275,6 +3640,29 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
     syncTabFromHash();
 
     const loader = new STLLoader();
+    window.slowPrintDrawerQuote=kit=>{
+      const gs=[],colors=[];
+      for(const p of kit.list){
+        if(![p.w,p.d,p.h].every((v,i)=>Number.isFinite(v)&&v>0&&v<=CONFIG.bed[i]))throw Error('Moduł '+p.id+' przekracza zakres drukarki.');
+        const g=loader.parse(p.buffer);
+        if(!meshIsValid(auditProductionMesh(g,0)))throw Error('Sprawdź siatkę modułu '+p.id+'.');
+        g.computeBoundingBox();
+        const size=g.boundingBox.getSize(new THREE.Vector3());
+        if([size.x,size.y,size.z].some((v,i)=>Math.abs(v-[p.w,p.d,p.h][i])>.001))throw Error('Niezgodne wymiary modułu '+p.id);
+        g.scale(1,-1,1);g.rotateX(-Math.PI/2);
+        // Restore winding after reflection of plan Y. Normals follow the inverse transpose.
+        for(const a of [g.attributes.position,g.attributes.normal]){
+          for(let i=0;i<a.count;i+=3)for(let k=0;k<3;k++){
+            const l=3*(i+1)+k,r=l+3,t=a.array[l];a.array[l]=a.array[r];a.array[r]=t;
+          }
+        }
+        g.translate(p.x,0,p.y);gs.push(g);colors.push(p.color);
+      }
+      const geo=mergeSimpleGeometries(gs,colors);
+      const meta={drawer:true,shape:'box',w:kit.w,d:kit.d,h:kit.h,count:kit.list.length,title:kit.title,spec:kit.spec,pattern:'solid',divMode:'none'};
+      try{loadGeometryIntoCalculator(geo,kit.title,true,meta);openTab('wycena')}finally{geo.dispose()}
+    };
+
     function showCalcWarning(msg) {
       const w = document.getElementById('warning-msg');
       if (msg) { w.textContent = msg; w.classList.remove('hidden'); }
@@ -3282,6 +3670,7 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
     }
 
     function formatBinSpecLine(m) {
+      if(m.drawer)return m.title+' · cena za komplet wydruków bez maty i pasków';
       const shName = SHAPE_LABELS[m.shape || 'box'] || 'Pudełko';
       const dimStr = (m.shape && m.shape !== 'box') ? `Ø${m.w}×${m.h} mm` : `${m.w}×${m.d}×${m.h} mm`;
       const effPattern = m.pattern || 'solid';
@@ -3314,6 +3703,7 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
       if (!alreadyYup) baseGeometry.rotateX(-Math.PI / 2);
       currentFileName = fileName;
       currentBinMeta = binMeta;
+      document.getElementById('drawer-return').classList.toggle('hidden',!binMeta?.drawer);
 
       const binPill = document.getElementById('bin-meta-pill');
       if (currentBinMeta) {
@@ -3427,7 +3817,7 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
       const shell = Math.min(analysis.volumeCm3, analysis.areaCm2 * (CONFIG.wallThicknessMm / 10) * 1.15);
       const effVol = (shell + Math.max(0, analysis.volumeCm3 - shell) * infill + analysis.supportVolumeCm3) * CONFIG.massSafetyFactor;
       const massG = effVol * mat.density;
-      const hrs = (effVol / (26 * mat.speed)) * q.timeFactor + 0.12;
+      const hrs = (effVol / (26 * mat.speed)) * q.timeFactor + 0.12 * (currentBinMeta?.drawer ? currentBinMeta.count : 1);
       const matCost = (massG / 1000) * mat.price * (qty <= 5 ? 1.4 : qty <= 100 ? 1.2 : 1.1);
       const machCost = (CONFIG.printerPrice / CONFIG.printerHours) * hrs;
       const enCost = mat.power * CONFIG.energyPrice * hrs;
@@ -3459,7 +3849,10 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
       document.getElementById('price-sub').textContent = qty > 1 ? `${(gross / qty).toFixed(2)} zł brutto / szt. (${qty} szt.)` : `Szacowana cena brutto za 1 szt.`;
 
       const [dx, dy, dz] = analysis.dims;
-      if (currentBinMeta) {
+      if(currentBinMeta?.drawer){
+        showCalcWarning('');
+        document.getElementById('price-sub').textContent='Szacunkowo za '+qty+' kompl. × '+currentBinMeta.count+' modułów, bez maty i pasków.';
+      }else if (currentBinMeta) {
         const bw = currentBinMeta.w, bd = currentBinMeta.d, bh = currentBinMeta.h;
         const lidH = currentBinMeta.hasLid ? (currentBinMeta.lidThick + currentBinMeta.lidLip) : 0;
         if (bw > CONFIG.bed[0] + 0.001 || bd > CONFIG.bed[1] + 0.001 || bh > CONFIG.bed[2] + 0.5 || lidH > CONFIG.bed[2] + 0.5) {
@@ -3522,9 +3915,13 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
       const qty = Math.max(1, parseInt(document.getElementById('qty').value, 10) || 1);
       const unitPriceGross = lastTotalGross / qty;
       const details = `${mat.name}, wyp. ${infillObj.label} (${infillObj.pct}%), ${CONFIG.quality[qKey].label}, ${modeKey === 'exp' ? 'Express' : 'Standard'}, ${analysis.dims.map(d => d.toFixed(0)).join('×')} mm`;
-      const binSpec = currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
+      const binSpec = currentBinMeta?.drawer ? currentBinMeta.spec : currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
       let itemId, itemName, safeDetails = details;
-      if (currentBinMeta) {
+      if(currentBinMeta?.drawer){
+        itemName=currentBinMeta.title;
+        itemId='drawer-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+        safeDetails=mat.name+', '+CONFIG.quality[qKey].label+', '+(modeKey==='exp'?'Express':'Standard')+', wyp. '+infillObj.pct+'%, komplet bez maty i pasków';
+      }else if (currentBinMeta) {
         const m = currentBinMeta;
         const sh = m.shape || 'box';
         const dTag = sh !== 'box' ? `O${m.w}x${m.h}` : `${m.w}x${m.d}x${m.h}`;
@@ -6910,7 +7307,7 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
         const reason=!CSG?'wasm_unavailable':msg.includes('siatki')||msg.includes('siatka')?'mesh_validation':msg.includes('manifold')?'non_manifold':'geometry_exception';
         let audit=null;try{const i=msg.indexOf('{');if(i>=0){const value=JSON.parse(msg.slice(i));audit={};for(const k of ['triangles','malformed','nonFinite','degenerate','duplicate','boundary','nonManifold','winding'])if(Number.isFinite(value[k]))audit[k]=value[k];}}catch(_){}
         window.spReport('geometry',{reason,preview:isPreview,wasmReady:!!CSG,...(audit?{audit}:{})},window.spLastParams);
-        window.spLastGeneratorError={version:'V6.50',error:String(error?.message||error),params:window.spLastParams,wasmReady:!!CSG,preview:isPreview};
+        window.spLastGeneratorError={version:'V6.51',error:String(error?.message||error),params:window.spLastParams,wasmReady:!!CSG,preview:isPreview};
         generatorErrorButton.style.display='';
         binFitInfo.textContent='Nie udało się przeliczyć modelu. '+(CSG?'Błąd geometrii.':'Silnik WebAssembly nie został uruchomiony.')+' Skopiuj diagnostykę.';
         divGuardNote.classList.remove('hidden');
@@ -7336,7 +7733,7 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
         if(p.lidType==='knob' && currentKnobExportGeo) parts.knob=auditProductionMesh(currentKnobExportGeo);
         const issueCount = a => a.degenerate+a.duplicate+a.boundary+a.nonManifold+a.winding+a.nonFinite+a.malformed;
         const partSummary = Object.entries(parts).map(([name,a])=>`${({body:'Pojemnik',lid:'Pokrywka',knob:'Uchwyt'})[name]}: ${issueCount(a)} (deg. ${a.degenerate}, non-manifold ${a.nonManifold})`).join('\n');
-        console.info('SlowPrint V6.50 — diagnostyka STL', r);
+        console.info('SlowPrint V6.51 — diagnostyka STL', r);
         if (!r.triangles || r.malformed || r.nonFinite || r.degenerate || r.duplicate || r.boundary || r.nonManifold || r.winding) window.spReport('stl',{...r,parts},p);
         if (!r.triangles || r.malformed || r.nonFinite) {
           alert('Eksport zablokowany: pusta lub nieprawidłowa geometria.');
@@ -7382,7 +7779,7 @@ var Module=moduleArg;var readyPromiseResolve,readyPromiseReject;var readyPromise
       if(!meshIsValid(audit)){
         quoteGeo.dispose();
         window.spReport('quote_mesh',audit,p);
-        window.spLastGeneratorError={version:'V6.50',error:'Kontrola kompletu do wyceny',audit,params:p};
+        window.spLastGeneratorError={version:'V6.51',error:'Kontrola kompletu do wyceny',audit,params:p};
         generatorErrorButton.style.display='';
         alert('Komplet nie przeszedł kontroli siatki. Skopiuj diagnostykę generatora.');
         return;
