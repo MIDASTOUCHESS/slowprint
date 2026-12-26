@@ -123,7 +123,7 @@
             updateAuthUI();
           } else {
             authStatus.className = 'status-msg status-ok';
-            authStatus.textContent = 'Konto utworzone! Sprawdź skrzynkę e-mail i kliknij link potwierdzający, a potem zaloguj się.';
+            authStatus.textContent = 'Sprawdź skrzynkę e-mail i kliknij link potwierdzający, a potem zaloguj się. Jeśli konto już istniało, zaloguj się lub zresetuj hasło.';
           }
         }
       } catch (err) {
