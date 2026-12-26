@@ -3611,6 +3611,7 @@
     function materialDescription(id){return CONFIG.materials.find(m=>m.id===id).name+', wyp. 20%, Standard 0.2 mm, Standard'}
     function showLiveBinPrice(p){document.getElementById('live-material').textContent=CONFIG.materials.find(m=>m.id===p.materialId).name;const price=liveBinPrice(p);document.getElementById('bin-live-price').textContent=price===null?'—':price.toFixed(2).replace('.',',')+' zł';document.getElementById('btn-bin-quote').disabled=price===null;}
     function updateBinUI(isPreview = false) {
+      if(!CSG || !binRenderer) return false;
       if(!isPreview){
         clearTimeout(binFinalTimer);
         if(binRafId!==null)cancelAnimationFrame(binRafId);

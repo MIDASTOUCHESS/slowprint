@@ -16,7 +16,7 @@
       if (target === 'zamowienia') loadOrders();
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
-        if (target === 'generator' && !binRenderer) initBin3D();
+        if (activeTab === 'generator' && !binRenderer) startGenerator();
       }, 30);
     }
 

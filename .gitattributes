@@ -5,3 +5,7 @@
 *.py text eol=lf
 *.toml text eol=lf
 *.md text eol=lf
+
+*.wasm binary
+*.svg text eol=lf
+_headers text eol=lf
