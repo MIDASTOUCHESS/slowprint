@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlowPrint – Wycena druku 3D, generator pojemników i usługi</title>
+  <meta name="description" content="Wgraj plik STL lub zamów projektowanie 3D. Podgląd 3D, darmowy generator pojemników do druku 3D, sklep oraz dodatkowe usługi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SlowPrint – Wycena projektu 3D, generator pojemników i usługi" />
+  <meta property="og:description" content="Automatyczna wycena plików STL w przeglądarce, projektowanie 3D, generator pojemników oraz sklep." />
+  <meta property="og:url" content="https://slowprint.pl/" />
+  <link id="site-favicon" rel="icon" type="image/svg+xml" href="/assets/asset-1.97257b7ee3ca.svg" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sp_theme_v2');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+
+      var brandAssets = {"horizontal-white": "/assets/asset-2.0cffbd732b3e.svg", "symbol-white": "/assets/asset-3.f021a87f7ba2.svg", "horizontal-black": "/assets/asset-4.b4cac32493e9.svg", "symbol-black": "/assets/asset-1.97257b7ee3ca.svg"};
+      window.syncBrandTheme = function () {
+        var tone = document.documentElement.getAttribute('data-theme') === 'dark' ? 'white' : 'black';
+        document.querySelectorAll('[data-brand-variant]').forEach(function(img) {
+          img.src = brandAssets[img.dataset.brandVariant + '-' + tone];
+        });
+        document.getElementById('site-favicon').href = brandAssets['symbol-' + tone];
+      };
+      document.addEventListener('DOMContentLoaded', window.syncBrandTheme);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/style.ff0a8955f0cd.css">
+
+  <script type="importmap">{"imports": {"three": "/assets/three.3e690ac7d180.js", "three/addons/controls/OrbitControls.js": "/assets/OrbitControls.5a44a9e86a2a.js", "three/addons/loaders/STLLoader.js": "/assets/STLLoader.896d006a48b8.js", "three/addons/environments/RoomEnvironment.js": "/assets/RoomEnvironment.e21f41b7ef20.js"}}</script>
+<script>
+(() => {
+ const endpoint = 'https://script.google.com/macros/s/AKfycbxC40F2oWS9njTcqMmhQP7nRsM5TB126qI5u0juZ0mFvIUwuUXroJ_9RylV5i34SJ9s/exec';
+ const reportPreference='sp_diagnostics_enabled_v1';
+ let reportPreferenceReady=false;
+ function reportingEnabled(){
+   const control=document.getElementById('sp-report-consent');
+   if(control&&reportPreferenceReady)return control.checked;
+   try{return localStorage.getItem(reportPreference)!=='off';}catch(_){return true;}
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+   const control=document.getElementById('sp-report-consent');
+   if(!control)return;
+   try{control.checked=localStorage.getItem(reportPreference)!=='off';}catch(_){}
+   reportPreferenceReady=true;
+   control.addEventListener('change',()=>{try{localStorage.setItem(reportPreference,control.checked?'on':'off');}catch(_){}});
+ });
+ const paramKeys=['shape','planter','w','d','h','hMax','wall','floor','rad','circleTiers','tierStep','tierRaised','boxStepRows','boxStepStyle','boxStepAxis','doubleCut','cutDrop','profileAngle','profileX','boxStepH','boxStepMode','boxStepHeightUnit','boxStepRowH','divMode','cols','rows','radialCount','centerPocket','divPatternSize','customX','customY','divt','divh','bladeDepth','bladeLength','bladeCurve','effDivH','availDivH','maxDivH','scoop','pattern','dividerPattern','patSize','patGap','patternDividers','hasLid','lidType','knobShape','lidSize','lidThick','lidLip','lidPattern','lidPatternSize','lidPatternGap'];
+ const safeEnums=new Set(['box','circle','hex','heart','star','none','solid','grid','custom','radial','honeycomb','hearts','circles','diamond','stars','arch','depth','width','auto','manual','percent','knob','sphere','hole']);
+ function safeParams(params){
+   if(!params)return null;
+   const safe={};
+   for(const k of paramKeys){
+     const v=params[k];
+     if(typeof v==='number'&&Number.isFinite(v)||typeof v==='boolean'||safeEnums.has(v))safe[k]=v;
+     else if(Array.isArray(v)&&v.length<=16&&v.every(n=>typeof n==='number'&&Number.isFinite(n)))safe[k]=v.slice();
+   }
+   return safe;
+ }
+ function report(kind, details, params) {
+  try {
+   if (!reportingEnabled()) return Promise.resolve(false);
+   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) return Promise.resolve(false);
+   const payload={version:'V6.72',kind,details:{...details,build:'V6.72'},params:safeParams(params)};
+   return fetch(endpoint,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
+     .then(()=>true).catch(()=>{console.warn('SlowPrint: nie udało się przesłać diagnostyki');return false;});
+  } catch (_) {return Promise.resolve(false);}
+ }
+ window.spReport = report;
+ window.addEventListener('error', e => { if(e instanceof ErrorEvent) report('javascript',{type:['Error','TypeError','RangeError','ReferenceError','SyntaxError','SecurityError','NotSupportedError','AbortError'].includes(e.error?.name)?e.error.name:'Error',line:e.lineno,column:e.colno},window.spLastParams); });
+ window.addEventListener('unhandledrejection', e => report('promise',{type:e.reason instanceof TypeError?'TypeError':'UnhandledRejection'},window.spLastParams));
+})();
+</script>
+</head>
+<body>
+
+  <!-- PASEK DARMOWEJ WYSYŁKI -->
+  <div class="shipping-banner" role="status" aria-live="polite">
+    <div class="shipping-banner-inner">
+      <span class="shipping-pill">Darmowa wysyłka</span>
+      <span id="promo-bar-text">Wysyłka 0 zł dla zamówień od 250 zł brutto!</span>
+    </div>
+  </div>
+
+  <!-- NAWIGACJA (ZALANDO-STYLE IKONY SVG: MOTYW, KONTO, SERCE, TORBA) -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#wycena" class="brand" data-tab="wycena">
+        <img src="/assets/asset-4.b4cac32493e9.svg" alt="SlowPrints" class="brand-logo" data-brand-variant="horizontal" />
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <button type="button" class="nav-btn active" data-tab="wycena">Wycena projektu</button>
+          <button type="button" class="nav-btn" data-tab="generator">Generator pojemników</button>
+          <button type="button" class="nav-btn" data-tab="sklep">Sklep</button>
+          <button type="button" class="nav-btn" data-tab="inne-uslugi">Inne usługi</button>
+          <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
+        </div>
+
+        <div class="nav-icons">
+          <!-- MOTYW -->
+          <button type="button" id="theme-toggle" class="z-icon-btn" title="Zmień motyw jasny / ciemny" aria-label="Zmień motyw">
+            <svg id="theme-svg-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg id="theme-svg-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+
+          <!-- KONTO + POPOVER -->
+          <div class="account-wrap">
+            <button type="button" id="account-btn" class="z-icon-btn" title="Twoje konto" aria-label="Twoje konto" aria-haspopup="menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="7.5" r="4.5"/>
+                <path d="M4 21a8 8 0 0 1 16 0"/>
+              </svg>
+              <span class="z-badge dot-ok hidden" id="account-online-dot"></span>
+            </button>
+
+            <div class="account-dropdown" id="account-dropdown" role="menu">
+              <div class="account-dd-head">
+                <strong id="acc-dd-title">Twoje konto</strong>
+                <small id="acc-dd-sub">Zaloguj się, aby śledzić swoje zamówienia</small>
+              </div>
+              <button type="button" class="account-dd-item" id="acc-dd-login">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                Zaloguj się / Załóż konto
+              </button>
+              <button type="button" class="account-dd-item" id="acc-dd-orders">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                Moje zamówienia
+              </button>
+              <button type="button" class="account-dd-item" id="acc-dd-saved">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                Ulubione i zapisane
+              </button>
+              <button type="button" class="account-dd-item danger hidden" id="acc-dd-logout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                Wyloguj się
+              </button>
+            </div>
+          </div>
+
+          <!-- ULUBIONE / ZAPISANE (SERCE) -->
+          <button type="button" id="open-wishlist" class="z-icon-btn" title="Ulubione i zapisane projekty" aria-label="Ulubione">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <span class="z-badge hidden" id="wish-count">0</span>
+          </button>
+
+          <!-- KOSZYK (TORBA) -->
+          <button type="button" id="open-cart" class="z-icon-btn" title="Otwórz koszyk" aria-label="Koszyk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="z-badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="app">
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 1: WYCENA PROJEKTU (STL + PROJEKTOWANIE)                     -->
+    <!-- ===================================================================== -->
+    <section id="tab-wycena" class="tab-view active">
+      <div class="page-head">
+        <div>
+          <h1>Wycena projektu 3D</h1>
+          <p>Wgraj gotowy plik STL, aby poznać orientacyjną cenę brutto — albo wybierz opcję projektowania, jeśli dopiero masz pomysł lub uszkodzoną część.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-left">
+          <div class="stage-wrap" id="stage">
+            <canvas id="viewer-canvas"></canvas>
+
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="file-input" accept=".stl,model/stl,application/sla" hidden />
+              <div class="dropzone-card">
+                <img src="/assets/asset-1.97257b7ee3ca.svg" alt="SlowPrints" class="dropzone-logo" data-brand-variant="symbol" />
+                <strong>Upuść plik STL tutaj</strong>
+                <span>lub kliknij, aby wybrać z dysku</span>
+                <small>Plik analizowany jest lokalnie w przeglądarce.</small>
+              </div>
+            </label>
+
+            <div class="hud hidden" id="hud">
+              <div class="hud-pill">
+                <strong id="hud-name">model.stl</strong>
+                <span id="hud-dims" style="color: var(--muted);">—</span>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <div class="hud-pill hud-price-pill" id="hud-price">—</div>
+              </div>
+            </div>
+
+            <div class="tools hidden" id="tools">
+              <button type="button" class="tool-btn" data-rot="x" title="Obróć o 90° wokół osi X">X ↻</button>
+              <button type="button" class="tool-btn" data-rot="y" title="Obróć o 90° wokół osi Y">Y ↻</button>
+              <button type="button" class="tool-btn" data-rot="z" title="Obróć o 90° wokół osi Z">Z ↻</button>
+              <button type="button" class="tool-btn" id="btn-auto-rotate-main" aria-pressed="false" title="Włącz / wyłącz automatyczny obrót kamery">⟳ Obrót</button>
+              <label class="tool-btn">Zmień plik<input type="file" id="file-input-2" accept=".stl,model/stl,application/sla" hidden /></label>
+            </div>
+          </div>
+          <div class="steps-box" aria-label="Jak złożyć zamówienie">
+            <div class="steps-head">
+              <div class="steps-title">Jak złożyć zamówienie</div>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-visual" aria-hidden="true">
+                  <span class="step-tag">01</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wybierz model</strong>
+                  <span>Wgraj STL, stwórz pojemnik w generatorze lub wybierz projektowanie 3D.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-2" aria-hidden="true">
+                  <span class="step-tag">02</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wyślij zapytanie</strong>
+                  <span>Dodaj wycenę do koszyka i wyślij — własny plik STL dołączysz w mailu.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-3" aria-hidden="true">
+                  <span class="step-tag">03</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Potwierdzenie 24h</strong>
+                  <span>Zweryfikujemy model w slicerze, a status sprawdzisz w Moje zamówienia.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <div>
+            <span class="field-label">Rodzaj zlecenia</span>
+            <div class="seg-grid-2">
+              <label class="radio-card">
+                <input type="radio" name="serviceType" value="stl" checked />
+                <div class="card-body"><b>Mam plik STL</b><small>Wycena druku</small></div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="serviceType" value="design" />
+                <div class="card-body"><b>Projektowanie 3D</b><small>Nie mam pliku</small></div>
+              </label>
+            </div>
+          </div>
+
+          <div class="result-box" id="result-box">
+            <div class="price-main"><span class="amount" id="price-gross">—</span><small>brutto</small></div>
+            <div class="price-sub" id="price-sub">Wgraj plik STL, aby zobaczyć wycenę.</div>
+            <div class="stats-grid-simple">
+              <div class="stat"><span>Szacowana waga</span><b id="stat-mass">—</b></div>
+              <div class="stat"><span>Czas druku</span><b id="stat-time">—</b></div>
+              <div class="stat"><span>Wymaga podpór</span><b id="stat-sup">—</b></div>
+            </div>
+            <div class="bin-meta-pill hidden" id="bin-meta-pill"></div>
+            <div class="warning-msg hidden" id="warning-msg"></div>
+          </div>
+
+          <div id="design-section" class="hidden">
+            <div class="design-info-box">
+              <strong>Projektowanie CAD / odtworzenie części</strong>
+              <p>Nie musisz wgrywać pliku STL. Kliknij przycisk poniżej — otworzy się Twoja poczta z gotowym adresem. Opisz co potrzebujesz i załącz zdjęcia, szkic lub wymiary.</p>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Materiał <span style="font-weight:400; text-transform:none;">(najedź, aby sprawdzić)</span></span>
+            <div class="mat-grid" id="mat-grid"></div>
+            <p id="mat-desc" style="font-size:0.76rem; color:var(--muted); margin-top:5px;"></p><label class="material71">Kolor<select id="quote-color" class="input"></select></label>
+
+            <details class="advisor-box">
+              <summary>Nie wiesz jaki materiał wybrać? Kliknij zastosowanie</summary>
+              <div class="advisor-chips">
+                <button type="button" class="advisor-chip" data-pick-mat="pla">🏠 Do domu / prototyp</button>
+                <button type="button" class="advisor-chip" data-pick-mat="petg">🔧 Warsztat / wilgoć</button>
+                <button type="button" class="advisor-chip" data-pick-mat="asa">☀️ Na zewnątrz / UV</button>
+                <button type="button" class="advisor-chip" data-pick-mat="abs">🔥 Wyższa temp.</button>
+                <button type="button" class="advisor-chip" data-pick-mat="absplus">⚙️ Mocne części techniczne</button>
+                <button type="button" class="advisor-chip" data-pick-mat="tpu">🛞 Elastyczne / guma</button>
+              </div>
+            </details>
+          </div>
+
+          <div id="stl-options" style="display:flex; flex-direction:column; gap:13px;">
+            <div>
+              <div class="infill-header">
+                <span class="field-label" style="margin:0;">Wypełnienie (1–100%)</span>
+                <span class="infill-badge" id="infill-badge">Podstawowe · 15%</span>
+              </div>
+              <input type="range" id="infill-slider" class="infill-slider" min="1" max="100" step="1" value="15" aria-label="Wypełnienie procentowe" />
+            </div>
+
+            <div>
+              <span class="field-label">Jakość (wysokość warstwy)</span>
+              <div class="seg-grid-3">
+                <label class="radio-card"><input type="radio" name="quality" value="draft" /><div class="card-body"><b>Draft</b><small>0.3 mm</small></div></label>
+                <label class="radio-card"><input type="radio" name="quality" value="std" checked /><div class="card-body"><b>Standard</b><small>0.2 mm</small></div></label>
+                <label class="radio-card"><input type="radio" name="quality" value="fine" /><div class="card-body"><b>Fine</b><small>0.14 mm</small></div></label>
+              </div>
+            </div>
+
+            <div class="slider-grid-2" style="align-items:end;">
+              <div>
+                <span class="field-label">Tryb realizacji</span>
+                <div class="seg-grid-2">
+                  <label class="radio-card"><input type="radio" name="mode" value="std" checked /><div class="card-body"><b>Standard</b><small>kolejka</small></div></label>
+                  <label class="radio-card"><input type="radio" name="mode" value="exp" /><div class="card-body"><b>Express</b><small>+20%</small></div></label>
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="qty">Liczba sztuk</label>
+                <input type="number" id="qty" class="input" value="1" min="1" max="5000" step="1" autocomplete="off" style="text-align:right; font-weight:700; height:46px;" />
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="btn-main-action" class="tool-btn btn-primary" style="width:100%; padding:12px; font-size:0.95rem;" disabled>
+            Wyślij wycenę do weryfikacji
+          </button>
+
+          <a id="btn-design-wa" href="https://wa.me/48539057972?text=Dzie%C5%84%20dobry%2C%20potrzebuj%C4%99%20projektu%203D%20i%20wyceny." target="_blank" rel="noopener" class="tool-btn btn-wa hidden" style="width:100%; padding:11px; font-size:0.9rem;">
+            💬 Wyślij zdjęcia / opis na WhatsApp
+          </a>
+
+          <p class="disclaimer" id="calc-disclaimer">
+            Wycena jest orientacyjna (cena brutto). Ostateczną cenę i termin potwierdzamy bezpłatnie po weryfikacji pliku w slicerze przed drukiem.
+          </p>
+        </aside>
+      </div>
+
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-generator" class="tab-view">
+      <div class="page-head">
+        <div>
+          <h1>Generator pojemników i organizerów 3D</h1>
+        </div>
+      </div>
+
+      <div role="status" id="engine-status" hidden></div><div class="calc-grid" inert>
+        <div class="calc-left">
+          <div class="stage-wrap" id="bin-stage">
+            <canvas id="bin-canvas"></canvas><div id="wallMarker" style="position:absolute;display:none;background:#16cfff;border-radius:4px;box-shadow:0 0 0 1px #07395b;pointer-events:none;z-index:3"></div><div id="wallDone" class="tool-btn btn-primary hidden" style="position:absolute;right:14px;bottom:14px;z-index:6;white-space:nowrap;pointer-events:none;background:#dc2626;color:white;border:2px solid white;box-shadow:0 2px 8px #0005">↔ Pociągnij ścianę, aby przesunąć</div>
+            <div class="hud">
+              <div class="hud-pill">
+                <strong id="bin-hud-shape">Pudełko</strong>
+                <span id="bin-hud-dims" style="color:var(--muted);">120 × 90 × 35 mm</span>
+              </div>
+              <button type="button" class="tool-btn hidden" id="btn-lid-side" title="Złóż pudełko z pokrywką i gałką">Złóż</button>
+<div class="hud-pill" style="font-size:0.75rem; color:var(--muted);">
+                Kliknij obiekt 3D, aby zmienić kolor
+              </div>
+            </div>
+
+            <div id="bin-color-popover" class="bin-color-popover hidden" role="dialog" aria-label="Wybierz kolor elementu 3D">
+              <div class="bin-pop-head">
+                <span id="bin-pop-title">Kolor: Pudełko</span>
+                <button type="button" id="bin-pop-close" class="bin-pop-close" aria-label="Zamknij">✕</button>
+              </div>
+              <div id="bin-pop-swatches" class="swatch-row-5"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="bin-pop-unify" class="link-btn" style="font-size:0.72rem;">Cały zestaw</button>
+                <button type="button" id="bin-pop-center" class="link-btn" style="font-size:0.72rem;">⌖ Wycentruj kamerę tutaj</button>
+              </div>
+            </div>
+
+            <div class="tools" id="bin-tools">
+              
+              <button type="button" class="tool-btn" id="btn-bin-pan-mode" aria-pressed="false" title="Przełącz lewy przycisk myszy/dotyk między obracaniem a przesuwaniem względem widoku kamery">✋ Przesuń</button>
+              <button type="button" class="tool-btn" id="btn-auto-rotate-bin" aria-pressed="false" title="Włącz / wyłącz automatyczny obrót kamery">⟳ Obrót</button>
+              <button type="button" class="tool-btn" id="btn-bin-cam-reset" title="Wycentruj kamerę na całym zestawie">⌖ Reset</button>
+            </div>
+          </div>
+
+          <div class="bin-info-bar">
+            <span id="bin-cell-info">Przegródka: <strong>28.3 × 28.1 mm</strong> · pojemność ≈ <strong>27 ml</strong> (× 12)</span>
+            <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w 240×240×260 mm</span>
+          </div>
+
+          <div class="steps-box" aria-label="Jak złożyć zamówienie">
+            <div class="steps-head">
+              <div class="steps-title">Jak złożyć zamówienie</div>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-visual" aria-hidden="true">
+                  <span class="step-tag">01</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                    <path d="m3.3 7 8.7 5 8.7-5"/>
+                    <path d="M12 22V12"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wybierz model</strong>
+                  <span>Wgraj STL, stwórz pojemnik w generatorze lub wybierz projektowanie 3D.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-2" aria-hidden="true">
+                  <span class="step-tag">02</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Wyślij zapytanie</strong>
+                  <span>Dodaj wycenę do koszyka i wyślij — własny plik STL dołączysz w mailu.</span>
+                </div>
+              </div>
+
+              <div class="step-card">
+                <div class="step-visual step-3" aria-hidden="true">
+                  <span class="step-tag">03</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <path d="m9 11 3 3L22 4"/>
+                  </svg>
+                </div>
+                <div class="step-body">
+                  <strong>Potwierdzenie 24h</strong>
+                  <span>Zweryfikujemy model w slicerze, a status sprawdzisz w Moje zamówienia.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel" style="gap:11px;">
+          <div class="gen-acc-stack" id="bin-settings">
+            <div class="seg-grid-2" aria-label="Tryb kreatora"><button class="preset-btn active" data-level="basic" aria-pressed="true">Podstawowy</button><button class="preset-btn" data-level="advanced" aria-pressed="false">Zaawansowany</button></div>
+<button type="button" class="preset-btn" id="btn-bin-reset" style="width:100%;padding:10px;">↺ Reset ustawień</button>
+
+            <!-- 1. KSZTAŁT PUDEŁKA -->
+            <details class="gen-acc" name="bin-settings-accordion" id="acc-shape" open>
+              <summary class="gen-acc-head">
+                <span class="gen-acc-num">1</span>
+                <span class="gen-acc-title">Kształt pudełka</span>
+                <span class="gen-acc-sum" id="acc-sum-shape">Pudełko</span>
+                <svg class="gen-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="gen-acc-body">
+                <div class="shape-grid-5" id="shape-row">
+                  <button type="button" class="preset-btn active" data-shape="box" aria-label="Pudełko" title="Pudełko"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 22 H88 V78 H12 Z" fill="currentColor" fill-opacity=".12"/></svg><span class="v6-option-label">Pudełko</span></button>
+                  <button type="button" class="preset-btn" data-shape="circle" aria-label="Koło" title="Koło"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M90 50 A40 40 0 1 1 10 50 A40 40 0 1 1 90 50" fill="currentColor" fill-opacity=".12"/></svg><span class="v6-option-label">Koło</span></button>
+                  <button type="button" class="preset-btn" data-shape="hex" aria-label="Sześciokąt" title="Sześciokąt"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M50 6 L88 28 V72 L50 94 L12 72 V28 Z" fill="currentColor" fill-opacity=".12"/></svg><span class="v6-option-label">Sześciokąt</span></button>
+                  <button type="button" class="preset-btn" data-shape="heart" aria-label="Serce" title="Serce"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M50 89 C35 75 5 54 5 30 C5 5 37 2 50 25 C63 2 95 5 95 30 C95 54 65 75 50 89 Z" fill="currentColor" fill-opacity=".12"/></svg><span class="v6-option-label">Serce</span></button>
+                  <button type="button" class="preset-btn" data-shape="star" aria-label="Gwiazda" title="Gwiazda"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M50 5 L63 35 L96 39 L72 62 L79 95 L50 78 L21 95 L28 62 L4 39 L37 35 Z" fill="currentColor" fill-opacity=".12"/></svg><span class="v6-option-label">Gwiazda</span></button>
+                </div>
+                
+                <div id="presets-wrap">
+                  <span class="field-label" style="margin-bottom:4px;">Gotowe układy</span>
+                  <div class="preset-row">
+                    <button type="button" class="preset-btn" data-preset="drawer">Do szuflady</button>
+                    <button type="button" class="preset-btn" data-preset="screws">Na śrubki</button>
+                    <button type="button" class="preset-btn" data-preset="tray">Tacka</button>
+                    <button type="button" class="preset-btn" id="btn-planter" aria-pressed="false">Doniczka</button>
+<div id="planter-note" class="hidden" style="font-size:12px">Doniczka: odpływy w płaskim dnie, bez przegród i pokrywki.</div>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+
+            <!-- 2. WIELKOŚĆ PUDEŁKA -->
+            <details class="gen-acc" name="bin-settings-accordion" id="acc-dims">
+              <summary class="gen-acc-head">
+                <span class="gen-acc-num">2</span>
+                <span class="gen-acc-title">Wielkość pudełka</span>
+                <span class="gen-acc-sum" id="acc-sum-dims">120×90×35 mm</span>
+                <svg class="gen-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="gen-acc-body">
+                <span class="field-label" id="bin-dims-label" style="margin:0;">Wymiary elementu (maks. 240×240×260 mm)</span>
+                <div class="slider-grid-2">
+                  <div class="slider-row">
+                    <label for="bin-w"><span id="lbl-bin-w">Szerokość</span><strong id="val-bin-w">120 mm</strong></label>
+                    <input type="range" id="bin-w" min="45" max="240" step="1" value="120" />
+                  </div>
+                  <div class="slider-row" id="wrap-bin-d">
+                    <label for="bin-d"><span>Długość</span><strong id="val-bin-d">90 mm</strong></label>
+                    <input type="range" id="bin-d" min="45" max="240" step="1" value="90" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="bin-h"><span>Wysokość</span><strong id="val-bin-h">35 mm</strong></label>
+                    <input type="range" id="bin-h" min="18" max="260" step="1" value="35" />
+                  </div>
+                  <div class="slider-row" id="wrap-bin-rad">
+                    <label for="bin-rad"><span>Narożniki (R)</span><strong id="val-bin-rad">5 mm</strong></label>
+                    <input type="range" id="bin-rad" min="0" max="20" step="1" value="5" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="bin-wall"><span>Grub. ścianki</span><strong id="val-bin-wall">1.6 mm</strong></label>
+                    <input type="range" id="bin-wall" min="1.2" max="5.0" step="0.2" value="1.6" title="1,2 mm ≈ 3 ścieżki; 1,6 mm ≈ 4 ścieżki przy warstwie 0,30 mm i szerokości ekstruzji 0,45 mm. Zweryfikuj w slicerze." />
+                  </div>
+                  <div class="slider-row">
+                    <label for="bin-floor"><span>Grub. dna</span><strong id="val-bin-floor">1.6 mm</strong></label>
+                    <input type="range" id="bin-floor" min="0.8" max="5.0" step="0.2" value="1.6" />
+                  </div>
+                  <div class="slider-row slider-span-2" id="wrap-bin-scoop">
+                    <label for="bin-scoop"><span>Zaokrąglenie podstawy (R)</span><strong id="val-bin-scoop">0 mm</strong></label>
+                    <input type="range" id="bin-scoop" min="0" max="20" step="0.5" value="0" />
+                  </div>
+                </div>
+
+
+              </div>
+            </details>
+<details class="gen-acc" name="bin-settings-accordion" id="acc-profile"><summary class="gen-acc-head"><span class="gen-acc-num">3</span><span class="gen-acc-title">Konstrukcja pojemnika</span><span class="gen-acc-sum">Profil</span><svg class="gen-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></summary><div class="gen-acc-body">                <div id="box-step-wrap" class="pattern-subbox" style="margin-top:4px;">
+                  <span class="field-label" style="margin:0;">Profil obudowy: prosty lub ścięty</span>
+                  <div class="seg-grid-2" id="v6-profile"><button type="button" class="preset-btn active" data-profile="flat" aria-label="Proste" title="Proste"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 20 H90 V85 H10 Z" fill="currentColor" fill-opacity=".15"/></svg><span class="v6-option-label">Proste</span></button><button type="button" class="preset-btn" data-profile="cut" aria-label="Ścięte" title="Ścięte"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M10 60 L90 15 V85 H10 Z" fill="currentColor" fill-opacity=".15"/></svg><span class="v6-option-label">Ścięcie pojedyncze</span></button><button type="button" class="preset-btn" data-profile="double"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2.5"><path d="M10 60 L50 15 L90 60 V85 H10 Z"/></svg><span class="v6-option-label">Ścięcie podwójne</span></button><button type="button" class="preset-btn" data-profile="irregular"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-width="2.5"><path d="M10 45 Q30 5 50 45 T90 35 V85 H10 Z"/></svg><span class="v6-option-label">Ścięcie nieregularne</span></button></div><div hidden><strong id="val-bin-box-step-rows"></strong><input type="hidden" id="bin-box-step-rows" value="1" /></div><div id="cutOptions" class="hidden">
+<div hidden><button class="preset-btn" id="straightCut">Ścięcie proste</button><button class="preset-btn" id="randomCut">Nieregularne</button></div>
+<div class="slider-grid-2" id="cutSimple">
+<div class="slider-row"><label for="cutDrop"><span>Wysokość ścięcia</span><strong>mm</strong></label><input id="cutDrop" type="range" min="1" max="250" step="1" value="15"></div>
+<div class="slider-row"><label for="cutAngle"><span>Kąt od dna</span><strong>°</strong></label><input id="cutAngle" type="range" min="5" max="85" step="1" value="45"></div>
+<span id="cutHint" class="lid-note slider-span-2"></span></div>
+<div id="cutRandom" class="hidden"><div class="variants"><button class="preset-btn" id="prevCut" aria-label="Poprzedni wariant">‹</button><button id="rollCut" class="preset-btn">Losuj wariant</button><button class="preset-btn" id="nextCut" aria-label="Następny wariant">›</button></div>
+<button class="preset-btn" id="manualCut" aria-expanded="false">Dostosuj ręcznie</button></div></div>
+<div id="box-step-opts" class="hidden" style="display:flex; flex-direction:column; gap:8px;">
+                    <span class="field-label">Ustawienia ręczne</span>
+                    <div id="box-step-axis-row" style="display:none"></div>
+                    <div class="pattern-subbox"><span class="field-label">Profil X (lewa / prawa)</span>
+                    <div class="slider-row"><label for="profile-x-0"><span>X1</span><strong id="profile-x-val-0">100%</strong></label><input id="profile-x-0" type="range" min="25" max="100" value="100" step="1" /></div><div class="slider-row"><label for="profile-x-1"><span>X2</span><strong id="profile-x-val-1">100%</strong></label><input id="profile-x-1" type="range" min="25" max="100" value="100" step="1" /></div><div class="slider-row"><label for="profile-x-2"><span>X3</span><strong id="profile-x-val-2">100%</strong></label><input id="profile-x-2" type="range" min="25" max="100" value="100" step="1" /></div><div class="slider-row"><label for="profile-x-3"><span>X4</span><strong id="profile-x-val-3">100%</strong></label><input id="profile-x-3" type="range" min="25" max="100" value="100" step="1" /></div></div>
+                    <span class="field-label">Profil Y (przód / tył)</span>
+                    <div class="slider-row" id="wrap-box-step-h" style="display:none!important">
+                      <label for="bin-box-step-h"><span>Zakres obniżenia łuku</span><strong id="val-bin-box-step-h">35%</strong></label>
+                      <input type="range" id="bin-box-step-h" min="10" max="80" step="1" value="35" />
+                    </div>
+                    <div id="box-step-heights" class="hidden" style="display:flex; flex-direction:column; gap:6px;"></div>
+                    
+                  </div>
+                </div></div></details>
+
+            <!-- 3. PRZYKRYWKA -->
+            
+
+            <!-- 4. PRZEGRODY -->
+            <details class="gen-acc" name="bin-settings-accordion" id="acc-divs">
+              <summary class="gen-acc-head">
+                <span class="gen-acc-num">4</span>
+                <span class="gen-acc-title">Przegrody</span>
+                <span class="gen-acc-sum" id="acc-sum-divs">Brak</span>
+                <svg class="gen-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="gen-acc-body">
+                <div class="seg-grid-4" id="div-mode-row">
+                  <button type="button" class="preset-btn active" data-div-mode="none" aria-label="Brak" title="Brak"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/></svg><span class="v6-option-label">Brak</span></button>
+                  <button type="button" class="preset-btn" data-div-mode="grid" aria-label="Siatka równa" title="Siatka równa"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M35 5 V95 M65 5 V95 M5 35 H95 M5 65 H95"/></svg><span class="v6-option-label">Siatka równa</span></button>
+                  <button type="button" class="preset-btn" data-div-mode="custom" aria-label="Ustaw ręcznie" title="Ustaw ręcznie"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><g transform="translate(18 15) scale(2.7)"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v7-9a1.5 1.5 0 0 1 3 0v9-7a1.5 1.5 0 0 1 3 0v8-4a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-8 8h-1a7 7 0 0 1-5-3l-4-5a1.7 1.7 0 0 1 2.5-2.2L8 16" stroke-width="1.1"/></g></svg><span class="v6-option-label">Ustaw ręcznie</span></button>
+                  <button type="button" class="preset-btn" data-div-mode="radial" aria-label="Promieniście" title="Promieniście"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M50 5 V95 M5 50 H95 M5 5 L95 95 M95 5 L5 95"/></svg><span class="v6-option-label">Promieniście</span></button>
+                  <button type="button" class="preset-btn" data-div-mode="honeycomb" aria-label="Plastry miodu" title="Plastry miodu"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(20 20)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(20 50)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(20 80)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(50 20)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(50 50)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(50 80)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(80 20)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(80 50)"/><path d="M0 -12 L10 -6 V6 L0 12 L-10 6 V-6 Z" transform="translate(80 80)"/></svg><span class="v6-option-label">Plastry miodu</span></button>
+                  <button type="button" class="preset-btn" data-div-mode="hearts" aria-label="Mozaika 3D" title="Mozaika 3D"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><defs><clipPath id="mosaicIconClip"><rect x="5" y="5" width="90" height="90" rx="6"/></clipPath></defs><path clip-path="url(#mosaicIconClip)" d="M1.00 -5.59 L-8.00 10.00 L-26.00 10.00 L-35.00 -5.59 L-26.00 -21.18 L-8.00 -21.18 Z M-17.00 -5.59 L1.00 -5.59 M-17.00 -5.59 L-26.00 10.00 M-17.00 -5.59 L-26.00 -21.18 M1.00 25.59 L-8.00 41.18 L-26.00 41.18 L-35.00 25.59 L-26.00 10.00 L-8.00 10.00 Z M-17.00 25.59 L-8.00 41.18 M-17.00 25.59 L-35.00 25.59 M-17.00 25.59 L-8.00 10.00 M1.00 56.77 L-8.00 72.35 L-26.00 72.35 L-35.00 56.77 L-26.00 41.18 L-8.00 41.18 Z M-17.00 56.77 L1.00 56.77 M-17.00 56.77 L-26.00 72.35 M-17.00 56.77 L-26.00 41.18 M1.00 87.94 L-8.00 103.53 L-26.00 103.53 L-35.00 87.94 L-26.00 72.35 L-8.00 72.35 Z M-17.00 87.94 L-8.00 103.53 M-17.00 87.94 L-35.00 87.94 M-17.00 87.94 L-8.00 72.35 M1.00 119.12 L-8.00 134.71 L-26.00 134.71 L-35.00 119.12 L-26.00 103.53 L-8.00 103.53 Z M-17.00 119.12 L1.00 119.12 M-17.00 119.12 L-26.00 134.71 M-17.00 119.12 L-26.00 103.53 M1.00 150.30 L-8.00 165.88 L-26.00 165.88 L-35.00 150.30 L-26.00 134.71 L-8.00 134.71 Z M-17.00 150.30 L-8.00 165.88 M-17.00 150.30 L-35.00 150.30 M-17.00 150.30 L-8.00 134.71 M28.00 -21.18 L19.00 -5.59 L1.00 -5.59 L-8.00 -21.18 L1.00 -36.77 L19.00 -36.77 Z M10.00 -21.18 L19.00 -5.59 M10.00 -21.18 L-8.00 -21.18 M10.00 -21.18 L19.00 -36.77 M28.00 10.00 L19.00 25.59 L1.00 25.59 L-8.00 10.00 L1.00 -5.59 L19.00 -5.59 Z M10.00 10.00 L28.00 10.00 M10.00 10.00 L1.00 25.59 M10.00 10.00 L1.00 -5.59 M28.00 41.18 L19.00 56.77 L1.00 56.77 L-8.00 41.18 L1.00 25.59 L19.00 25.59 Z M10.00 41.18 L19.00 56.77 M10.00 41.18 L-8.00 41.18 M10.00 41.18 L19.00 25.59 M28.00 72.35 L19.00 87.94 L1.00 87.94 L-8.00 72.35 L1.00 56.77 L19.00 56.77 Z M10.00 72.35 L28.00 72.35 M10.00 72.35 L1.00 87.94 M10.00 72.35 L1.00 56.77 M28.00 103.53 L19.00 119.12 L1.00 119.12 L-8.00 103.53 L1.00 87.94 L19.00 87.94 Z M10.00 103.53 L19.00 119.12 M10.00 103.53 L-8.00 103.53 M10.00 103.53 L19.00 87.94 M28.00 134.71 L19.00 150.30 L1.00 150.30 L-8.00 134.71 L1.00 119.12 L19.00 119.12 Z M10.00 134.71 L28.00 134.71 M10.00 134.71 L1.00 150.30 M10.00 134.71 L1.00 119.12 M55.00 -5.59 L46.00 10.00 L28.00 10.00 L19.00 -5.59 L28.00 -21.18 L46.00 -21.18 Z M37.00 -5.59 L55.00 -5.59 M37.00 -5.59 L28.00 10.00 M37.00 -5.59 L28.00 -21.18 M55.00 25.59 L46.00 41.18 L28.00 41.18 L19.00 25.59 L28.00 10.00 L46.00 10.00 Z M37.00 25.59 L46.00 41.18 M37.00 25.59 L19.00 25.59 M37.00 25.59 L46.00 10.00 M55.00 56.77 L46.00 72.35 L28.00 72.35 L19.00 56.77 L28.00 41.18 L46.00 41.18 Z M37.00 56.77 L55.00 56.77 M37.00 56.77 L28.00 72.35 M37.00 56.77 L28.00 41.18 M55.00 87.94 L46.00 103.53 L28.00 103.53 L19.00 87.94 L28.00 72.35 L46.00 72.35 Z M37.00 87.94 L46.00 103.53 M37.00 87.94 L19.00 87.94 M37.00 87.94 L46.00 72.35 M55.00 119.12 L46.00 134.71 L28.00 134.71 L19.00 119.12 L28.00 103.53 L46.00 103.53 Z M37.00 119.12 L55.00 119.12 M37.00 119.12 L28.00 134.71 M37.00 119.12 L28.00 103.53 M55.00 150.30 L46.00 165.88 L28.00 165.88 L19.00 150.30 L28.00 134.71 L46.00 134.71 Z M37.00 150.30 L46.00 165.88 M37.00 150.30 L19.00 150.30 M37.00 150.30 L46.00 134.71 M82.00 -21.18 L73.00 -5.59 L55.00 -5.59 L46.00 -21.18 L55.00 -36.77 L73.00 -36.77 Z M64.00 -21.18 L73.00 -5.59 M64.00 -21.18 L46.00 -21.18 M64.00 -21.18 L73.00 -36.77 M82.00 10.00 L73.00 25.59 L55.00 25.59 L46.00 10.00 L55.00 -5.59 L73.00 -5.59 Z M64.00 10.00 L82.00 10.00 M64.00 10.00 L55.00 25.59 M64.00 10.00 L55.00 -5.59 M82.00 41.18 L73.00 56.77 L55.00 56.77 L46.00 41.18 L55.00 25.59 L73.00 25.59 Z M64.00 41.18 L73.00 56.77 M64.00 41.18 L46.00 41.18 M64.00 41.18 L73.00 25.59 M82.00 72.35 L73.00 87.94 L55.00 87.94 L46.00 72.35 L55.00 56.77 L73.00 56.77 Z M64.00 72.35 L82.00 72.35 M64.00 72.35 L55.00 87.94 M64.00 72.35 L55.00 56.77 M82.00 103.53 L73.00 119.12 L55.00 119.12 L46.00 103.53 L55.00 87.94 L73.00 87.94 Z M64.00 103.53 L73.00 119.12 M64.00 103.53 L46.00 103.53 M64.00 103.53 L73.00 87.94 M82.00 134.71 L73.00 150.30 L55.00 150.30 L46.00 134.71 L55.00 119.12 L73.00 119.12 Z M64.00 134.71 L82.00 134.71 M64.00 134.71 L55.00 150.30 M64.00 134.71 L55.00 119.12 M109.00 -5.59 L100.00 10.00 L82.00 10.00 L73.00 -5.59 L82.00 -21.18 L100.00 -21.18 Z M91.00 -5.59 L109.00 -5.59 M91.00 -5.59 L82.00 10.00 M91.00 -5.59 L82.00 -21.18 M109.00 25.59 L100.00 41.18 L82.00 41.18 L73.00 25.59 L82.00 10.00 L100.00 10.00 Z M91.00 25.59 L100.00 41.18 M91.00 25.59 L73.00 25.59 M91.00 25.59 L100.00 10.00 M109.00 56.77 L100.00 72.35 L82.00 72.35 L73.00 56.77 L82.00 41.18 L100.00 41.18 Z M91.00 56.77 L109.00 56.77 M91.00 56.77 L82.00 72.35 M91.00 56.77 L82.00 41.18 M109.00 87.94 L100.00 103.53 L82.00 103.53 L73.00 87.94 L82.00 72.35 L100.00 72.35 Z M91.00 87.94 L100.00 103.53 M91.00 87.94 L73.00 87.94 M91.00 87.94 L100.00 72.35 M109.00 119.12 L100.00 134.71 L82.00 134.71 L73.00 119.12 L82.00 103.53 L100.00 103.53 Z M91.00 119.12 L109.00 119.12 M91.00 119.12 L82.00 134.71 M91.00 119.12 L82.00 103.53 M109.00 150.30 L100.00 165.88 L82.00 165.88 L73.00 150.30 L82.00 134.71 L100.00 134.71 Z M91.00 150.30 L100.00 165.88 M91.00 150.30 L73.00 150.30 M91.00 150.30 L100.00 134.71 M136.00 -21.18 L127.00 -5.59 L109.00 -5.59 L100.00 -21.18 L109.00 -36.77 L127.00 -36.77 Z M118.00 -21.18 L127.00 -5.59 M118.00 -21.18 L100.00 -21.18 M118.00 -21.18 L127.00 -36.77 M136.00 10.00 L127.00 25.59 L109.00 25.59 L100.00 10.00 L109.00 -5.59 L127.00 -5.59 Z M118.00 10.00 L136.00 10.00 M118.00 10.00 L109.00 25.59 M118.00 10.00 L109.00 -5.59 M136.00 41.18 L127.00 56.77 L109.00 56.77 L100.00 41.18 L109.00 25.59 L127.00 25.59 Z M118.00 41.18 L127.00 56.77 M118.00 41.18 L100.00 41.18 M118.00 41.18 L127.00 25.59 M136.00 72.35 L127.00 87.94 L109.00 87.94 L100.00 72.35 L109.00 56.77 L127.00 56.77 Z M118.00 72.35 L136.00 72.35 M118.00 72.35 L109.00 87.94 M118.00 72.35 L109.00 56.77 M136.00 103.53 L127.00 119.12 L109.00 119.12 L100.00 103.53 L109.00 87.94 L127.00 87.94 Z M118.00 103.53 L127.00 119.12 M118.00 103.53 L100.00 103.53 M118.00 103.53 L127.00 87.94 M136.00 134.71 L127.00 150.30 L109.00 150.30 L100.00 134.71 L109.00 119.12 L127.00 119.12 Z M118.00 134.71 L136.00 134.71 M118.00 134.71 L109.00 150.30 M118.00 134.71 L109.00 119.12"/><rect x="5" y="5" width="90" height="90" rx="6"/></svg><span class="v6-option-label">Mozaika 3D</span></button>
+                </div>
+
+                                  <div class="slider-row">
+                    <label for="bin-divh"><span>Wysokość środka przegrody</span><strong id="val-bin-divh">85%</strong></label>
+                    <input type="range" id="bin-divh" min="25" max="150" step="5" value="85" />
+                  </div>
+<div id="arcMenu" hidden><div id="arcButtons"><button type="button" data-arc="1" aria-pressed="false"><svg viewBox="0 0 80 54" aria-hidden="true"><path d="M6 28H74V50H6Z" fill="#7092b410" stroke="#7993b5" stroke-width="1.5"/><path d="M6 28 Q22 28 22 9 H58 Q58 28 74 28" fill="none" stroke="#168467" stroke-width="3" stroke-linecap="round"/></svg>Wklęsły</button><button type="button" data-arc="2" aria-pressed="false"><svg viewBox="0 0 80 54" aria-hidden="true"><path d="M6 28H74V50H6Z" fill="#7092b410" stroke="#7993b5" stroke-width="1.5"/><path d="M6 28 Q6 9 25 9 H55 Q74 9 74 28" fill="none" stroke="#168467" stroke-width="3" stroke-linecap="round"/></svg>Wypukły</button><button type="button" data-arc="3" aria-pressed="false"><svg viewBox="0 0 80 54" aria-hidden="true"><path d="M6 19H74V50H6Z" fill="#7092b410" stroke="#7993b5" stroke-width="1.5"/><path d="M6 40 Q23 40 23 24 H57 Q57 40 74 40" fill="none" stroke="#168467" stroke-width="3" stroke-linecap="round"/></svg>Wklęsły</button><button type="button" data-arc="4" aria-pressed="false"><svg viewBox="0 0 80 54" aria-hidden="true"><path d="M6 19H74V50H6Z" fill="#7092b410" stroke="#7993b5" stroke-width="1.5"/><path d="M6 40 Q6 24 24 24 H56 Q74 24 74 40" fill="none" stroke="#168467" stroke-width="3" stroke-linecap="round"/></svg>Wypukły</button><button type="button" data-arc="5" aria-pressed="false"><svg viewBox="0 0 80 54" aria-hidden="true"><path d="M6 19H74V50H6Z" fill="#7092b410" stroke="#7993b5" stroke-width="1.5"/><path d="M6 42 Q24 42 24 29 V20 Q24 6 38 6 H42 Q56 6 56 20 V29 Q56 42 74 42" fill="none" stroke="#168467" stroke-width="3" stroke-linecap="round"/></svg>Uchwyt</button><button type="button" data-arc="6" aria-pressed="false"><svg viewBox="0 0 80 54" aria-hidden="true"><path d="M6 19H74V50H6Z" fill="#7092b410" stroke="#7993b5" stroke-width="1.5"/><path d="M6 19 Q6 39 27 39 H53 Q74 39 74 19" fill="none" stroke="#168467" stroke-width="3" stroke-linecap="round"/></svg>Wybranie</button></div><small id="arcHint"></small></div>
+<div class="slider-row" id="arcRange"><label for="bin-blade-depth"><span>Zaokrąglenie</span><strong id="val-bin-blade-depth">0%</strong></label><input type="range" id="bin-blade-depth" min="0" max="100" step="5" value="0" /></div>
+<div class="slider-row" style="display:none!important" aria-hidden="true"><label for="bin-blade-curve"><span>Krzywizna profilowania</span><strong id="val-bin-blade-curve">100%</strong></label><input type="range" id="bin-blade-curve" min="0" max="100" step="5" value="100" /></div>
+<div id="wrap-div-grid" class="slider-grid-2">
+                  <div class="slider-row">
+                    <label for="bin-cols"><span>Kolumny</span><strong id="val-bin-cols">4</strong></label>
+                    <input type="range" id="bin-cols" min="1" max="8" step="1" value="4" />
+                  </div>
+                  <div class="slider-row">
+                    <label for="bin-rows"><span>Rzędy</span><strong id="val-bin-rows">3</strong></label>
+                    <input type="range" id="bin-rows" min="1" max="8" step="1" value="3" />
+                  </div>
+                </div>
+
+                <div id="wrap-div-custom" class="pattern-subbox hidden" style="margin-top:0;">
+                  <p id="wallTip" hidden>Chwyć przegrodę na modelu. Poza przegrodami kamera działa swobodnie.</p>
+                </div>
+
+                <div id="wrap-div-radial" class="pattern-subbox hidden" style="margin-top:0;">
+                  <div class="slider-row">
+                    <label for="bin-radial"><span>Liczba przegród</span><strong id="val-bin-radial">5</strong></label>
+                    <input type="range" id="bin-radial" min="3" max="8" step="1" value="5" />
+                  </div>
+                  <label class="check-row" id="wrap-star-center">
+                    <input type="checkbox" id="bin-center-pocket" />
+                    <span>Kieszeń środkowa (min. Ø18 mm, gdy jest miejsce)</span>
+                  </label>
+                </div>
+                <div id="wrap-div-pattern" class="pattern-subbox hidden" style="margin-top:0;">
+                  <div class="slider-row">
+                    <label for="bin-div-pattern-size"><span>Rozstaw wzoru</span><strong id="val-bin-div-pattern-size">36 mm</strong></label>
+                    <input type="range" id="bin-div-pattern-size" min="24" max="60" step="2" value="36" />
+                  </div>
+                  <p class="lid-note">Komory są rozmieszczane adaptacyjnie. Skrajne komory są przycinane do obrysu. Małe komory brzegowe mogą wymagać zwiększenia rozmiaru wzoru.</p>
+                </div>
+
+                <div id="circle-tiers-wrap" class="pattern-subbox hidden" style="display:none; margin-top:0;">
+                  <span class="field-label" style="margin:0;">Dawne piętra koła (wyłączone)</span>
+                  <div class="seg-grid-3" id="circle-tiers-row">
+                    <button type="button" class="preset-btn active" data-circle-tiers="1">1 (płaskie)</button>
+                    <button type="button" class="preset-btn" data-circle-tiers="2">2 piętra</button>
+                    <button type="button" class="preset-btn" data-circle-tiers="3">3 piętra</button>
+                  </div>
+                  <div id="circle-tiers-opts" class="hidden" style="display:flex; flex-direction:column; gap:7px;">
+                    <div class="slider-row">
+                      <label for="bin-tier-step"><span>Wysokość schodka</span><strong id="val-bin-tier-step">10 mm</strong></label>
+                      <input type="range" id="bin-tier-step" min="4" max="24" step="1" value="10" />
+                    </div>
+                    <label class="check-row">
+                      <input type="checkbox" id="bin-tier-raised" checked />
+                      <span>Podniesione dna (amfiteatr – bez podpór)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div id="div-guard-note" class="gen-part-note hidden"></div>
+
+                <div class="slider-grid-2">
+                  <div class="slider-row">
+                    <label for="bin-divt"><span>Grub. przegrody</span><strong id="val-bin-divt">1.6 mm</strong></label>
+                    <input type="range" id="bin-divt" min="0.8" max="4.0" step="0.2" value="1.6" />
+                  </div>
+
+                </div>
+              </div>
+            </details>
+
+            <!-- 5. WZÓR ŚCIANEK (WIDOCZNE WYŁĄCZNIE DLA KSZTAŁTU PUDEŁKO) -->
+            <details class="gen-acc" name="bin-settings-accordion" id="pattern-section-wrap">
+              <summary class="gen-acc-head">
+                <span class="gen-acc-num">5</span>
+                <span class="gen-acc-title">Wzór ścianek</span>
+                <span class="gen-acc-sum" id="acc-sum-pat">Pełne</span>
+                <svg class="gen-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="gen-acc-body">
+                <div class="pattern-subbox" id="pattern-picker-box" style="margin-top:0;">
+                  <div>
+                    <span class="field-label">Wzór ścianek bocznych</span>
+                    <div class="pattern-grid" id="pattern-row">
+                      <button type="button" class="preset-btn active" data-pattern="solid" aria-label="Pełne" title="Pełne"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/></svg><span class="v6-option-label">Pełne</span></button>
+                      <button type="button" class="preset-btn" data-pattern="hex" aria-label="Plastry" title="Plastry"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(20 20)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(20 50)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(20 80)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(50 20)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(50 50)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(50 80)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(80 20)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(80 50)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(80 80)"/></svg><span class="v6-option-label">Plastry</span></button>
+                      <button type="button" class="preset-btn" data-pattern="diamond" aria-label="Romby" title="Romby"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(20 20)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(20 50)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(20 80)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(50 20)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(50 50)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(50 80)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(80 20)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(80 50)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(80 80)"/></svg><span class="v6-option-label">Romby</span></button>
+                      <button type="button" class="preset-btn" data-pattern="circles" aria-label="Łezki" title="Łezki"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(20 20)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(20 50)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(20 80)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(50 20)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(50 50)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(50 80)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(80 20)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(80 50)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(80 80)"/></svg><span class="v6-option-label">Łezki</span></button>
+                    </div>
+                  </div>
+                  <div>
+                    <span class="field-label">Wzór przegród wewnętrznych</span>
+                    <div class="pattern-grid" id="divider-pattern-row">
+                      <button type="button" class="preset-btn active" data-divider-pattern="solid" aria-label="Pełne" title="Pełne"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/></svg><span class="v6-option-label">Pełne</span></button>
+                      <button type="button" class="preset-btn" data-divider-pattern="hex" aria-label="Plastry" title="Plastry"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(20 20)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(20 50)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(20 80)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(50 20)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(50 50)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(50 80)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(80 20)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(80 50)"/><path d="M0 -12 L9.6 -2.4 V2.4 L0 12 L-9.6 2.4 V-2.4 Z" transform="translate(80 80)"/></svg><span class="v6-option-label">Plastry</span></button>
+                      <button type="button" class="preset-btn" data-divider-pattern="diamond" aria-label="Romby" title="Romby"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(20 20)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(20 50)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(20 80)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(50 20)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(50 50)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(50 80)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(80 20)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(80 50)"/><path d="M0 -12 L12 0 L0 12 L-12 0 Z" transform="translate(80 80)"/></svg><span class="v6-option-label">Romby</span></button>
+                      <button type="button" class="preset-btn" data-divider-pattern="circles" aria-label="Łezki" title="Łezki"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(20 20)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(20 50)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(20 80)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(50 20)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(50 50)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(50 80)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(80 20)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(80 50)"/><path d="M0 -12 L7.03 -4.97 A9.94 9.94 0 1 1 -7.03 -4.97 Z" transform="translate(80 80)"/></svg><span class="v6-option-label">Łezki</span></button>
+                    </div>
+                  </div>
+                </div>
+                <div id="pattern-height-note" class="gen-part-note warn hidden">
+                  <div class="pat-min-h-row">
+                    <span id="pattern-height-note-text">Za mało miejsca na otwory przy zachowaniu pełnych krawędzi. Zwiększ wysokość lub zmniejsz oczko.</span>
+                    <button type="button" id="btn-pat-auto-h" class="link-btn" style="font-size:0.74rem; white-space:nowrap;">Ustaw wys. 60 mm</button>
+                  </div>
+                </div>
+                <div class="pattern-subbox hidden" id="pattern-size-options" style="margin-top:0;">
+                  <div class="slider-grid-2">
+                    <div class="slider-row">
+                      <label for="bin-pat-size"><span>Rozmiar oczka (nominalny)</span><strong id="val-bin-pat-size">10.0 mm</strong></label>
+                      <input type="range" id="bin-pat-size" min="3.5" max="6.0" step="0.5" value="5.0" />
+                    </div>
+                    <div class="slider-row">
+                      <label for="bin-pat-gap"><span>Odstęp (żebra)</span><strong id="val-bin-pat-gap">3.2 mm</strong></label>
+                      <input type="range" id="bin-pat-gap" min="2.4" max="6.0" step="0.2" value="3.2" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+<details class="gen-acc" name="bin-settings-accordion" id="acc-lid">
+              <summary class="gen-acc-head">
+                <span class="gen-acc-num">6</span>
+                <span class="gen-acc-title">Przykrywka</span>
+                <span class="gen-acc-sum" id="acc-sum-lid">Brak</span>
+                <svg class="gen-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="gen-acc-body">
+                <div class="seg-grid-2" id="lid-opt-row">
+                  <button type="button" class="preset-btn active" data-lid-opt="none">Brak</button>
+                  <button type="button" class="preset-btn" data-lid-opt="knob">Z gałką</button>
+                </div>
+                <p id="step-lid-lock-note" class="lid-note hidden">Aby dodać przykrywkę, wybierz proste ścianki.</p>
+
+                <div class="pattern-subbox hidden" id="lid-subbox" style="margin-top:0;">
+                  <div id="knob-shape-wrap">
+                    <span class="field-label" style="margin-bottom:4px;">Kształt gałki</span>
+                    <div class="seg-grid-3" id="knob-shape-row">
+                      <button type="button" class="preset-btn active" data-knob-shape="sphere"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><circle cx="50" cy="50" r="29"/><ellipse cx="50" cy="50" rx="29" ry="10" opacity=".4"/></svg><span class="v6-option-label">Kula</span></button>
+                      <button type="button" class="preset-btn" data-knob-shape="heart"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M50 78C42 69 19 54 19 37C19 19 42 17 50 34C58 17 81 19 81 37C81 54 58 69 50 78Z"/></svg><span class="v6-option-label">Serce</span></button>
+                      <button type="button" class="preset-btn" data-knob-shape="star"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M50 17L60 39 85 42 67 59 71 83 50 71 29 83 33 59 15 42 40 39Z"/></svg><span class="v6-option-label">Gwiazda</span></button>
+                    </div>
+                  </div>
+                  <div class="slider-grid-2">
+                    <div class="slider-row">
+                      <label for="bin-lid-size"><span id="lbl-bin-lid-size">Wielkość gałki</span><strong id="val-bin-lid-size">20 mm</strong></label>
+                      <input type="range" id="bin-lid-size" min="12" max="40" step="1" value="20" />
+                    </div>
+                    <div class="slider-row">
+                      <label for="bin-lid-thick"><span>Grubość pokrywki</span><strong id="val-bin-lid-thick">1.6 mm</strong></label>
+                      <input type="range" id="bin-lid-thick" min="1.6" max="5.0" step="0.2" value="1.6" />
+                    </div>
+                    <div class="slider-row slider-span-2">
+                      <label for="bin-lid-pattern">Wzór pokrywki</label><div class="seg-grid-2" id="lid-pattern-icons"><button type="button" class="preset-btn active" data-lid-pattern="solid" aria-label="Pełna"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/></svg><span class="v6-option-label">Pełna</span></button><button type="button" class="preset-btn" data-lid-pattern="hex" aria-label="Sześciokąty"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(22 22)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(22 50)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(22 78)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(50 22)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(50 50)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(50 78)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(78 22)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(78 50)"/><path d="M0 -10L9 -5V5L0 10 -9 5V-5Z" transform="translate(78 78)"/></svg><span class="v6-option-label">Sześciokąty</span></button><button type="button" class="preset-btn" data-lid-pattern="circles" aria-label="Kółka"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><circle cx="22" cy="22" r="9"/><circle cx="22" cy="50" r="9"/><circle cx="22" cy="78" r="9"/><circle cx="50" cy="22" r="9"/><circle cx="50" cy="50" r="9"/><circle cx="50" cy="78" r="9"/><circle cx="78" cy="22" r="9"/><circle cx="78" cy="50" r="9"/><circle cx="78" cy="78" r="9"/></svg><span class="v6-option-label">Kółka</span></button><button type="button" class="preset-btn" data-lid-pattern="diamond" aria-label="Romby"><svg class="v6-option-icon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="90" height="90" rx="6" fill="currentColor" fill-opacity=".06"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(22 22)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(22 50)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(22 78)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(50 22)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(50 50)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(50 78)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(78 22)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(78 50)"/><path d="M0 -10L10 0 0 10 -10 0Z" transform="translate(78 78)"/></svg><span class="v6-option-label">Romby</span></button></div><div id="lidSpaceNotice" class="lid-note" hidden>Brakuje miejsca na otwory. Pokrywka jest pełna. Zmniejsz otwory lub gałkę.</div><select hidden id="bin-lid-pattern" style="display:none"><option value="solid">Pełna</option><option value="hex">Sześciokąty</option><option value="circles">Kółka</option><option value="diamond">Romby</option></select></div><div class="slider-row"><label for="bin-lid-pat-size">Rozmiar otworu <strong id="val-bin-lid-pat-size">6 mm</strong></label><input type="range" id="bin-lid-pat-size" min="3" max="18" step="0.5" value="6" /></div><div class="slider-row"><label for="bin-lid-pat-gap">Odstęp otworów <strong id="val-bin-lid-pat-gap">3.2 mm</strong></label><input type="range" id="bin-lid-pat-gap" min="2.4" max="10" step="0.2" value="3.2" /></div><div class="slider-row slider-span-2"><label for="bin-lid-lip"><span>Kołnierz ustalający (luz 0.35 mm)</span><strong id="val-bin-lid-lip">6 mm</strong></label>
+                      <input type="range" id="bin-lid-lip" min="3" max="14" step="1" value="6" />
+                    </div>
+                  </div>
+                  <p class="lid-note">Przegrody obniżają się automatycznie o <strong>kołnierz + 2 mm</strong>. Każdy pojedynczy element mieści się w <strong>240×240×260 mm</strong> (zestaw na stole może być szerszy – druk pojedynczo).</p>
+                </div>
+              </div>
+            </details>
+
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:7px; padding-top:4px;">
+            <label class="material71">Materiał<select id="bin-material" class="input"></select></label>
+            <div style="border:1px solid var(--border);border-radius:10px;padding:12px"><span>Szacowana cena brutto / 1 szt.</span><div id="bin-live-price" style="font-size:1.6rem;font-weight:700" aria-live="polite">—</div><small><span id="live-material">PLA</span> · Standard 0,2 mm · 20% wypełnienia · bez wysyłki</small></div><button type="button" id="btn-bin-quote" class="tool-btn btn-primary" style="width:100%; padding:11px; font-size:0.93rem;">
+              Dodaj do koszyka
+            </button>
+            <button type="button" id="btn-bin-download" class="tool-btn" style="width:100%; padding:10px; font-size:0.88rem;">
+              ⬇ Pobierz za darmo plik STL
+            </button>
+            <button type="button" id="btn-bin-save" class="tool-btn" style="width:100%; padding:8px; font-size:0.82rem;">
+              ♥ Zapisz projekt
+            </button>
+            <section hidden style="display:none!important"><strong>Kod produktu – test</strong><button type="button" class="tool-btn btn-primary" id="sp-code-create">Wygeneruj kod produktu</button><input id="sp-project-code" type="text" readonly aria-label="Wygenerowany kod produktu" style="width:100%;min-width:0;box-sizing:border-box" placeholder="Kod produktu"><button type="button" class="tool-btn" id="sp-code-copy">Kopiuj kod</button><label for="sp-code-input">Wpisz kod produktu</label><input id="sp-code-input" type="text" maxlength="12004" style="width:100%;min-width:0;box-sizing:border-box" placeholder="SP1.…" autocomplete="off" spellcheck="false"><button type="button" class="tool-btn" id="sp-code-load">Odtwórz produkt z kodu</button><button type="button" class="tool-btn" id="sp-code-report">Pobierz raport JSON</button><p id="sp-code-status" role="status" style="font-size:12px;overflow-wrap:anywhere"></p></section><label style="font-size:12px;color:var(--muted);padding:10px 0"><input type="checkbox" id="sp-report-consent" checked> Wysyłaj raporty błędów z parametrami modelu</label>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 3: SKLEP (CENY BRUTTO + ULUBIONE)                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-sklep" class="tab-view">
+      <div class="page-head">
+        <div>
+          <h1>Sklep</h1>
+          <p>Wybierz kategorię produktów i dodaj wybrane pozycje do koszyka lub ulubionych. Wszystkie podane ceny są cenami brutto.</p>
+        </div>
+      </div>
+
+      <div class="cat-filters" id="cat-filters"></div>
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 4: INNE USŁUGI                                               -->
+    <!-- ===================================================================== -->
+    <section id="tab-inne-uslugi" class="tab-view">
+      <div class="page-head">
+        <div>
+          <h1>Inne usługi</h1>
+          <p>Poza drukiem i projektowaniem 3D realizujemy również poniższe zlecenia. Skontaktuj się z nami po szybką wycenę.</p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">💻</div>
+          <span class="service-region">Zdalnie · Cała Polska</span>
+          <h2>Tworzenie stron WWW</h2>
+          <p>Proste, szybkie i nowoczesne strony internetowe dla firm, warsztatów i usługodawców — dokładnie takie jak ta.</p>
+          <ul class="service-list">
+            <li>Strony wizytówki, katalogi i formularze wyceny</li>
+            <li>Pełne dopasowanie do telefonów i komputerów</li>
+            <li>Szybkie ładowanie bez drogiego abonamentu</li>
+            <li>Pomoc w podpięciu domeny i poczty</li>
+          </ul>
+          <div class="service-actions">
+            <a href="https://wa.me/48539057972?text=Dzie%C5%84%20dobry%2C%20jestem%20zainteresowany%20stworzeniem%20strony%20WWW." target="_blank" rel="noopener" class="tool-btn btn-wa">WhatsApp</a>
+            <a href="mailto:kontakt@slowprint.pl?subject=Zapytanie%20o%20stron%C4%99%20WWW" class="tool-btn btn-primary">E-mail</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">💦</div>
+          <span class="service-region">Zasięg: Cała Polska</span>
+          <h2>Mycie dachów, elewacji i chodników</h2>
+          <p>Skuteczne czyszczenie ciśnieniowe i odświeżanie powierzchni zewnętrznych dla domów i obiektów firmowych.</p>
+          <ul class="service-list">
+            <li>Mycie dachów (dachówka, blachodachówka)</li>
+            <li>Czyszczenie elewacji z glonów, kurzu i zacieków</li>
+            <li>Mycie kostki brukowej, chodników i podjazdów</li>
+            <li>Indywidualna wycena na podstawie metrażu</li>
+          </ul>
+          <div class="service-actions">
+            <a href="tel:+48539057972" class="tool-btn">Zadzwoń</a>
+            <a href="https://wa.me/48539057972?text=Dzie%C5%84%20dobry%2C%20prosz%C4%99%20o%20wycen%C4%99%20mycia%20dachu%2Felewacji%2Fchodnika." target="_blank" rel="noopener" class="tool-btn btn-wa">WhatsApp</a>
+            <a href="mailto:kontakt@slowprint.pl?subject=Zapytanie%20-%20mycie%20dach%C3%B3w%2C%20elewacji%20i%20chodnik%C3%B3w" class="tool-btn btn-primary">E-mail</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🚗</div>
+          <span class="service-region">Piotrków Trybunalski i okolice</span>
+          <h2>Sprzątanie samochodów</h2>
+          <p>Dokładne, kompleksowe odkurzanie i odświeżanie wnętrza auta — szybko, solidnie i z dbałością o detale.</p>
+          <ul class="service-list">
+            <li>Kompleksowe odkurzanie foteli, podłogi i bagażnika</li>
+            <li>Czyszczenie zakamarków, schowków i dywaników</li>
+            <li>Odświeżenie kokpitu i plastików wewnętrznych</li>
+            <li>Dogodne terminy w Piotrkowie Tryb. i okolicach</li>
+          </ul>
+          <div class="service-actions">
+            <a href="tel:+48539057972" class="tool-btn">Zadzwoń</a>
+            <a href="https://wa.me/48539057972?text=Dzie%C5%84%20dobry%2C%20chcia%C5%82bym%20um%C3%B3wi%C4%87%20sprz%C4%85tanie%20samochodu%20(Piotrk%C3%B3w%20Trybunalski%20i%20okolice)." target="_blank" rel="noopener" class="tool-btn btn-wa">WhatsApp</a>
+            <a href="mailto:kontakt@slowprint.pl?subject=Zapytanie%20-%20sprz%C4%85tanie%20samochodu" class="tool-btn btn-primary">E-mail</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 5: KONTAKT                                                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-kontakt" class="tab-view">
+      <div class="page-head">
+        <div>
+          <h1>Kontakt</h1>
+          <p>Masz plik STEP, rysunek techniczny, zapytanie o projekt 3D albo inną usługę? Napisz lub zadzwoń.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div class="info-row"><strong>Właściciel</strong><span>Krzysztof Słowicki</span></div>
+          <div class="info-row"><strong>Telefon</strong><a href="tel:+48539057972">+48 539 057 972</a></div>
+          <div class="info-row"><strong>E-mail</strong><a href="mailto:kontakt@slowprint.pl">kontakt@slowprint.pl</a></div>
+          <div class="info-row"><strong>Adres / Pracownia</strong><span>Błogie Szlacheckie, 26-341 Mniszków</span></div>
+          <div class="info-row"><strong>Godziny pracy</strong><span>Pn–Pt: 8:00–16:00</span></div>
+          <a href="https://wa.me/48539057972?text=Dzie%C5%84%20dobry%2C%20pisz%C4%99%20ze%20strony%20SlowPrint." target="_blank" rel="noopener" class="tool-btn btn-wa" style="padding:11px; margin-top:4px;">
+            💬 Napisz na WhatsApp
+          </a>
+        </div>
+
+        <form class="panel" id="contact-form" autocomplete="on">
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div>
+            <label class="field-label" for="cf-name">Imię i nazwisko *</label>
+            <input id="cf-name" type="text" name="name" class="input" required autocomplete="name" placeholder="Jan Kowalski" />
+          </div>
+          <div>
+            <label class="field-label" for="cf-email">E-mail *</label>
+            <input id="cf-email" type="email" name="email" class="input" required autocomplete="email" placeholder="jan@example.com" />
+          </div>
+          <div>
+            <label class="field-label" for="cf-msg">Wiadomość *</label>
+            <textarea id="cf-msg" name="message" rows="4" required autocomplete="off" placeholder="Opisz, czego potrzebujesz..."></textarea>
+          </div>
+          <button type="submit" class="tool-btn btn-primary" style="padding:12px;">Wyślij wiadomość</button>
+          <div id="contact-status" class="status-msg hidden"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ZAKŁADKA 6: MOJE ZAMÓWIENIA (SUPABASE + HISTORIA SPRAW)               -->
+    <!-- ===================================================================== -->
+    <section id="tab-zamowienia" class="tab-view">
+      <div class="page-head">
+        <div>
+          <h1>Moje zamówienia</h1>
+          <p>Śledź wysłane zapytania o wycenę i aktualne statusy realizacji swoich spraw.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="btn-refresh-orders" class="tool-btn hidden">↻ Odśwież statusy</button>
+          <button type="button" id="btn-orders-login" class="tool-btn btn-primary">Zaloguj się</button>
+        </div>
+      </div>
+
+      <div id="orders-container" class="orders-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <img src="/assets/asset-1.97257b7ee3ca.svg" alt="SlowPrints" class="footer-brand" data-brand-variant="symbol" />
+      <span>© 2026 SlowPrint · Krzysztof Słowicki · Błogie Szlacheckie, 26-341 Mniszków</span>
+      <div class="footer-links">
+        <button type="button" id="open-terms" class="link-btn">Regulamin serwisu</button>
+        <span>·</span>
+        <span>Dane z formularzy służą wyłącznie do obsługi wyceny i kontaktu zwrotnego.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PŁYWAJĄCY WIDGET CZATU WHATSAPP -->
+  <div class="wa-widget">
+    <div class="wa-popup" id="wa-popup" role="dialog" aria-label="Szybki kontakt WhatsApp">
+      <div class="wa-popup-head">
+        <div>
+          <strong>SlowPrint – Szybki kontakt</strong>
+          <small>Odpowiadamy najszybciej jak to możliwe</small>
+        </div>
+        <button type="button" class="wa-close-btn" id="wa-close" aria-label="Zamknij okno czatu">✕</button>
+      </div>
+      <div class="wa-popup-body">
+        <div class="wa-bubble">
+          Witam! W czym mogę pomóc? Napisz, postaramy się odpowiedzieć jak najszybciej.
+        </div>
+        <textarea id="wa-input" rows="2" placeholder="Wpisz swoją wiadomość..."></textarea>
+        <button type="button" id="wa-send" class="tool-btn btn-wa" style="width:100%; padding:10px;">
+          Wyślij na WhatsApp →
+        </button>
+      </div>
+    </div>
+    <button type="button" class="wa-fab" id="wa-fab" aria-label="Otwórz szybki kontakt WhatsApp" title="Napisz na WhatsApp">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.13c-.24.68-1.42 1.3-1.96 1.34-.5.04-1.03.24-3.47-.72-2.94-1.17-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.82 2.01.89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.29.75 1.24 1.61 2.01 1.11 1 2.04 1.31 2.33 1.46.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.63-.15.26.1 1.65.78 1.93.92.29.14.48.22.55.34.07.12.07.68-.17 1.35z"/>
+      </svg>
+      <span class="wa-unread" id="wa-unread">1</span>
+    </button>
+  </div>
+
+  <!-- MODAL LOGOWANIA / REJESTRACJI (SUPABASE AUTH) -->
+  <div class="modal-bg" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card" style="max-width:430px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="auth-modal-title" style="font-size:1.18rem;">Konto SlowPrint</h2>
+        <button type="button" id="close-auth" class="tool-btn" aria-label="Zamknij">✕</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="auth-tab-login">Logowanie</button>
+        <button type="button" class="auth-tab-btn" id="auth-tab-register">Rejestracja</button>
+      </div>
+
+      <form id="auth-form" style="display:flex; flex-direction:column; gap:11px;">
+        <div>
+          <label class="field-label" for="auth-email">E-mail *</label>
+          <input type="email" id="auth-email" class="input" required autocomplete="email" placeholder="jan@example.com" />
+        </div>
+        <div>
+          <label class="field-label" for="auth-pass">Hasło (min. 6 znaków) *</label>
+          <input type="password" id="auth-pass" class="input" required minlength="6" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <button type="submit" id="auth-submit" class="tool-btn btn-primary" style="padding:11px; font-size:0.94rem;">
+          Zaloguj się
+        </button>
+        <div id="auth-status" class="status-msg hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL ULUBIONYCH I ZAPISANYCH PROJEKTÓW -->
+  <div class="modal-bg" id="wishlist-modal" role="dialog" aria-modal="true" aria-labelledby="wishlist-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="wishlist-modal-title" style="font-size:1.2rem;">Ulubione i zapisane projekty</h2>
+        <button type="button" id="close-wishlist" class="tool-btn" aria-label="Zamknij">✕</button>
+      </div>
+      <div id="wishlist-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KOSZYKA -->
+  <div class="modal-bg" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="cart-modal-title" style="font-size:1.2rem;">Twój koszyk</h2>
+        <button type="button" id="close-cart" class="tool-btn" aria-label="Zamknij koszyk">✕</button>
+      </div>
+
+      <div id="cart-empty" style="color:var(--muted); padding:20px 0; text-align:center;">
+        Koszyk jest pusty. Dodaj produkty ze sklepu lub wyceniony plik STL.
+      </div>
+
+      <div id="order-done" class="order-done-box hidden">
+        <h3>Wycena wysłana do weryfikacji!</h3>
+        <p>Numer Twojego zgłoszenia: <strong id="done-order-id">SP-0000</strong></p>
+        <p id="done-stl-hint" style="color:var(--muted); font-size:0.84rem;">
+          Potwierdzenie otrzymasz do 24h.
+        </p>
+        <a id="done-mailto-btn" href="mailto:kontakt@slowprint.pl" class="tool-btn btn-primary" style="padding:12px; width:100%;">
+          Wyślij plik STL na kontakt@slowprint.pl
+        </a>
+        <button type="button" id="done-close-btn" class="tool-btn" style="width:100%;">Zamknij</button>
+      </div>
+
+      <div id="cart-content" class="hidden">
+        <div id="cart-shipping-box" class="cart-shipping-box">
+          <div id="cart-shipping-text">Do darmowej wysyłki brakuje 250.00 zł brutto.</div>
+          <div class="shipping-progress-track">
+            <div id="cart-shipping-fill" class="shipping-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="cart-list" id="cart-list"></div>
+
+        <div class="cart-total">
+          <span style="color:var(--muted);">Szacowana suma:</span>
+          <div style="text-align:right;">
+            <strong id="cart-total-gross" style="font-size:1.35rem;">0.00 zł brutto</strong>
+          </div>
+        </div>
+
+        <form id="order-form" autocomplete="on" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div>
+            <label class="field-label" for="ord-name">Imię i nazwisko *</label>
+            <input type="text" id="ord-name" name="name" class="input" required autocomplete="name" placeholder="Jan Kowalski" />
+          </div>
+          <div>
+            <label class="field-label" for="ord-email">E-mail *</label>
+            <input type="email" id="ord-email" name="email" class="input" required autocomplete="email" placeholder="jan@example.com" />
+          </div>
+          <div>
+            <label class="field-label" for="ord-phone">Telefon</label>
+            <input type="tel" id="ord-phone" name="tel" class="input" autocomplete="tel" placeholder="+48 500 000 000" />
+          </div>
+          <div>
+            <label class="field-label" for="ord-link">Link do pliku STL (opcjonalnie – nie wymagane dla pojemników z generatora)</label>
+            <input type="url" id="ord-link" name="stl_link" class="input" autocomplete="off" placeholder="https://..." />
+          </div>
+          <div>
+            <label class="field-label" for="ord-notes">Uwagi (np. kolor filamentu, faktura VAT)</label>
+            <textarea id="ord-notes" name="notes" rows="2" autocomplete="off" placeholder="Dodatkowe informacje..."></textarea>
+          </div>
+          <button type="submit" class="tool-btn btn-ok" style="padding:12px; font-size:0.95rem;">
+            Wyślij wycenę do weryfikacji
+          </button>
+          <p class="disclaimer">
+            * Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
+            Wysyłając zapytanie, akceptujesz <button type="button" id="open-terms-cart" class="link-btn">Regulamin serwisu</button>.
+          </p>
+          <div id="order-status" class="status-msg hidden"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGULAMINU -->
+  <div class="modal-bg" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 id="terms-modal-title" style="font-size:1.2rem;">Regulamin serwisu SlowPrint</h2>
+        <button type="button" id="close-terms" class="tool-btn" aria-label="Zamknij regulamin">✕</button>
+      </div>
+      <div class="terms-body">
+        <h3>§ 1. Postanowienia ogólne</h3>
+        <p>Serwis <strong>slowprint.pl</strong> prowadzony jest przez <strong>SlowPrint – Krzysztof Słowicki</strong>, Błogie Szlacheckie, 26-341 Mniszków, e-mail: <strong>kontakt@slowprint.pl</strong>, tel.: <strong>+48 539 057 972</strong>.</p>
+
+        <h3>§ 2. Wycena online i składanie zamówień</h3>
+        <ul>
+          <li>Kalkulator druku 3D działający na stronie generuje <strong>wycenę orientacyjną (brutto)</strong> na podstawie geometrii pliku STL.</li>
+          <li>Wysłanie formularza z koszyka lub wiadomości e-mail stanowi zapytanie ofertowe. Do zawarcia umowy dochodzi po indywidualnej weryfikacji pliku w slicerze oraz potwierdzeniu ostatecznej ceny, kosztów dostawy i terminu realizacji przez SlowPrint (zazwyczaj do 24h) oraz akceptacji klienta.</li>
+          <li>Pliki STL do wycenionych pozycji można przekazać w formie linku w koszyku lub w odpowiedzi mailowej na adres kontakt@slowprint.pl z podaniem numeru zgłoszenia.</li>
+        </ul>
+
+        <h3>§ 3. Dostawa i darmowa wysyłka</h3>
+        <ul>
+          <li>Dla zamówień o wartości <strong>minimum 250,00 zł brutto</strong> wysyłka na terenie Polski jest <strong>bezpłatna (0 zł)</strong>.</li>
+          <li>Dla zamówień poniżej 250,00 zł brutto koszt dostawy (kurier lub paczkomat) podawany jest w wiadomości potwierdzającej zamówienie przed jego realizacją.</li>
+          <li>Możliwy jest również odbiór osobisty po wcześniejszym ustaleniu terminu.</li>
+        </ul>
+
+        <h3>§ 4. Prawa autorskie i poufność plików</h3>
+        <p>Klient oświadcza, że posiada prawa do zlecenia wykonania wydruku 3D na podstawie przesłanych plików. Przekazane modele 3D są wykorzystywane wyłącznie w celu wyceny oraz realizacji zamówienia i nie są udostępniane osobom trzecim.</p>
+
+        <h3>§ 5. Odstąpienie od umowy i reklamacje</h3>
+        <ul>
+          <li>W przypadku gotowych produktów ze sklepu konsumentowi przysługuje prawo odstąpienia od umowy w terminie 14 dni od otrzymania przesyłki.</li>
+          <li>Zgodnie z art. 38 pkt 3 ustawy o prawach konsumenta, prawo odstąpienia od umowy nie przysługuje w odniesieniu do przedmiotów nieprefabrykowanych, wyprodukowanych według indywidualnej specyfikacji klienta (w tym wydruków 3D z przesłanych plików STL oraz generatora).</li>
+          <li>Wszelkie reklamacje dotyczące wad fizycznych lub niezgodności towaru z umową należy zgłaszać na adres <strong>kontakt@slowprint.pl</strong>. Reklamacje rozpatrywane są w terminie do 14 dni.</li>
+        </ul>
+
+        <h3>§ 6. Dane osobowe (RODO) i konto klienta</h3>
+        <p>Administratorem danych osobowych przekazanych w formularzach i przy rejestracji konta jest Krzysztof Słowicki (SlowPrint). Dane przetwarzane są wyłącznie w celu obsługi zapytania, przygotowania wyceny, prowadzenia historii zamówień i kontaktu zwrotnego. Klient ma prawo do wglądu w swoje dane, ich poprawiania oraz żądania ich usunięcia poprzez kontakt na adres kontakt@slowprint.pl.</p>
+      </div>
+      <div style="margin-top:18px; text-align:right;">
+        <button type="button" id="close-terms-bottom" class="tool-btn btn-primary">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/app.460d57bb9524.js"></script>
+</body>
+</html>
