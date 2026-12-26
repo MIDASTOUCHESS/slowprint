@@ -128,7 +128,7 @@
         }
       } catch (err) {
         authStatus.className = 'status-msg status-err';
-        authStatus.textContent = err?.message === 'Invalid login credentials'
+        authStatus.textContent = /fetch|network/i.test(err?.message) ? 'Brak połączenia z usługą kont. Spróbuj później lub zamów jako gość.' : err?.message === 'Invalid login credentials'
           ? 'Nieprawidłowy e-mail lub hasło.'
           : (err?.message || 'Wystąpił błąd logowania.');
       } finally {
@@ -147,9 +147,17 @@
     });
 
     // Lokalna kopia zapytań (dla gości, którzy jeszcze się nie zalogowali)
+    const guestCopy = ({order_code, created_at, status, items, total_gross}) =>
+      ({order_code, created_at, status, items, total_gross, user_id:null});
     let localOrders = [];
-    try { localOrders = JSON.parse(localStorage.getItem('sp_local_orders') || '[]'); } catch (e) { localOrders = []; }
-    function saveLocalOrder(ord) {
+    try {
+      const old = JSON.parse(localStorage.getItem('sp_local_orders') || '[]');
+      localOrders = old.filter(o=>o?.user_id===null).map(guestCopy);
+      localStorage.setItem('sp_local_orders', JSON.stringify(localOrders));
+    } catch {}
+    function saveLocalOrder(record) {
+      if(record.user_id !== null) return;
+      const ord = guestCopy(record);
       localOrders.unshift(ord);
       if (localOrders.length > 20) localOrders.pop();
       try { localStorage.setItem('sp_local_orders', JSON.stringify(localOrders)); } catch (e) {}
@@ -190,7 +198,7 @@
             <ul class="order-items-ul">
               ${items.map(it => `
                 <li>
-                  <strong>${esc(it.name)}</strong> × ${it.qty} szt. — <strong>${(Number(it.unitPriceGross || 0) * Number(it.qty || 1)).toFixed(2)} zł brutto</strong>
+                  <strong>${esc(it.name)}</strong> × ${esc(String(it.qty))} szt. — <strong>${(Number(it.unitPriceGross || 0) * Number(it.qty || 1)).toFixed(2)} zł brutto</strong>
                   ${it.details ? `<small>${esc(it.details)}</small>` : ''}
                   ${it.binSpec ? `<small style="color:var(--accent);">${esc(it.binSpec)}</small>` : ''}
                 </li>
@@ -211,7 +219,10 @@
       }).join('');
     }
 
+    let ordersVersion = 0;
     async function loadOrders() {
+      const version = ++ordersVersion;
+      const owner = currentUser?.id;
       if (!currentUser) {
         if (localOrders.length > 0) {
           ordersContainer.innerHTML = `
@@ -244,14 +255,16 @@
       ordersContainer.innerHTML = '<div class="empty-state-box"><p>Ładowanie Twoich zamówień...</p></div>';
       const { data, error } = await supabase
         .from('orders')
-        .select('*')
+        .select('user_id,order_code,created_at,status,items,total_gross')
+        .eq('user_id', owner)
         .order('created_at', { ascending: false });
 
+      if (version !== ordersVersion || owner !== currentUser?.id) return;
       if (error) {
         ordersContainer.innerHTML = `<div class="status-msg status-err">Nie udało się pobrać zamówień (${esc(error.message)}).</div>`;
         return;
       }
-      renderOrderCards(data || [], true);
+      renderOrderCards((data || []).filter(o => o.user_id === owner), true);
     }
 
     btnRefreshOrders.addEventListener('click', loadOrders);

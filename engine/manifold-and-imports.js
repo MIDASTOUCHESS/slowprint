@@ -3,7 +3,7 @@
     import { STLLoader } from 'three/addons/loaders/STLLoader.js';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    import { createClient } from '{{ASSET:supabase-2.121.0.js}}';
 
 
     let CSG, loadingCSG;

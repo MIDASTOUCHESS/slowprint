@@ -52,16 +52,16 @@
 
       const saveOrderToDb = async () => {
         try {
-          const { error } = await supabase.from('orders').insert([dbRecord]);
-          if (error) console.warn('Supabase insert error:', error.message);
+          const { error } = await supabase.from('orders').insert([dbRecord]).abortSignal(AbortSignal.timeout(8000));
+          return !error;
         } catch (err) {
-          console.warn('Supabase insert exception:', err);
+          return false;
         }
       };
 
       let res = { ok: false, message: `Błąd wysyłki. Napisz na ${CONTACT_EMAIL}.` };
       try {
-        const [mailRes] = await Promise.all([
+        const [mailRes, saved] = await Promise.all([
           sendViaWeb3Forms({
             subject: `SlowPrint – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
             name: customerName, email: customerEmail, phone: customerPhone,
@@ -80,7 +80,7 @@
           }),
           saveOrderToDb()
         ]);
-        res = mailRes;
+        res = {...mailRes, saved};
       } catch (err) {
         console.error(err);
       }
@@ -109,6 +109,9 @@
         } else {
           mailtoBtn.classList.add('hidden');
           stlHint.textContent = 'Potwierdzenie i termin realizacji otrzymasz do 24h na podany adres e-mail.';
+        }
+        if(!res.saved && dbRecord.user_id) {
+          stlHint.textContent += ' Formularz wysłano, ale nie potwierdzono zapisu na koncie. Zachowaj numer zgłoszenia i nie wysyłaj go ponownie.';
         }
         orderDoneEl.classList.remove('hidden');
       } else {

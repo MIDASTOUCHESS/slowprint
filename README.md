@@ -22,3 +22,7 @@ Edytuj pliki źródłowe, nie dist/index.html. Uruchom `python build.py` (Python
 
 Pliki JS są fragmentami jednego modułu ES, nie niezależnymi modułami runtime. Nie zmieniaj kolejności składania bez analizy zależności. Kolejny etap: wydzielenie kontraktów danych, importów i rejestru generatorów.
 
+
+## Konta
+Adres i publiczny klucz są w config/settings.js. Nigdy nie wstawiaj klucza service_role ani secret. Po zmianach uruchom py build.py.
+Pliki database nie są wykonywane przy publikacji. Najpierw sprawdź stan tabeli i polityk przez 01-check.sql. Plik 02-orders.sql jest propozycją dla nowej tabeli. Dla istniejącej bazy najpierw sprawdź zgodność typów, uprawnienia kolumn, zależności i wykonaj kopię. Sprawdź na dwóch kontach, czy A widzi tylko swoje rekordy i nie może zapisać zamówienia z ID konta B. Gość ma móc wstawić rekord wyłącznie z pustym user_id i nie może czytać tabeli.
