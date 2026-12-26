@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SlowPrint – Wycena druku 3D, generator pojemników i usługi</title>
-  <meta name="description" content="Wgraj plik STL lub zamów projektowanie 3D. Podgląd 3D, darmowy generator pojemników do druku 3D, sklep oraz dodatkowe usługi." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="SlowPrint – Wycena projektu 3D, generator pojemników i usługi" />
-  <meta property="og:description" content="Automatyczna wycena plików STL w przeglądarce, projektowanie 3D, generator pojemników oraz sklep." />
-  <meta property="og:url" content="https://slowprint.pl/" />
+  <title>SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)</title>
+<meta name="description" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL). Ustaw wymiary, dodaj przegrody lub pokrywkę. Pobierz STL bez konta albo zamów wydruk.">
+<link rel="canonical" href="https://slowprint.pl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)">
+<meta property="og:description" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL). Ustaw wymiary, dodaj przegrody lub pokrywkę. Pobierz STL bez konta albo zamów wydruk.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://slowprint.pl{{ASSET:asset-4.svg}}">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SlowPrint", "description": "SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)", "url": "https://slowprint.pl/", "applicationCategory": "DesignApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak zrobić własne pudełko, jeśli nie umiem projektować?", "acceptedAnswer": {"@type": "Answer", "text": "Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki."}}, {"@type": "Question", "name": "Czy podczas drukowania trzeba włączać podpory?", "acceptedAnswer": {"@type": "Answer", "text": "Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem."}}, {"@type": "Question", "name": "Jaką grubość ścianki ustawić?", "acceptedAnswer": {"@type": "Answer", "text": "Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku."}}, {"@type": "Question", "name": "Czy mogę sprzedawać wydrukowane pojemniki?", "acceptedAnswer": {"@type": "Answer", "text": "Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu."}}, {"@type": "Question", "name": "Czy muszę mieć drukarkę 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka."}}]}</script>
+<meta property="og:url" content="https://slowprint.pl/" />
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="{{ASSET:asset-1.svg}}" />
 
   <script>{{FILE:core/branding.js}}</script>
@@ -17,7 +22,7 @@
 
   <script type="importmap">{"imports": {"three": "{{ASSET:three.js}}", "three/addons/controls/OrbitControls.js": "{{ASSET:OrbitControls.js}}", "three/addons/loaders/STLLoader.js": "{{ASSET:STLLoader.js}}", "three/addons/environments/RoomEnvironment.js": "{{ASSET:RoomEnvironment.js}}"}}</script>
 <style>{{FILE:core/styles/02.css}}</style><script>{{FILE:core/diagnostics.js}}</script>
-<style>{{FILE:core/styles/03.css}}</style><style>{{FILE:core/styles/04.css}}</style><style>{{FILE:core/styles/05.css}}</style><style>{{FILE:core/styles/06.css}}</style><style>{{FILE:core/styles/07.css}}</style></head>
+<style>{{FILE:core/styles/03.css}}</style><style>{{FILE:core/styles/04.css}}</style><style>{{FILE:core/styles/05.css}}</style><style>{{FILE:core/styles/06.css}}</style><style>{{FILE:core/styles/07.css}}</style><style>{{FILE:core/styles/start.css}}</style></head>
 <body>
 
   <!-- PASEK DARMOWEJ WYSYŁKI -->
@@ -31,13 +36,13 @@
   <!-- NAWIGACJA (ZALANDO-STYLE IKONY SVG: MOTYW, KONTO, SERCE, TORBA) -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="#wycena" class="brand" data-tab="wycena">
+      <a href="#generator" class="brand" data-tab="generator">
         <img src="{{ASSET:asset-4.svg}}" alt="SlowPrints" class="brand-logo" data-brand-variant="horizontal" />
       </a>
       <div class="nav-right">
         <div class="nav-links">
-          <button type="button" class="nav-btn active" data-tab="wycena">Wycena projektu</button>
-          <button type="button" class="nav-btn" data-tab="generator">Generator pojemników</button>
+          <button type="button" class="nav-btn" data-tab="wycena">Wycena projektu</button>
+          <button type="button" class="nav-btn active" data-tab="generator">Generator pojemników</button>
           <button type="button" class="nav-btn" data-tab="sklep">Sklep</button>
           <button type="button" class="nav-btn" data-tab="inne-uslugi">Inne usługi</button>
           <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
@@ -314,6 +319,7 @@
     </div>
   </div>
 
-  <script type="module">{{FILE:engine/manifold-and-imports.js}}{{FILE:config/settings.js}}{{FILE:modules/account.js}}{{FILE:modules/wishlist.js}}{{FILE:commerce/forms.js}}{{FILE:engine/scene-theme.js}}{{FILE:commerce/cart.js}}{{FILE:core/navigation.js}}{{FILE:commerce/shop.js}}{{FILE:commerce/quote.js}}{{FILE:generators/containers.js}}{{FILE:commerce/orders.js}}{{FILE:core/whatsapp.js}}</script>
+  <script type="module">{{FILE:engine/manifold-and-imports.js}}{{FILE:config/settings.js}}{{FILE:modules/account.js}}{{FILE:modules/wishlist.js}}{{FILE:commerce/forms.js}}{{FILE:engine/scene-theme.js}}{{FILE:commerce/cart.js}}{{FILE:core/navigation.js}}{{FILE:commerce/shop.js}}{{FILE:commerce/quote.js}}{{FILE:generators/containers.js}}{{FILE:commerce/orders.js}}{{FILE:core/whatsapp.js}}
+{{FILE:core/start.js}}</script>
 </body>
 </html>

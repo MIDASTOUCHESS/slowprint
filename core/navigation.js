@@ -26,7 +26,7 @@
 
     function syncTabFromHash() {
       const hash = window.location.hash.replace('#', '');
-      if (validTabs.includes(hash)) openTab(hash, false);
+      openTab(validTabs.includes(hash)?hash:'generator', false);
     }
     window.addEventListener('hashchange', syncTabFromHash);
 

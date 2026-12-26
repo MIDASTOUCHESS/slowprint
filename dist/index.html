@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SlowPrint – Wycena druku 3D, generator pojemników i usługi</title>
-  <meta name="description" content="Wgraj plik STL lub zamów projektowanie 3D. Podgląd 3D, darmowy generator pojemników do druku 3D, sklep oraz dodatkowe usługi." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="SlowPrint – Wycena projektu 3D, generator pojemników i usługi" />
-  <meta property="og:description" content="Automatyczna wycena plików STL w przeglądarce, projektowanie 3D, generator pojemników oraz sklep." />
-  <meta property="og:url" content="https://slowprint.pl/" />
+  <title>SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)</title>
+<meta name="description" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL). Ustaw wymiary, dodaj przegrody lub pokrywkę. Pobierz STL bez konta albo zamów wydruk.">
+<link rel="canonical" href="https://slowprint.pl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)">
+<meta property="og:description" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL). Ustaw wymiary, dodaj przegrody lub pokrywkę. Pobierz STL bez konta albo zamów wydruk.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://slowprint.pl/assets/asset-4.b4cac32493e9.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SlowPrint", "description": "SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)", "url": "https://slowprint.pl/", "applicationCategory": "DesignApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PLN"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak zrobić własne pudełko, jeśli nie umiem projektować?", "acceptedAnswer": {"@type": "Answer", "text": "Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki."}}, {"@type": "Question", "name": "Czy podczas drukowania trzeba włączać podpory?", "acceptedAnswer": {"@type": "Answer", "text": "Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem."}}, {"@type": "Question", "name": "Jaką grubość ścianki ustawić?", "acceptedAnswer": {"@type": "Answer", "text": "Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku."}}, {"@type": "Question", "name": "Czy mogę sprzedawać wydrukowane pojemniki?", "acceptedAnswer": {"@type": "Answer", "text": "Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu."}}, {"@type": "Question", "name": "Czy muszę mieć drukarkę 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka."}}]}</script>
+<meta property="og:url" content="https://slowprint.pl/" />
   <link id="site-favicon" rel="icon" type="image/svg+xml" href="/assets/asset-1.97257b7ee3ca.svg" />
 
   <script>
@@ -34,7 +39,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/assets/style.ff0a8955f0cd.css">
+  <link rel="stylesheet" href="/assets/style.2068dc0e7bdd.css">
 
   <script type="importmap">{"imports": {"three": "/assets/three.3e690ac7d180.js", "three/addons/controls/OrbitControls.js": "/assets/OrbitControls.5a44a9e86a2a.js", "three/addons/loaders/STLLoader.js": "/assets/STLLoader.896d006a48b8.js", "three/addons/environments/RoomEnvironment.js": "/assets/RoomEnvironment.e21f41b7ef20.js"}}</script>
 <script>
@@ -94,13 +99,13 @@
   <!-- NAWIGACJA (ZALANDO-STYLE IKONY SVG: MOTYW, KONTO, SERCE, TORBA) -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="#wycena" class="brand" data-tab="wycena">
+      <a href="#generator" class="brand" data-tab="generator">
         <img src="/assets/asset-4.b4cac32493e9.svg" alt="SlowPrints" class="brand-logo" data-brand-variant="horizontal" />
       </a>
       <div class="nav-right">
         <div class="nav-links">
-          <button type="button" class="nav-btn active" data-tab="wycena">Wycena projektu</button>
-          <button type="button" class="nav-btn" data-tab="generator">Generator pojemników</button>
+          <button type="button" class="nav-btn" data-tab="wycena">Wycena projektu</button>
+          <button type="button" class="nav-btn active" data-tab="generator">Generator pojemników</button>
           <button type="button" class="nav-btn" data-tab="sklep">Sklep</button>
           <button type="button" class="nav-btn" data-tab="inne-uslugi">Inne usługi</button>
           <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
@@ -174,7 +179,7 @@
     <!-- ===================================================================== -->
     <!-- ZAKŁADKA 1: WYCENA PROJEKTU (STL + PROJEKTOWANIE)                     -->
     <!-- ===================================================================== -->
-    <section id="tab-wycena" class="tab-view active">
+    <section id="tab-wycena" class="tab-view">
       <div class="page-head">
         <div>
           <h1>Wycena projektu 3D</h1>
@@ -371,14 +376,11 @@
     <!-- ===================================================================== -->
     <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
     <!-- ===================================================================== -->
-    <section id="tab-generator" class="tab-view">
-      <div class="page-head">
-        <div>
-          <h1>Generator pojemników i organizerów 3D</h1>
-        </div>
-      </div>
-
-      <div role="status" id="engine-status" hidden></div><div class="calc-grid" inert>
+    <section id="tab-generator" class="tab-view active">
+<header class="sp-intro"><h1>Stwórz pojemnik na wymiar do druku 3D</h1>
+<p>Ustaw wymiary, dodaj przegrody lub pokrywkę i pobierz darmowy plik STL.</p>
+<button type="button" id="sp-ideas">Wybierz gotowy projekt ↓</button></header>
+<div role="status" id="engine-status" hidden></div><div class="calc-grid" inert>
         <div class="calc-left">
           <div class="stage-wrap" id="bin-stage">
             <canvas id="bin-canvas"></canvas><div id="wallMarker" style="position:absolute;display:none;background:#16cfff;border-radius:4px;box-shadow:0 0 0 1px #07395b;pointer-events:none;z-index:3"></div><div id="wallDone" class="tool-btn btn-primary hidden" style="position:absolute;right:14px;bottom:14px;z-index:6;white-space:nowrap;pointer-events:none;background:#dc2626;color:white;border:2px solid white;box-shadow:0 2px 8px #0005">↔ Pociągnij ścianę, aby przesunąć</div>
@@ -418,64 +420,15 @@
             <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w 240×240×260 mm</span>
           </div>
 
-          <div class="steps-box" aria-label="Jak złożyć zamówienie">
-            <div class="steps-head">
-              <div class="steps-title">Jak złożyć zamówienie</div>
-            </div>
-            <div class="steps-grid">
-              <div class="step-card">
-                <div class="step-visual" aria-hidden="true">
-                  <span class="step-tag">01</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-                    <path d="m3.3 7 8.7 5 8.7-5"/>
-                    <path d="M12 22V12"/>
-                  </svg>
-                </div>
-                <div class="step-body">
-                  <strong>Wybierz model</strong>
-                  <span>Wgraj STL, stwórz pojemnik w generatorze lub wybierz projektowanie 3D.</span>
-                </div>
-              </div>
-
-              <div class="step-card">
-                <div class="step-visual step-2" aria-hidden="true">
-                  <span class="step-tag">02</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m22 2-7 20-4-9-9-4Z"/>
-                    <path d="M22 2 11 13"/>
-                  </svg>
-                </div>
-                <div class="step-body">
-                  <strong>Wyślij zapytanie</strong>
-                  <span>Dodaj wycenę do koszyka i wyślij — własny plik STL dołączysz w mailu.</span>
-                </div>
-              </div>
-
-              <div class="step-card">
-                <div class="step-visual step-3" aria-hidden="true">
-                  <span class="step-tag">03</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                    <path d="m9 11 3 3L22 4"/>
-                  </svg>
-                </div>
-                <div class="step-body">
-                  <strong>Potwierdzenie 24h</strong>
-                  <span>Zweryfikujemy model w slicerze, a status sprawdzisz w Moje zamówienia.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="panel" style="gap:11px;">
+          <button type="button" id="btn-bin-download" class="tool-btn btn-primary">Pobierz gotowy plik (STL)</button>
+<small class="sp-free">Za darmo · Bez zakładania konta</small></div>
+<aside class="panel" style="gap:11px;">
           <div class="gen-acc-stack" id="bin-settings">
             <div class="seg-grid-2" aria-label="Tryb kreatora"><button class="preset-btn active" data-level="basic" aria-pressed="true">Podstawowy</button><button class="preset-btn" data-level="advanced" aria-pressed="false">Zaawansowany</button></div>
 <button type="button" class="preset-btn" id="btn-bin-reset" style="width:100%;padding:10px;">↺ Reset ustawień</button>
 
             <!-- 1. KSZTAŁT PUDEŁKA -->
-            <details class="gen-acc" name="bin-settings-accordion" id="acc-shape" open>
+            <details class="gen-acc" name="bin-settings-accordion" id="acc-shape">
               <summary class="gen-acc-head">
                 <span class="gen-acc-num">1</span>
                 <span class="gen-acc-title">Kształt pudełka</span>
@@ -506,7 +459,7 @@
 
 
             <!-- 2. WIELKOŚĆ PUDEŁKA -->
-            <details class="gen-acc" name="bin-settings-accordion" id="acc-dims">
+            <details class="gen-acc" name="bin-settings-accordion" id="acc-dims" open>
               <summary class="gen-acc-head">
                 <span class="gen-acc-num">2</span>
                 <span class="gen-acc-title">Wielkość pudełka</span>
@@ -764,9 +717,7 @@
             <div style="border:1px solid var(--border);border-radius:10px;padding:12px"><span>Szacowana cena brutto / 1 szt.</span><div id="bin-live-price" style="font-size:1.6rem;font-weight:700" aria-live="polite">—</div><small><span id="live-material">PLA</span> · Standard 0,2 mm · 20% wypełnienia · bez wysyłki</small></div><button type="button" id="btn-bin-quote" class="tool-btn btn-primary" style="width:100%; padding:11px; font-size:0.93rem;">
               Dodaj do koszyka
             </button>
-            <button type="button" id="btn-bin-download" class="tool-btn" style="width:100%; padding:10px; font-size:0.88rem;">
-              ⬇ Pobierz za darmo plik STL
-            </button>
+            
             <button type="button" id="btn-bin-save" class="tool-btn" style="width:100%; padding:8px; font-size:0.82rem;">
               ♥ Zapisz projekt
             </button>
@@ -774,7 +725,7 @@
           </div>
         </aside>
       </div>
-    </section>
+    <article class="sp-guide"><section id="sp-examples"><h2>Od czego zacząć? Wybierz gotowy pomysł</h2><p>Wybór szablonu zastąpi bieżące ustawienia.</p><div class="sp-cards"><button disabled type="button" data-idea="drawer"><strong>Organizer do szuflady</strong><span>Dwie przegródki na kable i ładowarki.</span><b>160 × 100 × 45 mm ↗</b></button><button disabled type="button" data-idea="screws"><strong>Pudełko na drobiazgi</strong><span>Dwanaście miejsc na śrubki lub koraliki.</span><b>120 × 90 × 35 mm ↗</b></button><button disabled type="button" data-idea="lid"><strong>Pudełko z pokrywką</strong><span>Zdejmowana pokrywka z uchwytem.</span><b>100 × 80 × 50 mm ↗</b></button><button disabled type="button" data-idea="empty"><strong>Własny projekt od zera</strong><span>Przywróć ustawienia i wpisz własne wymiary.</span><b>Bez przegródek ↗</b></button></div></section><section><h2>Co warto wiedzieć przed wydrukiem?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Co warto wiedzieć przed wydrukiem?"><table><thead><tr><th scope="col">Informacja</th><th scope="col">Szczegóły</th></tr></thead><tbody><tr><th scope="row">Format pliku</th><td>STL. Przed drukiem wybierz profil swojej drukarki w programie do przygotowania wydruku.</td></tr><tr><th scope="row">Jednostki</th><td>Milimetry (mm). Zmierz wnętrze szuflady i zostaw miejsce na swobodne wyjmowanie organizera.</td></tr><tr><th scope="row">Pokrywka</th><td>Generator zostawia 0,35 mm luzu. Dopasowanie zależy też od materiału i ustawień drukarki.</td></tr><tr><th scope="row">Podpory</th><td>Przy prostym pudełku zwykle zbędne. Sprawdź wystające elementy w podglądzie warstw.</td></tr><tr><th scope="row">Programy</th><td>Bambu Studio, PrusaSlicer, Cura i OrcaSlicer.</td></tr></tbody></table></div></section><section><h2>Kiedy warto zrobić pojemnik na wymiar?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Kiedy warto zrobić pojemnik na wymiar?"><table><thead><tr><th scope="col">Cecha</th><th scope="col">SlowPrint</th><th scope="col">Program do projektowania 3D</th><th scope="col">Gotowy plik z internetu</th></tr></thead><tbody><tr><th scope="row">Pierwszy krok</th><td>Wpisujesz wymiary</td><td>Rysujesz kształt</td><td>Szukasz podobnego modelu</td></tr><tr><th scope="row">Wymiary</th><td>Ustawiasz każdy osobno</td><td>Pełna kontrola nad kształtem</td><td>Skalowanie zmienia też grubość ścianek</td></tr><tr><th scope="row">Przegrody</th><td>Wybierasz układ</td><td>Projektujesz je samodzielnie</td><td>Zależą od autora modelu</td></tr></tbody></table></div></section><section><h2>Najczęstsze pytania</h2><details><summary>Jak zrobić własne pudełko, jeśli nie umiem projektować?</summary><p>Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki.</p></details><details><summary>Czy podczas drukowania trzeba włączać podpory?</summary><p>Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem.</p></details><details><summary>Jaką grubość ścianki ustawić?</summary><p>Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku.</p></details><details><summary>Czy mogę sprzedawać wydrukowane pojemniki?</summary><p>Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu.</p></details><details><summary>Czy muszę mieć drukarkę 3D?</summary><p>Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka.</p></details></section></article></section>
 
     <!-- ===================================================================== -->
     <!-- ZAKŁADKA 3: SKLEP (CENY BRUTTO + ULUBIONE)                            -->
@@ -1122,6 +1073,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/app.55c0e71372ba.js"></script>
+  <script type="module" src="/assets/app.545c468c7a7b.js"></script>
 </body>
 </html>

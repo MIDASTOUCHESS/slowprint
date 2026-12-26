@@ -3,6 +3,7 @@
     // =========================================================================
     let cart = [];
     try { cart = JSON.parse(localStorage.getItem('sp_cart_v2') || '[]'); } catch (e) { cart = []; }
+    if (!Array.isArray(cart)) cart=[];
 
     const cartModal = document.getElementById('cart-modal');
     const termsModal = document.getElementById('terms-modal');
@@ -44,17 +45,34 @@
       updateShippingUI();
     }
 
-    function addToCart(item) {
-      const existing = cart.find(c => c.id === item.id && (!item.isExternalStl || (c.colorId === item.colorId && c.materialId===item.materialId && JSON.stringify(c.stlBasis)===JSON.stringify(item.stlBasis))));
-      if (existing) {
-        existing.qty += item.qty;
-        existing.unitPriceGross = item.unitPriceGross;
-        if (item.binSpec) existing.binSpec = item.binSpec;
-        if(item.quoteVolume)Object.assign(existing,{quoteVolume:item.quoteVolume,materialId:item.materialId,details:item.details});
-        if(item.productCode){existing.productCode=item.productCode;existing.generatorVersion=item.generatorVersion;}
-      } else {
-        cart.push({ ...item });
+    const MAX_QUOTE_QTY = 5000;
+    function validCartQty(qty) { return Number.isInteger(qty) && qty >= 1 && qty <= MAX_QUOTE_QTY; }
+    function quoteQty() {
+      const n = Number(document.getElementById('qty').value);
+      return Math.max(1, Math.min(MAX_QUOTE_QTY, Number.isFinite(n) ? Math.trunc(n) : 1));
+    }
+    function sameQuoteBasis(a,b) {
+      return (!a&&!b) || (!!a&&!!b&&a.eff===b.eff&&a.qKey===b.qKey&&a.exp===b.exp);
+    }
+    function setCartQty(item,qty) {
+      if (!validCartQty(qty)) return false;
+      if (item.stlBasis) {
+        const basis = {...item.stlBasis,qty};
+        const price = stlUnitPrice(basis,item.materialId);
+        if (price===null || !Number.isFinite(price)) return false;
+        item.stlBasis=basis; item.unitPriceGross=price;
       }
+      item.qty=qty;
+      return true;
+    }
+    function addToCart(item) {
+      const existing = cart.find(c => c.id === item.id && c.colorId === item.colorId &&
+        c.materialId===item.materialId && sameQuoteBasis(c.stlBasis,item.stlBasis));
+      const next = {...(existing||item),...item};
+      if (!setCartQty(next, (existing?.qty||0)+item.qty)) {
+        alert('Nieprawidłowa wycena lub przekroczono limit 5000 sztuk w jednej pozycji.'); return;
+      }
+      if (existing) Object.assign(existing,next); else cart.push(next);
       saveCart();
       renderCart();
     }
@@ -72,14 +90,15 @@
         ${parts.map(([key,label])=>`<label class="material71">${label} <select class="input" style="width:auto;padding:4px 8px;" data-cart-color="${idx}" data-part="${key}">${BIN_COLORS.map(c=>`<option value="${esc(c.id)}" ${p.colors[key]===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`).join('')}`;
     }
     function stlUnitPrice(b, id) {
-      const m=CONFIG.materials.find(x=>x.id===id), q=CONFIG.quality[b.qKey], qty=b.qty, eff=b.eff;
-      if(!m||!q||!Number.isFinite(eff)||qty<1)return null;
+      const m=CONFIG.materials.find(x=>x.id===id), q=Object.hasOwn(CONFIG.quality,b.qKey)?CONFIG.quality[b.qKey]:null, qty=b.qty, eff=b.eff;
+      if(!m||!q||!Number.isFinite(eff)||eff<=0||!validCartQty(qty)||typeof b.exp!=='boolean')return null;
       const hrs=eff/(26*m.speed)*q.timeFactor+.12;
       const mc=eff*m.density/1000*m.price*(qty<=5?1.4:qty<=100?1.2:1.1);
       let net=(mc+CONFIG.printerPrice/CONFIG.printerHours*hrs+m.power*CONFIG.energyPrice*hrs)*q.priceMult*qty*(1+(qty>=500?.08:qty>=100?.12:.22))+(qty<=CONFIG.setupMaxPcs?CONFIG.setupFee:Math.max(10,qty*1.2));
       if(b.exp)net*=1+CONFIG.expressSurcharge;
       if(qty===1)net=Math.max(net,CONFIG.minPriceSingle);
-      return net*(1+CONFIG.vat)/qty;
+      const price=net*(1+CONFIG.vat)/qty;
+      return Number.isFinite(price)?price:null;
     }
     function cartExternalDisplay(item, idx) {
       const dims = item.dimensions || ((item.details || '').match(/([\d.]+)×([\d.]+)×([\d.]+) mm/) || []).slice(1).map(Number);
@@ -89,6 +108,8 @@
     }
     function renderCart() {
       orderDoneEl.classList.add('hidden');
+      for(const item of cart) if(item.stlBasis) setCartQty(item,item.qty);
+      saveCart();
       if (cart.length === 0) {
         cartEmptyEl.classList.remove('hidden');
         cartContentEl.classList.add('hidden');
@@ -126,14 +147,14 @@
         item.productCode=projectEncode(p);
         item.id=item.id.replace(old,item.productCode);
         const duplicate=cart.find(x=>x!==item&&x.id===item.id);
-        if(duplicate&&item.quoteVolume){item.qty+=duplicate.qty;cart.splice(cart.indexOf(duplicate),1)}
+        if(duplicate&&item.quoteVolume&&setCartQty(item,item.qty+duplicate.qty)){cart.splice(cart.indexOf(duplicate),1)}
         saveCart();renderCart();
       }
       cartListEl.querySelectorAll('[data-stl-material]').forEach(el=>el.onchange=()=>{
         const item=cart[Number(el.dataset.stlMaterial)], m=CONFIG.materials.find(x=>x.id===el.value);
-        const price=stlUnitPrice(item.stlBasis,el.value);
+        const price=stlUnitPrice({...item.stlBasis,qty:item.qty},el.value);
         if(!m||price===null)return;
-        item.materialId=m.id;item.material=m.name;item.unitPriceGross=price;
+        item.materialId=m.id;item.material=m.name;item.unitPriceGross=price;item.stlBasis={...item.stlBasis,qty:item.qty};
         item.details=item.details.replace(/^[^,]*/,m.name);
         item.id=item.stlBaseId+'-'+m.id;saveCart();renderCart();
       });
@@ -160,8 +181,8 @@
         item.binSpec=(item.binSpec||'').replace(/ \| Kolory:.*$/i,'')+' | Kolory: '+colors;
         commitVariant(item,p);
       }));
-      cartListEl.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => { cart[Number(b.dataset.inc)].qty += 1; saveCart(); renderCart(); }));
-      cartListEl.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.dec); if (cart[i].qty > 1) cart[i].qty -= 1; else cart.splice(i, 1); saveCart(); renderCart(); }));
+      cartListEl.querySelectorAll('[data-inc]').forEach(b => b.addEventListener('click', () => { if(!setCartQty(cart[Number(b.dataset.inc)],cart[Number(b.dataset.inc)].qty+1))return; saveCart(); renderCart(); }));
+      cartListEl.querySelectorAll('[data-dec]').forEach(b => b.addEventListener('click', () => { const i = Number(b.dataset.dec); if (cart[i].qty > 1) { if(!setCartQty(cart[i],cart[i].qty-1))return; } else cart.splice(i, 1); saveCart(); renderCart(); }));
       cartListEl.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { cart.splice(Number(b.dataset.del), 1); saveCart(); renderCart(); }));
     }
 

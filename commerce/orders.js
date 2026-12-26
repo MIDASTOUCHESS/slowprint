@@ -16,6 +16,11 @@
       if(cart.some(i=>i.quoteVolume&&(!Number.isInteger(i.qty)||i.qty<1||i.unitPriceGross!==priceForMaterial(i.quoteVolume,i.materialId)||cartBinParams(i)?.materialId!==i.materialId))){
         alert('Wycena produktu jest nieaktualna. Usuń go i dodaj ponownie z generatora.');return;
       }
+      if(cart.some(i=>!validCartQty(i.qty)||!Number.isFinite(i.unitPriceGross)||i.unitPriceGross<=0||
+        (i.stlBasis&&!setCartQty(i,i.qty))||
+        ((i.isExternalStl||i.binSpec)&&!i.stlBasis&&!i.quoteVolume))){
+        alert('Wycena jest nieaktualna. Usuń nieaktualną pozycję i dodaj ją ponownie.');return;
+      }
       const cartSnapshot = cart.map(i => ({ ...i }));
       if(cartSnapshot.some(i=>i.binSpec&&!i.productCode)){alert("Starszy produkt bez kodu. Usuń go z koszyka i dodaj ponownie z generatora.");return;}
 
@@ -25,6 +30,17 @@
       status.classList.remove('hidden');
 
       const totalGross = cartSnapshot.reduce((s,i)=>s+Math.round(i.unitPriceGross*i.qty*100),0)/100;
+      let serverPriceChecked=false;
+      try {
+        const {data,error}=await supabase.rpc('validate_order_quote',{p_items:cartSnapshot,p_total:totalGross,p_strict:true}).abortSignal(AbortSignal.timeout(6000));
+        if(!error && data===false){
+          submitBtn.disabled=false;
+          status.className='status-msg status-err';
+          status.textContent='Wycena nie przeszła kontroli cen. Dodaj pozycje ponownie lub skontaktuj się z nami.';
+          return;
+        }
+        serverPriceChecked=!error && data===true;
+      } catch(err) {}
       const isFreeShipping = totalGross >= FREE_SHIPPING_MIN_GROSS;
       const lines = cartSnapshot.map(i => {
         let line = `- ${i.name} (${i.details}) × ${i.qty} szt. = ${(i.unitPriceGross * i.qty).toFixed(2)} zł brutto`;
@@ -74,6 +90,7 @@
               `E-mail: ${customerEmail || 'brak'}`,
               `Telefon: ${customerPhone || 'brak'}`,
               '',
+              serverPriceChecked ? 'Kontrola arytmetyczna cen: OK; geometria do weryfikacji.' : 'UWAGA: brak potwierdzenia cen przez serwer; wymagana ręczna weryfikacja.',
               'POZYCJE W KOSZYKU:',
               lines,
               '',

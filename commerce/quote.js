@@ -153,7 +153,10 @@
 
     function loadGeometryIntoCalculator(geo, fileName, alreadyYup = false, binMeta = null) {
       const nonIdx = geo.index ? geo.toNonIndexed() : geo.clone();
-      if (!nonIdx.attributes.position || nonIdx.attributes.position.count < 3) throw new Error('Pusty model');
+      if (!nonIdx.attributes.position || nonIdx.attributes.position.count < 3 ||
+          nonIdx.attributes.position.count % 3 || !nonIdx.attributes.position.array.every(Number.isFinite)) {
+        nonIdx.dispose(); throw new Error('Nieprawidłowa geometria');
+      }
       if (baseGeometry) baseGeometry.dispose();
       baseGeometry = nonIdx;
       if (!alreadyYup) baseGeometry.rotateX(-Math.PI / 2);
@@ -179,16 +182,20 @@
       updateServiceModeUI();
     }
 
+    let fileReadGeneration=0;
     function handleFile(file) {
       if (!file) return;
+      const generation=++fileReadGeneration;
       if (!file.name.toLowerCase().endsWith('.stl')) {
         showCalcWarning('Obsługiwane są wyłącznie pliki .stl. Masz plik STEP lub zdjęcie? Zaznacz „Projektowanie 3D”.');
         return;
       }
       const reader = new FileReader();
+      reader.onerror=()=>{if(generation===fileReadGeneration)showCalcWarning('Nie udało się odczytać pliku. Poprzedni model bez zmian.');};
       reader.onload = (e) => {
+        if(generation!==fileReadGeneration)return;
         try { loadGeometryIntoCalculator(loader.parse(e.target.result), file.name, false, null); }
-        catch (err) { showCalcWarning('Nie udało się odczytać pliku STL. Upewnij się, że plik nie jest uszkodzony.'); }
+        catch (err) { showCalcWarning('Nie udało się odczytać pliku STL. Sprawdź plik. Poprzedni model pozostaje bez zmian.'); }
       };
       reader.readAsArrayBuffer(file);
     }
@@ -267,23 +274,15 @@
       const qKey = document.querySelector('input[name="quality"]:checked').value;
       const q = CONFIG.quality[qKey];
       const isExp = document.querySelector('input[name="mode"]:checked').value === 'exp';
-      const qty = Math.max(1, parseInt(document.getElementById('qty').value, 10) || 1);
+      const qty = quoteQty();
 
       const shell = Math.min(analysis.volumeCm3, analysis.areaCm2 * (CONFIG.wallThicknessMm / 10) * 1.15);
       const effVol = (shell + Math.max(0, analysis.volumeCm3 - shell) * infill + analysis.supportVolumeCm3) * CONFIG.massSafetyFactor;
       const massG = effVol * mat.density;
       const hrs = (effVol / (26 * mat.speed)) * q.timeFactor + 0.12;
-      const matCost = (massG / 1000) * mat.price * (qty <= 5 ? 1.4 : qty <= 100 ? 1.2 : 1.1);
-      const machCost = (CONFIG.printerPrice / CONFIG.printerHours) * hrs;
-      const enCost = mat.power * CONFIG.energyPrice * hrs;
-      const margin = qty >= 500 ? 0.08 : qty >= 100 ? 0.12 : 0.22;
-      const setup = qty <= CONFIG.setupMaxPcs ? CONFIG.setupFee : Math.max(10, qty * 1.2);
-
-      let net = ((matCost + machCost + enCost) * q.priceMult) * qty * (1 + margin) + setup;
-      if (isExp) net *= (1 + CONFIG.expressSurcharge);
-      if (qty === 1 && net < CONFIG.minPriceSingle) net = CONFIG.minPriceSingle;
-
-      const gross = net * (1 + CONFIG.vat);
+      const unit = stlUnitPrice({eff:effVol,qKey,qty,exp:isExp},mat.id);
+      if (unit===null) { lastTotalGross=0; showCalcWarning('Nie można obliczyć wyceny tego modelu.'); return; }
+      const gross = unit * qty;
       lastTotalGross = gross;
 
       const totalMin = Math.max(1, Math.round(hrs * qty * 60));
@@ -349,6 +348,7 @@
     document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', () => { document.getElementById('mat-desc').textContent = getMat().desc; if (baseGeometry) rebuildAndAnalyze(); }));
     document.querySelectorAll('input[name="quality"], input[name="mode"]').forEach(el => el.addEventListener('change', calculateQuote));
     document.getElementById('qty').addEventListener('input', calculateQuote);
+    document.getElementById('qty').addEventListener('change', e => { e.target.value=quoteQty(); calculateQuote(); });
 
     btnMainAction.addEventListener('click', () => {
       const mode = getServiceType();
@@ -364,8 +364,9 @@
       const infillObj = getInfillLevel();
       const qKey = document.querySelector('input[name="quality"]:checked').value;
       const modeKey = document.querySelector('input[name="mode"]:checked').value;
-      const qty = Math.max(1, parseInt(document.getElementById('qty').value, 10) || 1);
+      const qty = quoteQty();
       const unitPriceGross = lastTotalGross / qty;
+      if(!Number.isFinite(unitPriceGross)||unitPriceGross<=0)return;
       const details = `${mat.name}, wyp. ${infillObj.label} (${infillObj.pct}%), ${CONFIG.quality[qKey].label}, ${modeKey === 'exp' ? 'Express' : 'Standard'}, ${analysis.dims.map(d => d.toFixed(0)).join('×')} mm`;
       const binSpec = currentBinMeta ? formatBinSpecLine(currentBinMeta) : '';
       let itemId, itemName, safeDetails = details;
@@ -403,7 +404,8 @@
         id: currentBinMeta ? itemId+'-'+projectEncode(currentBinMeta) : itemId,
         ...(currentBinMeta ? {productCode:projectEncode(currentBinMeta),generatorVersion:'V6.72'} : {}),
         name: itemName,
-        ...(!currentBinMeta ? {materialId:mat.id,stlBaseId:itemId.slice(0,-mat.id.length-1),stlBasis:{eff:(Math.min(analysis.volumeCm3,analysis.areaCm2*(CONFIG.wallThicknessMm/10)*1.15)+Math.max(0,analysis.volumeCm3-Math.min(analysis.volumeCm3,analysis.areaCm2*(CONFIG.wallThicknessMm/10)*1.15))*infillObj.val+analysis.supportVolumeCm3)*CONFIG.massSafetyFactor,qKey,qty,exp:modeKey==='exp'},colorId:document.getElementById('quote-color').value,colorName:BIN_COLORS.find(c=>c.id===document.getElementById('quote-color').value)?.name||''}:{}),
+        materialId:mat.id,stlBasis:{eff:(Math.min(analysis.volumeCm3,analysis.areaCm2*(CONFIG.wallThicknessMm/10)*1.15)+Math.max(0,analysis.volumeCm3-Math.min(analysis.volumeCm3,analysis.areaCm2*(CONFIG.wallThicknessMm/10)*1.15))*infillObj.val+analysis.supportVolumeCm3)*CONFIG.massSafetyFactor,qKey,qty,exp:modeKey==='exp'},
+        ...(!currentBinMeta ? {stlBaseId:itemId.slice(0,-mat.id.length-1),colorId:document.getElementById('quote-color').value,colorName:BIN_COLORS.find(c=>c.id===document.getElementById('quote-color').value)?.name||''}:{}),
         details: safeDetails, material: mat.name, dimensions: analysis.dims.map(d=>Math.round(d*10)/10), binSpec, isExternalStl: !currentBinMeta, unitPriceGross, qty
       });
       renderCart();
