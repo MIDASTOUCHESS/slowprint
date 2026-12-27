@@ -3,6 +3,7 @@
     // =========================================================================
     document.getElementById('order-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (e.currentTarget.querySelector('input[name="botcheck"]')?.checked) return;
       if (cart.length === 0) return;
 
       const submitBtn = e.target.querySelector('button[type="submit"]');
@@ -144,6 +145,7 @@
 
     document.getElementById('contact-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (e.currentTarget.querySelector('input[name="botcheck"]')?.checked) return;
       const submitBtn = e.target.querySelector('button[type="submit"]');
       const status = document.getElementById('contact-status');
       const fd = new FormData(e.target);
