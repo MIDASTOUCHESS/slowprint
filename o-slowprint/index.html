@@ -10,10 +10,111 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://slowprint.pl/#organization","name":"SlowPrint","url":"https://slowprint.pl/","slogan":"Twój pomysł na wymiar","description":"SlowPrint to polska marka funkcjonalnych produktów drukowanych w 3D. Projektuj pudełka i organizery online, pobieraj bezpłatne pliki STL lub zamów wydruk na terenie Polski.","logo":"https://slowprint.pl/logo.png"},{"@type":"WebSite","@id":"https://slowprint.pl/#website","url":"https://slowprint.pl/","name":"SlowPrint","inLanguage":"pl","publisher":{"@id":"https://slowprint.pl/#organization"}},{"@type":"WebApplication","@id":"https://slowprint.pl/#app","name":"SlowPrint – generator pudełek i organizerów 3D","url":"https://slowprint.pl/#generator","applicationCategory":"DesignApplication","browserRequirements":"Przeglądarka z obsługą JavaScript i WebGL","inLanguage":"pl","publisher":{"@id":"https://slowprint.pl/#organization"},"description":"Generator pudełek, pojemników i organizerów 3D w przeglądarce. Ustaw wymiary, dodaj przegrody lub przykrywkę, obejrzyj model w 3D i bezpłatnie pobierz STL.","offers":{"@type":"Offer","price":0,"priceCurrency":"PLN","name":"Bezpłatne pobranie własnego pliku STL","description":"Cena dotyczy pobrania pliku STL. Wydruk fizyczny podlega osobnej wycenie."}},{"@type":"Service","@id":"https://slowprint.pl/#printing-service","name":"Druk 3D na wymiar","serviceType":"Druk 3D na zamówienie","provider":{"@id":"https://slowprint.pl/#organization"},"url":"https://slowprint.pl/#wycena","areaServed":{"@type":"Country","name":"Polska"},"description":"Wycena i realizacja fizycznych wydruków 3D na terenie Polski."},{"@type":"AboutPage","@id":"https://slowprint.pl/o-slowprint/#webpage","url":"https://slowprint.pl/o-slowprint/","name":"O SlowPrint | SlowPrint","description":"SlowPrint to polska marka funkcjonalnych produktów drukowanych w 3D. Projektuj pudełka i organizery online, pobieraj bezpłatne pliki STL lub zamów wydruk na terenie Polski.","inLanguage":"pl","isPartOf":{"@id":"https://slowprint.pl/#website"},"publisher":{"@id":"https://slowprint.pl/#organization"},"about":{"@id":"https://slowprint.pl/#organization"},"mentions":[{"@id":"https://slowprint.pl/#app"},{"@id":"https://slowprint.pl/#printing-service"}],"breadcrumb":{"@id":"https://slowprint.pl/o-slowprint/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://slowprint.pl/o-slowprint/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Strona główna","item":"https://slowprint.pl/"},{"@type":"ListItem","position":2,"name":"O SlowPrint","item":"https://slowprint.pl/o-slowprint/"}]}]}</script>
   
 <style>
-body{margin:auto;max-width:1040px;padding:0 6vw;background:#f6f8fb;color:#14233b;font:17px/1.6 system-ui}a{color:#184eb8;text-underline-offset:4px}header,nav,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #d5deeb}header>a{font-weight:850;font-size:25px;text-decoration:none;color:inherit}nav{font-size:15px;gap:10px}section,article{display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:5vw;padding:6vh 0}article{align-items:start;grid-template-columns:1fr 1fr;border-block:1px solid #d5deeb}h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.045em;line-height:1.06;margin:0}h2{line-height:1.2;margin:0}p{color:#425470}.cta{display:inline-block;background:#2058ca;color:white;text-decoration:none;border-radius:10px;padding:13px 20px;font-weight:650}figure{margin:0;text-align:center;color:#465b7c;font-size:14px}figure div{background:#275bc2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border:8px solid #275bc2;border-radius:18px;aspect-ratio:1.34;box-shadow:0 8px #153d91,0 20px 30px #224fa522;margin:0 auto 25px;max-width:360px}i{border-radius:8px;background:#d1e4ff;box-shadow:inset 4px 7px 0 #91b6f5}footer{padding:30px 0}@media(max-width:740px){section,article{grid-template-columns:1fr;gap:35px}nav{gap:6px}}
+:root{color-scheme:light;--text:#14233b;--muted:#465a76;--blue:#184eb8;--border:#d9e1eb;--surface:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:var(--text);font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--blue);text-underline-offset:4px}a:focus-visible{outline:3px solid #2058ca;outline-offset:4px}
+.wrap{max-width:1160px;margin:auto;padding-inline:clamp(18px,5vw,56px)}
+header{border-bottom:1px solid var(--border);background:var(--surface)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:20px}
+.brand{font-size:26px;font-weight:850;letter-spacing:-.04em;text-decoration:none;color:var(--text)}
+nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:15px}
+nav a[aria-current="page"]{font-weight:700}
+.breadcrumb{padding-block:18px;font-size:14px;color:var(--muted)}
+.hero{padding-block:clamp(24px,6vw,72px);max-width:850px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(41px,6.1vw,76px)}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:21px}
+p{margin:13px 0;color:var(--muted)}
+.intro{font-size:clamp(19px,2.1vw,24px);max-width:710px}
+.eyebrow{font-weight:700;color:var(--blue);margin:0 0 12px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;background:#2058ca;color:white;text-decoration:none;border:1px solid #2058ca;font-weight:700;border-radius:9px}
+.cta.secondary{color:var(--blue);background:var(--surface);border-color:var(--border)}
+.gallery-section{padding:10px 0 52px}
+.gallery-section>p{max-width:760px;margin-bottom:24px}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.project{margin:0;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.project img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f0f3f8;border-bottom:1px solid var(--border)}
+figcaption{padding:16px}figcaption p{font-size:15px;line-height:1.5;margin:6px 0 0}
+.story{border-top:1px solid var(--border);padding-block:48px;display:grid;grid-template-columns:1fr 1.65fr;gap:clamp(20px,5vw,65px)}
+.story p:first-child{margin-top:0}
+.story p:last-child{margin-bottom:0}
+.values-section{padding-block:20px 48px}
+.values{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 0}
+.values li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.values p{margin:8px 0 0}
+.closing{padding:36px;border-radius:16px;background:#e8eef9;margin-bottom:40px}
+.closing p{max-width:780px}
+.signature{font-weight:700;color:var(--text)}
+footer{border-top:1px solid var(--border);padding-block:24px}
+@media(max-width:850px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.projects,.values,.story{grid-template-columns:1fr}.closing{padding:24px}.header-inner{align-items:flex-start}.actions .cta{width:100%}}
 </style></head>
-<body><header><a href="/">SlowPrint</a><nav><a href="/o-slowprint/">O SlowPrint</a> · <a href="/generator-pudelek-3d/">Pudełka 3D</a> · <a href="/organizer-do-szuflady/">Do szuflady</a> · <a href="/organizer-na-srubki/">Na śrubki</a></nav></header>
-<main><nav aria-label="Ścieżka nawigacji" style="padding-top:16px"><a href="/">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">O SlowPrint</span></nav><section><div><h1>O SlowPrint</h1><p><strong>Twój pomysł na wymiar.</strong> SlowPrint to polska marka funkcjonalnych produktów drukowanych w 3D. Projektuj pudełka i organizery online, pobieraj bezpłatne pliki STL lub zamów wydruk na terenie Polski.</p><p>Generator jest przeznaczony również dla użytkowników spoza Polski. Obecnie interfejs jest dostępny po polsku. Wydruk fizyczny podlega osobnej wycenie.</p><a class="cta" href="/#generator">Otwórz generator</a></div>
-<figure><div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><figcaption>Przykładowy układ komór · 3 × 2</figcaption></figure></section>
-<article><div><h2>Jak powstaje projekt?</h2><p>Zacznij od przedmiotu, który chcesz przechowywać. Zmierz go i wybierz układ przegród. W podglądzie 3D sprawdzisz kształt pudełka i dobierzesz kolor.</p></div><div><h2>Mam już własny plik. Co dalej?</h2><p>Otwórz wycenę i wgraj plik STL. Jeśli dopiero masz pomysł, opisz go w zakładce Kontakt. Serwis prowadzi Krzysztof Słowicki.</p></div></article></main>
-<footer><strong>SlowPrint – Twój pomysł na wymiar</strong> <a href="/#wycena">Wyceń wydruk z pliku STL</a><a href="/#kontakt">Kontakt ze SlowPrint</a></footer></body></html>
+<body>
+<header><div class="wrap header-inner"><a class="brand" href="/">SlowPrint</a><nav aria-label="Nawigacja główna"><a href="/o-slowprint/" aria-current="page">O SlowPrint</a><a href="/generator-pudelek-3d/">Pudełka 3D</a><a href="/organizer-do-szuflady/">Do szuflady</a><a href="/organizer-na-srubki/">Na śrubki</a></nav></div></header>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Ścieżka nawigacji"><a href="/">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">O SlowPrint</span></nav>
+  <section class="hero">
+    <p class="eyebrow">O SlowPrint</p>
+    <h1>Twój pomysł na wymiar</h1>
+    <p class="intro">Cześć! Mam na imię Krzysztof i jestem twórcą SlowPrint. Tworzę funkcjonalne produkty drukowane w 3D i narzędzia, dzięki którym każdy może zaprojektować organizer dopasowany do swoich potrzeb.</p>
+    <div class="actions"><a class="cta" href="/#generator">Otwórz generator</a><a class="cta secondary" href="/#wycena">Wyceń wydruk 3D</a></div>
+  </section>
+  <section class="gallery-section" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Co możesz zaprojektować?</h2>
+    <p>To rzeczywiste podglądy projektów z generatora SlowPrint. Pokazują kształty, kolory oraz układy przegród. Są wizualizacjami cyfrowymi, a nie zdjęciami gotowych wydruków.</p>
+    <div class="projects">
+        <figure class="project">
+          <img src="/o-slowprint/projekty/komory-szesciokatne.webp" width="1106" height="800" alt="Czarny prostokątny organizer z komorami w kształcie plastra miodu – podgląd generatora SlowPrint" decoding="async">
+          <figcaption><h3>Komory sześciokątne</h3><p>Prostokątny organizer, 201 × 90 × 35 mm. Gęsty układ komór do segregacji drobiazgów.</p></figcaption>
+        </figure>
+        <figure class="project">
+          <img src="/o-slowprint/projekty/mozaika.webp" width="935" height="755" alt="Czarny podłużny organizer z mozaiką geometrycznych komór – podgląd generatora SlowPrint" decoding="async">
+          <figcaption><h3>Układ mozaikowy</h3><p>Te same wymiary, inna geometria przegród.</p></figcaption>
+        </figure>
+        <figure class="project">
+          <img src="/o-slowprint/projekty/falista-krawedz.webp" width="1097" height="806" alt="Czarny wysoki organizer z falistymi krawędziami oraz przegrodami – podgląd generatora SlowPrint" decoding="async">
+          <figcaption><h3>Falista krawędź</h3><p>Wysoki organizer 120 × 115 × 169 mm z układem promienistym.</p></figcaption>
+        </figure>
+        <figure class="project">
+          <img src="/o-slowprint/projekty/szesciokat-azurowy.webp" width="1000" height="757" alt="Czarny ażurowy organizer sześciokątny z falistą krawędzią – podgląd generatora SlowPrint" loading="lazy" decoding="async">
+          <figcaption><h3>Ażurowy sześciokąt</h3><p>Sześciokąt z perforacją ścian i układem promienistym.</p></figcaption>
+        </figure>
+        <figure class="project">
+          <img src="/o-slowprint/projekty/okragly-organizer.webp" width="892" height="675" alt="Zielony okrągły organizer z falistymi przegrodami – podgląd generatora SlowPrint" loading="lazy" decoding="async">
+          <figcaption><h3>Okrągły organizer</h3><p>Kolorowy model z falistym profilem i zróżnicowaną wysokością przegród.</p></figcaption>
+        </figure>
+        <figure class="project">
+          <img src="/o-slowprint/projekty/serce-azurowe.webp" width="1030" height="802" alt="Czarny organizer w kształcie serca z perforowanymi ścianami – podgląd generatora SlowPrint" loading="lazy" decoding="async">
+          <figcaption><h3>Ażurowe serce</h3><p>Personalizowany pojemnik o dekoracyjnym kształcie i układzie promienistym.</p></figcaption>
+        </figure>
+    </div>
+    <p>W wydrukach FDM widoczna jest naturalna struktura warstw. Dokładny wygląd zależy od projektu, materiału i ustawień druku.</p>
+  </section>
+  <section class="story" aria-labelledby="story-title">
+    <h2 id="story-title">Od własnej potrzeby do pomysłu na markę</h2>
+    <div><p>Z drukiem 3D mam do czynienia od około pięciu lat. SlowPrint zaczynał od drobnych zleceń, głównie dla klientów indywidualnych. Z czasem coraz bardziej zainteresowałem się tworzeniem własnych rozwiązań dopasowanych do codziennych potrzeb.</p>
+    <p>Zawsze brakowało mi organizerów o odpowiednich kształtach, wymiarach i układach przegród. Chciałem móc stworzyć dokładnie taki produkt, jakiego potrzebuję.</p>
+    <p>Tak powstał pomysł na internetowy generator pudełek i organizerów 3D, który pozwala każdemu projektować własne modele bez znajomości programów CAD.</p>
+    <p>Wystarczy określić wymiary, wybrać kształt i dopasować szczegóły. Gotowy model można bezpłatnie pobrać w formacie STL lub zamówić jego wydruk. Wydruk fizyczny podlega osobnej wycenie.</p></div>
+  </section>
+  <section class="values-section" aria-labelledby="values-title">
+    <h2 id="values-title">W co wierzę?</h2>
+    <ul class="values">
+      <li><h3>Funkcjonalność</h3><p>Każdy produkt powinien rozwiązywać konkretny problem.</p></li>
+      <li><h3>Personalizacja</h3><p>Przedmioty powinny być dopasowane do Twoich potrzeb.</p></li>
+      <li><h3>Estetyka</h3><p>Codzienne przedmioty mogą być jednocześnie praktyczne i piękne.</p></li>
+      <li><h3>Trwałość</h3><p>Zależy mi na tworzeniu produktów, które służą jak najdłużej.</p></li>
+    </ul>
+  </section>
+  <section class="closing" aria-labelledby="closing-title">
+    <h2 id="closing-title">Marka, która stale się rozwija</h2>
+    <p>SlowPrint jest moim autorskim projektem, w ramach którego rozwijam własne produkty, eksperymentuję z technologią i szukam nowych zastosowań druku 3D.</p>
+    <p>Realizuję zamówienia fizyczne na terenie Polski, a generator jest przeznaczony również dla użytkowników spoza Polski. Obecnie interfejs jest dostępny po polsku.</p>
+    <p>Wierzę, że każdy powinien mieć możliwość tworzenia przedmiotów dopasowanych do własnego życia.</p>
+    <p class="signature">Krzysztof Słowicki · Twórca SlowPrint</p>
+    <div class="actions"><a class="cta" href="/#generator">Zaprojektuj swój organizer</a><a class="cta secondary" href="/#kontakt">Masz pytanie? Skontaktuj się</a></div>
+  </section>
+</main>
+<footer class="wrap"><strong>SlowPrint – Twój pomysł na wymiar</strong><a href="/#wycena">Wyceń wydruk z pliku STL</a><a href="/#kontakt">Kontakt ze SlowPrint</a></footer>
+</body></html>
