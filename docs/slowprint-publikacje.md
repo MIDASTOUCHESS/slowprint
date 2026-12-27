@@ -4,7 +4,15 @@ Szkice do wykorzystania po uruchomieniu podstron. Przed publikacją wyeksportuj 
 
 ## Profil na Printables i MakerWorld
 
-SlowPrint | Pudełka i organizery 3D na wymiar
+SlowPrint | Twój pomysł na wymiar
+
+Sprzedaż fizyczna w Polsce. Generator online przeznaczony także dla użytkowników spoza Polski (obecnie po polsku).
+
+English profile draft (publish after English generator is available):
+
+SlowPrint | Your idea, made to fit
+
+Design your own boxes and organizers in your browser and download STL files for 3D printing. Physical orders are available in Poland.
 
 Projektuję wkłady do szuflad i pojemniki na drobne części. W SlowPrint możesz zmienić wymiary projektu w przeglądarce i bezpłatnie pobrać własny STL. Chętnie zobaczę, co przechowujesz w swoich wydrukach.
 
