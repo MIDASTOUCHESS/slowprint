@@ -34,12 +34,7 @@
       catFiltersEl.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => { activeCategory = btn.dataset.cat; renderShop(); }));
       productsGridEl.querySelectorAll('[data-wish]').forEach(btn => btn.addEventListener('click', () => toggleProductWish(btn.dataset.wish)));
       productsGridEl.querySelectorAll('[data-buy]').forEach(btn => btn.addEventListener('click', () => {
-        const item = PRODUCTS.find(x => x.id === btn.dataset.buy);
-        if (!item) return;
-        addToCart({ id: item.id, name: item.name, details: item.category, unitPriceGross: item.price, qty: 1 });
-        const oldText = btn.textContent;
-        btn.textContent = '✓ Dodano';
-        setTimeout(() => { btn.textContent = oldText; }, 900);
+        addShopProduct(btn, btn.dataset.buy);
       }));
     }
     renderShop();

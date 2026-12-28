@@ -4224,7 +4224,7 @@
       const quoteVolume=binVolumeForPrice(p),price=priceForMaterial(quoteVolume,p.materialId);
       if(price===null){showLiveBinPrice(p);return;}
       const productCode=projectEncode(p);
-      addToCart({id:'bin-live-'+productCode,productCode,generatorVersion:'V6.72',name:`Generator 3D: ${SHAPE_LABELS[p.shape]} (${p.w}×${p.d}×${p.h} mm${p.hasLid?' + przykrywka':''})`,details:materialDescription(p.materialId),materialId:p.materialId,quoteVolume,binSpec:formatBinSpecLine(p),isExternalStl:false,unitPriceGross:price,qty:1});
+      if (!addToCart({id:'bin-live-'+productCode,productCode,generatorVersion:'V6.72',name:`Generator 3D: ${SHAPE_LABELS[p.shape]} (${p.w}×${p.d}×${p.h} mm${p.hasLid?' + przykrywka':''})`,details:materialDescription(p.materialId),materialId:p.materialId,quoteVolume,binSpec:formatBinSpecLine(p),isExternalStl:false,unitPriceGross:price,qty:1})) return;
       document.getElementById('order-status').classList.add('hidden');cartModal.classList.add('open');
     });
 

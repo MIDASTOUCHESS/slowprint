@@ -70,11 +70,23 @@
         c.materialId===item.materialId && sameQuoteBasis(c.stlBasis,item.stlBasis));
       const next = {...(existing||item),...item};
       if (!setCartQty(next, (existing?.qty||0)+item.qty)) {
-        alert('Nieprawidłowa wycena lub przekroczono limit 5000 sztuk w jednej pozycji.'); return;
+        alert('Nieprawidłowa wycena lub przekroczono limit 5000 sztuk w jednej pozycji.'); return false;
       }
       if (existing) Object.assign(existing,next); else cart.push(next);
       saveCart();
       renderCart();
+      return true;
+    }
+
+    function addShopProduct(button, id) {
+      const item = PRODUCTS.find(product => product.id === id);
+      if (!item) return;
+      button.dataset.label ??= button.textContent;
+      clearTimeout(button.feedbackTimer);
+      button.textContent = button.dataset.label;
+      if (!addToCart({ id, name: item.name, details: item.category, unitPriceGross: item.price, qty: 1 })) return;
+      button.textContent = '✓ Dodano';
+      button.feedbackTimer = setTimeout(() => { button.textContent = button.dataset.label; }, 900);
     }
 
     function cartBinParams(item) {

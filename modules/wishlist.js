@@ -82,10 +82,7 @@
           openWishlistModal();
         }));
         wishlistBody.querySelectorAll('[data-wish-buy]').forEach(btn => btn.addEventListener('click', () => {
-          const item = PRODUCTS.find(x => x.id === btn.dataset.wishBuy);
-          if (!item) return;
-          addToCart({ id: item.id, name: item.name, details: item.category, unitPriceGross: item.price, qty: 1 });
-          btn.textContent = '✓ Dodano';
+          addShopProduct(btn, btn.dataset.wishBuy);
         }));
         wishlistBody.querySelectorAll('[data-wish-del]').forEach(btn => btn.addEventListener('click', () => {
           toggleProductWish(btn.dataset.wishDel);

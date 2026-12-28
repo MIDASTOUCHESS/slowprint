@@ -400,15 +400,14 @@
         itemName = `Druk 3D: ${currentFileName}`;
       }
 
-      addToCart({
+      if (!addToCart({
         id: currentBinMeta ? itemId+'-'+projectEncode(currentBinMeta) : itemId,
         ...(currentBinMeta ? {productCode:projectEncode(currentBinMeta),generatorVersion:'V6.72'} : {}),
         name: itemName,
         materialId:mat.id,stlBasis:{eff:(Math.min(analysis.volumeCm3,analysis.areaCm2*(CONFIG.wallThicknessMm/10)*1.15)+Math.max(0,analysis.volumeCm3-Math.min(analysis.volumeCm3,analysis.areaCm2*(CONFIG.wallThicknessMm/10)*1.15))*infillObj.val+analysis.supportVolumeCm3)*CONFIG.massSafetyFactor,qKey,qty,exp:modeKey==='exp'},
         ...(!currentBinMeta ? {stlBaseId:itemId.slice(0,-mat.id.length-1),colorId:document.getElementById('quote-color').value,colorName:BIN_COLORS.find(c=>c.id===document.getElementById('quote-color').value)?.name||''}:{}),
         details: safeDetails, material: mat.name, dimensions: analysis.dims.map(d=>Math.round(d*10)/10), binSpec, isExternalStl: !currentBinMeta, unitPriceGross, qty
-      });
-      renderCart();
+      })) return;
       document.getElementById('order-status').classList.add('hidden');
       if (currentUser && !document.getElementById('ord-email').value) document.getElementById('ord-email').value = currentUser.email || '';
       cartModal.classList.add('open');
