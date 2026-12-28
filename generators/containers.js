@@ -88,7 +88,13 @@
     const btnBinDownload = document.getElementById('btn-bin-download');
     const binWInput = document.getElementById('bin-w');
     const binDInput = document.getElementById('bin-d');
-    const binDimsLabel = document.getElementById('bin-dims-label');
+    const binHInput = document.getElementById('bin-h');
+    const binBedLabel = CONFIG.bed.join('×') + ' mm';
+    [binWInput, binDInput, binHInput].forEach((input, axis) => {
+      input.max = String(CONFIG.bed[axis]);
+    });
+    document.getElementById('bin-dims-label').textContent = `Wymiary elementu (maks. ${binBedLabel})`;
+    document.getElementById('bin-lid-limit').textContent = binBedLabel;
     const lblBinW = document.getElementById('lbl-bin-w');
     const wrapBinD = document.getElementById('wrap-bin-d');
     const wrapBinRad = document.getElementById('wrap-bin-rad');
@@ -127,7 +133,7 @@
     btnPatAutoH.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const hEl = document.getElementById('bin-h');
+      const hEl = binHInput;
       const p = getBinParams();
       const needH = Math.max(60, Math.ceil((p.scoop > 0 ? p.floor + p.scoop + 28 : 60)));
       hEl.value = String(Math.min(CONFIG.bed[2], needH));
@@ -185,6 +191,11 @@
       });
 
       binPopEl.classList.remove('hidden');
+      if (matchMedia('(max-width: 640px)').matches) {
+        binPopEl.style.left = (stageEl.clientWidth - binPopEl.offsetWidth) / 2 + 'px';
+        binPopEl.style.top = (stageEl.clientHeight - binPopEl.offsetHeight) / 2 + 'px';
+        return;
+      }
       const left = Math.max(10, Math.min(Math.max(10, (stageEl.clientWidth || 400) - 274), xPx - 132));
       const top = (yPx - 135 > 50)
         ? yPx - 135
@@ -715,16 +726,37 @@
 
       const distW = (totalW / 2) / Math.tan(hFovRad / 2) * 1.24;
       const distD = (Math.hypot(p.d, totalH) / 2) / Math.tan(fovRad / 2) * 1.65;
-      const dist = Math.max(distW, distD, 130);
+      let dist = Math.max(distW, distD, 130);
 
       binControls.target.set(0, Math.max(10, totalH * 0.36), 0);
       const elev = (p.hasLid && binViewMode === 'side') ? 0.62 : 0.66;
       const azim = (p.hasLid && binViewMode === 'side') ? 0.36 : 0.72;
-      binCamera.position.set(
-        dist * Math.sin(azim) * Math.cos(elev),
-        dist * Math.sin(elev) + totalH * 0.25,
-        dist * Math.cos(azim) * Math.cos(elev)
-      );
+      if (bStage.clientWidth && matchMedia('(max-width: 640px)').matches) {
+        // Fit all eight corners in perspective, reserving space for the HUD and tools.
+        const back = new THREE.Vector3(Math.sin(azim) * Math.cos(elev), Math.sin(elev), Math.cos(azim) * Math.cos(elev));
+        const right = new THREE.Vector3().crossVectors(binCamera.up, back).normalize();
+        const up = new THREE.Vector3().crossVectors(back, right);
+        const tanY = Math.tan(fovRad / 2);
+        binControls.target.set(0, totalH / 2, 0);
+        dist = 0;
+        for (const x of [-totalW / 2, totalW / 2]) {
+          for (const y of [-totalH / 2, totalH / 2]) {
+            for (const z of [-p.d / 2, p.d / 2]) {
+              const corner = new THREE.Vector3(x, y, z);
+              const fitX = Math.abs(corner.dot(right)) / (aspect * 0.92);
+              const fitY = Math.abs(corner.dot(up)) / 0.60;
+              dist = Math.max(dist, corner.dot(back) + Math.max(fitX, fitY) / tanY);
+            }
+          }
+        }
+        binCamera.position.copy(binControls.target).addScaledVector(back, dist);
+      } else {
+        binCamera.position.set(
+          dist * Math.sin(azim) * Math.cos(elev),
+          dist * Math.sin(elev) + totalH * 0.25,
+          dist * Math.cos(azim) * Math.cos(elev)
+        );
+      }
       binControls.maxDistance = Math.max(2400, dist * 3.5);
       binControls.update();
     }
@@ -889,13 +921,6 @@
 
     function syncLidModeUI() {
       const hasLid = binLidType !== 'none';
-      // Strict single-model bed limit: 240×240×260 mm (side-by-side table set may exceed 240 mm)
-      binWInput.max = String(CONFIG.bed[0]);
-      binDInput.max = String(CONFIG.bed[1]);
-      if (parseFloat(binWInput.value) > CONFIG.bed[0]) binWInput.value = String(CONFIG.bed[0]);
-      if (parseFloat(binDInput.value) > CONFIG.bed[1]) binDInput.value = String(CONFIG.bed[1]);
-      binDimsLabel.textContent = 'Wymiary elementu (maks. 240×240×260 mm)';
-
       lidSubbox.classList.toggle('hidden', !hasLid);
       knobShapeWrap.classList.toggle('hidden', !hasLid);
       lblBinLidSize.textContent = 'Wielkość gałki';
@@ -1168,7 +1193,7 @@
       if(CONFIG.materials.some(m=>m.id===pr.materialId))binMaterial.value=pr.materialId;
       binDoubleCut=!!pr.doubleCut; binProfileAngle=Number(pr.boxStepRows)>1&&Number(pr.profileAngle)>=5?Math.min(85,Number(pr.profileAngle)):0;
       manualOpen=Number(pr.boxStepRows)>1&&!binProfileAngle;cutEl('cutAngle').value=binProfileAngle||45;
-      cutEl('cutDrop').max=260;cutEl('cutDrop').value=pr.cutDrop??(binProfileAngle?260:15);
+      cutEl('cutDrop').max=CONFIG.bed[2];cutEl('cutDrop').value=pr.cutDrop??(binProfileAngle?CONFIG.bed[2]:15);
       cutEl('bin-divh').max=150;cutEl('bin-cols').max=cutEl('bin-rows').max=8;
       if(editingWalls)toggleWalls(false);
       binDivModeBeforeStep=null;
@@ -1179,7 +1204,7 @@
       document.querySelectorAll('#shape-row [data-shape]').forEach(b => b.classList.toggle('active', b.dataset.shape === binShape));
       binWInput.value = pr.w;
       binDInput.value = pr.d ?? pr.w;
-      document.getElementById('bin-h').value = pr.hMax ?? pr.h;
+      binHInput.value = pr.hMax ?? pr.h;
       document.getElementById('bin-cols').value = pr.cols ?? 2;
       document.getElementById('bin-rows').value = pr.rows ?? 2;
       document.getElementById('bin-radial').value = pr.radialCount ?? 5;
@@ -1809,7 +1834,8 @@
       binWInput.value = String(w);
       binDInput.value = String(dInput);
       const d = shape === 'box' ? dInput : w;
-      const h = parseFloat(document.getElementById('bin-h').value);
+      const h = Math.max(Number(binHInput.min), Math.min(CONFIG.bed[2], Number(binHInput.value) || 0));
+      binHInput.value = String(h);
       const wallControl=document.getElementById('bin-wall');
       wallControl.min=binPattern!=='solid'&&!binPlanter?String(FDM_WALL_MM):'1.2';
       const wall=Math.max(Number(wallControl.min),Number(wallControl.value));wallControl.value=String(wall);
@@ -1836,7 +1862,7 @@
         clampCustomSplitsForSpan(customSplitsY,bb.y1-bb.y0,divt);
       }
       const dhInput=cutEl('bin-divh');
-      dhInput.max=binLidType!=='none'?100:Math.min(150,5*Math.floor(20*(260-floor)/(h-floor)+1e-8));
+      dhInput.max=binLidType!=='none'?100:Math.min(150,5*Math.floor(20*(CONFIG.bed[2]-floor)/(h-floor)+1e-8));
       const cutDrop=syncCutDepth(shape,w,d,h,rad,wall,floor);
       const divhPct = parseFloat(document.getElementById('bin-divh').value);
       const high=divhPct>100,flush=divhPct===100,arcMode=high?arcChoice.high:arcChoice.low;
@@ -2408,7 +2434,7 @@
     }
     function raiseDividers(p,preview){
       const base=buildBinGeometry({...p,divh:100,effDivH:p.h,availDivH:p.h-p.floor},preview);
-      const extra=Math.min(260-p.h,(p.h-p.floor)*(p.divh/100-1));
+      const extra=Math.min(CONFIG.bed[2]-p.h,(p.h-p.floor)*(p.divh/100-1));
       if(extra<=0)return base;
       const owned=[],keep=m=>{owned.push(m);return m};
       try{
@@ -3501,7 +3527,7 @@
         geo.computeBoundingBox();
         const size = geo.boundingBox.getSize(new THREE.Vector3());
         // Tiny tolerance only for floating point coordinates.
-        if(size.y>260.001)return name+' przekracza wysokość 260 mm.';
+        if (size.y > CONFIG.bed[2] + 0.001) return `${name} przekracza wysokość ${CONFIG.bed[2]} mm.`;
         if (size.x > CONFIG.bed[0] + 0.001 || size.z > CONFIG.bed[1] + 0.001) {
           return name + ' przekracza ' + CONFIG.bed.slice(0,2).join(' × ') +
             ' mm (' + size.x.toFixed(2) + ' × ' + size.z.toFixed(2) + ' mm). Zmniejsz wymiary.';
@@ -3760,10 +3786,10 @@
       const layInfo = computeBinLayout(p);
       if (p.hasLid) {
         binFitInfo.textContent = layInfo.totalW > CONFIG.bed[0]
-          ? `✓ Każdy element ≤ 240×240×260 mm (na stole: ${Math.round(layInfo.totalW)}×${p.d} mm – druk pojedynczo)`
-          : `✓ Komplet mieści się na 1 stole (240×240×260 mm · luz ${LID_CLEARANCE_MM} mm)`;
+          ? `✓ Każdy element ≤ ${binBedLabel} (na stole: ${Math.round(layInfo.totalW)}×${p.d} mm – druk pojedynczo)`
+          : `✓ Komplet mieści się na 1 stole (${binBedLabel} · luz ${LID_CLEARANCE_MM} mm)`;
       } else {
-        binFitInfo.textContent = `✓ Mieści się w 240×240×260 mm`;
+        binFitInfo.textContent = `✓ Mieści się w ${binBedLabel}`;
       }
 
       if (currentLidExportGeo) { currentLidExportGeo.dispose(); currentLidExportGeo = null; }
@@ -3889,13 +3915,33 @@
       binGridGroup = refreshSceneTheme(binScene, binGridGroup, binGridExtent, htmlEl.getAttribute('data-theme') || 'light', false);
 
       // Raycaster: click directly on box, lid or knob to pick its color!
+      let lastWidth = bStage.clientWidth;
+      new ResizeObserver(() => {
+        if (!bStage.clientWidth || bStage.clientWidth === lastWidth) return;
+        lastWidth = bStage.clientWidth;
+        if (matchMedia('(max-width: 640px)').matches) frameBinCamera(getBinParams());
+      }).observe(bStage);
+
       bindWalls(bCanvas); bindProfileHandles(bCanvas);
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
-      let downX = 0, downY = 0;
-      bCanvas.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
+      // A second finger or a drag cancels the tap even if it ends at its origin.
+      let colorTap = null;
+      const moved = e => Math.hypot(e.clientX - colorTap.x, e.clientY - colorTap.y) > 6;
+      bCanvas.addEventListener('pointerdown', e => {
+        colorTap = e.isPrimary && e.button === 0 && !editingWalls
+          ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+      });
+      bCanvas.addEventListener('pointermove', e => {
+        if (colorTap && e.pointerId === colorTap.id && moved(e)) colorTap = null;
+      });
+      for (const event of ['pointercancel', 'lostpointercapture']) {
+        bCanvas.addEventListener(event, () => { colorTap = null; });
+      }
       bCanvas.addEventListener('pointerup', (e) => {
-        if (dragWall || Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+        const isTap = colorTap && e.pointerId === colorTap.id && !moved(e);
+        colorTap = null;
+        if (!isTap || editingWalls || dragWall) return;
         const rect = bCanvas.getBoundingClientRect();
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -3975,7 +4021,7 @@
         if (binRafId !== null) { cancelAnimationFrame(binRafId); binRafId = null; }
         const prevExtent = binGridExtent;
         updateBinUI(false);
-        if (id === 'bin-h' || ((id === 'bin-w' || id === 'bin-d') && binGridExtent !== prevExtent)) {
+        if (id === 'bin-h' || ((id === 'bin-w' || id === 'bin-d') && (binGridExtent !== prevExtent || matchMedia('(max-width: 640px)').matches))) {
           frameBinCamera(getBinParams());
         }
       });

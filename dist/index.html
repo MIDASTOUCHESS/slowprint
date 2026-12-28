@@ -39,7 +39,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/assets/style.2068dc0e7bdd.css">
+  <link rel="stylesheet" href="/assets/style.670a7039133a.css">
 
   <script type="importmap">{"imports": {"three": "/assets/three.3e690ac7d180.js", "three/addons/controls/OrbitControls.js": "/assets/OrbitControls.5a44a9e86a2a.js", "three/addons/loaders/STLLoader.js": "/assets/STLLoader.896d006a48b8.js", "three/addons/environments/RoomEnvironment.js": "/assets/RoomEnvironment.e21f41b7ef20.js"}}</script>
 <script>
@@ -383,7 +383,7 @@
 <div role="status" id="engine-status" hidden></div><div class="calc-grid" inert>
         <div class="calc-left">
           <div class="stage-wrap" id="bin-stage">
-            <canvas id="bin-canvas"></canvas><div id="wallMarker" style="position:absolute;display:none;background:#16cfff;border-radius:4px;box-shadow:0 0 0 1px #07395b;pointer-events:none;z-index:3"></div><div id="wallDone" class="tool-btn btn-primary hidden" style="position:absolute;right:14px;bottom:14px;z-index:6;white-space:nowrap;pointer-events:none;background:#dc2626;color:white;border:2px solid white;box-shadow:0 2px 8px #0005">↔ Pociągnij ścianę, aby przesunąć</div>
+            <canvas id="bin-canvas" aria-label="Podgląd 3D. Dotknij modelu, aby zmienić kolor."></canvas><div id="wallMarker" style="position:absolute;display:none;background:#16cfff;border-radius:4px;box-shadow:0 0 0 1px #07395b;pointer-events:none;z-index:3"></div><div id="wallDone" class="tool-btn btn-primary hidden" style="position:absolute;right:14px;bottom:14px;z-index:6;white-space:nowrap;pointer-events:none;background:#dc2626;color:white;border:2px solid white;box-shadow:0 2px 8px #0005">↔ Pociągnij ścianę, aby przesunąć</div>
             <div class="hud">
               <div class="hud-pill">
                 <strong id="bin-hud-shape">Pudełko</strong>
@@ -415,9 +415,10 @@
             </div>
           </div>
 
+          <small class="bin-touch-tip">Dotknij modelu, aby zmienić kolor.</small>
           <div class="bin-info-bar">
             <span id="bin-cell-info">Przegródka: <strong>28.3 × 28.1 mm</strong> · pojemność ≈ <strong>27 ml</strong> (× 12)</span>
-            <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;">✓ Mieści się w 240×240×260 mm</span>
+            <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;"></span>
           </div>
 
           <button type="button" id="btn-bin-download" class="tool-btn btn-primary">Pobierz gotowy plik (STL)</button>
@@ -467,7 +468,7 @@
                 <svg class="gen-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </summary>
               <div class="gen-acc-body">
-                <span class="field-label" id="bin-dims-label" style="margin:0;">Wymiary elementu (maks. 240×240×260 mm)</span>
+                <span class="field-label" id="bin-dims-label" style="margin:0;">Wymiary elementu</span>
                 <div class="slider-grid-2">
                   <div class="slider-row">
                     <label for="bin-w"><span id="lbl-bin-w">Szerokość</span><strong id="val-bin-w">120 mm</strong></label>
@@ -705,7 +706,7 @@
                       <input type="range" id="bin-lid-lip" min="3" max="14" step="1" value="6" />
                     </div>
                   </div>
-                  <p class="lid-note">Przegrody obniżają się automatycznie o <strong>kołnierz + 2 mm</strong>. Każdy pojedynczy element mieści się w <strong>240×240×260 mm</strong> (zestaw na stole może być szerszy – druk pojedynczo).</p>
+                  <p class="lid-note">Przegrody obniżają się automatycznie o <strong>kołnierz + 2 mm</strong>. Limit pojedynczego elementu wynosi <strong id="bin-lid-limit"></strong> (zestaw na stole może być szerszy – druk pojedynczo).</p>
                 </div>
               </div>
             </details>
@@ -1073,6 +1074,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/app.545c468c7a7b.js"></script>
+  <script type="module" src="/assets/app.4a474971b965.js"></script>
 </body>
 </html>
