@@ -5,7 +5,27 @@
 #bin-stage,#sp-examples{scroll-margin-top:94px}
 #tab-generator #btn-bin-download{width:100%;padding:15px;font-size:1.05rem;background:#1d54cf;color:white;border:none;border-radius:12px}
 #tab-generator #btn-bin-download:hover{background:#163fa3}
-.sp-free{text-align:center;color:var(--muted)}
+#tab-generator .sp-free {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+#tab-generator #bin-hud-dims {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  max-width: calc(100% - 16px);
+  text-align: right;
+  font-size: .8rem;
+  line-height: 1.25;
+  pointer-events: none;
+  text-shadow: 0 0 3px var(--panel);
+}
+#tab-generator #bin-stage #bin-tools { bottom: 26px; }
+#tab-generator #acc-sum-dims[hidden] { display: none; }
 .sp-guide{margin:0 auto 60px;max-width:1120px}
 .sp-guide section{margin-top:48px}
 .sp-guide h2{font-size:clamp(1.4rem,2.2vw,2rem);margin-bottom:14px}
@@ -27,7 +47,6 @@
 
 @media (max-width: 640px) {
   #tab-generator #bin-tools {
-    bottom: 6px;
     max-width: calc(100% - 8px);
     padding: 3px;
     gap: 3px;

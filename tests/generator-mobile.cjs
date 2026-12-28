@@ -51,6 +51,14 @@ async function run() {
       await checkFrame();
       const issues = await page.evaluate(() => {
         const problems = [];
+        const dims = document.querySelector('#bin-hud-dims');
+        const rect = dims.getBoundingClientRect();
+        const stage = document.querySelector('#bin-stage').getBoundingClientRect();
+        const tools = document.querySelector('#bin-tools').getBoundingClientRect();
+        if (Math.abs(stage.right - rect.right) > 12 || Math.abs(stage.bottom - rect.bottom) > 10 ||
+            rect.top < tools.bottom || dims.closest('.hud-pill')) problems.push('dimensions');
+        const note = document.querySelector('#tab-generator > .sp-free:last-child');
+        if (!note || note.scrollWidth > note.clientWidth || note.scrollHeight > note.clientHeight) problems.push('STL note');
         const buttons = [...document.querySelectorAll('#bin-tools button')];
         if (new Set(buttons.map(b => b.offsetTop)).size !== 1) problems.push('wrapped tools');
         const fab = document.querySelector('#wa-fab').getBoundingClientRect();
@@ -98,7 +106,9 @@ async function run() {
     await page.locator('#bin-w-number').press('Enter');
     assert.equal(await page.locator('#bin-w').inputValue(), '240');
     await checkFrame();
+    assert.match(await page.locator('#bin-hud-dims').innerText(), /^240 ×/);
     await page.locator('#acc-lid summary').tap();
+    assert.equal(await page.locator('#acc-sum-dims').isVisible(), false);
     await page.locator('[data-lid-opt="knob"]').tap();
     await checkFrame();
     await page.locator('#btn-lid-side').tap();
