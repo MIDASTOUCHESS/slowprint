@@ -798,13 +798,17 @@
       Object.assign(marker.style,{display:'block',left:Math.min(a[0],c[0])+'%',top:Math.min(a[1],c[1])+'%',left:a[0]+'%',top:a[1]+'%',width:Math.hypot((c[0]-a[0])*cutEl('bin-canvas').clientWidth/100,(c[1]-a[1])*cutEl('bin-canvas').clientHeight/100)+'px',height:'4px',transformOrigin:'0 50%',transform:'rotate('+Math.atan2((c[1]-a[1])*cutEl('bin-canvas').clientHeight,(c[0]-a[0])*cutEl('bin-canvas').clientWidth)+'rad)'});
       cutEl('wallDone').textContent=(m.x?'X':'Y')+' · '+(percent*m.span/100).toFixed(1)+' mm';
     }
+    function syncWallEditing() {
+      const hasDividers = Number(cutEl('bin-cols').value) > 1 || Number(cutEl('bin-rows').value) > 1;
+      toggleWalls(cutEl('acc-divs').open && !binPlanter && binDivMode === 'custom' && hasDividers);
+    }
     function toggleWalls(on){
       if(editingWalls===on)return;
       editingWalls=on;dragWall=null;
       cutEl('wallTip').hidden=!on;
       if(binControls)binControls.enabled=true;
       marker.style.display='none';
-      cutEl('wallDone').textContent='↔ Pociągnij ścianę, aby przesunąć';cutEl('wallDone').classList.toggle('hidden',!on);
+      cutEl('wallDone').textContent='↔ Przeciągnij przegrodę';cutEl('wallDone').classList.toggle('hidden',!on);
     }
     function bindProfileHandles(canvas){
       const overlay=document.createElement('div');overlay.id='profileHandles';canvas.parentElement.appendChild(overlay);
@@ -884,7 +888,7 @@
       });
       for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
         if(!dragWall||dragWall.id!==e.pointerId)return;
-        e.stopImmediatePropagation();dragWall=null;binControls.enabled=true;marker.style.display='none';cutEl('wallDone').textContent='↔ Pociągnij ścianę, aby przesunąć';updateBinUI(false);
+        e.stopImmediatePropagation();dragWall=null;binControls.enabled=true;marker.style.display='none';cutEl('wallDone').textContent='↔ Przeciągnij przegrodę';updateBinUI(false);
       },true);
     }
 
@@ -895,7 +899,7 @@
       syncCustomSplitsArrays(cols, rows);
       clampCustomSplitsForSpan(customSplitsX, innerW);
       clampCustomSplitsForSpan(customSplitsY, innerD);
-      toggleWalls(cols>1||rows>1);
+      syncWallEditing();
     }
     // --- UI Mode sync helpers ---
     function syncShapeUI() {
@@ -949,7 +953,7 @@
       const standardGrid = binDivMode === 'grid' || binDivMode === 'custom';
       syncPatternOptionsUI();wrapDivGrid.classList.toggle('hidden', !standardGrid);
       wrapDivCustom.classList.toggle('hidden', binDivMode !== 'custom');
-      toggleWalls(!binPlanter&&binDivMode==='custom'&&(Number(cutEl('bin-cols').value)>1||Number(cutEl('bin-rows').value)>1));
+      syncWallEditing();
       wrapDivRadial.classList.toggle('hidden', binDivMode !== 'radial');
       wrapDivPattern.classList.toggle('hidden', binDivMode !== 'honeycomb' && binDivMode !== 'hearts');
     }
@@ -1183,6 +1187,8 @@
         if (other !== section && other.open) other.open = false;
       });
     }));
+
+    cutEl('acc-divs').addEventListener('toggle', syncWallEditing);
 
     function applyBinParamsToUI(pr) {
       // Reset dynamic minima before applying a saved solid-wall configuration.
@@ -3710,9 +3716,8 @@
 
       // Live accordion header summaries
       accSumShape.textContent = SHAPE_LABELS[p.shape] || 'Pudełko';
-      accSumDims.textContent = p.shape === 'box'
-        ? `${p.w}×${p.d}×${p.h} mm${p.boxStepRows > 1 ? (p.profileAngle?' · skos '+p.profileAngle+'°':' · łuk ' + p.boxStepRows + ' stref (X + Y)') : ''}`
-        : `Ø${p.w}×${p.h} mm${p.boxStepRows > 1 ? (p.profileAngle?' · skos '+p.profileAngle+'°':' · łuk ' + p.boxStepRows + ' stref (X + Y)') : ''}`;
+      accSumDims.hidden = p.boxStepRows <= 1;
+      accSumDims.textContent = p.profileAngle ? `Skos ${p.profileAngle}°` : `Łuk · ${p.boxStepRows} stref (X + Y)`;
       accSumLid.textContent = p.hasLid ? `Z gałką (${KNOB_LABELS[p.knobShape] || p.knobShape})` : 'Brak';
       if (p.divMode === 'none') accSumDivs.textContent = 'Brak';
       else if (p.divMode === 'radial') accSumDivs.textContent = `Prom. ${p.radialCount}`;
@@ -3786,10 +3791,10 @@
       const layInfo = computeBinLayout(p);
       if (p.hasLid) {
         binFitInfo.textContent = layInfo.totalW > CONFIG.bed[0]
-          ? `✓ Każdy element ≤ ${binBedLabel} (na stole: ${Math.round(layInfo.totalW)}×${p.d} mm – druk pojedynczo)`
-          : `✓ Komplet mieści się na 1 stole (${binBedLabel} · luz ${LID_CLEARANCE_MM} mm)`;
+          ? `✓ Elementy mieszczą się osobno. Drukuj pojedynczo.`
+          : `✓ Komplet mieści się na stole (luz ${LID_CLEARANCE_MM} mm)`;
       } else {
-        binFitInfo.textContent = `✓ Mieści się w ${binBedLabel}`;
+        binFitInfo.textContent = `✓ Model mieści się na stole`;
       }
 
       if (currentLidExportGeo) { currentLidExportGeo.dispose(); currentLidExportGeo = null; }
