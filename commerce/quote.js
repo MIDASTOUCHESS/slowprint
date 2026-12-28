@@ -91,33 +91,39 @@
       controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 1.15;
       applyTheme(htmlEl.getAttribute('data-theme') || 'light');
 
+    }
+
+    function startQuotePreview() {
+      try { init3D(); }
+      catch (error) {
+        console.warn('SlowPrint: podgląd wyceny niedostępny', error);
+        controls?.dispose(); renderer?.dispose(); renderer=undefined; controls=undefined;
+        document.getElementById('quote-preview-status').hidden=false;
+        document.getElementById('btn-auto-rotate-main').disabled=true;
+      }
+    }
+    function startSceneLoop() {
       window.addEventListener('resize', () => {
-        if (stage.clientWidth && stage.clientHeight) {
-          camera.aspect = stage.clientWidth / stage.clientHeight;
-          camera.updateProjectionMatrix();
-          renderer.setSize(stage.clientWidth, stage.clientHeight);
-        }
-        const bStage = document.getElementById('bin-stage');
-        if (binRenderer && bStage && bStage.clientWidth && bStage.clientHeight) {
-          binCamera.aspect = bStage.clientWidth / bStage.clientHeight;
-          binCamera.updateProjectionMatrix();
-          binRenderer.setSize(bStage.clientWidth, bStage.clientHeight);
+        for (const [view,c,r] of [['stage',camera,renderer],['bin-stage',binCamera,binRenderer]]) {
+          const stage=document.getElementById(view);
+          if(c && r && stage.clientWidth && stage.clientHeight){
+            c.aspect=stage.clientWidth/stage.clientHeight;
+            c.updateProjectionMatrix();r.setSize(stage.clientWidth,stage.clientHeight);
+          }
         }
       });
-
-      (function animate() {
+      function animate(now){
         requestAnimationFrame(animate);
-        if (activeTab === 'wycena' && renderer && scene && camera) {
-          controls.update();
-          renderer.render(scene, camera);
-        } else if (activeTab === 'generator' && binRenderer && binScene && binCamera) {
-          binControls.update();
-          binRenderer.render(binScene, binCamera); if(window.spDrawProfileHandles)window.spDrawProfileHandles();
+        if(activeTab==='wycena' && renderer && scene && camera && controls){
+          controls.update();renderer.render(scene,camera);
+        }else if(activeTab==='generator' && binRenderer && binScene && binCamera && binControls){
+          window.spFillTick?.(now);
+          binControls.update();binRenderer.render(binScene,binCamera);
+          window.spDrawProfileHandles?.();
         }
-      })();
+      }
+      requestAnimationFrame(animate);
     }
-    init3D();
-    syncTabFromHash();
 
     const loader = new STLLoader();
     function showCalcWarning(msg) {
@@ -244,12 +250,14 @@
       }
       geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
       geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
-      if (mesh) { mesh.geometry.dispose(); mesh.material.dispose(); scene.remove(mesh); }
+      if (mesh) { mesh.geometry.dispose(); mesh.material.dispose(); scene?.remove(mesh); mesh=null; }
+      if(renderer && scene){
       mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
         vertexColors: true, roughness: 0.38, metalness: 0.04, envMapIntensity: 0.72, bumpMap: fdmBumpTex, bumpScale: 0.06
       }));
       mesh.castShadow = true; mesh.receiveShadow = true;
       scene.add(mesh);
+      } else geo.dispose();
 
       analysis = {
         volumeCm3: Math.abs(vol) / 1000, areaCm2: area / 100,
@@ -261,9 +269,10 @@
         ? `${(currentBinMeta.shape && currentBinMeta.shape !== 'box') ? 'Ø' + currentBinMeta.w : currentBinMeta.w + ' × ' + currentBinMeta.d} × ${currentBinMeta.h} mm${currentBinMeta.hasLid ? ' (+ przykrywka)' : ''}`
         : `${size.x.toFixed(1)} × ${size.z.toFixed(1)} × ${size.y.toFixed(1)} mm`;
       const dist = Math.max(size.x, size.y, size.z, 40) * 2.1;
-      camera.position.set(dist * 0.85, dist * 0.65, dist * 0.85);
-      controls.target.set(0, size.y / 2, 0);
-      controls.update();
+      if (camera && controls) {
+        camera.position.set(dist * 0.85, dist * 0.65, dist * 0.85);
+        controls.target.set(0, size.y / 2, 0);controls.update();
+      }
       calculateQuote();
     }
 
