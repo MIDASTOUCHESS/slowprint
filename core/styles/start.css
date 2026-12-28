@@ -109,3 +109,14 @@
     scroll-margin-top: calc(min(var(--preview-height, 430px), 52svh) + 10px);
   }
 }
+
+#tab-generator #wallDone {
+  background: #b91c1c;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: .78rem;
+  font-weight: 600;
+  align-self: center;
+}
+#tab-generator #wallDone:not(.hidden) ~ .hud-pill { display: none; }

@@ -113,6 +113,22 @@ async function run() {
     await checkFrame();
     await page.locator('#btn-lid-side').tap();
     await checkFrame();
+    const hint = page.locator('#wallDone');
+    await page.locator('#acc-divs summary').tap();
+    await page.locator('[data-div-mode="custom"]').tap();
+    await hint.waitFor({ state: 'visible', timeout: 5000 });
+    const badge = await hint.boundingBox();
+    const tools = await page.locator('#bin-tools').boundingBox();
+    assert.ok(badge.y + badge.height < tools.y && badge.x + badge.width <= 320);
+    await page.locator('#btn-auto-rotate-bin').tap();
+    assert.equal(await page.locator('#btn-auto-rotate-bin').getAttribute('aria-pressed'), 'true');
+    await page.locator('#btn-auto-rotate-bin').tap();
+    await page.locator('#acc-dims summary').tap();
+    await hint.waitFor({ state: 'hidden', timeout: 5000 });
+    await page.locator('#acc-divs summary').tap();
+    await hint.waitFor({ state: 'visible', timeout: 5000 });
+    await page.locator('[data-div-mode="grid"]').tap();
+    assert.equal(await hint.isVisible(), false);
     assert.deepEqual(errors, []);
     console.log('PASS: mobile generator');
   } finally {
