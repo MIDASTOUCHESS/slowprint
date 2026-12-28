@@ -67,6 +67,33 @@ async function run() {
       assert.deepEqual(issues, [], 'Layout at ' + width + 'px: ' + issues);
     }
     await page.setViewportSize({ width: 320, height: 800 });
+    const canvas = page.locator('#bin-canvas');
+    await canvas.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    const bounds = await canvas.boundingBox();
+    const x = Math.round(bounds.x + bounds.width / 2);
+    const y = Math.round(bounds.y + bounds.height / 2);
+    const palette = page.locator('#bin-color-popover');
+    const session = await page.context().newCDPSession(page);
+    const touch = (type, ...offsets) => session.send('Input.dispatchTouchEvent', {
+      type, touchPoints: offsets.map((dx, id) => ({ x: x + dx, y, id }))
+    });
+    await touch('touchStart', -12, 12);
+    await touch('touchMove', -28, 12);
+    await touch('touchEnd');
+    assert.equal(await palette.isVisible(), false, 'pinch');
+    await touch('touchStart', 0);
+    await touch('touchMove', 32);
+    await touch('touchMove', 0);
+    await touch('touchEnd');
+    assert.equal(await palette.isVisible(), false, 'drag back to start');
+    await page.touchscreen.tap(x, y);
+    await palette.waitFor({ state: 'visible', timeout: 5000 });
+    const pop = await palette.boundingBox();
+    assert.ok(pop.x >= bounds.x && pop.x + pop.width <= bounds.x + bounds.width);
+    assert.ok(pop.y >= bounds.y && pop.y + pop.height <= bounds.y + bounds.height);
+    await page.locator('#bin-pop-swatches button:not(.active)').first().tap();
+    await page.locator('#bin-pop-close').tap();
+    assert.equal(await palette.isVisible(), false);
     await page.locator('#bin-w-number').fill('240');
     await page.locator('#bin-w-number').press('Enter');
     assert.equal(await page.locator('#bin-w').inputValue(), '240');

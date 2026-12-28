@@ -70,3 +70,7 @@
     bottom: 156px;
   }
 }
+@media (max-width: 640px) {
+  #tab-generator #bin-color-popover { max-height: calc(100% - 20px); overflow-y: auto; }
+  #tab-generator #bin-pop-close { width: 44px; height: 44px; }
+}

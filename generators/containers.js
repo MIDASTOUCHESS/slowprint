@@ -191,6 +191,11 @@
       });
 
       binPopEl.classList.remove('hidden');
+      if (matchMedia('(max-width: 640px)').matches) {
+        binPopEl.style.left = (stageEl.clientWidth - binPopEl.offsetWidth) / 2 + 'px';
+        binPopEl.style.top = (stageEl.clientHeight - binPopEl.offsetHeight) / 2 + 'px';
+        return;
+      }
       const left = Math.max(10, Math.min(Math.max(10, (stageEl.clientWidth || 400) - 274), xPx - 132));
       const top = (yPx - 135 > 50)
         ? yPx - 135
@@ -3920,10 +3925,23 @@
       bindWalls(bCanvas); bindProfileHandles(bCanvas);
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
-      let downX = 0, downY = 0;
-      bCanvas.addEventListener('pointerdown', (e) => { downX = e.clientX; downY = e.clientY; });
+      // A second finger or a drag cancels the tap even if it ends at its origin.
+      let colorTap = null;
+      const moved = e => Math.hypot(e.clientX - colorTap.x, e.clientY - colorTap.y) > 6;
+      bCanvas.addEventListener('pointerdown', e => {
+        colorTap = e.isPrimary && e.button === 0 && !editingWalls
+          ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null;
+      });
+      bCanvas.addEventListener('pointermove', e => {
+        if (colorTap && e.pointerId === colorTap.id && moved(e)) colorTap = null;
+      });
+      for (const event of ['pointercancel', 'lostpointercapture']) {
+        bCanvas.addEventListener(event, () => { colorTap = null; });
+      }
       bCanvas.addEventListener('pointerup', (e) => {
-        if (dragWall || Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+        const isTap = colorTap && e.pointerId === colorTap.id && !moved(e);
+        colorTap = null;
+        if (!isTap || editingWalls || dragWall) return;
         const rect = bCanvas.getBoundingClientRect();
         pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
