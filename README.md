@@ -11,6 +11,8 @@ Pliki z engine/static są kopiowane z identyfikatorem zawartości. Odwołania {{
 Edytuj pliki źródłowe, nie dist/index.html. Uruchom `python build.py` (Python 3, bez dodatkowych bibliotek). Na Windows można użyć `py build.py`.
 
 - generators/containers.js — generator pojemników
+- generators/fill-preview.js — wizualne wypełnienia; Rapier ładowany lokalnie na żądanie, bez wpływu na STL/cenę
+- Bez WebGL wycena i obliczenia generatora nadal działają; efekty 3D wymagają WebGL.
 - views/generator.html — jego interfejs
 - commerce/ — koszyk, wycena, sklep, zamówienia i formularze
 - config/ — konfiguracja i cennik
@@ -26,3 +28,6 @@ Pliki JS są fragmentami jednego modułu ES, nie niezależnymi modułami runtime
 ## Konta
 Adres i publiczny klucz są w config/settings.js. Nigdy nie wstawiaj klucza service_role ani secret. Po zmianach uruchom py build.py.
 Pliki database nie są wykonywane przy publikacji. Najpierw sprawdź stan tabeli i polityk przez 01-check.sql. Plik 02-orders.sql jest propozycją dla nowej tabeli. Dla istniejącej bazy najpierw sprawdź zgodność typów, uprawnienia kolumn, zależności i wykonaj kopię. Sprawdź na dwóch kontach, czy A widzi tylko swoje rekordy i nie może zapisać zamówienia z ID konta B. Gość ma móc wstawić rekord wyłącznie z pustym user_id i nie może czytać tabeli.
+
+## Testy offline
+Po buildzie uruchom `node tests/fill-preview.cjs` i `node tests/webgl-fallback.cjs` (Node 22+). Testy wykorzystują lokalne Three.js i Rapier; nie zastępują testów renderowania na telefonie ani kontroli w slicerze.

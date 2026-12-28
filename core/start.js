@@ -14,3 +14,8 @@
    requestAnimationFrame(()=>move(document.getElementById('bin-stage')));
  });
 }
+
+applyTheme(htmlEl.getAttribute("data-theme") || "light");
+startQuotePreview();
+startSceneLoop();
+syncTabFromHash();

@@ -767,6 +767,8 @@
       cutEl('wallDone').textContent=(m.x?'X':'Y')+' · '+(percent*m.span/100).toFixed(1)+' mm';
     }
     function toggleWalls(on){
+      if(!binRenderer){cutEl("wallTip").textContent="Przesuwanie przegród na modelu wymaga WebGL.";cutEl("wallTip").hidden=!on;return;}
+      cutEl("wallTip").textContent="Chwyć przegrodę na modelu. Poza przegrodami kamera działa swobodnie.";
       if(editingWalls===on)return;
       editingWalls=on;dragWall=null;
       cutEl('wallTip').hidden=!on;
@@ -3611,7 +3613,7 @@
     function materialDescription(id){return CONFIG.materials.find(m=>m.id===id).name+', wyp. 20%, Standard 0.2 mm, Standard'}
     function showLiveBinPrice(p){document.getElementById('live-material').textContent=CONFIG.materials.find(m=>m.id===p.materialId).name;const price=liveBinPrice(p);document.getElementById('bin-live-price').textContent=price===null?'—':price.toFixed(2).replace('.',',')+' zł';document.getElementById('btn-bin-quote').disabled=price===null;}
     function updateBinUI(isPreview = false) {
-      if(!CSG || !binRenderer) return false;
+      if(!CSG || !binScene) return false;
       if(!isPreview){
         clearTimeout(binFinalTimer);
         if(binRafId!==null)cancelAnimationFrame(binRafId);
@@ -3645,6 +3647,7 @@
       }
     }
     function refreshBinModel(isPreview){
+      window.spFillReset?.();
       const p = getBinParams();
       document.querySelectorAll('[data-lid-pattern]').forEach(b=>{b.classList.toggle('active',b.dataset.lidPattern===p.lidPattern);b.setAttribute('aria-pressed',String(b.dataset.lidPattern===p.lidPattern));});
 
@@ -3873,6 +3876,7 @@
       const bStage = document.getElementById('bin-stage'), bCanvas = document.getElementById('bin-canvas');
       binScene = new THREE.Scene();
       binCamera = new THREE.PerspectiveCamera(45, (bStage.clientWidth || 600) / (bStage.clientHeight || 500), 0.1, 6000);
+      try {
       binRenderer = new THREE.WebGLRenderer({ canvas: bCanvas, antialias: true, powerPreference: 'high-performance' });
       binRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       binRenderer.setSize(bStage.clientWidth || 600, bStage.clientHeight || 500);
@@ -3923,6 +3927,15 @@
         }
       });
 
+      } catch(error) {
+        console.warn('SlowPrint: podgląd generatora niedostępny',error);
+        binControls?.dispose();binRenderer?.dispose();binControls=undefined;binRenderer=undefined;
+        document.getElementById('bin-tools').hidden=true;
+        document.getElementById('smart-fill').hidden=true;
+        bCanvas.hidden=true;
+        bStage.classList.add("no-webgl");
+        bStage.querySelector(".hud > .hud-pill:last-child").textContent="Podgląd 3D niedostępny";
+      }
       syncShapeUI();
       syncLidModeUI();
       syncDivModeUI();

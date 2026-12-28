@@ -1,0 +1,21 @@
+
+              #smart-fill{padding:15px;margin:12px 0;font-size:13px}
+              #smart-fill .sf-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:10px 0}
+              #smart-fill select{min-width:0;max-width:100%;flex:1 1 155px;background:var(--panel,#fafafa);color:inherit;border:1px solid var(--border);border-radius:9px;padding:9px;font:inherit}
+              #smart-fill input{accent-color:#159676;width:125px;vertical-align:middle}
+              #smart-fill [hidden]{display:none!important}
+              #smart-fill small{display:block;color:var(--muted);line-height:1.55}
+              #fill-start{background:#08775e;color:white;border-color:transparent}
+              #fill-status{line-height:1.55;font-weight:600;display:block;margin:7px 0}
+
+
+              #sf-sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:12px 0}
+              #smart-fill button[aria-pressed=true]{color:var(--text);border-color:#12a783;background:rgba(18,167,131,.14);box-shadow:inset 0 -2px #12a783}
+              #smart-fill button{justify-content:center}
+              #smart-fill #fill-start:hover{background:#05604e}
+              #smart-fill summary{cursor:pointer;color:var(--muted);font-weight:600}
+              #smart-fill details{border-top:1px solid var(--border);padding-top:10px;margin-top:12px}
+
+#quote-preview-status{padding:10px 12px;color:var(--muted);font-size:.85rem}
+#smart-fill[hidden],#bin-tools[hidden],#bin-canvas[hidden]{display:none!important}
+#bin-stage.no-webgl{height:105px}

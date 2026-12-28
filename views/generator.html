@@ -43,7 +43,29 @@
           </div>
 
           <button type="button" id="btn-bin-download" class="tool-btn btn-primary">Pobierz gotowy plik (STL)</button>
-<small class="sp-free">Za darmo · Bez zakładania konta</small></div>
+<small class="sp-free">Za darmo · Bez zakładania konta</small>
+<div class="steps-box" id="smart-fill">
+
+
+            <strong>Uzupełnij pojemnik</strong>
+            <div id="sf-sets" role="group" aria-label="Zestawy">
+              <button type="button" class="tool-btn" data-kit="office">Biuro</button>
+              <button type="button" class="tool-btn" data-kit="kitchen">Kuchnia</button>
+              <button type="button" class="tool-btn" data-kit="tools">Warsztat</button>
+              <button type="button" class="tool-btn" data-kit="loose">Sypkie</button>
+              <button type="button" class="tool-btn" data-kit="water" style="grid-column:1/-1">Zalej wodą</button>
+            </div>
+            <small id="sf-spec" hidden></small>
+            <div class="sf-row">
+              <button type="button" class="tool-btn" id="fill-start">Wypełnij</button>
+              <button type="button" class="tool-btn" id="sf-more" hidden aria-hidden="true" style="display:none!important"></button>
+              <button type="button" class="tool-btn" id="fill-pause" hidden>Pauza</button>
+              <button type="button" class="tool-btn" id="fill-clear">Opróżnij</button>
+            </div>
+            <output id="fill-status" role="status" aria-live="polite" hidden>Pojemnik pusty.</output>
+
+          </div>
+</div>
 <aside class="panel" style="gap:11px;">
           <div class="gen-acc-stack" id="bin-settings">
             <div class="seg-grid-2" aria-label="Tryb kreatora"><button class="preset-btn active" data-level="basic" aria-pressed="true">Podstawowy</button><button class="preset-btn" data-level="advanced" aria-pressed="false">Zaawansowany</button></div>

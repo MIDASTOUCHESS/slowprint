@@ -6,9 +6,9 @@
     import { createClient } from '{{ASSET:supabase-2.121.0.js}}';
 
 
-    let CSG, loadingCSG;
+    let CSG, loadingCSG, generatorReady=false;
     async function startGenerator(){
-      if(binRenderer || loadingCSG) return;
+      if(generatorReady || loadingCSG) return;
       const panel=document.querySelector('#tab-generator .calc-grid');
       const status=document.getElementById('engine-status');
       panel.inert=true;
@@ -23,8 +23,10 @@
           CSG=engine;
         }
         initBin3D();
+        generatorReady=true;
         panel.inert=false;
-        status.hidden=true;
+        status.hidden=!!binRenderer;
+        if(!binRenderer)status.textContent="Podgląd 3D niedostępny. Ustawienia, wycena i eksport STL działają bez niego.";
       } catch(error) {
         console.error(error);
         status.textContent='Nie udało się uruchomić generatora 3D. Sprawdź połączenie i obsługę WebGL. ';
