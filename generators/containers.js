@@ -721,16 +721,37 @@
 
       const distW = (totalW / 2) / Math.tan(hFovRad / 2) * 1.24;
       const distD = (Math.hypot(p.d, totalH) / 2) / Math.tan(fovRad / 2) * 1.65;
-      const dist = Math.max(distW, distD, 130);
+      let dist = Math.max(distW, distD, 130);
 
       binControls.target.set(0, Math.max(10, totalH * 0.36), 0);
       const elev = (p.hasLid && binViewMode === 'side') ? 0.62 : 0.66;
       const azim = (p.hasLid && binViewMode === 'side') ? 0.36 : 0.72;
-      binCamera.position.set(
-        dist * Math.sin(azim) * Math.cos(elev),
-        dist * Math.sin(elev) + totalH * 0.25,
-        dist * Math.cos(azim) * Math.cos(elev)
-      );
+      if (bStage.clientWidth && matchMedia('(max-width: 640px)').matches) {
+        // Fit all eight corners in perspective, reserving space for the HUD and tools.
+        const back = new THREE.Vector3(Math.sin(azim) * Math.cos(elev), Math.sin(elev), Math.cos(azim) * Math.cos(elev));
+        const right = new THREE.Vector3().crossVectors(binCamera.up, back).normalize();
+        const up = new THREE.Vector3().crossVectors(back, right);
+        const tanY = Math.tan(fovRad / 2);
+        binControls.target.set(0, totalH / 2, 0);
+        dist = 0;
+        for (const x of [-totalW / 2, totalW / 2]) {
+          for (const y of [-totalH / 2, totalH / 2]) {
+            for (const z of [-p.d / 2, p.d / 2]) {
+              const corner = new THREE.Vector3(x, y, z);
+              const fitX = Math.abs(corner.dot(right)) / (aspect * 0.92);
+              const fitY = Math.abs(corner.dot(up)) / 0.60;
+              dist = Math.max(dist, corner.dot(back) + Math.max(fitX, fitY) / tanY);
+            }
+          }
+        }
+        binCamera.position.copy(binControls.target).addScaledVector(back, dist);
+      } else {
+        binCamera.position.set(
+          dist * Math.sin(azim) * Math.cos(elev),
+          dist * Math.sin(elev) + totalH * 0.25,
+          dist * Math.cos(azim) * Math.cos(elev)
+        );
+      }
       binControls.maxDistance = Math.max(2400, dist * 3.5);
       binControls.update();
     }
@@ -3889,6 +3910,13 @@
       binGridGroup = refreshSceneTheme(binScene, binGridGroup, binGridExtent, htmlEl.getAttribute('data-theme') || 'light', false);
 
       // Raycaster: click directly on box, lid or knob to pick its color!
+      let lastWidth = bStage.clientWidth;
+      new ResizeObserver(() => {
+        if (!bStage.clientWidth || bStage.clientWidth === lastWidth) return;
+        lastWidth = bStage.clientWidth;
+        if (matchMedia('(max-width: 640px)').matches) frameBinCamera(getBinParams());
+      }).observe(bStage);
+
       bindWalls(bCanvas); bindProfileHandles(bCanvas);
       const raycaster = new THREE.Raycaster();
       const pointer = new THREE.Vector2();
@@ -3975,7 +4003,7 @@
         if (binRafId !== null) { cancelAnimationFrame(binRafId); binRafId = null; }
         const prevExtent = binGridExtent;
         updateBinUI(false);
-        if (id === 'bin-h' || ((id === 'bin-w' || id === 'bin-d') && binGridExtent !== prevExtent)) {
+        if (id === 'bin-h' || ((id === 'bin-w' || id === 'bin-d') && (binGridExtent !== prevExtent || matchMedia('(max-width: 640px)').matches))) {
           frameBinCamera(getBinParams());
         }
       });

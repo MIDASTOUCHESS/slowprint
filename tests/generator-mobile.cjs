@@ -13,11 +13,42 @@ async function run() {
     });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    // Read the actual projected geometry in memory without shipping test hooks.
+    await page.route('**/assets/app.*.js', async route => {
+      const response = await route.fetch();
+      const body = await response.text() + `
+        window.projectParts = () => {
+          binCamera.updateMatrixWorld();
+          const point = new THREE.Vector3();
+          let x = 0, y = 0;
+          for (const group of [binBoxGroup, binLidGroup, binKnobGroup]) {
+            if (!group?.visible) continue;
+            group.updateMatrixWorld(true);
+            group.traverseVisible(mesh => {
+              if (!mesh.isMesh) return;
+              const vertices = mesh.geometry.attributes.position;
+              for (let i = 0; i < vertices.count; i++) {
+                point.fromBufferAttribute(vertices, i).applyMatrix4(mesh.matrixWorld).project(binCamera);
+                x = Math.max(x, Math.abs(point.x));
+                y = Math.max(y, Math.abs(point.y));
+              }
+            });
+          }
+          return { x, y };
+        };
+      `;
+      await route.fulfill({ response, body });
+    });
+    async function checkFrame() {
+      const { x, y } = await page.evaluate(() => window.projectParts());
+      assert.ok(x > 0 && x < 0.96 && y > 0 && y < 0.65, 'Projected bounds ' + [x, y]);
+    }
     await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/');
     await page.waitForFunction(() => document.querySelector('#bin-fit-info').textContent.includes('✓'));
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 800 });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await checkFrame();
       const issues = await page.evaluate(() => {
         const problems = [];
         const buttons = [...document.querySelectorAll('#bin-tools button')];
@@ -35,6 +66,16 @@ async function run() {
       });
       assert.deepEqual(issues, [], 'Layout at ' + width + 'px: ' + issues);
     }
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.locator('#bin-w-number').fill('240');
+    await page.locator('#bin-w-number').press('Enter');
+    assert.equal(await page.locator('#bin-w').inputValue(), '240');
+    await checkFrame();
+    await page.locator('#acc-lid summary').tap();
+    await page.locator('[data-lid-opt="knob"]').tap();
+    await checkFrame();
+    await page.locator('#btn-lid-side').tap();
+    await checkFrame();
     assert.deepEqual(errors, []);
     console.log('PASS: mobile generator');
   } finally {
