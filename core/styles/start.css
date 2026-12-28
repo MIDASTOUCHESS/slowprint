@@ -22,5 +22,5 @@
 .sp-table table:has(th:nth-child(4)){min-width:650px}
 .sp-guide details{border-top:1px solid var(--border);padding:18px 0}
 .sp-guide summary{cursor:pointer;font-weight:650}
-@media(min-width:961px){#tab-generator .calc-grid{grid-template-columns:minmax(375px,36%) minmax(0,1fr)}#tab-generator .calc-left{grid-column:2;grid-row:1}#tab-generator .panel{grid-column:1;grid-row:1}#bin-stage{height:clamp(340px,49vh,545px)}}
-@media(max-width:640px){#bin-stage{height:325px}.sp-table :is(td,th){padding:10px;font-size:.88rem}.sp-intro{padding-bottom:10px}}
+@media(min-width:961px){#tab-generator .calc-grid{grid-template-columns:minmax(375px,36%) minmax(0,1fr)}#tab-generator .calc-left{grid-column:2;grid-row:1}#tab-generator .panel{grid-column:1;grid-row:1}#tab-generator .stage-wrap#bin-stage{height:clamp(340px,49vh,545px)}}
+@media(max-width:640px){#tab-generator .stage-wrap#bin-stage{height:325px}.sp-table :is(td,th){padding:10px;font-size:.88rem}.sp-intro{padding-bottom:10px}}
