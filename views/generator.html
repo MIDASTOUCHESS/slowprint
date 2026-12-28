@@ -5,7 +5,7 @@
 <div role="status" id="engine-status" hidden></div><div class="calc-grid" inert>
         <div class="calc-left">
           <div class="stage-wrap" id="bin-stage">
-            <canvas id="bin-canvas"></canvas><div id="wallMarker" style="position:absolute;display:none;background:#16cfff;border-radius:4px;box-shadow:0 0 0 1px #07395b;pointer-events:none;z-index:3"></div><div id="wallDone" class="tool-btn btn-primary hidden" style="position:absolute;right:14px;bottom:14px;z-index:6;white-space:nowrap;pointer-events:none;background:#dc2626;color:white;border:2px solid white;box-shadow:0 2px 8px #0005">↔ Pociągnij ścianę, aby przesunąć</div>
+            <canvas id="bin-canvas" aria-label="Podgląd 3D. Dotknij modelu, aby zmienić kolor."></canvas><div id="wallMarker" style="position:absolute;display:none;background:#16cfff;border-radius:4px;box-shadow:0 0 0 1px #07395b;pointer-events:none;z-index:3"></div><div id="wallDone" class="tool-btn btn-primary hidden" style="position:absolute;right:14px;bottom:14px;z-index:6;white-space:nowrap;pointer-events:none;background:#dc2626;color:white;border:2px solid white;box-shadow:0 2px 8px #0005">↔ Pociągnij ścianę, aby przesunąć</div>
             <div class="hud">
               <div class="hud-pill">
                 <strong id="bin-hud-shape">Pudełko</strong>
@@ -37,6 +37,7 @@
             </div>
           </div>
 
+          <small class="bin-touch-tip">Dotknij modelu, aby zmienić kolor.</small>
           <div class="bin-info-bar">
             <span id="bin-cell-info">Przegródka: <strong>28.3 × 28.1 mm</strong> · pojemność ≈ <strong>27 ml</strong> (× 12)</span>
             <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;"></span>

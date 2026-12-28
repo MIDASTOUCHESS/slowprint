@@ -21,3 +21,14 @@
       waPopup.classList.remove('open');
     });
   
+    // Keep the floating contact button clear of the mobile camera controls.
+    const binTools = document.getElementById('bin-tools');
+    function clearBinTools() {
+      const mobile = window.matchMedia('(max-width: 640px)').matches;
+      const rect = mobile && binTools.getBoundingClientRect();
+      const overlap = rect && rect.width && rect.bottom > innerHeight - 86 && rect.top < innerHeight - 10;
+      waFab.closest('.wa-widget').classList.toggle('above-bin-tools', Boolean(overlap));
+    }
+    window.addEventListener('scroll', clearBinTools, { passive: true });
+    window.addEventListener('resize', clearBinTools);
+    new ResizeObserver(clearBinTools).observe(binTools);
