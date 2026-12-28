@@ -3529,9 +3529,12 @@
       if (p.hasLid) parts.push(['Pokrywka', currentLidExportGeo]);
       if (p.lidType === 'knob') parts.push(['Uchwyt', currentKnobExportGeo]);
       for (const [name, geo] of parts) {
-        if (!geo) continue;
+        if (!geo?.attributes?.position?.count) return name + ' – brak geometrii.';
         geo.computeBoundingBox();
         const size = geo.boundingBox.getSize(new THREE.Vector3());
+        if (![size.x, size.y, size.z].every(n => Number.isFinite(n) && n > 0)) {
+          return name + ' – nieprawidłowe wymiary geometrii.';
+        }
         // Tiny tolerance only for floating point coordinates.
         if (size.y > CONFIG.bed[2] + 0.001) return `${name} przekracza wysokość ${CONFIG.bed[2]} mm.`;
         if (size.x > CONFIG.bed[0] + 0.001 || size.z > CONFIG.bed[1] + 0.001) {

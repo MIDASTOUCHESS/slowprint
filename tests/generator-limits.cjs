@@ -3,6 +3,35 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
+// Validate the downloaded bytes independently of the generator's mesh audit.
+function verifySTL(data, dimensions) {
+  const edges = new Map();
+  const min = [Infinity, Infinity, Infinity], max = min.map(() => -Infinity);
+  assert.ok(data.length > 84);
+  assert.equal(data.length, 84 + 50 * data.readUInt32LE(80));
+  for (let offset = 84; offset < data.length; offset += 50) {
+    const values = Array.from({length: 12}, (_, i) => data.readFloatLE(offset + i * 4));
+    assert.ok(values.every(Number.isFinite));
+    assert.ok(Math.abs(Math.hypot(...values.slice(0, 3)) - 1) < 1e-5);
+    const points = [3,6,9].map(start => {
+      const v = values.slice(start, start + 3);
+      v.forEach((n, i) => { min[i] = Math.min(min[i], n); max[i] = Math.max(max[i], n); });
+      return v.join(',');
+    });
+    assert.equal(new Set(points).size, 3);
+    points.forEach((a, i) => {
+      const b = points[(i + 1) % 3];
+      const key = [a,b].sort().join('|');
+      const edge = edges.get(key) || { count: 0, balance: 0 };
+      edge.count++;
+      edge.balance += a < b ? 1 : -1;
+      edges.set(key, edge);
+    });
+  }
+  for (const edge of edges.values()) assert.deepEqual(edge, { count: 2, balance: 0 });
+  dimensions.forEach((size, i) => assert.ok(Math.abs(max[i] - min[i] - size) < 0.001));
+}
+
 async function run() {
   const browser = await chromium.launch({
     executablePath: process.env.CHROMIUM_PATH,
@@ -14,6 +43,38 @@ async function run() {
     await page.route('**/assets/app.*.js', async route => {
       const response = await route.fetch();
       const body = await response.text() + `
+        window.checkBlockedActions = () => {
+          const original = currentBinExportGeo;
+          const bad = original.clone();
+          const messages = [];
+          const alert = window.alert;
+          try {
+            window.alert = message => messages.push(message);
+            currentBinExportGeo = bad;
+            bad.scale(1.1, 1, 1);
+            document.querySelector('#btn-bin-download').click();
+            document.querySelector('#btn-bin-quote').click();
+            return [messages, cart.length];
+          } finally {
+            window.alert = alert;
+            currentBinExportGeo = original;
+            bad.dispose();
+          }
+        };
+        window.checkInvalidParts = () => {
+          const original = currentBinExportGeo;
+          const bad = original.clone();
+          try {
+            currentBinExportGeo = bad;
+            bad.attributes.position.setX(0, NaN);
+            const invalid = getOversizePart(getBinParams());
+            currentBinExportGeo = null;
+            return [invalid, getOversizePart(getBinParams())];
+          } finally {
+            currentBinExportGeo = original;
+            bad.dispose();
+          }
+        };
         window.checkOversize = (axis) => {
           const original = currentBinExportGeo;
           const oversized = original.clone();
@@ -45,8 +106,23 @@ async function run() {
     ]);
     const data = fs.readFileSync(await download.path());
     assert.match(download.suggestedFilename(), /\.stl$/i);
-    assert.ok(data.length > 84);
-    assert.equal(data.length, 84 + 50 * data.readUInt32LE(80));
+    verifySTL(data, [120,90,35]);
+    for (const key of ['w','d','h']) {
+      const field = page.locator('#bin-' + key + '-number');
+      await field.fill('999');
+      await field.press('Enter');
+    }
+    const [maxFile] = await Promise.all([
+      page.waitForEvent('download'), page.locator('#btn-bin-download').click()
+    ]);
+    verifySTL(fs.readFileSync(await maxFile.path()), [240,240,260]);
+    const [warnings, count] = await page.evaluate(() => window.checkBlockedActions());
+    assert.equal(warnings.length, 2);
+    for (const warning of warnings) assert.match(warning, /przekracza/);
+    assert.equal(count, 0);
+    const [invalid, missing] = await page.evaluate(() => window.checkInvalidParts());
+    assert.match(invalid, /nieprawidłowe/);
+    assert.match(missing, /brak geometrii/);
     for (const axis of ['x','y','z']) {
       const [allowed, message] = await page.evaluate(a => window.checkOversize(a), axis);
       assert.equal(allowed, false);

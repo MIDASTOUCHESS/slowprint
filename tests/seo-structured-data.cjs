@@ -74,5 +74,13 @@ function verify(files, assert) {
 if (require.main === module) {
   const files = Object.fromEntries(['index.html', 'o-slowprint/index.html', 'generator-pudelek-3d/index.html', 'organizer-do-szuflady/index.html', 'organizer-na-srubki/index.html'].map(p => [p, fs.readFileSync(p, 'utf8')]));
   console.log('PASS: SEO checks across ' + verify(files, assert) + ' pages');
+  const built = Object.fromEntries(Object.keys(files).map(path => [path, fs.readFileSync('dist/' + path, 'utf8')]));
+  verify(built, assert);
+  assert.ok(fs.existsSync('dist/logo.png'));
+  for (const html of Object.values(built)) {
+    assert.ok(!html.includes('{{ASSET:') && !html.includes('{{FILE:'));
+    for (const [, path] of html.matchAll(/src="(\/[^"]+)"/g)) assert.ok(fs.existsSync('dist' + path), path);
+  }
+  console.log('PASS: R05 dist/index.html and four published pages');
 }
 module.exports = verify;
