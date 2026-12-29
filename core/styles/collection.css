@@ -29,7 +29,7 @@
 .look-palette button { width:44px; height:44px; border:0; background:none; cursor:pointer; display:grid; place-items:center }
 .look-palette button::after { content:''; width:26px; height:26px; border-radius:50%; background:var(--tone); box-shadow:inset 0 0 0 1px #0002 }
 .look-palette button[aria-pressed=true]::after { outline:2px solid; outline-offset:3px }
-[data-look=hero] { --tone:linear-gradient(130deg,#ff9829,#ff77ae,#a783ec) }
+[data-look=hero] { --tone:linear-gradient(to top,#08ad89,#ffdc28,#fa6811,#ef2091,#8021ca) }
 [data-look=desk] { --tone:#242424 }
 [data-look=beauty] { --tone:#fafafa }
 [data-look=jewels] { --tone:linear-gradient(130deg,#926019,#ffe0a2,#b7832e) }
