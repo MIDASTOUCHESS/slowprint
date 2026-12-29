@@ -44,7 +44,11 @@
             <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;"></span>
           </div>
 
-          <button type="button" id="btn-bin-download" class="tool-btn btn-primary">Pobierz bezpłatny STL</button>
+          <div class="bin-purchase">
+            <div><small>Szac. brutto / szt.</small><strong id="bin-live-price" aria-live="polite">—</strong></div>
+            <button type="button" id="btn-bin-quote" class="tool-btn btn-primary" disabled>Dodaj do koszyka</button>
+            <button type="button" id="btn-bin-download" class="tool-btn btn-primary" aria-label="Pobierz bezpłatny STL">STL <span>za darmo</span> ↓</button>
+          </div>
 </div>
 <aside class="panel" style="gap:11px;">
           <div class="gen-acc-stack" id="bin-settings">
@@ -338,10 +342,7 @@
 
           <div style="display:flex; flex-direction:column; gap:7px; padding-top:4px;">
             <label class="material71">Materiał<select id="bin-material" class="input"></select></label>
-            <div style="border:1px solid var(--border);border-radius:10px;padding:12px"><span>Szacowana cena brutto / 1 szt.</span><div id="bin-live-price" style="font-size:1.6rem;font-weight:700" aria-live="polite">—</div><small><span id="live-material">PLA</span> · Standard 0,2 mm · 20% wypełnienia · bez wysyłki</small></div><button type="button" id="btn-bin-quote" class="tool-btn btn-primary" style="width:100%; padding:11px; font-size:0.93rem;">
-              Dodaj do koszyka
-            </button>
-            
+            <small><span id="live-material">PLA</span> · Standard 0,2 mm · 20% wypełnienia · bez wysyłki</small>
             <button type="button" id="btn-bin-save" class="tool-btn" style="width:100%; padding:8px; font-size:0.82rem;">
               ♥ Zapisz projekt
             </button>
