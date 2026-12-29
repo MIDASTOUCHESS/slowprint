@@ -80,7 +80,16 @@
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(45, (stage.clientWidth || 600) / (stage.clientHeight || 500), 0.1, 5000);
       camera.position.set(185, 145, 185);
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+      } catch (error) {
+        console.warn('Podgląd STL niedostępny', error);
+        const notice = document.createElement('p');
+        notice.textContent = 'Podgląd 3D wymaga WebGL. Możesz nadal przesłać plik STL do wyceny.';
+        stage.before(notice);
+        document.getElementById('btn-auto-rotate-main').disabled = true;
+      }
+      if (renderer) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
       renderer.setSize(stage.clientWidth || 600, stage.clientHeight || 500);
       setupStudioLighting(scene, renderer);
@@ -89,10 +98,11 @@
       controls.autoRotate = false; controls.autoRotateSpeed = 2.4;
       controls.rotateSpeed = 1.5;
       controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 1.15;
+      }
       applyTheme(htmlEl.getAttribute('data-theme') || 'light');
 
       window.addEventListener('resize', () => {
-        if (stage.clientWidth && stage.clientHeight) {
+        if (renderer && stage.clientWidth && stage.clientHeight) {
           camera.aspect = stage.clientWidth / stage.clientHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(stage.clientWidth, stage.clientHeight);
@@ -262,8 +272,8 @@
         : `${size.x.toFixed(1)} × ${size.z.toFixed(1)} × ${size.y.toFixed(1)} mm`;
       const dist = Math.max(size.x, size.y, size.z, 40) * 2.1;
       camera.position.set(dist * 0.85, dist * 0.65, dist * 0.85);
-      controls.target.set(0, size.y / 2, 0);
-      controls.update();
+      controls?.target.set(0, size.y / 2, 0);
+      controls?.update();
       calculateQuote();
     }
 
