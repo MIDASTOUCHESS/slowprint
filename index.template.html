@@ -35,7 +35,7 @@
 <style>{{FILE:core/styles/02.css}}</style><script>{{FILE:core/diagnostics.js}}</script>
 <style>{{FILE:core/styles/03.css}}</style><style>{{FILE:core/styles/04.css}}</style><style>{{FILE:core/styles/05.css}}</style><style>{{FILE:core/styles/06.css}}</style><style>{{FILE:core/styles/07.css}}</style><style>{{FILE:core/styles/start.css}}</style><style>{{FILE:core/styles/collection.css}}</style></head>
 <body>
-  <div id="load-error" role="alert" hidden>Nie udało się załadować aplikacji. <button type="button" onclick="location.reload()">Odśwież stronę</button></div>
+  <div id="load-error" role="alert" hidden>Działa tylko nawigacja. Odśwież stronę, aby uruchomić pozostałe funkcje. <button type="button" onclick="location.reload()">Odśwież stronę</button></div>
 
   <!-- PASEK DARMOWEJ WYSYŁKI -->
   <div class="shipping-banner" role="status" aria-live="polite">
@@ -338,7 +338,10 @@
     </div>
   </div>
 
-  <script type="module">{{FILE:engine/manifold-and-imports.js}}{{FILE:config/settings.js}}{{FILE:modules/account.js}}{{FILE:modules/wishlist.js}}{{FILE:commerce/forms.js}}{{FILE:engine/scene-theme.js}}{{FILE:commerce/cart.js}}{{FILE:core/navigation.js}}{{FILE:commerce/shop.js}}{{FILE:commerce/quote.js}}{{FILE:generators/containers.js}}{{FILE:commerce/orders.js}}{{FILE:core/whatsapp.js}}
-{{FILE:core/start.js}}</script>
+  <script>{{FILE:core/navigation.js}}</script>
+  <script type="module">{{FILE:engine/manifold-and-imports.js}}{{FILE:config/settings.js}}{{FILE:modules/account.js}}{{FILE:modules/wishlist.js}}{{FILE:commerce/forms.js}}{{FILE:engine/scene-theme.js}}{{FILE:commerce/cart.js}}{{FILE:core/tab-actions.js}}{{FILE:commerce/shop.js}}{{FILE:commerce/quote.js}}{{FILE:generators/containers.js}}{{FILE:commerce/orders.js}}{{FILE:core/whatsapp.js}}
+{{FILE:core/start.js}}
+    window.dispatchEvent(new Event('slowprint:ready'));
+</script>
 </body>
 </html>
