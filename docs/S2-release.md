@@ -21,3 +21,13 @@ Wymiary BLV dotyczą pojedynczych części w orientacji druku. Rozłożony zesta
 - Oficjalne kryteria etapów, w tym DoD S2.01.
 - Pełna obsługa na fizycznym telefonie z klawiaturą ekranową i zmianą orientacji.
 - Próbny wydruk i dopasowanie pokrywki.
+
+## Kolejność wdrożenia aktualizacji katalogu i cen
+
+1. Zastosuj [`repo/database/04-price-version.sql`](../repo/database/04-price-version.sql) w bazie obsługującej formularz wyceny.
+2. Zweryfikuj RPC `validate_order_quote` dla wersji 1 i 2. Wersja 1 zachowuje zgodność ze starszym frontendem, a wersja 2 liczy PLA Matte po 70 zł/kg i PETG po 60 zł/kg.
+3. Opublikuj frontend i sprawdź generator, katalog i koszyk. Produkcyjny formularz wyceny sprawdź na uzgodnionym zgłoszeniu testowym.
+
+- `[NIESPRAWDZONE] MIGRACJA-PROD` — `repo/database/04-price-version.sql`. Potwierdzić wdrożenie migracji, działanie RPC i dostarczenie zgłoszenia w produkcji.
+- `[NIESPRAWDZONE] VAT` — `CONFIG.vat`. Aktualny wzór jest częścią dotychczasowej wyceny orientacyjnej. Potwierdzić status podatkowy przed automatyzacją zakupu.
+- `[NIESPRAWDZONE] SPRZĘT` — rzeczywiste pole Prusa MINI oraz rezerwa sprzętowa 1 zł/h. Limity w generatorze wynikają z `CONFIG.bed` dla BLV.
