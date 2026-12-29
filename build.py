@@ -27,9 +27,9 @@ def read(name):
 html = re.sub(r'\{\{FILE:([^}]+)\}\}', lambda m: read(m[1]), read('index.template.html'))
 html = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], html)
 styles = re.findall(r'<style>(.*?)</style>', html, re.S)
-css = emit('style.css', '\n'.join(styles).encode())
-html = re.sub(r'<style>.*?</style>', f'<link rel="stylesheet" href="{css}">', html, count=1, flags=re.S)
+# Keep the layout available even when separate asset requests fail.
 html = re.sub(r'<style>.*?</style>', '', html, flags=re.S)
+html = html.replace('</head>', '<style>' + '\n'.join(styles) + '</style></head>')
 module = re.search(r'<script type="module">(.*?)</script>', html, re.S)
 js = emit('app.js', module[1].encode())
 html = html.replace(module[0], f'<script type="module" src="{js}"></script>')

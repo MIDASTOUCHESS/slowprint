@@ -2,6 +2,16 @@
 <html lang="pl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    window.addEventListener("error", event => {
+      const asset = event.target;
+      if (asset instanceof HTMLImageElement && asset.src.startsWith(location.origin + "/assets/") && !asset.src.includes("?")) {
+        asset.src += "?retry=1";
+      } else if (asset instanceof HTMLScriptElement && asset.type === "module") {
+        document.getElementById("load-error").hidden = false;
+      }
+    }, true);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)</title>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://slowprint.pl/#organization", "name": "SlowPrint", "url": "https://slowprint.pl/", "slogan": "Twój pomysł na wymiar", "description": "SlowPrint to polska marka funkcjonalnych produktów drukowanych w 3D. Projektuj pudełka i organizery online, pobieraj bezpłatne pliki STL lub zamów wydruk na terenie Polski.", "logo": "https://slowprint.pl/logo.png"}, {"@type": "WebSite", "@id": "https://slowprint.pl/#website", "url": "https://slowprint.pl/", "name": "SlowPrint", "inLanguage": "pl", "publisher": {"@id": "https://slowprint.pl/#organization"}}, {"@type": "WebApplication", "@id": "https://slowprint.pl/#app", "name": "SlowPrint – generator pudełek i organizerów 3D", "url": "https://slowprint.pl/#generator", "applicationCategory": "DesignApplication", "browserRequirements": "Przeglądarka z obsługą JavaScript i WebGL", "inLanguage": "pl", "publisher": {"@id": "https://slowprint.pl/#organization"}, "description": "Generator pudełek, pojemników i organizerów 3D w przeglądarce. Ustaw wymiary, dodaj przegrody lub przykrywkę, obejrzyj model w 3D i bezpłatnie pobierz STL.", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "PLN", "name": "Bezpłatne pobranie własnego pliku STL", "description": "Cena dotyczy pobrania pliku STL. Wydruk fizyczny podlega osobnej wycenie."}}, {"@type": "Service", "@id": "https://slowprint.pl/#printing-service", "name": "Druk 3D na wymiar", "serviceType": "Druk 3D na zamówienie", "provider": {"@id": "https://slowprint.pl/#organization"}, "url": "https://slowprint.pl/#wycena", "areaServed": {"@type": "Country", "name": "Polska"}, "description": "Wycena i realizacja fizycznych wydruków 3D na terenie Polski."}, {"@type": "WebPage", "@id": "https://slowprint.pl/#webpage", "url": "https://slowprint.pl/", "name": "SlowPrint – generator pudełek i organizerów 3D na wymiar", "description": "SlowPrint to polska marka funkcjonalnych produktów drukowanych w 3D. Projektuj pudełka i organizery online, pobieraj bezpłatne pliki STL lub zamów wydruk na terenie Polski.", "inLanguage": "pl", "isPartOf": {"@id": "https://slowprint.pl/#website"}, "publisher": {"@id": "https://slowprint.pl/#organization"}, "about": {"@id": "https://slowprint.pl/#organization"}, "mentions": [{"@id": "https://slowprint.pl/#app"}, {"@id": "https://slowprint.pl/#printing-service"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Jak zrobić własne pudełko, jeśli nie umiem projektować?", "acceptedAnswer": {"@type": "Answer", "text": "Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki."}}, {"@type": "Question", "name": "Czy podczas drukowania trzeba włączać podpory?", "acceptedAnswer": {"@type": "Answer", "text": "Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem."}}, {"@type": "Question", "name": "Jaką grubość ścianki ustawić?", "acceptedAnswer": {"@type": "Answer", "text": "Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku."}}, {"@type": "Question", "name": "Czy mogę sprzedawać wydrukowane pojemniki?", "acceptedAnswer": {"@type": "Answer", "text": "Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu."}}, {"@type": "Question", "name": "Czy muszę mieć drukarkę 3D?", "acceptedAnswer": {"@type": "Answer", "text": "Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka."}}], "@id": "https://slowprint.pl/#faq"}]}</script>
@@ -19,12 +29,13 @@
 
   <script>{{FILE:core/branding.js}}</script>
 
-  <style>{{FILE:core/styles/01.css}}</style>
+<style>{{FILE:core/styles/01.css}}</style>
 
   <script type="importmap">{"imports": {"three": "{{ASSET:three.js}}", "three/addons/controls/OrbitControls.js": "{{ASSET:OrbitControls.js}}", "three/addons/loaders/STLLoader.js": "{{ASSET:STLLoader.js}}", "three/addons/environments/RoomEnvironment.js": "{{ASSET:RoomEnvironment.js}}"}}</script>
 <style>{{FILE:core/styles/02.css}}</style><script>{{FILE:core/diagnostics.js}}</script>
 <style>{{FILE:core/styles/03.css}}</style><style>{{FILE:core/styles/04.css}}</style><style>{{FILE:core/styles/05.css}}</style><style>{{FILE:core/styles/06.css}}</style><style>{{FILE:core/styles/07.css}}</style><style>{{FILE:core/styles/start.css}}</style><style>{{FILE:core/styles/collection.css}}</style></head>
 <body>
+  <div id="load-error" role="alert" hidden>Nie udało się załadować aplikacji. <button type="button" onclick="location.reload()">Odśwież stronę</button></div>
 
   <!-- PASEK DARMOWEJ WYSYŁKI -->
   <div class="shipping-banner" role="status" aria-live="polite">

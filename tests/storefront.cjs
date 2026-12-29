@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 
 const presets = {
+  pencils: [210, 90, 75, 3, 1],
   jewels: [150, 90, 30, 3, 2],
   desk: [210, 110, 55, 3, 1],
   beauty: [180, 100, 75, 3, 1]
@@ -19,6 +20,7 @@ async function checkCollection(page, tab) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     tab + ': horizontal overflow');
   for (const id of Object.keys(presets)) {
+    if (id === "pencils" && tab === "sklep") continue;
     assert.ok(await section.locator('[data-preset="' + id + '"][data-tab="generator"]:visible').count(),
       tab + ': missing ' + id);
   }

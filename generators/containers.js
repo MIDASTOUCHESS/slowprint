@@ -4098,6 +4098,7 @@
     });
 
     const collectionPresets = {
+      pencils: { w: 210, d: 90, h: 75, rows: 1, color: 'white' },
       desk:   { w: 210, d: 110, h: 55, rows: 1, color: 'black' },
       beauty: { w: 180, d: 100, h: 75, rows: 1, color: 'white' },
       jewels: { w: 150, d: 90,  h: 30, rows: 2, color: 'white' }
