@@ -42,7 +42,8 @@
         const price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(p.price);
         return `
           <article class="product-card">
-            ${p.id === 'p4' ? workshopSketch : ''}
+            ${p.image ? `<img class="shop-item-image" loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}">`
+              : p.id === 'p4' ? workshopSketch : ''}
             <div class="shop-detail">
               <div class="product-head">
                 <span class="product-tag">${esc(p.category)}</span>
@@ -79,3 +80,24 @@
     }
     renderShop();
 
+    // Keep each organizer's selected variant independent from workshop filters.
+    document.querySelectorAll('#tab-sklep [data-ready]').forEach(card => {
+      const photo = card.querySelector('.shop-photo');
+      const swatches = card.querySelectorAll('[data-swatch]');
+      const preview = card.querySelector('.shop-preview');
+      const purpose = card.querySelector('h2').textContent.toLowerCase();
+      swatches.forEach(button => button.addEventListener('click', () => {
+        const color = button.dataset.swatch;
+        if (card.dataset.color === color) return;
+        const orderable = color === 'white' || color === 'black';
+        const label = button.getAttribute('aria-label').split(' · ')[0];
+        card.dataset.color = color;
+        swatches.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        card.querySelector('[data-ready-label]').textContent = label;
+        photo.alt = label + ' organizer ' + purpose;
+        photo.src = button.dataset.photo;
+        card.querySelector('[data-ready-order]').hidden = !orderable;
+        if (preview) preview.hidden = orderable;
+        card.dispatchEvent(new Event('ready-color', { bubbles: true }));
+      }));
+    });

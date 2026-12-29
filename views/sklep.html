@@ -26,32 +26,54 @@
       #tab-sklep h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -.04em; }
       #tab-sklep p:not(.shop-kicker) { color: var(--shop-muted); }
       #tab-sklep .shop-looks {
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(16px, 2vw, 32px); margin: clamp(20px, 3vw, 36px) 0 16px;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(16px, 1.65vw, 26px); margin: clamp(20px, 3vw, 36px) 0 16px;
       }
-      #tab-sklep .shop-look {
-        display: flex; flex-direction: column; align-items: flex-start;
-        color: inherit; text-decoration: none; gap: 7px;
+      #tab-sklep [data-ready] { display: flex; flex-direction: column; min-width: 0; }
+      #tab-sklep .shop-photo {
+        width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px;
+        margin-bottom: 16px; background: var(--shop-paper);
       }
-      #tab-sklep .shop-photo { position: relative; width: 100%; overflow: hidden; border-radius: 12px; margin-bottom: 8px; }
-      #tab-sklep .shop-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
-      #tab-sklep .shop-photo::after {
-        content: attr(data-number); position: absolute; top: 14px; left: 14px;
-        padding: 5px 13px; border-radius: 100px; background: #fffdf8; color: #191816;
-        font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      #tab-sklep [data-ready] h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); margin-bottom: 6px; }
+      #tab-sklep .shop-spec { font-size: .88rem; margin-bottom: 6px; }
+      #tab-sklep .shop-swatches {
+        display: flex; align-items: center; flex-wrap: wrap; margin: auto 0 8px -8px;
       }
-      #tab-sklep .shop-look strong { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.16; letter-spacing: -.035em; }
-      #tab-sklep .shop-look small { color: var(--shop-muted); font-size: .93rem; margin-bottom: 5px; }
+      #tab-sklep [data-swatch] {
+        background: none; border: 0; display: grid; width: 44px; height: 44px;
+        place-items: center; color: inherit; cursor: pointer;
+      }
+      #tab-sklep [data-swatch]::before {
+        content: ""; height: 25px; width: 25px; border-radius: 50%;
+        background: var(--sample); box-shadow: inset 0 0 0 1px #8887;
+      }
+      #tab-sklep [data-swatch="black"] { --sample: #242424; }
+      #tab-sklep [data-swatch="white"] { --sample: #f2f2f2; }
+      #tab-sklep [data-swatch="gold"] { --sample: linear-gradient(130deg,#926019,#ffe0a2,#b7832e); }
+      #tab-sklep [data-swatch="tropical"] { --sample: linear-gradient(to top,#08ad89,#ffdc28,#fa6811,#ef2091,#8021ca); }
+      #tab-sklep [data-swatch][aria-pressed="true"]::before { outline: 2px solid; outline-offset: 3px; }
+      #tab-sklep [data-ready-label] { margin-left: 8px; font-size: .86rem; font-weight: 650; }
+      #tab-sklep .shop-cost {
+        display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+        gap: 4px; padding: 10px 0; border-top: 1px solid var(--border);
+      }
+      #tab-sklep [data-ready-price] { color: var(--shop-ink); font-size: 1.2rem; white-space: nowrap; }
+      #tab-sklep [data-ready-buy] { width: 100%; }
+      #tab-sklep [data-ready-status]:not(:empty) { font-size: .9rem; margin-top: 10px; }
+      #tab-sklep .shop-preview {
+        padding: 12px 0; border-top: 1px solid var(--border);
+        font-size: .94rem; min-height: 96px; line-height: 1.5;
+      }
       #tab-sklep .shop-look-action {
-        display: flex; align-items: center; justify-content: space-between;
-        border-top: 1px solid var(--border); min-height: 46px; width: 100%;
-        font-size: .94rem; font-weight: 650; margin-top: auto;
+        display: flex; align-items: center; justify-content: center;
+        color: inherit; min-height: 46px; font-size: .9rem; font-weight: 600; text-underline-offset: 4px;
       }
-      #tab-sklep .shop-look-action span { font-size: 1.3rem; }
-      #tab-sklep .shop-look:is(:hover, :focus-visible) .shop-look-action { color: var(--shop-gold); border-color: currentColor; }
-      @media (prefers-reduced-motion: no-preference) {
-        #tab-sklep .shop-photo img { transition: transform .45s ease; }
-        #tab-sklep .shop-look:is(:hover, :focus-visible) img { transform: scale(1.045); }
+      #tab-sklep .shop-look-action:hover { color: var(--shop-gold); }
+      @media (max-width: 1120px) {
+        #tab-sklep .shop-looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 615px) {
+        #tab-sklep .shop-looks { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
       }
       #tab-sklep .shop-note { font-size: .84rem; }
       #tab-sklep .shop-ready, #tab-sklep .shop-custom { margin-top: clamp(42px, 6vw, 74px); }
@@ -61,13 +83,24 @@
         display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
         border: 0; background: var(--shop-paper); box-shadow: none; padding: 0; gap: 0; overflow: hidden;
       }
+      #tab-sklep .products-grid:has(.product-card:nth-child(2)) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      }
+      #tab-sklep .product-card:not(:only-child) { display: flex; flex-direction: column; }
+      #tab-sklep .product-card:not(:only-child) .shop-detail {
+        width: 100%; padding: 22px; display: flex; flex: 1; flex-direction: column;
+      }
+      #tab-sklep .product-card:not(:only-child) .shop-detail p.shop-product-spec { flex: initial; }
+      #tab-sklep .shop-item-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
       #tab-sklep .shop-sketch {
+        aspect-ratio: 4 / 3; width: 100%;
         display: grid; place-items: center; padding: 20px; color: #f0dfc3;
         background-color: #20201f;
         background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
         background-size: 24px 24px;
       }
       #tab-sklep .shop-sketch svg { width: min(100%, 290px); height: auto; }
+      #tab-sklep .product-card:only-child .shop-sketch { aspect-ratio: auto; }
       #tab-sklep .shop-detail { padding: clamp(18px, 3vw, 40px); align-self: center; }
       #tab-sklep .shop-detail:only-child { grid-column: 1 / -1; }
       #tab-sklep .shop-detail h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); letter-spacing: -.03em; line-height: 1.16; }
@@ -82,42 +115,90 @@
       #tab-sklep .shop-custom { border-top: 1px solid var(--border); padding-top: clamp(24px, 4vw, 46px); }
       #tab-sklep .shop-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
       @media (max-width: 700px) {
-        #tab-sklep .shop-looks, #tab-sklep .product-card { grid-template-columns: minmax(0, 1fr); }
-        #tab-sklep .shop-looks { row-gap: 28px; }
+        #tab-sklep .product-card { grid-template-columns: minmax(0, 1fr); }
         #tab-sklep .shop-sketch svg { width: min(100%, 210px); }
       }
 </style>
     <section id="tab-sklep" class="tab-view">
       <header>
-        <p class="shop-kicker">Sklep / Organizery na wymiar</p>
+        <p class="shop-kicker">Sklep / Gotowe organizery</p>
         <h1>Wszystko na swoim miejscu.</h1>
-        <p>Wybierz aranżację, dopasuj wymiary i przegrody. Cenę wydruku zobaczysz w generatorze.</p>
+        <p>Wybierz biel lub czerń i dodaj organizer do koszyka. Jeśli potrzebujesz innego rozmiaru, dopasuj go w 3D.</p>
       </header>
       <div class="shop-looks">
-        <a class="shop-look" data-tab="generator" data-preset="desk" href="#generator">
-          <span class="shop-photo" data-number="01"><img loading="lazy" width="800" height="800" src="{{ASSET:desk.webp}}" alt="Czarny organizer z akcesoriami biurowymi"></span>
-          <strong>Na biurko</strong>
-          <small>Trzy przegródki na przybory i drobiazgi. Zacznij od czerni.</small>
-          <span class="shop-look-action">Dopasuj do biurka <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
-        </a>
-        <a class="shop-look" data-tab="generator" data-preset="beauty" href="#generator">
-          <span class="shop-photo" data-number="02"><img loading="lazy" width="800" height="800" src="{{ASSET:beauty.webp}}" alt="Biały organizer z kosmetykami"></span>
-          <strong>Na toaletkę</strong>
-          <small>Wyższe ścianki i trzy miejsca na kosmetyki. Na start biel.</small>
-          <span class="shop-look-action">Dopasuj do kosmetyków <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
-        </a>
-        <a class="shop-look" data-tab="generator" data-preset="jewels" href="#generator">
-          <span class="shop-photo" data-number="03"><img loading="lazy" width="800" height="800" src="{{ASSET:jewels.webp}}" alt="Złoty organizer z biżuterią, inspiracja kolorystyczna"></span>
-          <strong>Na biżuterię</strong>
-          <small>Sześć przegródek. Złoto to inspiracja, projekt otworzysz w bieli.</small>
-          <span class="shop-look-action">Dopasuj do biżuterii <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
-        </a>
+        <article data-ready="pencils" data-color="white" aria-labelledby="shop-pencils">
+          <img class="shop-photo" loading="lazy" src="{{ASSET:pencils-white.webp}}" alt="Biały organizer na przybory">
+          <h2 id="shop-pencils">Na przybory</h2>
+          <p class="shop-spec">210 × 90 × 75 mm · 3 komory</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na przybory">
+            <button type="button" data-swatch="white" data-photo="{{ASSET:pencils-white.webp}}" aria-label="Biały" title="Biały" aria-pressed="true"></button>
+            <button type="button" data-swatch="black" data-photo="{{ASSET:pencils-black.webp}}" aria-label="Czarny" title="Czarny" aria-pressed="false"></button>
+            <button type="button" data-swatch="tropical" data-photo="{{ASSET:hero.webp}}" aria-label="Tropical · tylko podgląd" title="Tropical · tylko podgląd" aria-pressed="false"></button>
+            <button type="button" data-swatch="gold" data-photo="{{ASSET:pencils-gold.webp}}" aria-label="Złoty · tylko podgląd" title="Złoty · tylko podgląd" aria-pressed="false"></button>
+            <span data-ready-label aria-live="polite">Biały</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <p class="shop-preview" hidden>Tylko podgląd. Do koszyka wybierz biel lub czerń. W generatorze ten układ otworzysz w bieli.</p>
+          <a class="shop-look-action" data-tab="generator" data-preset="pencils" href="#generator">Dopasuj w 3D</a>
+        </article>
+        <article data-ready="desk" data-color="black" aria-labelledby="shop-desk">
+          <img class="shop-photo" loading="lazy" src="{{ASSET:desk.webp}}" alt="Czarny organizer na biurko">
+          <h2 id="shop-desk">Na biurko</h2>
+          <p class="shop-spec">210 × 110 × 55 mm · 3 komory</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na biurko">
+            <button type="button" data-swatch="white" data-photo="{{ASSET:desk-white.webp}}" aria-label="Biały" title="Biały" aria-pressed="false"></button>
+            <button type="button" data-swatch="black" data-photo="{{ASSET:desk.webp}}" aria-label="Czarny" title="Czarny" aria-pressed="true"></button>
+            <span data-ready-label aria-live="polite">Czarny</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <a class="shop-look-action" data-tab="generator" data-preset="desk" href="#generator">Dopasuj w 3D</a>
+        </article>
+        <article data-ready="beauty" data-color="white" aria-labelledby="shop-beauty">
+          <img class="shop-photo" loading="lazy" src="{{ASSET:beauty.webp}}" alt="Biały organizer na kosmetyki">
+          <h2 id="shop-beauty">Na kosmetyki</h2>
+          <p class="shop-spec">180 × 100 × 75 mm · 3 komory</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na kosmetyki">
+            <button type="button" data-swatch="white" data-photo="{{ASSET:beauty.webp}}" aria-label="Biały" title="Biały" aria-pressed="true"></button>
+            <button type="button" data-swatch="black" data-photo="{{ASSET:beauty-black.webp}}" aria-label="Czarny" title="Czarny" aria-pressed="false"></button>
+            <span data-ready-label aria-live="polite">Biały</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <a class="shop-look-action" data-tab="generator" data-preset="beauty" href="#generator">Dopasuj w 3D</a>
+        </article>
+        <article data-ready="jewels" data-color="white" aria-labelledby="shop-jewels">
+          <img class="shop-photo" loading="lazy" src="{{ASSET:jewels-white.webp}}" alt="Biały organizer na biżuterię">
+          <h2 id="shop-jewels">Na biżuterię</h2>
+          <p class="shop-spec">150 × 90 × 30 mm · 6 komór</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na biżuterię">
+            <button type="button" data-swatch="white" data-photo="{{ASSET:jewels-white.webp}}" aria-label="Biały" title="Biały" aria-pressed="true"></button>
+            <button type="button" data-swatch="black" data-photo="{{ASSET:jewels-black.webp}}" aria-label="Czarny" title="Czarny" aria-pressed="false"></button>
+            <span data-ready-label aria-live="polite">Biały</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <a class="shop-look-action" data-tab="generator" data-preset="jewels" href="#generator">Dopasuj w 3D</a>
+        </article>
       </div>
-      <p class="shop-note">Wizualizacje aranżacyjne. Zamawiasz sam organizer w wersji z generatora, bez zawartości. Dostępne kolory to czarny i biały.</p>
+      <p class="shop-note">Gotowe modele drukujemy z PLA Matte. Wizualizacje pokazują przykładowe aranżacje. Zamawiasz sam organizer, bez akcesoriów. Złoto i Tropical są poglądowe. Przejścia kolorów mogą się różnić w zależności od filamentu i wielkości wydruku.</p>
 
       <section class="shop-ready" aria-labelledby="shop-ready-heading">
-        <p class="shop-kicker">Gotowe produkty</p>
-        <h2 id="shop-ready-heading">Do warsztatu</h2>
+        <p class="shop-kicker">Sklep / Akcesoria</p>
+        <h2 id="shop-ready-heading">Pozostałe produkty</h2>
         <div class="cat-filters" id="cat-filters" role="group" aria-label="Kategorie produktów"></div>
         <div class="products-grid" id="products-grid"></div>
         <p id="shop-empty" role="status" hidden>Aktualnie brak gotowych produktów.</p>

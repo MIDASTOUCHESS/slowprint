@@ -1229,9 +1229,9 @@
 .look-palette button::after { content:''; width:26px; height:26px; border-radius:50%; background:var(--tone); box-shadow:inset 0 0 0 1px #0002 }
 .look-palette button[aria-pressed=true]::after { outline:2px solid; outline-offset:3px }
 [data-look=hero] { --tone:linear-gradient(to top,#08ad89,#ffdc28,#fa6811,#ef2091,#8021ca) }
-[data-look=desk] { --tone:#242424 }
-[data-look=beauty] { --tone:#fafafa }
-[data-look=jewels] { --tone:linear-gradient(130deg,#926019,#ffe0a2,#b7832e) }
+[data-look=black] { --tone:#242424 }
+[data-look=white] { --tone:#fafafa }
+[data-look=gold] { --tone:linear-gradient(130deg,#926019,#ffe0a2,#b7832e) }
 .look-palette span { font-size:12px; font-weight:650; margin-left:6px }
 .look-inner { padding:0 4% 5vw; max-width:1550px; margin:auto }
 .look-note { font-size:13px; color:var(--muted); margin:18px 0 clamp(36px,5vw,84px); max-width:120ch }
@@ -1253,7 +1253,6 @@
  .look-grid a:hover img { transform:scale(1.045) }
 }
 @media(max-width:780px){
- body:has(:is(#tab-start,#tab-sklep).active) .wa-widget { display:none }
  .lookbook,.look-grid,.look-how { grid-template-columns:1fr }
  .look-copy { padding:7% 5% 0 }
  .look-copy h1 { font-size:clamp(48px,12vw,80px) }
@@ -1270,13 +1269,93 @@
 }
 .look-gallery { margin-bottom:62px }
 .look-palette { bottom:-54px; right:50%; transform:translateX(50%); width:max-content }
-.look-gallery:has([data-look=hero][aria-pressed=true]) #look-image {
+.look-gallery #look-image {
   object-fit:contain; mask-image:linear-gradient(to right,transparent,#000 14%,#000 92%,transparent);
 }
 @media(max-width:780px){
   .look-palette { right:auto; transform:translateX(-50%) }
   .look-gallery { aspect-ratio:1.5 }
 }
+
+/* Product family, generator and support. Keep the quote view independent. */
+.look-grid div, .look-how { border-radius:12px }
+.look-grid strong { font-size:clamp(20px,2vw,32px) }
+.look-copy .look-button svg, #tab-start .look-button span { display:block }
+#tab-start details { padding:0 }
+#tab-start summary { padding:18px 0; font-size:clamp(16px,1.5vw,20px); line-height:1.35 }
+#tab-start details p { margin:0 0 20px; color:var(--muted) }
+#tab-start details a { text-underline-offset:3px }
+@media(min-width:781px) and (max-width:980px){
+  #tab-start .look-copy .look-button { padding-inline:15px; gap:8px }
+  .look-link { margin-left:8px }
+  #tab-start .look-copy a { font-size:14px }
+}
+[data-theme=light] body:has(#tab-generator.active) { background:#fffdf9 }
+#tab-generator {
+  --text:#191816;
+  --muted:#595752;
+  --accent:#79521b;
+  --accent-hover:#553710;
+  --panel-2:#faf7f1;
+  --border:#dedbd4;
+}
+[data-theme=dark] #tab-generator {
+  --text:#fffdf8;
+  --muted:#c9c6c1;
+  --accent:#e7c186;
+  --accent-hover:#ffdda5;
+  --panel-2:#292723;
+  --border:#49463e;
+}
+#tab-generator .sp-intro h1 {
+  font-size:clamp(2rem,4vw,4rem);
+  line-height:1;
+  letter-spacing:-.055em;
+}
+#tab-generator .sp-intro p { line-height:1.4 }
+#tab-generator #sp-ideas { text-underline-offset:4px; text-decoration:underline; min-height:44px }
+#tab-generator .sp-guide h2 { letter-spacing:-.045em }
+#tab-generator .gen-acc-num { background:var(--text); color:var(--panel) }
+#tab-generator .preset-btn.active { background:color-mix(in srgb,var(--accent) 10%,var(--panel)) }
+#tab-generator :is(#btn-bin-quote, #btn-bin-download) {
+  border-radius:26px;
+  min-height:46px;
+  font-weight:700;
+}
+#tab-generator #btn-bin-quote { background:var(--text); color:var(--panel); border-color:var(--text) }
+#tab-generator #btn-bin-download { background:var(--panel); color:var(--text); border:1px solid var(--text) }
+#tab-generator :is(#btn-bin-download,#btn-bin-quote):enabled:hover { background:#ffe29b; color:#191816 }
+@media(max-width:640px){
+  #tab-generator .sp-intro { padding:0 }
+  #tab-generator .sp-intro h1 { font-size:clamp(1.48rem,7.3vw,2rem) }
+  #tab-generator .sp-intro p { font-size:.9rem; margin-top:6px }
+  #tab-generator #sp-ideas { font-size:.88rem }
+}
+
+/* Dock contact after the footer instead of covering products and controls. */
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-widget {
+  position:static; align-items:center; background:var(--panel); padding:0 16px 32px;
+}
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-fab {
+  width:auto; height:44px; padding:0 20px; gap:8px; border-radius:24px;
+  background:#136541; box-shadow:none; font:inherit; font-weight:700;
+}
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-fab::after { content:'Napisz na WhatsApp' }
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-unread { display:none }
+.site-footer { padding:36px 5% 22px }
+.site-footer strong { font-size:clamp(18px,2vw,26px); letter-spacing:-.04em; color:var(--text) }
+.site-footer p { margin-top:6px }
+.site-footer nav {
+  display:flex; flex-wrap:wrap; justify-content:center; margin:16px 0;
+  gap:0 18px; font-size:0;
+}
+.site-footer nav a, .site-footer .link-btn {
+  display:inline-flex; min-height:44px; align-items:center; text-underline-offset:4px;
+  font-size:.9rem; font-weight:600; color:var(--text);
+}
+.site-footer .footer-inner { justify-content:center; text-align:center; gap:6px 12px; border-top:1px solid var(--border); padding-top:18px }
+.site-footer .footer-links { gap:0 10px; justify-content:center }
+.site-footer .footer-links span:first-of-type { display:none }
 
 
       #tab-sklep {
@@ -1306,32 +1385,54 @@
       #tab-sklep h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -.04em; }
       #tab-sklep p:not(.shop-kicker) { color: var(--shop-muted); }
       #tab-sklep .shop-looks {
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(16px, 2vw, 32px); margin: clamp(20px, 3vw, 36px) 0 16px;
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(16px, 1.65vw, 26px); margin: clamp(20px, 3vw, 36px) 0 16px;
       }
-      #tab-sklep .shop-look {
-        display: flex; flex-direction: column; align-items: flex-start;
-        color: inherit; text-decoration: none; gap: 7px;
+      #tab-sklep [data-ready] { display: flex; flex-direction: column; min-width: 0; }
+      #tab-sklep .shop-photo {
+        width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px;
+        margin-bottom: 16px; background: var(--shop-paper);
       }
-      #tab-sklep .shop-photo { position: relative; width: 100%; overflow: hidden; border-radius: 12px; margin-bottom: 8px; }
-      #tab-sklep .shop-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
-      #tab-sklep .shop-photo::after {
-        content: attr(data-number); position: absolute; top: 14px; left: 14px;
-        padding: 5px 13px; border-radius: 100px; background: #fffdf8; color: #191816;
-        font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      #tab-sklep [data-ready] h2 { font-size: clamp(1.35rem, 2vw, 1.8rem); margin-bottom: 6px; }
+      #tab-sklep .shop-spec { font-size: .88rem; margin-bottom: 6px; }
+      #tab-sklep .shop-swatches {
+        display: flex; align-items: center; flex-wrap: wrap; margin: auto 0 8px -8px;
       }
-      #tab-sklep .shop-look strong { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.16; letter-spacing: -.035em; }
-      #tab-sklep .shop-look small { color: var(--shop-muted); font-size: .93rem; margin-bottom: 5px; }
+      #tab-sklep [data-swatch] {
+        background: none; border: 0; display: grid; width: 44px; height: 44px;
+        place-items: center; color: inherit; cursor: pointer;
+      }
+      #tab-sklep [data-swatch]::before {
+        content: ""; height: 25px; width: 25px; border-radius: 50%;
+        background: var(--sample); box-shadow: inset 0 0 0 1px #8887;
+      }
+      #tab-sklep [data-swatch="black"] { --sample: #242424; }
+      #tab-sklep [data-swatch="white"] { --sample: #f2f2f2; }
+      #tab-sklep [data-swatch="gold"] { --sample: linear-gradient(130deg,#926019,#ffe0a2,#b7832e); }
+      #tab-sklep [data-swatch="tropical"] { --sample: linear-gradient(to top,#08ad89,#ffdc28,#fa6811,#ef2091,#8021ca); }
+      #tab-sklep [data-swatch][aria-pressed="true"]::before { outline: 2px solid; outline-offset: 3px; }
+      #tab-sklep [data-ready-label] { margin-left: 8px; font-size: .86rem; font-weight: 650; }
+      #tab-sklep .shop-cost {
+        display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+        gap: 4px; padding: 10px 0; border-top: 1px solid var(--border);
+      }
+      #tab-sklep [data-ready-price] { color: var(--shop-ink); font-size: 1.2rem; white-space: nowrap; }
+      #tab-sklep [data-ready-buy] { width: 100%; }
+      #tab-sklep [data-ready-status]:not(:empty) { font-size: .9rem; margin-top: 10px; }
+      #tab-sklep .shop-preview {
+        padding: 12px 0; border-top: 1px solid var(--border);
+        font-size: .94rem; min-height: 96px; line-height: 1.5;
+      }
       #tab-sklep .shop-look-action {
-        display: flex; align-items: center; justify-content: space-between;
-        border-top: 1px solid var(--border); min-height: 46px; width: 100%;
-        font-size: .94rem; font-weight: 650; margin-top: auto;
+        display: flex; align-items: center; justify-content: center;
+        color: inherit; min-height: 46px; font-size: .9rem; font-weight: 600; text-underline-offset: 4px;
       }
-      #tab-sklep .shop-look-action span { font-size: 1.3rem; }
-      #tab-sklep .shop-look:is(:hover, :focus-visible) .shop-look-action { color: var(--shop-gold); border-color: currentColor; }
-      @media (prefers-reduced-motion: no-preference) {
-        #tab-sklep .shop-photo img { transition: transform .45s ease; }
-        #tab-sklep .shop-look:is(:hover, :focus-visible) img { transform: scale(1.045); }
+      #tab-sklep .shop-look-action:hover { color: var(--shop-gold); }
+      @media (max-width: 1120px) {
+        #tab-sklep .shop-looks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 615px) {
+        #tab-sklep .shop-looks { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
       }
       #tab-sklep .shop-note { font-size: .84rem; }
       #tab-sklep .shop-ready, #tab-sklep .shop-custom { margin-top: clamp(42px, 6vw, 74px); }
@@ -1341,13 +1442,24 @@
         display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
         border: 0; background: var(--shop-paper); box-shadow: none; padding: 0; gap: 0; overflow: hidden;
       }
+      #tab-sklep .products-grid:has(.product-card:nth-child(2)) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      }
+      #tab-sklep .product-card:not(:only-child) { display: flex; flex-direction: column; }
+      #tab-sklep .product-card:not(:only-child) .shop-detail {
+        width: 100%; padding: 22px; display: flex; flex: 1; flex-direction: column;
+      }
+      #tab-sklep .product-card:not(:only-child) .shop-detail p.shop-product-spec { flex: initial; }
+      #tab-sklep .shop-item-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
       #tab-sklep .shop-sketch {
+        aspect-ratio: 4 / 3; width: 100%;
         display: grid; place-items: center; padding: 20px; color: #f0dfc3;
         background-color: #20201f;
         background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
         background-size: 24px 24px;
       }
       #tab-sklep .shop-sketch svg { width: min(100%, 290px); height: auto; }
+      #tab-sklep .product-card:only-child .shop-sketch { aspect-ratio: auto; }
       #tab-sklep .shop-detail { padding: clamp(18px, 3vw, 40px); align-self: center; }
       #tab-sklep .shop-detail:only-child { grid-column: 1 / -1; }
       #tab-sklep .shop-detail h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); letter-spacing: -.03em; line-height: 1.16; }
@@ -1362,8 +1474,7 @@
       #tab-sklep .shop-custom { border-top: 1px solid var(--border); padding-top: clamp(24px, 4vw, 46px); }
       #tab-sklep .shop-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
       @media (max-width: 700px) {
-        #tab-sklep .shop-looks, #tab-sklep .product-card { grid-template-columns: minmax(0, 1fr); }
-        #tab-sklep .shop-looks { row-gap: 28px; }
+        #tab-sklep .product-card { grid-template-columns: minmax(0, 1fr); }
         #tab-sklep .shop-sketch svg { width: min(100%, 210px); }
       }
 </style></head>
@@ -1471,30 +1582,30 @@
     </div>
     <div class="look-gallery">
       <img id="look-image" fetchpriority="high" src="/assets/hero.18dd1144cdbe.webp" width="1536" height="1024" alt="Wielokolorowy organizer z nożyczkami, ołówkami i zakreślaczami">
-      <div class="look-palette" role="group" aria-label="Zmień aranżację">
+      <div class="look-palette" role="group" aria-label="Zmień kolor organizera">
         <button type="button" aria-pressed="true" aria-label="Wielokolorowy" data-look="hero" data-caption="Tropical · 210 × 90 × 75 mm" data-photo="/assets/hero.18dd1144cdbe.webp"></button>
-        <button type="button" aria-pressed="false" aria-label="Czarny" data-look="desk" data-caption="Czerń · na biurko" data-photo="/assets/desk.4a9bc8ebcd65.webp"></button>
-        <button type="button" aria-pressed="false" aria-label="Biały" data-look="beauty" data-caption="Biel · na toaletkę" data-photo="/assets/beauty.3a295dba9838.webp"></button>
-        <button type="button" aria-pressed="false" aria-label="Złoty premium" data-look="jewels" data-caption="Złoto premium · inspiracja" data-photo="/assets/jewels.f96dc16dac42.webp"></button>
+        <button type="button" aria-pressed="false" aria-label="Czarny" data-look="black" data-caption="Czerń · PLA Matte" data-photo="/assets/pencils-black.c4b8aaaad120.webp"></button>
+        <button type="button" aria-pressed="false" aria-label="Biały" data-look="white" data-caption="Biel · PLA Matte" data-photo="/assets/pencils-white.30e29aea0184.webp"></button>
+        <button type="button" aria-pressed="false" aria-label="Złoty premium" data-look="gold" data-caption="Złoto premium · inspiracja" data-photo="/assets/pencils-gold.cde98647a75b.webp"></button>
         <span aria-live="polite">Tropical · 210 × 90 × 75 mm</span>
       </div>
     </div>
   </div>
   <div class="look-inner">
-    <p class="look-note">Wizualizacje pokazują przykładowe aranżacje. Zamawiasz sam organizer. Zamówisz czerń lub biel. Złoto premium i Tropical to wizualizacje kolorów. Oba projekty otworzysz w bieli. Odcienie i przejścia kolorów zależą od partii filamentu, miejsca na szpuli i wielkości wydruku. Na małym modelu może pojawić się tylko część barw.</p>
-    <h2>Wybierz swój układ.</h2>
+    <p class="look-note">Zamówisz biały lub czarny organizer bez akcesoriów. Złoto i Tropical to wizualizacje. W generatorze otworzysz je w bieli. Układ tęczowych pasm zależy od partii filamentu, miejsca na szpuli i wielkości wydruku.</p>
+    <h2>Co chcesz uporządkować?</h2>
     <div class="look-grid">
       <a href="#generator" data-tab="generator" data-preset="desk">
         <div><img loading="lazy" src="/assets/desk.4a9bc8ebcd65.webp" alt="Czarny organizer z długopisami i karteczkami"></div>
-        <strong>Biurko</strong><span>210 × 110 × 55 mm · 3 komory</span>
+        <strong>Drobiazgi na biurku</strong><span>210 × 110 × 55 mm · 3 komory</span>
       </a>
       <a href="#generator" data-tab="generator" data-preset="beauty">
         <div><img loading="lazy" src="/assets/beauty.3a295dba9838.webp" alt="Biały organizer z pędzlami i kosmetykami"></div>
-        <strong>Toaletka</strong><span>180 × 100 × 75 mm · 3 komory</span>
+        <strong>Kosmetyki</strong><span>180 × 100 × 75 mm · 3 komory</span>
       </a>
       <a href="#generator" data-tab="generator" data-preset="jewels">
         <div><img loading="lazy" src="/assets/jewels.f96dc16dac42.webp" alt="Złota tacka z kolczykami i pierścionkami"></div>
-        <strong>Biżuteria</strong><span>150 × 90 × 30 mm · 6 komór · start w bieli</span>
+        <strong>Biżuteria</strong><span>150 × 90 × 30 mm · 6 komór · projekt w bieli</span>
       </a>
     </div>
     <section class="look-how">
@@ -1502,8 +1613,27 @@
       <div><p>Zmierz miejsce w szufladzie. Wybierz układ, dopasuj ścianki i przegrody, a potem obróć model w 3D. Sprawdź szacowaną cenę wydruku z PLA Matte lub PETG albo pobierz darmowy STL bez konta.</p>
       <a class="look-button" data-tab="generator" href="#generator">Otwórz generator <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
     </section>
-    <details><summary>Masz już własny plik STL?</summary><p>Dodaj model i opisz, czego potrzebujesz. Wycena jest ręczna. <a data-tab="wycena" href="#wycena">Prześlij STL do wyceny</a></p></details>
-    <details><summary>Co dostanę, gdy zamówię wydruk?</summary><p>Sam organizer zgodny z ustawieniami w generatorze, bez przedmiotów z aranżacji. Drukujemy warstwowo w technologii FDM, więc na powierzchni widać delikatne linie. Koszt dostawy sprawdzisz w koszyku.</p></details>
+    <h2>Przed zamówieniem</h2>
+    <details>
+      <summary>Jak sprawdzić, czy organizer zmieści się w szufladzie?</summary>
+      <p>Zmierz wnętrze w najwęższym miejscu i sprawdź wysokość przy zamykaniu. Zostaw kilka milimetrów luzu na wyjęcie pojemnika. Jeśli pędzle lub ołówki mają stać pionowo, uwzględnij też ich wysokość.</p>
+    </details>
+    <details>
+      <summary>Podoba mi się układ, ale potrzebuję szerszej przegródki. Co mogę zmienić?</summary>
+      <p>Otwórz projekt w generatorze i rozwiń „Przegrody”. Wybierz „Ustaw ręcznie”, a potem przeciągnij ściankę na podglądzie. Sprawdź, czy po drugiej stronie zostało dość miejsca.</p>
+    </details>
+    <details>
+      <summary>Czy dostanę dokładnie taki kolor jak na zdjęciu?</summary>
+      <p>Aranżacje to wizualizacje. Do zamówienia wybierzesz biel lub czerń. Złoto i Tropical pokazują inne możliwości materiału. W wielokolorowym filamencie przejścia zależą od partii, miejsca na szpuli i wielkości wydruku. Mały model może pokazać tylko część barw.</p>
+    </details>
+    <details>
+      <summary>Co otrzymam po pobraniu STL, a co po zamówieniu wydruku?</summary>
+      <p>STL to darmowy plik do samodzielnego druku. Pobierzesz go bez konta. Zamawiając wydruk, otrzymasz sam organizer bez akcesoriów. Na jego powierzchni zobaczysz delikatne linie kolejnych warstw. Koszt dostawy sprawdzisz w koszyku.</p>
+    </details>
+    <details>
+      <summary>Mam własny model. Jak poznam koszt druku?</summary>
+      <p><a data-tab="wycena" href="#wycena">Prześlij plik STL do wyceny</a>. Podaj liczbę sztuk i napisz, do czego posłuży wydruk. Sprawdzimy model i przygotujemy wycenę.</p>
+    </details>
   </div>
 </section>
     <section id="tab-wycena" class="tab-view">
@@ -1704,9 +1834,9 @@
     <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
     <!-- ===================================================================== -->
     <section id="tab-generator" class="tab-view">
-<header class="sp-intro"><h1>Stwórz pojemnik na wymiar do druku 3D</h1>
-<p>Ustaw wymiary, dodaj przegrody lub pokrywkę i pobierz darmowy plik STL.</p>
-<button type="button" id="sp-ideas">Wybierz gotowy projekt ↓</button></header>
+<header class="sp-intro"><h1>Pojemnik na wymiar</h1>
+<p>Ustaw wymiary i przegrody. Sprawdź cenę druku 3D lub pobierz bezpłatny plik STL.</p>
+<button type="button" id="sp-ideas">Zacznij od szablonu ↓</button></header>
 <div role="status" id="engine-status" hidden></div><div class="calc-grid" inert>
         <div class="calc-left">
           <div class="stage-wrap" id="bin-stage">
@@ -1749,7 +1879,7 @@
             <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;"></span>
           </div>
 
-          <button type="button" id="btn-bin-download" class="tool-btn btn-primary">Pobierz gotowy plik (STL)</button>
+          <button type="button" id="btn-bin-download" class="tool-btn btn-primary">Pobierz bezpłatny STL</button>
 </div>
 <aside class="panel" style="gap:11px;">
           <div class="gen-acc-stack" id="bin-settings">
@@ -2054,7 +2184,12 @@
           </div>
         </aside>
       </div>
-    <article class="sp-guide"><section id="sp-examples"><h2>Od czego zacząć? Wybierz gotowy pomysł</h2><p>Wybór szablonu zastąpi bieżące ustawienia.</p><div class="sp-cards"><button disabled type="button" data-idea="drawer"><strong>Organizer do szuflady</strong><span>Dwie przegródki na kable i ładowarki.</span><b>160 × 100 × 45 mm ↗</b></button><button disabled type="button" data-idea="screws"><strong>Pudełko na drobiazgi</strong><span>Dwanaście miejsc na śrubki lub koraliki.</span><b>120 × 90 × 35 mm ↗</b></button><button disabled type="button" data-idea="lid"><strong>Pudełko z pokrywką</strong><span>Zdejmowana pokrywka z uchwytem.</span><b>100 × 80 × 50 mm ↗</b></button><button disabled type="button" data-idea="empty"><strong>Własny projekt od zera</strong><span>Przywróć ustawienia i wpisz własne wymiary.</span><b>Bez przegródek ↗</b></button></div></section><section><h2>Co warto wiedzieć przed wydrukiem?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Co warto wiedzieć przed wydrukiem?"><table><thead><tr><th scope="col">Informacja</th><th scope="col">Szczegóły</th></tr></thead><tbody><tr><th scope="row">Format pliku</th><td>STL. Przed drukiem wybierz profil swojej drukarki w programie do przygotowania wydruku.</td></tr><tr><th scope="row">Jednostki</th><td>Milimetry (mm). Zmierz wnętrze szuflady i zostaw miejsce na swobodne wyjmowanie organizera.</td></tr><tr><th scope="row">Pokrywka</th><td>Generator zostawia 0,35 mm luzu. Dopasowanie zależy też od materiału i ustawień drukarki.</td></tr><tr><th scope="row">Podpory</th><td>Przy prostym pudełku zwykle zbędne. Sprawdź wystające elementy w podglądzie warstw.</td></tr><tr><th scope="row">Programy</th><td>Bambu Studio, PrusaSlicer, Cura i OrcaSlicer.</td></tr></tbody></table></div></section><section><h2>Kiedy warto zrobić pojemnik na wymiar?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Kiedy warto zrobić pojemnik na wymiar?"><table><thead><tr><th scope="col">Cecha</th><th scope="col">SlowPrint</th><th scope="col">Program do projektowania 3D</th><th scope="col">Gotowy plik z internetu</th></tr></thead><tbody><tr><th scope="row">Pierwszy krok</th><td>Wpisujesz wymiary</td><td>Rysujesz kształt</td><td>Szukasz podobnego modelu</td></tr><tr><th scope="row">Wymiary</th><td>Ustawiasz każdy osobno</td><td>Pełna kontrola nad kształtem</td><td>Skalowanie zmienia też grubość ścianek</td></tr><tr><th scope="row">Przegrody</th><td>Wybierasz układ</td><td>Projektujesz je samodzielnie</td><td>Zależą od autora modelu</td></tr></tbody></table></div></section><section><h2>Najczęstsze pytania</h2><details><summary>Jak zrobić własne pudełko, jeśli nie umiem projektować?</summary><p>Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki.</p></details><details><summary>Czy podczas drukowania trzeba włączać podpory?</summary><p>Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem.</p></details><details><summary>Jaką grubość ścianki ustawić?</summary><p>Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku.</p></details><details><summary>Czy mogę sprzedawać wydrukowane pojemniki?</summary><p>Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu.</p></details><details><summary>Czy muszę mieć drukarkę 3D?</summary><p>Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka.</p></details></section></article>
+    <article class="sp-guide"><section id="sp-examples"><h2>Od którego układu zaczynamy?</h2><p>Wybierz szablon i dopasuj go do swoich rzeczy. Zastąpi on bieżące ustawienia.</p><div class="sp-cards"><button disabled type="button" data-idea="drawer"><strong>Organizer do szuflady</strong><span>Dwie przegródki na kable i ładowarki.</span><b>160 × 100 × 45 mm ↗</b></button><button disabled type="button" data-idea="screws"><strong>Pudełko na drobiazgi</strong><span>Dwanaście miejsc na śrubki lub koraliki.</span><b>120 × 90 × 35 mm ↗</b></button><button disabled type="button" data-idea="lid"><strong>Pudełko z pokrywką</strong><span>Zdejmowana pokrywka z uchwytem.</span><b>100 × 80 × 50 mm ↗</b></button><button disabled type="button" data-idea="empty"><strong>Własny projekt od zera</strong><span>Przywróć ustawienia i wpisz własne wymiary.</span><b>Bez przegródek ↗</b></button></div></section><section><h2>Co warto wiedzieć przed wydrukiem?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Co warto wiedzieć przed wydrukiem?"><table><thead><tr><th scope="col">Informacja</th><th scope="col">Szczegóły</th></tr></thead><tbody><tr><th scope="row">Format pliku</th><td>STL. Przed drukiem wybierz profil swojej drukarki w programie do przygotowania wydruku.</td></tr><tr><th scope="row">Jednostki</th><td>Milimetry (mm). Zmierz wnętrze szuflady i zostaw miejsce na swobodne wyjmowanie organizera.</td></tr><tr><th scope="row">Pokrywka</th><td>Generator zostawia 0,35 mm luzu. Dopasowanie zależy też od materiału i ustawień drukarki.</td></tr><tr><th scope="row">Podpory</th><td>Przy prostym pudełku zwykle zbędne. Sprawdź wystające elementy w podglądzie warstw.</td></tr><tr><th scope="row">Programy</th><td>Bambu Studio, PrusaSlicer, Cura i OrcaSlicer.</td></tr></tbody></table></div></section><section><h2>Kiedy warto zrobić pojemnik na wymiar?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Kiedy warto zrobić pojemnik na wymiar?"><table><thead><tr><th scope="col">Cecha</th><th scope="col">SlowPrint</th><th scope="col">Program do projektowania 3D</th><th scope="col">Gotowy plik z internetu</th></tr></thead><tbody><tr><th scope="row">Pierwszy krok</th><td>Wpisujesz wymiary</td><td>Rysujesz kształt</td><td>Szukasz podobnego modelu</td></tr><tr><th scope="row">Wymiary</th><td>Ustawiasz każdy osobno</td><td>Pełna kontrola nad kształtem</td><td>Skalowanie zmienia też grubość ścianek</td></tr><tr><th scope="row">Przegrody</th><td>Wybierasz układ</td><td>Projektujesz je samodzielnie</td><td>Zależą od autora modelu</td></tr></tbody></table></div></section><section><h2>Najczęstsze pytania</h2>
+<details><summary>Dlaczego po dodaniu przegrody mam mniej miejsca w środku?</summary>
+<p>Wymiary pojemnika obejmują ścianki. Każda przegroda zajmuje część wnętrza. Przy równym podziale sprawdź rozmiar pojedynczej komory pod podglądem, zanim zapiszesz projekt.</p></details>
+<details><summary>Jak dobrać wysokość organizera na pędzle?</summary>
+<p>Zmierz najkrótszy pędzel. Zostaw tyle trzonka ponad krawędzią, żeby łatwo go chwycić. Długie pędzle oddziel przegrodą od krótszych, a przed drukiem sprawdź proporcje w widoku z boku.</p></details>
+<details><summary>Jak zrobić własne pudełko, jeśli nie umiem projektować?</summary><p>Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki.</p></details><details><summary>Czy podczas drukowania trzeba włączać podpory?</summary><p>Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem.</p></details><details><summary>Jaką grubość ścianki ustawić?</summary><p>Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku.</p></details><details><summary>Czy mogę sprzedawać wydrukowane pojemniki?</summary><p>Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu.</p></details><details><summary>Czy muszę mieć drukarkę 3D?</summary><p>Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka.</p></details></section></article>
       <small class="sp-free">Darmowy plik STL bez zakładania konta.</small>
     </section>
 
@@ -2064,35 +2199,84 @@
     
     <section id="tab-sklep" class="tab-view">
       <header>
-        <p class="shop-kicker">Sklep / Organizery na wymiar</p>
+        <p class="shop-kicker">Sklep / Gotowe organizery</p>
         <h1>Wszystko na swoim miejscu.</h1>
-        <p>Wybierz aranżację, dopasuj wymiary i przegrody. Cenę wydruku zobaczysz w generatorze.</p>
+        <p>Wybierz biel lub czerń i dodaj organizer do koszyka. Jeśli potrzebujesz innego rozmiaru, dopasuj go w 3D.</p>
       </header>
       <div class="shop-looks">
-        <a class="shop-look" data-tab="generator" data-preset="desk" href="#generator">
-          <span class="shop-photo" data-number="01"><img loading="lazy" width="800" height="800" src="/assets/desk.4a9bc8ebcd65.webp" alt="Czarny organizer z akcesoriami biurowymi"></span>
-          <strong>Na biurko</strong>
-          <small>Trzy przegródki na przybory i drobiazgi. Zacznij od czerni.</small>
-          <span class="shop-look-action">Dopasuj do biurka <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
-        </a>
-        <a class="shop-look" data-tab="generator" data-preset="beauty" href="#generator">
-          <span class="shop-photo" data-number="02"><img loading="lazy" width="800" height="800" src="/assets/beauty.3a295dba9838.webp" alt="Biały organizer z kosmetykami"></span>
-          <strong>Na toaletkę</strong>
-          <small>Wyższe ścianki i trzy miejsca na kosmetyki. Na start biel.</small>
-          <span class="shop-look-action">Dopasuj do kosmetyków <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
-        </a>
-        <a class="shop-look" data-tab="generator" data-preset="jewels" href="#generator">
-          <span class="shop-photo" data-number="03"><img loading="lazy" width="800" height="800" src="/assets/jewels.f96dc16dac42.webp" alt="Złoty organizer z biżuterią, inspiracja kolorystyczna"></span>
-          <strong>Na biżuterię</strong>
-          <small>Sześć przegródek. Złoto to inspiracja, projekt otworzysz w bieli.</small>
-          <span class="shop-look-action">Dopasuj do biżuterii <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
-        </a>
+        <article data-ready="pencils" data-color="white" aria-labelledby="shop-pencils">
+          <img class="shop-photo" loading="lazy" src="/assets/pencils-white.30e29aea0184.webp" alt="Biały organizer na przybory">
+          <h2 id="shop-pencils">Na przybory</h2>
+          <p class="shop-spec">210 × 90 × 75 mm · 3 komory</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na przybory">
+            <button type="button" data-swatch="white" data-photo="/assets/pencils-white.30e29aea0184.webp" aria-label="Biały" title="Biały" aria-pressed="true"></button>
+            <button type="button" data-swatch="black" data-photo="/assets/pencils-black.c4b8aaaad120.webp" aria-label="Czarny" title="Czarny" aria-pressed="false"></button>
+            <button type="button" data-swatch="tropical" data-photo="/assets/hero.18dd1144cdbe.webp" aria-label="Tropical · tylko podgląd" title="Tropical · tylko podgląd" aria-pressed="false"></button>
+            <button type="button" data-swatch="gold" data-photo="/assets/pencils-gold.cde98647a75b.webp" aria-label="Złoty · tylko podgląd" title="Złoty · tylko podgląd" aria-pressed="false"></button>
+            <span data-ready-label aria-live="polite">Biały</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <p class="shop-preview" hidden>Tylko podgląd. Do koszyka wybierz biel lub czerń. W generatorze ten układ otworzysz w bieli.</p>
+          <a class="shop-look-action" data-tab="generator" data-preset="pencils" href="#generator">Dopasuj w 3D</a>
+        </article>
+        <article data-ready="desk" data-color="black" aria-labelledby="shop-desk">
+          <img class="shop-photo" loading="lazy" src="/assets/desk.4a9bc8ebcd65.webp" alt="Czarny organizer na biurko">
+          <h2 id="shop-desk">Na biurko</h2>
+          <p class="shop-spec">210 × 110 × 55 mm · 3 komory</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na biurko">
+            <button type="button" data-swatch="white" data-photo="/assets/desk-white.f6e0ed27d6fb.webp" aria-label="Biały" title="Biały" aria-pressed="false"></button>
+            <button type="button" data-swatch="black" data-photo="/assets/desk.4a9bc8ebcd65.webp" aria-label="Czarny" title="Czarny" aria-pressed="true"></button>
+            <span data-ready-label aria-live="polite">Czarny</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <a class="shop-look-action" data-tab="generator" data-preset="desk" href="#generator">Dopasuj w 3D</a>
+        </article>
+        <article data-ready="beauty" data-color="white" aria-labelledby="shop-beauty">
+          <img class="shop-photo" loading="lazy" src="/assets/beauty.3a295dba9838.webp" alt="Biały organizer na kosmetyki">
+          <h2 id="shop-beauty">Na kosmetyki</h2>
+          <p class="shop-spec">180 × 100 × 75 mm · 3 komory</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na kosmetyki">
+            <button type="button" data-swatch="white" data-photo="/assets/beauty.3a295dba9838.webp" aria-label="Biały" title="Biały" aria-pressed="true"></button>
+            <button type="button" data-swatch="black" data-photo="/assets/beauty-black.202dfb4c9ef0.webp" aria-label="Czarny" title="Czarny" aria-pressed="false"></button>
+            <span data-ready-label aria-live="polite">Biały</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <a class="shop-look-action" data-tab="generator" data-preset="beauty" href="#generator">Dopasuj w 3D</a>
+        </article>
+        <article data-ready="jewels" data-color="white" aria-labelledby="shop-jewels">
+          <img class="shop-photo" loading="lazy" src="/assets/jewels-white.f32c6f849f2d.webp" alt="Biały organizer na biżuterię">
+          <h2 id="shop-jewels">Na biżuterię</h2>
+          <p class="shop-spec">150 × 90 × 30 mm · 6 komór</p>
+          <div class="shop-swatches" role="group" aria-label="Kolor organizera na biżuterię">
+            <button type="button" data-swatch="white" data-photo="/assets/jewels-white.f32c6f849f2d.webp" aria-label="Biały" title="Biały" aria-pressed="true"></button>
+            <button type="button" data-swatch="black" data-photo="/assets/jewels-black.ec76b6c67de6.webp" aria-label="Czarny" title="Czarny" aria-pressed="false"></button>
+            <span data-ready-label aria-live="polite">Biały</span>
+          </div>
+          <div data-ready-order>
+            <p class="shop-cost"><small>Szacunkowo brutto</small><strong data-ready-price>—</strong></p>
+            <button type="button" class="tool-btn btn-primary" data-ready-buy disabled>Dodaj do koszyka</button>
+            <p role="status" data-ready-status></p>
+          </div>
+          <a class="shop-look-action" data-tab="generator" data-preset="jewels" href="#generator">Dopasuj w 3D</a>
+        </article>
       </div>
-      <p class="shop-note">Wizualizacje aranżacyjne. Zamawiasz sam organizer w wersji z generatora, bez zawartości. Dostępne kolory to czarny i biały.</p>
+      <p class="shop-note">Gotowe modele drukujemy z PLA Matte. Wizualizacje pokazują przykładowe aranżacje. Zamawiasz sam organizer, bez akcesoriów. Złoto i Tropical są poglądowe. Przejścia kolorów mogą się różnić w zależności od filamentu i wielkości wydruku.</p>
 
       <section class="shop-ready" aria-labelledby="shop-ready-heading">
-        <p class="shop-kicker">Gotowe produkty</p>
-        <h2 id="shop-ready-heading">Do warsztatu</h2>
+        <p class="shop-kicker">Sklep / Akcesoria</p>
+        <h2 id="shop-ready-heading">Pozostałe produkty</h2>
         <div class="cat-filters" id="cat-filters" role="group" aria-label="Kategorie produktów"></div>
         <div class="products-grid" id="products-grid"></div>
         <p id="shop-empty" role="status" hidden>Aktualnie brak gotowych produktów.</p>
@@ -2443,6 +2627,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/app.df7525252180.js"></script>
+  <script type="module" src="/assets/app.46fb5ab16d93.js"></script>
 </body>
 </html>

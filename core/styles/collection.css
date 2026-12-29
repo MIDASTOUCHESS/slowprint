@@ -30,9 +30,9 @@
 .look-palette button::after { content:''; width:26px; height:26px; border-radius:50%; background:var(--tone); box-shadow:inset 0 0 0 1px #0002 }
 .look-palette button[aria-pressed=true]::after { outline:2px solid; outline-offset:3px }
 [data-look=hero] { --tone:linear-gradient(to top,#08ad89,#ffdc28,#fa6811,#ef2091,#8021ca) }
-[data-look=desk] { --tone:#242424 }
-[data-look=beauty] { --tone:#fafafa }
-[data-look=jewels] { --tone:linear-gradient(130deg,#926019,#ffe0a2,#b7832e) }
+[data-look=black] { --tone:#242424 }
+[data-look=white] { --tone:#fafafa }
+[data-look=gold] { --tone:linear-gradient(130deg,#926019,#ffe0a2,#b7832e) }
 .look-palette span { font-size:12px; font-weight:650; margin-left:6px }
 .look-inner { padding:0 4% 5vw; max-width:1550px; margin:auto }
 .look-note { font-size:13px; color:var(--muted); margin:18px 0 clamp(36px,5vw,84px); max-width:120ch }
@@ -54,7 +54,6 @@
  .look-grid a:hover img { transform:scale(1.045) }
 }
 @media(max-width:780px){
- body:has(:is(#tab-start,#tab-sklep).active) .wa-widget { display:none }
  .lookbook,.look-grid,.look-how { grid-template-columns:1fr }
  .look-copy { padding:7% 5% 0 }
  .look-copy h1 { font-size:clamp(48px,12vw,80px) }
@@ -71,10 +70,90 @@
 }
 .look-gallery { margin-bottom:62px }
 .look-palette { bottom:-54px; right:50%; transform:translateX(50%); width:max-content }
-.look-gallery:has([data-look=hero][aria-pressed=true]) #look-image {
+.look-gallery #look-image {
   object-fit:contain; mask-image:linear-gradient(to right,transparent,#000 14%,#000 92%,transparent);
 }
 @media(max-width:780px){
   .look-palette { right:auto; transform:translateX(-50%) }
   .look-gallery { aspect-ratio:1.5 }
 }
+
+/* Product family, generator and support. Keep the quote view independent. */
+.look-grid div, .look-how { border-radius:12px }
+.look-grid strong { font-size:clamp(20px,2vw,32px) }
+.look-copy .look-button svg, #tab-start .look-button span { display:block }
+#tab-start details { padding:0 }
+#tab-start summary { padding:18px 0; font-size:clamp(16px,1.5vw,20px); line-height:1.35 }
+#tab-start details p { margin:0 0 20px; color:var(--muted) }
+#tab-start details a { text-underline-offset:3px }
+@media(min-width:781px) and (max-width:980px){
+  #tab-start .look-copy .look-button { padding-inline:15px; gap:8px }
+  .look-link { margin-left:8px }
+  #tab-start .look-copy a { font-size:14px }
+}
+[data-theme=light] body:has(#tab-generator.active) { background:#fffdf9 }
+#tab-generator {
+  --text:#191816;
+  --muted:#595752;
+  --accent:#79521b;
+  --accent-hover:#553710;
+  --panel-2:#faf7f1;
+  --border:#dedbd4;
+}
+[data-theme=dark] #tab-generator {
+  --text:#fffdf8;
+  --muted:#c9c6c1;
+  --accent:#e7c186;
+  --accent-hover:#ffdda5;
+  --panel-2:#292723;
+  --border:#49463e;
+}
+#tab-generator .sp-intro h1 {
+  font-size:clamp(2rem,4vw,4rem);
+  line-height:1;
+  letter-spacing:-.055em;
+}
+#tab-generator .sp-intro p { line-height:1.4 }
+#tab-generator #sp-ideas { text-underline-offset:4px; text-decoration:underline; min-height:44px }
+#tab-generator .sp-guide h2 { letter-spacing:-.045em }
+#tab-generator .gen-acc-num { background:var(--text); color:var(--panel) }
+#tab-generator .preset-btn.active { background:color-mix(in srgb,var(--accent) 10%,var(--panel)) }
+#tab-generator :is(#btn-bin-quote, #btn-bin-download) {
+  border-radius:26px;
+  min-height:46px;
+  font-weight:700;
+}
+#tab-generator #btn-bin-quote { background:var(--text); color:var(--panel); border-color:var(--text) }
+#tab-generator #btn-bin-download { background:var(--panel); color:var(--text); border:1px solid var(--text) }
+#tab-generator :is(#btn-bin-download,#btn-bin-quote):enabled:hover { background:#ffe29b; color:#191816 }
+@media(max-width:640px){
+  #tab-generator .sp-intro { padding:0 }
+  #tab-generator .sp-intro h1 { font-size:clamp(1.48rem,7.3vw,2rem) }
+  #tab-generator .sp-intro p { font-size:.9rem; margin-top:6px }
+  #tab-generator #sp-ideas { font-size:.88rem }
+}
+
+/* Dock contact after the footer instead of covering products and controls. */
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-widget {
+  position:static; align-items:center; background:var(--panel); padding:0 16px 32px;
+}
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-fab {
+  width:auto; height:44px; padding:0 20px; gap:8px; border-radius:24px;
+  background:#136541; box-shadow:none; font:inherit; font-weight:700;
+}
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-fab::after { content:'Napisz na WhatsApp' }
+body:has(:is(#tab-generator,#tab-start,#tab-sklep).active) .wa-unread { display:none }
+.site-footer { padding:36px 5% 22px }
+.site-footer strong { font-size:clamp(18px,2vw,26px); letter-spacing:-.04em; color:var(--text) }
+.site-footer p { margin-top:6px }
+.site-footer nav {
+  display:flex; flex-wrap:wrap; justify-content:center; margin:16px 0;
+  gap:0 18px; font-size:0;
+}
+.site-footer nav a, .site-footer .link-btn {
+  display:inline-flex; min-height:44px; align-items:center; text-underline-offset:4px;
+  font-size:.9rem; font-weight:600; color:var(--text);
+}
+.site-footer .footer-inner { justify-content:center; text-align:center; gap:6px 12px; border-top:1px solid var(--border); padding-top:18px }
+.site-footer .footer-links { gap:0 10px; justify-content:center }
+.site-footer .footer-links span:first-of-type { display:none }

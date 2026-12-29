@@ -4103,17 +4103,31 @@
       beauty: { w: 180, d: 100, h: 75, rows: 1, color: 'white' },
       jewels: { w: 150, d: 90,  h: 30, rows: 2, color: 'white' }
     };
+    // Fixed PLA designs use the audited mesh measurements from the generator.
+    // tests/storefront.cjs checks the portable specification and volume for each one.
+    const readyVolumes = { pencils: 137.3715912696558, desk: 124.99403948426183, beauty: 133.01450499130956, jewels: 65.7452948448709 };
+    function readyParams(key, color) {
+      const {w,d,h,rows} = collectionPresets[key];
+      return {
+        shape:'box', planter:false, w,d,h, wall:1.6, floor:1.6, rad:5,
+        tierStep:10, tierRaised:true, boxStepRows:1, doubleCut:false, cutDrop:0,
+        profileAngle:0, profileX:[100,100,100,100], boxStepH:35, boxStepMode:'auto', boxStepRowH:[],
+        divMode:'grid', cols:3, rows, radialCount:5, centerPocket:false,
+        divPatternSize:36, customX:[33,67], customY:[50], divt:1.6, divh:100, effDivH:h,
+        scoop:0, pattern:'solid', dividerPattern:'solid', patSize:5, patGap:3.2,
+        lidPattern:'solid', lidPatternSize:6, lidPatternGap:3.2, lidType:'none',
+        knobShape:'sphere', lidSize:20, lidThick:1.6, lidLip:6, bladeDepth:0, bladeLength:0,
+        bladeCurve:100, materialId:'pla', colors:{boxId:color, lidId:color, knobId:color,
+          boxName:color === 'black' ? 'Czarny' : 'Biały'}
+      };
+    }
     document.querySelectorAll('[data-tab="generator"][data-preset]').forEach(link => {
       link.addEventListener('click', () => {
         const key = link.dataset.preset;
-        if (!Object.hasOwn(collectionPresets, key)) return;
-        const { color, ...dimensions } = collectionPresets[key];
-        // On first visit initBin3D reads these controls once WASM is ready.
-        // On subsequent visits resetBinSettings rebuilds and validates immediately.
-        resetBinSettings('box', false, {
-          ...dimensions, divMode: 'grid', cols: 3, divh: 100, materialId: 'pla',
-          colors: { boxId: color, lidId: color, knobId: color }
-        });
+        if (!Object.hasOwn(collectionPresets,key)) return;
+        const selected = link.closest('[data-color]')?.dataset.color;
+        const color = ['white','black'].includes(selected) ? selected : collectionPresets[key].color;
+        resetBinSettings('box', false, readyParams(key,color));
         document.getElementById('acc-dims').open = true;
       });
     });
@@ -4297,8 +4311,12 @@
       quoteGeo.dispose();
       const quoteVolume=binVolumeForPrice(p),price=priceForMaterial(quoteVolume,p.materialId);
       if(price===null){showLiveBinPrice(p);return;}
-      const productCode=projectEncode(p);
-      if (!addToCart({id:'bin-live-'+productCode,productCode,generatorVersion:'V6.72',name:`Generator 3D: ${SHAPE_LABELS[p.shape]} (${p.w}×${p.d}×${p.h} mm${p.hasLid?' + przykrywka':''})`,details:materialDescription(p.materialId),materialId:p.materialId,quoteVolume,binSpec:formatBinSpecLine(p),isExternalStl:false,unitPriceGross:price,qty:1})) return;
+      if (!addConfiguredBin(p,quoteVolume,price)) return;
       document.getElementById('order-status').classList.add('hidden');cartModal.classList.add('open');
     });
 
+
+    function addConfiguredBin(p,quoteVolume,price) {
+      const productCode=projectEncode(p);
+      return addToCart({id:'bin-live-'+productCode,productCode,generatorVersion:'V6.72',name:`Generator 3D: ${SHAPE_LABELS[p.shape]} (${p.w}×${p.d}×${p.h} mm${p.hasLid?' + przykrywka':''})`,details:materialDescription(p.materialId),materialId:p.materialId,quoteVolume,binSpec:formatBinSpecLine(p),isExternalStl:false,unitPriceGross:price,qty:1});
+    }

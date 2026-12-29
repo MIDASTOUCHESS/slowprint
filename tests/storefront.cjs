@@ -20,7 +20,6 @@ async function checkCollection(page, tab) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     tab + ': horizontal overflow');
   for (const id of Object.keys(presets)) {
-    if (id === "pencils" && tab === "sklep") continue;
     assert.ok(await section.locator('[data-preset="' + id + '"][data-tab="generator"]:visible').count(),
       tab + ': missing ' + id);
   }
@@ -33,6 +32,15 @@ async function checkPage(browser, mobile) {
   page.on('pageerror', error => errors.push(error.message));
   page.on('dialog', async dialog => { errors.push(dialog.message()); await dialog.dismiss(); });
   const press = selector => page.locator(selector).first()[mobile ? 'tap' : 'click']();
+  await page.route('**/assets/app.*.js', async route => {
+    const response = await route.fetch();
+    await route.fulfill({response,body:await response.text() + `
+      window.checkReady = key => {
+        const params = getBinParams();
+        return [projectEncode(params) === projectEncode(readyParams(key,collectionPresets[key].color)),
+                Math.abs(binVolumeForPrice(params)-readyVolumes[key]) < 0.001];
+      };`});
+  });
   await page.goto(process.env.TEST_URL || 'http://127.0.0.1:' + (process.env.PORT || 8000) + '/');
   await checkCollection(page, 'start');
   assert.equal(await page.locator('#tab-generator').isVisible(), false);
@@ -46,6 +54,7 @@ async function checkPage(browser, mobile) {
     const actual = await page.evaluate(() => ['w','d','h','cols','rows'].map(
       key => document.getElementById('bin-' + key).valueAsNumber));
     assert.deepEqual(actual, expected, id);
+    assert.deepEqual(await page.evaluate(key=>window.checkReady(key),id),[true,true],id+' ready design');
     assert.ok(await page.locator('#div-mode-row [data-div-mode="grid"].active').count());
     assert.ok(await page.locator('#btn-bin-quote').isEnabled());
     assert.ok(await page.locator('#btn-bin-download').isEnabled());
