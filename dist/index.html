@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <script>
+    // A module can download successfully but throw before completing setup.
+    function showStartupError() {
+      document.getElementById("load-error").hidden = false;
+    }
+    document.addEventListener("DOMContentLoaded", showStartupError, {once:true});
+    window.addEventListener("slowprint:ready", () => {
+      document.removeEventListener("DOMContentLoaded", showStartupError);
+    }, {once:true});
     window.addEventListener("error", event => {
       const asset = event.target;
       if (asset instanceof HTMLImageElement && asset.src.startsWith(location.origin + "/assets/") && !asset.src.includes("?")) {
         asset.src += "?retry=1";
       } else if (asset instanceof HTMLScriptElement && asset.type === "module") {
-        document.getElementById("load-error").hidden = false;
+        showStartupError();
       }
     }, true);
   </script>
@@ -1206,7 +1214,7 @@
   .nav-inner { display:grid; grid-template-columns:1fr auto; gap:0; padding-block:4px }
   .nav-right { display:contents }
   .nav-links { grid-area:2/1/3/3; justify-content:space-between; margin:0 }
-  .nav-btn { padding:8px 1vw; font-size:clamp(11px,3.3vw,14px); min-height:40px }
+  .nav-btn { padding:8px 1vw; font-size:clamp(11px,3.3vw,14px); min-height:44px }
   .brand-logo { max-width:32vw; object-fit:contain }
   .nav-icons { gap:1px }
 }
@@ -1276,6 +1284,157 @@
 @media(max-width:780px){
   .look-palette { right:auto; transform:translateX(-50%) }
   .look-gallery { aspect-ratio:1.5 }
+}
+[data-theme=light] body:has(#tab-generator.active) { background:#fffdf9 }
+#tab-generator {
+  --text:#191816;
+  --muted:#595752;
+  --accent:#79521b;
+  --accent-hover:#553710;
+  --panel-2:#faf7f1;
+  --border:#dedbd4;
+}
+[data-theme=dark] #tab-generator {
+  --text:#fffdf8;
+  --muted:#c9c6c1;
+  --accent:#e7c186;
+  --accent-hover:#ffdda5;
+  --panel-2:#292723;
+  --border:#49463e;
+}
+#tab-generator .sp-intro h1 {
+  font-size:clamp(2rem,4vw,4rem);
+  line-height:1;
+  letter-spacing:-.055em;
+}
+#tab-generator .sp-intro p { line-height:1.4 }
+#tab-generator #sp-ideas { text-underline-offset:4px; text-decoration:underline; min-height:44px }
+#tab-generator .sp-guide h2 { letter-spacing:-.045em }
+#tab-generator .gen-acc-num { background:var(--text); color:var(--panel) }
+#tab-generator .preset-btn.active { background:color-mix(in srgb,var(--accent) 10%,var(--panel)) }
+#tab-generator :is(#btn-bin-quote, #btn-bin-download) {
+  border-radius:26px;
+  min-height:46px;
+  font-weight:700;
+}
+#tab-generator #btn-bin-quote { background:var(--text); color:var(--panel); border-color:var(--text) }
+#tab-generator #btn-bin-download { background:var(--panel); color:var(--text); border:1px solid var(--text) }
+#tab-generator :is(#btn-bin-download,#btn-bin-quote):enabled:hover { background:#ffe29b; color:#191816 }
+@media(max-width:640px){
+  #tab-generator .sp-intro { padding:0 }
+  #tab-generator .sp-intro h1 { font-size:clamp(1.48rem,7.3vw,2rem) }
+  #tab-generator .sp-intro p { font-size:.9rem; margin-top:6px }
+  #tab-generator #sp-ideas { font-size:.88rem }
+}
+
+/* Dock contact after the footer instead of covering products and controls. */
+body .wa-widget {
+  position:static; align-items:center; background:var(--panel); padding:0 16px 32px;
+}
+body .wa-fab {
+  width:auto; height:44px; padding:0 20px; gap:8px; border-radius:24px;
+  background:#136541; box-shadow:none; font:inherit; font-weight:700;
+}
+body .wa-fab::after { content:'Napisz na WhatsApp' }
+body .wa-unread { display:none }
+.site-footer { padding:36px 5% 22px }
+.site-footer strong { font-size:clamp(18px,2vw,26px); letter-spacing:-.04em; color:var(--text) }
+.site-footer p { margin-top:6px }
+.site-footer nav {
+  display:flex; flex-wrap:wrap; justify-content:center; margin:16px 0;
+  gap:0 18px; font-size:0;
+}
+.site-footer nav a, .site-footer .link-btn {
+  display:inline-flex; min-height:44px; align-items:center; text-underline-offset:4px;
+  font-size:.9rem; font-weight:600; color:var(--text);
+}
+.site-footer .footer-inner { justify-content:center; text-align:center; gap:6px 12px; border-top:1px solid var(--border); padding-top:18px }
+.site-footer .footer-links { gap:0 10px; justify-content:center }
+.site-footer .footer-links span:first-of-type { display:none }
+
+/* Shared editorial styling for service and account views. */
+[data-theme=light] body { --bg:#fffdf9; --text:#191816; --panel-2:#faf7f1; --muted:#595752; --border:#dedbd4 }
+[data-theme=dark] body { --bg:#191816; --text:#fffdf8; --panel:#22211f; --panel-2:#302d28; --muted:#d0cbc1; --border:#47433c }
+.tab-view:not(#tab-generator),.modal-bg { --accent:var(--text); --accent-hover:var(--text) }
+.tab-view .page-head { align-items:center; padding:clamp(16px,3vw,44px) 0; gap:18px }
+.sp-label { font-size:.73rem; font-weight:750; letter-spacing:.14em; text-transform:uppercase; color:#88611e }
+[data-theme=dark] .sp-label { color:#e7c186 }
+.tab-view .page-head h1 { font-size:clamp(2rem,4.6vw,4.6rem); line-height:1.04; letter-spacing:-.055em; margin:10px 0 15px; text-wrap:balance }
+.tab-view .page-head p { font-size:clamp(1rem,1.3vw,1.18rem); max-width:60ch }
+:is(.tab-view:not(#tab-generator),.modal-bg) :is(.btn-primary,.btn-wa) { border-radius:28px; min-height:46px; padding-inline:20px; background:var(--text); border-color:var(--text); color:var(--panel) }
+:is(.tab-view:not(#tab-generator),.modal-bg) :is(.btn-primary,.btn-wa):hover:not(:disabled) { background:#ffe29b; color:#191816; border-color:#ffe29b }
+:is(#tab-kontakt,#tab-wycena,#tab-zamowienia,#tab-inne-uslugi) :is(.panel,.contact-info-card,.service-card,.empty-state-box,.stage-wrap) { box-shadow:none; border:1px solid var(--border); border-radius:18px }
+#tab-kontakt .contact-info-card { background:#ffe29b; border:0; color:#191816; padding:clamp(20px,3vw,40px); gap:18px }
+#tab-kontakt .info-row :is(span,a) { font-size:1rem; color:#372b17; overflow-wrap:anywhere }
+#tab-kontakt .info-row a { text-decoration:underline; text-underline-offset:4px }
+#contact-form { padding:clamp(18px,3vw,38px) }
+#tab-kontakt .contact-grid > * { min-width:0 }
+#tab-kontakt .input { min-height:46px; font-size:16px }
+#tab-zamowienia .empty-state-box { background:var(--panel-2); padding:clamp(24px,5vw,68px) 16px }
+#tab-zamowienia .empty-state-box strong { font-size:clamp(1.3rem,2.4vw,2rem); letter-spacing:-.04em; line-height:1.15 }
+#tab-inne-uslugi .service-icon { background:#ffe29b }
+#tab-inne-uslugi .service-card:nth-child(even) .service-icon { background:#f7d8e1 }
+#load-error { padding:12px; text-align:center; background:#ffe29b; color:#191816 }
+#load-error button { border:0; background:#191816; color:white; padding:12px 17px; border-radius:24px; cursor:pointer }
+@media(max-width:640px) {
+  .tab-view .page-head { padding:6px 0 12px }
+  .tab-view .page-head h1 { font-size:clamp(1.8rem,8vw,2.4rem) }
+  .tab-view .page-head p { font-size:.93rem }
+}
+#tab-wycena .step-visual { background:#ffe29b; color:#191816 }
+#tab-wycena .step-2 { background:#f7d8e1 }
+#tab-wycena .step-3 { background:#cfead8 }
+#tab-wycena .step-visual::before { display:none }
+#tab-wycena .step-tag { color:#191816 }
+#tab-zamowienia #empty-login-cta { display:none }
+#engine-status:not([hidden]) { padding:18px; background:var(--panel-2); border-radius:14px; margin-bottom:16px }
+#tab-generator:has(#engine-status button) :is(.calc-grid,#sp-ideas) { display:none }
+#engine-status button { border-radius:25px; padding:12px 18px; margin-top:10px; display:block; background:var(--text); color:var(--panel) }
+#tab-wycena .calc-grid > * { min-width:0 }
+
+#tab-generator .bin-purchase {
+  display:flex; align-items:center; gap:8px; background:var(--bg);
+  border-top:1px solid var(--border); padding-block:10px;
+}
+#tab-generator .bin-purchase small { font-size:.75rem; color:var(--muted) }
+#bin-live-price { display:block; font-size:1.2rem }
+#tab-generator .bin-purchase :is(#btn-bin-download,#btn-bin-quote) { width:auto; padding-inline:14px; white-space:normal; line-height:1.15 }
+#tab-generator .bin-purchase #btn-bin-quote { margin-left:auto; flex:1; max-width:260px }
+@media(max-width:960px) {
+  #tab-generator .bin-purchase {
+    order:1; position:sticky; bottom:0; z-index:21;
+    padding-block:7px calc(7px + env(safe-area-inset-bottom));
+  }
+  #tab-generator .panel :is(summary,input,button,select) { scroll-margin-bottom:calc(76px + env(safe-area-inset-bottom)) }
+}
+@media(max-width:500px) {
+  #tab-generator .bin-purchase { gap:5px }
+  #tab-generator .bin-purchase :is(#btn-bin-download,#btn-bin-quote) { font-size:.84rem; padding:6px 9px }
+  #tab-generator .bin-purchase small { font-size:.69rem }
+  #tab-generator #btn-bin-download span { display:none }
+  #bin-live-price { font-size:1rem }
+}
+
+/* Leave the camera controls clear of the purchase bar on short screens. */
+@media(max-width:960px) and (max-height:700px) {
+  #tab-generator .sp-intro p,
+  body:has(#tab-generator.active) .shipping-banner { display:none }
+  #tab-generator .sp-intro { padding:0 }
+  #tab-generator .sp-intro h1 { font-size:1.35rem }
+}
+@media(min-width:641px) and (max-width:960px) and (max-height:500px) {
+  body:has(#tab-generator.active) .nav-inner { display:flex; justify-content:space-between; padding-inline:10px }
+  body:has(#tab-generator.active) .brand-logo { max-width:110px }
+  body:has(#tab-generator.active) .nav-links { flex:1 }
+  #tab-generator .sp-intro { display:flex; align-items:center; justify-content:space-between }
+  #tab-generator .stage-wrap#bin-stage { max-height:48svh }
+  #tab-generator #bin-stage #bin-tools { left:6px; bottom:6px; transform:none; padding:3px; gap:3px }
+  #tab-generator #bin-tools button { min-height:44px; padding:4px 6px; font-size:.75rem }
+  #tab-generator .panel :is(summary,input,button,select) { scroll-margin-top:calc(48svh + 10px) }
+}
+@media(min-width:961px) and (max-height:850px) {
+  #tab-generator .sp-intro { padding:0 0 12px }
+  #tab-generator .sp-intro h1 { font-size:2rem }
 }
 
 
@@ -1368,7 +1527,7 @@
       }
 </style></head>
 <body>
-  <div id="load-error" role="alert" hidden>Nie udało się załadować aplikacji. <button type="button" onclick="location.reload()">Odśwież stronę</button></div>
+  <div id="load-error" role="alert" hidden>Działa tylko nawigacja. Odśwież stronę, aby uruchomić pozostałe funkcje. <button type="button" onclick="location.reload()">Odśwież stronę</button></div>
 
   <!-- PASEK DARMOWEJ WYSYŁKI -->
   <div class="shipping-banner" role="status" aria-live="polite">
@@ -1509,8 +1668,9 @@
     <section id="tab-wycena" class="tab-view">
       <div class="page-head">
         <div>
-          <h1>Wycena projektu 3D</h1>
-          <p>Wgraj gotowy plik STL, aby poznać orientacyjną cenę brutto — albo wybierz opcję projektowania, jeśli dopiero masz pomysł lub uszkodzoną część.</p>
+          <small class="sp-label">Druk 3D / Wycena STL</small>
+          <h1>Wyceń swój wydruk</h1>
+          <p>Wybierz plik STL, żeby sprawdzić orientacyjną cenę. Masz tylko szkic? Wybierz projektowanie 3D.</p>
         </div>
       </div>
 
@@ -1590,7 +1750,7 @@
                   </svg>
                 </div>
                 <div class="step-body">
-                  <strong>Potwierdzenie 24h</strong>
+                  <strong>Weryfikacja projektu</strong>
                   <span>Zweryfikujemy model w slicerze, a status sprawdzisz w Moje zamówienia.</span>
                 </div>
               </div>
@@ -1704,9 +1864,9 @@
     <!-- ZAKŁADKA 2: GENERATOR POJEMNIKÓW 3D                                   -->
     <!-- ===================================================================== -->
     <section id="tab-generator" class="tab-view">
-<header class="sp-intro"><h1>Stwórz pojemnik na wymiar do druku 3D</h1>
-<p>Ustaw wymiary, dodaj przegrody lub pokrywkę i pobierz darmowy plik STL.</p>
-<button type="button" id="sp-ideas">Wybierz gotowy projekt ↓</button></header>
+<header class="sp-intro"><h1>Pojemnik na wymiar</h1>
+<p>Ustaw wymiary i przegrody. Sprawdź cenę druku 3D lub pobierz bezpłatny plik STL.</p>
+<button type="button" id="sp-ideas">Zacznij od szablonu ↓</button></header>
 <div role="status" id="engine-status" hidden></div><div class="calc-grid" inert>
         <div class="calc-left">
           <div class="stage-wrap" id="bin-stage">
@@ -1749,7 +1909,11 @@
             <span id="bin-fit-info" style="color:var(--ok); font-weight:600; font-size:0.8rem;"></span>
           </div>
 
-          <button type="button" id="btn-bin-download" class="tool-btn btn-primary">Pobierz gotowy plik (STL)</button>
+          <div class="bin-purchase">
+            <div><small>Szac. brutto / szt.</small><strong id="bin-live-price" aria-live="polite">—</strong></div>
+            <button type="button" id="btn-bin-quote" class="tool-btn btn-primary" disabled>Dodaj do koszyka</button>
+            <button type="button" id="btn-bin-download" class="tool-btn btn-primary" aria-label="Pobierz bezpłatny STL">STL <span>za darmo</span> ↓</button>
+          </div>
 </div>
 <aside class="panel" style="gap:11px;">
           <div class="gen-acc-stack" id="bin-settings">
@@ -2043,10 +2207,7 @@
 
           <div style="display:flex; flex-direction:column; gap:7px; padding-top:4px;">
             <label class="material71">Materiał<select id="bin-material" class="input"></select></label>
-            <div style="border:1px solid var(--border);border-radius:10px;padding:12px"><span>Szacowana cena brutto / 1 szt.</span><div id="bin-live-price" style="font-size:1.6rem;font-weight:700" aria-live="polite">—</div><small><span id="live-material">PLA</span> · Standard 0,2 mm · 20% wypełnienia · bez wysyłki</small></div><button type="button" id="btn-bin-quote" class="tool-btn btn-primary" style="width:100%; padding:11px; font-size:0.93rem;">
-              Dodaj do koszyka
-            </button>
-            
+            <small><span id="live-material">PLA</span> · Standard 0,2 mm · 20% wypełnienia · bez wysyłki</small>
             <button type="button" id="btn-bin-save" class="tool-btn" style="width:100%; padding:8px; font-size:0.82rem;">
               ♥ Zapisz projekt
             </button>
@@ -2054,7 +2215,12 @@
           </div>
         </aside>
       </div>
-    <article class="sp-guide"><section id="sp-examples"><h2>Od czego zacząć? Wybierz gotowy pomysł</h2><p>Wybór szablonu zastąpi bieżące ustawienia.</p><div class="sp-cards"><button disabled type="button" data-idea="drawer"><strong>Organizer do szuflady</strong><span>Dwie przegródki na kable i ładowarki.</span><b>160 × 100 × 45 mm ↗</b></button><button disabled type="button" data-idea="screws"><strong>Pudełko na drobiazgi</strong><span>Dwanaście miejsc na śrubki lub koraliki.</span><b>120 × 90 × 35 mm ↗</b></button><button disabled type="button" data-idea="lid"><strong>Pudełko z pokrywką</strong><span>Zdejmowana pokrywka z uchwytem.</span><b>100 × 80 × 50 mm ↗</b></button><button disabled type="button" data-idea="empty"><strong>Własny projekt od zera</strong><span>Przywróć ustawienia i wpisz własne wymiary.</span><b>Bez przegródek ↗</b></button></div></section><section><h2>Co warto wiedzieć przed wydrukiem?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Co warto wiedzieć przed wydrukiem?"><table><thead><tr><th scope="col">Informacja</th><th scope="col">Szczegóły</th></tr></thead><tbody><tr><th scope="row">Format pliku</th><td>STL. Przed drukiem wybierz profil swojej drukarki w programie do przygotowania wydruku.</td></tr><tr><th scope="row">Jednostki</th><td>Milimetry (mm). Zmierz wnętrze szuflady i zostaw miejsce na swobodne wyjmowanie organizera.</td></tr><tr><th scope="row">Pokrywka</th><td>Generator zostawia 0,35 mm luzu. Dopasowanie zależy też od materiału i ustawień drukarki.</td></tr><tr><th scope="row">Podpory</th><td>Przy prostym pudełku zwykle zbędne. Sprawdź wystające elementy w podglądzie warstw.</td></tr><tr><th scope="row">Programy</th><td>Bambu Studio, PrusaSlicer, Cura i OrcaSlicer.</td></tr></tbody></table></div></section><section><h2>Kiedy warto zrobić pojemnik na wymiar?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Kiedy warto zrobić pojemnik na wymiar?"><table><thead><tr><th scope="col">Cecha</th><th scope="col">SlowPrint</th><th scope="col">Program do projektowania 3D</th><th scope="col">Gotowy plik z internetu</th></tr></thead><tbody><tr><th scope="row">Pierwszy krok</th><td>Wpisujesz wymiary</td><td>Rysujesz kształt</td><td>Szukasz podobnego modelu</td></tr><tr><th scope="row">Wymiary</th><td>Ustawiasz każdy osobno</td><td>Pełna kontrola nad kształtem</td><td>Skalowanie zmienia też grubość ścianek</td></tr><tr><th scope="row">Przegrody</th><td>Wybierasz układ</td><td>Projektujesz je samodzielnie</td><td>Zależą od autora modelu</td></tr></tbody></table></div></section><section><h2>Najczęstsze pytania</h2><details><summary>Jak zrobić własne pudełko, jeśli nie umiem projektować?</summary><p>Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki.</p></details><details><summary>Czy podczas drukowania trzeba włączać podpory?</summary><p>Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem.</p></details><details><summary>Jaką grubość ścianki ustawić?</summary><p>Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku.</p></details><details><summary>Czy mogę sprzedawać wydrukowane pojemniki?</summary><p>Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu.</p></details><details><summary>Czy muszę mieć drukarkę 3D?</summary><p>Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka.</p></details></section></article>
+    <article class="sp-guide"><section id="sp-examples"><h2>Od którego układu zaczynamy?</h2><p>Wybierz szablon i dopasuj go do swoich rzeczy. Zastąpi on bieżące ustawienia.</p><div class="sp-cards"><button disabled type="button" data-idea="drawer"><strong>Organizer do szuflady</strong><span>Dwie przegródki na kable i ładowarki.</span><b>160 × 100 × 45 mm ↗</b></button><button disabled type="button" data-idea="screws"><strong>Pudełko na drobiazgi</strong><span>Dwanaście miejsc na śrubki lub koraliki.</span><b>120 × 90 × 35 mm ↗</b></button><button disabled type="button" data-idea="lid"><strong>Pudełko z pokrywką</strong><span>Zdejmowana pokrywka z uchwytem.</span><b>100 × 80 × 50 mm ↗</b></button><button disabled type="button" data-idea="empty"><strong>Własny projekt od zera</strong><span>Przywróć ustawienia i wpisz własne wymiary.</span><b>Bez przegródek ↗</b></button></div></section><section><h2>Co warto wiedzieć przed wydrukiem?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Co warto wiedzieć przed wydrukiem?"><table><thead><tr><th scope="col">Informacja</th><th scope="col">Szczegóły</th></tr></thead><tbody><tr><th scope="row">Format pliku</th><td>STL. Przed drukiem wybierz profil swojej drukarki w programie do przygotowania wydruku.</td></tr><tr><th scope="row">Jednostki</th><td>Milimetry (mm). Zmierz wnętrze szuflady i zostaw miejsce na swobodne wyjmowanie organizera.</td></tr><tr><th scope="row">Pokrywka</th><td>Generator zostawia 0,35 mm luzu. Dopasowanie zależy też od materiału i ustawień drukarki.</td></tr><tr><th scope="row">Podpory</th><td>Przy prostym pudełku zwykle zbędne. Sprawdź wystające elementy w podglądzie warstw.</td></tr><tr><th scope="row">Programy</th><td>Bambu Studio, PrusaSlicer, Cura i OrcaSlicer.</td></tr></tbody></table></div></section><section><h2>Kiedy warto zrobić pojemnik na wymiar?</h2><div class="sp-table" tabindex="0" role="region" aria-label="Kiedy warto zrobić pojemnik na wymiar?"><table><thead><tr><th scope="col">Cecha</th><th scope="col">SlowPrint</th><th scope="col">Program do projektowania 3D</th><th scope="col">Gotowy plik z internetu</th></tr></thead><tbody><tr><th scope="row">Pierwszy krok</th><td>Wpisujesz wymiary</td><td>Rysujesz kształt</td><td>Szukasz podobnego modelu</td></tr><tr><th scope="row">Wymiary</th><td>Ustawiasz każdy osobno</td><td>Pełna kontrola nad kształtem</td><td>Skalowanie zmienia też grubość ścianek</td></tr><tr><th scope="row">Przegrody</th><td>Wybierasz układ</td><td>Projektujesz je samodzielnie</td><td>Zależą od autora modelu</td></tr></tbody></table></div></section><section><h2>Najczęstsze pytania</h2>
+<details><summary>Dlaczego po dodaniu przegrody mam mniej miejsca w środku?</summary>
+<p>Wymiary pojemnika obejmują ścianki. Każda przegroda zajmuje część wnętrza. Przy równym podziale sprawdź rozmiar pojedynczej komory pod podglądem, zanim zapiszesz projekt.</p></details>
+<details><summary>Jak dobrać wysokość organizera na pędzle?</summary>
+<p>Zmierz najkrótszy pędzel. Zostaw tyle trzonka ponad krawędzią, żeby łatwo go chwycić. Długie pędzle oddziel przegrodą od krótszych, a przed drukiem sprawdź proporcje w widoku z boku.</p></details>
+<details><summary>Jak zrobić własne pudełko, jeśli nie umiem projektować?</summary><p>Wybierz szablon albo wpisz szerokość, długość i wysokość. Obróć model, sprawdź układ przegródek i pobierz plik STL. Otwórz go w programie do swojej drukarki.</p></details><details><summary>Czy podczas drukowania trzeba włączać podpory?</summary><p>Proste pudełko ustaw płaskim dnem na stole. Zwykle wystarczy to do druku bez podpór. Przy pokrywce, uchwycie lub ozdobnych wycięciach sprawdź podgląd warstw przed drukiem.</p></details><details><summary>Jaką grubość ścianki ustawić?</summary><p>Zacznij od domyślnych 1,6 mm. Jeśli pojemnik ma trzymać cięższe rzeczy, wypróbuj 2 mm i sprawdź wytrzymałość próbnego wydruku.</p></details><details><summary>Czy mogę sprzedawać wydrukowane pojemniki?</summary><p>Przed rozpoczęciem sprzedaży napisz na kontakt@slowprint.pl, żeby ustalić warunki wykorzystania projektu.</p></details><details><summary>Czy muszę mieć drukarkę 3D?</summary><p>Nie. Plik STL pobierzesz za darmo bez konta. Jeśli chcesz zamówić wydruk w SlowPrint, wybierz materiał, sprawdź cenę i dodaj projekt do koszyka.</p></details></section></article>
       <small class="sp-free">Darmowy plik STL bez zakładania konta.</small>
     </section>
 
@@ -2110,8 +2276,9 @@
     <section id="tab-inne-uslugi" class="tab-view">
       <div class="page-head">
         <div>
+          <small class="sp-label">Pracownia / Oferta</small>
           <h1>Inne usługi</h1>
-          <p>Poza drukiem i projektowaniem 3D realizujemy również poniższe zlecenia. Skontaktuj się z nami po szybką wycenę.</p>
+          <p>Wybierz usługę i opisz, czego potrzebujesz. Przygotujemy indywidualną wycenę.</p>
         </div>
       </div>
 
@@ -2177,8 +2344,9 @@
     <section id="tab-kontakt" class="tab-view">
       <div class="page-head">
         <div>
-          <h1>Kontakt</h1>
-          <p>Masz plik STEP, rysunek techniczny, zapytanie o projekt 3D albo inną usługę? Napisz lub zadzwoń.</p>
+          <small class="sp-label">Kontakt / Pracownia</small>
+          <h1>Porozmawiajmy o projekcie</h1>
+          <p>Opisz, do czego ma służyć wydruk. Jeśli znasz wymiary lub liczbę sztuk, dodaj je do wiadomości.</p>
         </div>
       </div>
 
@@ -2220,8 +2388,9 @@
     <section id="tab-zamowienia" class="tab-view">
       <div class="page-head">
         <div>
+          <small class="sp-label">Konto / Historia</small>
           <h1>Moje zamówienia</h1>
-          <p>Śledź wysłane zapytania o wycenę i aktualne statusy realizacji swoich spraw.</p>
+          <p>Sprawdź, na jakim etapie jest wycena lub wydruk.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" id="btn-refresh-orders" class="tool-btn hidden">↻ Odśwież statusy</button>
@@ -2443,6 +2612,42 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/app.df7525252180.js"></script>
+  <script>    // =========================================================================
+    // 7. ZAKŁADKI I OBSŁUGA HASH
+    // =========================================================================
+    const validTabs = ['start', 'wycena', 'generator', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
+    const tabViews = document.querySelectorAll('.tab-view');
+
+    function openTab(tabName, updateHash = true) {
+      const target = validTabs.includes(tabName) ? tabName : 'wycena';
+
+      tabViews.forEach(v => v.classList.toggle('active', v.id === `tab-${target}`));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+      if (updateHash && window.location.hash !== `#${target}`) {
+        history.pushState(null, '', `#${target}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.dispatchEvent(new CustomEvent('slowprint:tab',{detail:target}));
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', e => { e.preventDefault(); openTab(btn.dataset.tab); });
+    });
+
+    function syncTabFromHash() {
+      const hash = window.location.hash.replace('#', '');
+      openTab(validTabs.includes(hash)?hash:'start', false);
+    }
+    window.addEventListener('hashchange', syncTabFromHash);
+
+    // Navigation stays available while the application and its imports load.
+    syncTabFromHash();
+    function preventEarlySubmit(event) { event.preventDefault(); }
+    document.addEventListener('submit',preventEarlySubmit,true);
+    window.addEventListener('slowprint:ready',()=>{
+      document.removeEventListener('submit',preventEarlySubmit,true);
+    },{once:true});
+</script>
+  <script type="module" src="/assets/app.a0accfe14e5d.js"></script>
 </body>
 </html>

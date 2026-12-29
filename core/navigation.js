@@ -6,18 +6,14 @@
 
     function openTab(tabName, updateHash = true) {
       const target = validTabs.includes(tabName) ? tabName : 'wycena';
-      activeTab = target;
+
       tabViews.forEach(v => v.classList.toggle('active', v.id === `tab-${target}`));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
       if (updateHash && window.location.hash !== `#${target}`) {
-        history.replaceState(null, '', `#${target}`);
+        history.pushState(null, '', `#${target}`);
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (target === 'zamowienia') loadOrders();
-      setTimeout(() => {
-        window.dispatchEvent(new Event('resize'));
-        if (activeTab === 'generator' && !binRenderer) startGenerator();
-      }, 30);
+      window.dispatchEvent(new CustomEvent('slowprint:tab',{detail:target}));
     }
 
     document.querySelectorAll('[data-tab]').forEach(btn => {
@@ -30,3 +26,10 @@
     }
     window.addEventListener('hashchange', syncTabFromHash);
 
+    // Navigation stays available while the application and its imports load.
+    syncTabFromHash();
+    function preventEarlySubmit(event) { event.preventDefault(); }
+    document.addEventListener('submit',preventEarlySubmit,true);
+    window.addEventListener('slowprint:ready',()=>{
+      document.removeEventListener('submit',preventEarlySubmit,true);
+    },{once:true});
