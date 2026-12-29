@@ -87,14 +87,17 @@
         std:   { label: 'Standard 0.2 mm', layer: 0.20, timeFactor: 1.00, priceMult: 1.00 },
         fine:  { label: 'Fine 0.14 mm',    layer: 0.14, timeFactor: 1.38, priceMult: 1.10 }
       },
+      quotePriceVersion: 2,
+      printColors: ['black', 'white'],
+      printMaterials: ['pla', 'petg'],
       materials: [
         {
-          id: 'pla', name: 'PLA', price: 40, density: 1.24, speed: 1.0, power: 0.15, color: '#2d9cdb',
+          id: 'pla', name: 'PLA Matte', price: 70, density: 1.24, speed: 1.0, power: 0.15, color: '#2d9cdb',
           desc: 'Sztywny i dokładny – prototypy, obudowy i elementy wewnętrzne.',
           tip: 'Temp. do ~55°C · Bez UV · Najlepsza estetyka i cena. Idealny do domu, organizerów i prototypów.'
         },
         {
-          id: 'petg', name: 'PETG', price: 45, density: 1.28, speed: 0.8, power: 0.18, color: '#22b8a6',
+          id: 'petg', name: 'PETG', price: 60, density: 1.28, speed: 0.8, power: 0.18, color: '#22b8a6',
           desc: 'Wytrzymały, odporny na wilgoć i chemię warsztatową.',
           tip: 'Temp. do ~75°C · Dobra udarność i odporność na wodę. Świetny do warsztatu, uchwytów i części użytkowych.'
         },
@@ -122,7 +125,9 @@
     };
 
     function materialOptions(id){
-      return CONFIG.materials.map(m=>`<option value="${m.id}"${m.id===id?' selected':''}>${m.name}</option>`).join('');
+      const unavailable = id && !CONFIG.printMaterials.includes(id)
+        ? '<option value="" selected disabled>Wybierz dostępny materiał</option>' : '';
+      return unavailable + CONFIG.materials.filter(m => CONFIG.printMaterials.includes(m.id)).map(m=>`<option value="${m.id}"${m.id===id?' selected':''}>${m.name}</option>`).join('');
     }
     const binMaterial=document.getElementById('bin-material');
     binMaterial.innerHTML=materialOptions('pla');
@@ -132,12 +137,11 @@
         window.spLastParams=p;lastFinalModelKey=JSON.stringify(p);showLiveBinPrice(p);
       }else updateBinUI(false);
     });
-    const SHOP_CATEGORIES = ['Wszystkie', 'Ślusarskie', 'Uchwyty i mocowania', 'Części zamienne'];
     const PRODUCTS = [
       { id: 'p1', category: 'Ślusarskie', name: 'Kątownik montażowy stalowy 40×40', desc: 'Wzmocniony kątownik do konstrukcji warsztatowych i bram. Otwory Ø6 mm.', price: 18 },
       { id: 'p2', category: 'Ślusarskie', name: 'Zawias toczony Ø16 mm', desc: 'Solidny zawias spawany do furtek, bram i skrzyń narzędziowych.', price: 24 },
       { id: 'p3', category: 'Ślusarskie', name: 'Wspornik półki przemysłowy', desc: 'Malowany proszkowo wspornik pod ciężkie blaty i regały.', price: 35 },
-      { id: 'p4', category: 'Uchwyty i mocowania', name: 'Uchwyt ścienny na wkrętarkę', desc: 'Wytrzymały uchwyt z PETG do organizacji warsztatu.', price: 29 },
+      { id: 'p4', catalogEnabled: true, materialLabel: 'PETG', colorLabel: 'Czarny', category: 'Uchwyty i mocowania', name: 'Uchwyt ścienny na wkrętarkę', desc: 'Wytrzymały uchwyt z PETG do organizacji warsztatu.', price: 29 },
       { id: 'p5', category: 'Części zamienne', name: 'Tuleja dystansowa (na wymiar)', desc: 'Druk z ABS+ lub PETG – podaj średnicę i wysokość w uwagach.', price: 15 }
     ];
 

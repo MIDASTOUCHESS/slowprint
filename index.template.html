@@ -264,18 +264,18 @@
             <input type="tel" id="ord-phone" name="tel" class="input" autocomplete="tel" placeholder="+48 500 000 000" />
           </div>
           <div>
-            <label class="field-label" for="ord-link">Link do pliku STL (opcjonalnie – nie wymagane dla pojemników z generatora)</label>
+            <label class="field-label" for="ord-link">Link HTTP lub HTTPS do własnego pliku STL (opcjonalny)</label>
             <input type="url" id="ord-link" name="stl_link" class="input" autocomplete="off" placeholder="https://..." />
           </div>
           <div>
-            <label class="field-label" for="ord-notes">Uwagi (np. kolor filamentu, faktura VAT)</label>
+            <label class="field-label" for="ord-notes">Uwagi do wyceny</label>
             <textarea id="ord-notes" name="notes" rows="2" autocomplete="off" placeholder="Dodatkowe informacje..."></textarea>
           </div>
           <button type="submit" class="tool-btn btn-ok" style="padding:12px; font-size:0.95rem;">
-            Wyślij wycenę do weryfikacji
+            Wyślij zgłoszenie do wyceny
           </button>
           <p class="disclaimer">
-            * Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
+            Formularz wysyła zgłoszenie do ręcznej wyceny. Płatność nie jest pobierana. Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
             Wysyłając zapytanie, akceptujesz <button type="button" id="open-terms-cart" class="link-btn">Regulamin serwisu</button>.
           </p>
           <div id="order-status" class="status-msg hidden"></div>

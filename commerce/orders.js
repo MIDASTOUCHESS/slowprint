@@ -7,13 +7,33 @@
 
       const submitBtn = e.target.querySelector('button[type="submit"]');
       const status = document.getElementById('order-status');
-      const orderId = generateOrderId();
       const fileLink = document.getElementById('ord-link').value.trim();
+      if (submitBtn.disabled || !e.target.reportValidity()) return;
+      if (fileLink) {
+        try {
+          const url = new URL(fileLink);
+          if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw new Error();
+        } catch {
+          status.className = 'status-msg status-err';
+          status.textContent = 'Wpisz publiczny link do STL zaczynający się od https:// lub http://.';
+          return;
+        }
+      }
       const notes = document.getElementById('ord-notes').value.trim();
       const customerName = document.getElementById('ord-name').value.trim();
       const customerEmail = document.getElementById('ord-email').value.trim();
       const customerPhone = document.getElementById('ord-phone').value.trim();
-      if(cart.some(i=>i.quoteVolume&&(!Number.isInteger(i.qty)||i.qty<1||i.unitPriceGross!==priceForMaterial(i.quoteVolume,i.materialId)||cartBinParams(i)?.materialId!==i.materialId))){
+      if (!customerName || !customerEmail) {
+        status.className = 'status-msg status-err';
+        status.textContent = 'Podaj imię i nazwisko oraz adres e-mail do odpowiedzi.';
+        return;
+      }
+      if (cart.some(item => !cartItemAvailable(item))) {
+        status.className = 'status-msg status-err';
+        status.textContent = 'Usuń niedostępną pozycję. W generatorze wybierz PLA Matte lub PETG oraz kolor czarny lub biały.';
+        return;
+      }
+      if(cart.some(i=>i.quoteVolume&&(i.quotePriceVersion!==CONFIG.quotePriceVersion||!Number.isInteger(i.qty)||i.qty<1||i.unitPriceGross!==priceForMaterial(i.quoteVolume,i.materialId)||cartBinParams(i)?.materialId!==i.materialId))){
         alert('Wycena produktu jest nieaktualna. Usuń go i dodaj ponownie z generatora.');return;
       }
       if(cart.some(i=>!validCartQty(i.qty)||!Number.isFinite(i.unitPriceGross)||i.unitPriceGross<=0||
@@ -21,9 +41,12 @@
         ((i.isExternalStl||i.binSpec)&&!i.stlBasis&&!i.quoteVolume))){
         alert('Wycena jest nieaktualna. Usuń nieaktualną pozycję i dodaj ją ponownie.');return;
       }
-      const cartSnapshot = cart.map(i => ({ ...i }));
+      const submittedCart = JSON.stringify(cart);
+      const cartSnapshot = JSON.parse(submittedCart);
       if(cartSnapshot.some(i=>i.binSpec&&!i.productCode)){alert("Starszy produkt bez kodu. Usuń go z koszyka i dodaj ponownie z generatora.");return;}
 
+      const account = currentUser;
+      const orderId = generateOrderId();
       submitBtn.disabled = true;
       status.className = 'status-msg';
       status.textContent = 'Wysyłanie wyceny do weryfikacji...';
@@ -55,7 +78,7 @@
       // 1. Zapis do bazy Supabase (równolegle z Web3Forms)
       const dbRecord = {
         order_code: orderId,
-        user_id: currentUser ? currentUser.id : null,
+        user_id: account ? account.id : null,
         customer_name: customerName,
         customer_email: customerEmail,
         customer_phone: customerPhone || null,
@@ -83,7 +106,7 @@
             name: customerName, email: customerEmail, phone: customerPhone,
             message: [
               `NUMER ZGŁOSZENIA: ${orderId}`,
-              currentUser ? `KONTO KLIENTA: ${currentUser.email}` : 'KONTO KLIENTA: Gość (bez logowania)',
+              account ? `KONTO KLIENTA: ${account.email}` : 'KONTO KLIENTA: Gość (bez logowania)',
               '',
               'DANE KLIENTA:',
               `Imię i nazwisko: ${customerName || 'brak'}`,
@@ -108,11 +131,14 @@
       }
 
       submitBtn.disabled = false;
-      if (res.ok) {
+      if (res.ok || res.saved) {
         trackLead(totalGross);
         saveLocalOrder({ ...dbRecord, created_at: new Date().toISOString() });
-        cart = [];
-        saveCart();
+        const cartChanged = JSON.stringify(cart) !== submittedCart;
+        if (!cartChanged) {
+          cart = [];
+          saveCart();
+        }
         e.target.reset();
 
         cartContentEl.classList.add('hidden');
@@ -126,19 +152,24 @@
           const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
           mailtoBtn.href = mailtoHref;
           mailtoBtn.classList.remove('hidden');
-          stlHint.textContent = 'Przekierowujemy Cię do wysłania pliku STL na e-mail. Jeśli poczta nie otworzy się automatycznie, kliknij przycisk poniżej.';
-          setTimeout(() => { window.location.href = mailtoHref; }, 650);
+          stlHint.textContent = 'Doślij plik STL e-mailem. W temacie wiadomości wpisz numer zgłoszenia.';
         } else {
           mailtoBtn.classList.add('hidden');
-          stlHint.textContent = 'Potwierdzenie i termin realizacji otrzymasz do 24h na podany adres e-mail.';
+          stlHint.textContent = 'Po weryfikacji skontaktujemy się z Tobą e-mailem w sprawie ceny i terminu.';
         }
-        if(!res.saved && dbRecord.user_id) {
+        if (!res.ok) {
+          stlHint.textContent += ' Zgłoszenie zapisano. Nie udało się potwierdzić wysłania powiadomienia. Zachowaj jego numer.';
+        }
+        if (cartChanged) {
+          stlHint.textContent += ' Koszyk zmienił się w czasie wysyłki. Przed kolejnym zgłoszeniem sprawdź jego zawartość.';
+        }
+        if (!res.saved && dbRecord.user_id) {
           stlHint.textContent += ' Formularz wysłano, ale nie potwierdzono zapisu na koncie. Zachowaj numer zgłoszenia i nie wysyłaj go ponownie.';
         }
         orderDoneEl.classList.remove('hidden');
       } else {
         status.className = 'status-msg status-err';
-        status.textContent = res.message;
+        status.textContent = `${res.message} Jeśli zgłoszenie mogło dotrzeć, podaj w wiadomości numer ${orderId}.`;
       }
     });
 
@@ -146,6 +177,7 @@
       e.preventDefault();
       const submitBtn = e.target.querySelector('button[type="submit"]');
       const status = document.getElementById('contact-status');
+      if (submitBtn.disabled || !e.target.reportValidity()) return;
       const fd = new FormData(e.target);
       submitBtn.disabled = true;
       status.className = 'status-msg'; status.textContent = 'Wysyłanie wiadomości...'; status.classList.remove('hidden');

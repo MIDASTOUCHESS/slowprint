@@ -11,7 +11,8 @@
       { id: 'powder', name: 'Pudrowy róż', swatch: '#d99aaf', hex: 0xd99aaf, roughness: 0.42, metalness: 0.02 },
       { id: 'pink',  name: 'Różowy',   swatch: '#ec4899', hex: 0xec4899, roughness: 0.38, metalness: 0.04 }
     ];
-    document.getElementById('quote-color').innerHTML=BIN_COLORS.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    const printColorChoices = BIN_COLORS.filter(color => CONFIG.printColors.includes(color.id));
+    document.getElementById('quote-color').innerHTML=printColorChoices.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
 
     const getBinColor = (id) => BIN_COLORS.find(c => c.id === id) || BIN_COLORS[0];
 
@@ -66,7 +67,7 @@
     let binBoxStepAxis = 'depth'; // 'depth' | 'width'
     let binDivPatternSize = 36; // docelowy rozmiar komory miodowej / serduszkowej (mm)
     let binPanMode = false;
-    let binColors = { box: 'black', lid: 'black', knob: 'red' };
+    let binColors = { box: 'black', lid: 'black', knob: 'black' };
     let popoverPart = 'box';
     let customSplitsX = [33, 67];
     let customSplitsY = [50];
@@ -76,6 +77,8 @@
     let currentKnobExportGeo = null;
     let binRafId = null;
     let binFinalTimer = null;
+    let activeBinRangePointer = null;
+    let binUpdatePending = false;
 
     // Cached DOM refs
     const patternSectionWrap = document.getElementById('pattern-section-wrap');
@@ -173,7 +176,7 @@
       binPopTitle.textContent = `Kolor: ${PART_LABELS[part] || part}`;
       binPopUnify.classList.toggle('hidden', binLidType === 'none');
 
-      binPopSwatches.innerHTML = BIN_COLORS.map(c =>
+      binPopSwatches.innerHTML = printColorChoices.map(c =>
         `<button type="button" class="swatch-card ${c.id === curColorId ? 'active' : ''}" data-pc="${c.id}" title="${esc(c.name)}">
           <span class="swatch-dot" style="background:${c.swatch};"></span>
           <span>${esc(c.name)}</span>
@@ -1027,7 +1030,7 @@
         boxStepRows: 1, boxStepAxis: 'depth', boxStepH: 35, boxStepMode: 'auto',
         tierStep: 10, tierRaised: true, lidType: 'none', knobShape: 'sphere',
         lidSize: 20, lidThick: 1.6, lidLip: 6,
-        colors: { boxId: 'black', lidId: 'black', knobId: 'red' }
+        colors: { boxId: 'black', lidId: 'black', knobId: 'black' }
       });
     }
 
@@ -1196,7 +1199,7 @@
       document.getElementById('bin-divt').min='0.8';
       document.getElementById('bin-lid-thick').min='1.6';
       binPlanter = !!pr.planter;
-      if(CONFIG.materials.some(m=>m.id===pr.materialId))binMaterial.value=pr.materialId;
+      if (pr.materialId) binMaterial.value = CONFIG.printMaterials.includes(pr.materialId) ? pr.materialId : 'pla';
       binDoubleCut=!!pr.doubleCut; binProfileAngle=Number(pr.boxStepRows)>1&&Number(pr.profileAngle)>=5?Math.min(85,Number(pr.profileAngle)):0;
       manualOpen=Number(pr.boxStepRows)>1&&!binProfileAngle;cutEl('cutAngle').value=binProfileAngle||45;
       cutEl('cutDrop').max=CONFIG.bed[2];cutEl('cutDrop').value=pr.cutDrop??(binProfileAngle?CONFIG.bed[2]:15);
@@ -1284,7 +1287,7 @@
         binColors = {
           box: pr.colors.boxId || 'black',
           lid: pr.colors.lidId || 'black',
-          knob: pr.colors.knobId || 'red'
+          knob: pr.colors.knobId || 'black'
         };
       }
       syncShapeUI();
@@ -3545,6 +3548,7 @@
       return '';
     }
     function ensureExportModel(){
+      if (binUpdatePending) return false;
       const p = getBinParams();
       if(lastFinalModelKey!==JSON.stringify(p)||!currentBinExportGeo) {
         if(!updateBinUI(false)) return false;
@@ -3644,22 +3648,42 @@
     }
     function liveBinPrice(p){return priceForMaterial(binVolumeForPrice(p),p.materialId)}
     function materialDescription(id){return CONFIG.materials.find(m=>m.id===id).name+', wyp. 20%, Standard 0.2 mm, Standard'}
-    function showLiveBinPrice(p){document.getElementById('live-material').textContent=CONFIG.materials.find(m=>m.id===p.materialId).name;const price=liveBinPrice(p);document.getElementById('bin-live-price').textContent=price===null?'—':price.toFixed(2).replace('.',',')+' zł';document.getElementById('btn-bin-quote').disabled=price===null;}
+    function showLiveBinPrice(p){document.getElementById('live-material').textContent=CONFIG.materials.find(m=>m.id===p.materialId)?.name || 'Wybierz materiał';const price=liveBinPrice(p);document.getElementById('bin-live-price').textContent=price===null?'—':price.toFixed(2).replace('.',',')+' zł';document.getElementById('btn-bin-quote').disabled=price===null;}
+    function setBinActionsReady(ready) {
+      btnBinDownload.disabled = !ready;
+      cutEl('btn-bin-save').disabled = !ready;
+      cutEl('btn-bin-quote').disabled = !ready;
+    }
+
     function updateBinUI(isPreview = false) {
-      if(!CSG || !binRenderer) return false;
-      if(!isPreview){
+      if (!CSG || !binRenderer) return false;
+      if (!isPreview && activeBinRangePointer !== null && binUpdatePending) return false;
+      if (!isPreview) {
+        binUpdatePending = false;
         clearTimeout(binFinalTimer);
         if(binRafId!==null)cancelAnimationFrame(binRafId);
         binRafId=null;
       }
       lastFinalModelKey=null;
-      try{
+      setBinActionsReady(false);
+      try {
         refreshBinModel(isPreview);
-        if(!isPreview){lastFinalModelKey=JSON.stringify(window.spLastParams);showLiveBinPrice(window.spLastParams);}
+        let valid = true;
+        if (isPreview) {
+          binFitInfo.textContent = 'Podgląd. Trwa aktualizacja modelu.';
+        } else {
+          const params = window.spLastParams;
+          valid = !getOversizePart(params);
+          if (valid) {
+            lastFinalModelKey = JSON.stringify(params);
+            setBinActionsReady(true);
+          }
+          showLiveBinPrice(params);
+        }
         window.spLastGeneratorError=null;
         generatorErrorButton.style.display='none';
         generatorErrorButton.textContent='Kopiuj diagnostykę generatora';
-        return true;
+        return valid;
       }
       catch(error){
         document.getElementById('bin-live-price').textContent='—';document.getElementById('btn-bin-quote').disabled=true;
@@ -3895,13 +3919,41 @@
     }
 
     function scheduleBinUpdate() {
-      document.getElementById('bin-live-price').textContent='Przeliczanie…';document.getElementById('btn-bin-quote').disabled=true;
+      binUpdatePending = true;
+      setBinActionsReady(false);
+      cutEl('bin-live-price').textContent = 'Przeliczanie…';
+      binFitInfo.textContent = 'Podgląd. Trwa aktualizacja modelu.';
       const p = getBinParams();
+      cutEl('val-bin-w').textContent = `${p.w} mm`;
+      cutEl('val-bin-d').textContent = `${p.d} mm`;
+      cutEl('val-bin-h').textContent = `${p.hMax ?? p.h} mm`;
       const heavy = p.divMode!=='none' || p.pattern !== 'solid' || p.dividerPattern !== 'solid' || (p.hasLid && p.lidPattern !== 'solid') || p.boxStepRows > 1 || p.scoop > 0;
       if ((!heavy || p.planter) && !binRafId) binRafId = requestAnimationFrame(() => { binRafId = null; updateBinUI(true); });
       clearTimeout(binFinalTimer);
-      binFinalTimer = setTimeout(() => { if (binRafId !== null) { cancelAnimationFrame(binRafId); binRafId = null; } updateBinUI(false); }, heavy ? 260 : 140);
+      if (activeBinRangePointer === null) {
+        binFinalTimer = setTimeout(() => updateBinUI(false), heavy ? 260 : 140);
+      }
     }
+
+    cutEl('bin-settings').addEventListener('pointerdown', event => {
+      if (event.isPrimary && event.button === 0 && event.target.matches('input[type="range"]')) {
+        activeBinRangePointer = event.pointerId;
+      }
+    });
+
+    function finishBinRangeInteraction(event) {
+      if (activeBinRangePointer === null) return;
+      if (event.type !== 'blur' && activeBinRangePointer !== event.pointerId) return;
+      activeBinRangePointer = null;
+      if (binUpdatePending) {
+        clearTimeout(binFinalTimer);
+        binFinalTimer = setTimeout(() => updateBinUI(false), 0);
+      }
+    }
+
+    window.addEventListener('pointerup', finishBinRangeInteraction, true);
+    window.addEventListener('pointercancel', finishBinRangeInteraction, true);
+    window.addEventListener('blur', finishBinRangeInteraction);
 
     function initBin3D() {
       const bStage = document.getElementById('bin-stage'), bCanvas = document.getElementById('bin-canvas');

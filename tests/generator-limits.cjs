@@ -100,6 +100,23 @@ async function run() {
     }
     const limits = await page.evaluate(() => ['w','d','h'].map(k => Number(document.getElementById('bin-' + k).max)));
     assert.deepEqual(limits, [240,240,260]);
+    await page.locator('#bin-w').evaluate(range => {
+      range.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, isPrimary: true, pointerId: 7 }));
+      range.value = '121';
+      range.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    // The full rebuild must stay blocked even after the debounce interval while dragging.
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('#val-bin-w').textContent(), '121 mm');
+    for (const id of ['btn-bin-download', 'btn-bin-save', 'btn-bin-quote']) {
+      assert.equal(await page.locator('#' + id).isDisabled(), true);
+    }
+    await page.locator('#bin-w').evaluate(range => {
+      range.value = '120';
+      range.dispatchEvent(new Event('input', { bubbles: true }));
+      range.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, isPrimary: true, pointerId: 7 }));
+    });
+    await page.locator('#btn-bin-download:enabled').waitFor();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.locator('#btn-bin-download').click()

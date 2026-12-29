@@ -6,7 +6,7 @@
     let analysis = { volumeCm3: 0, areaCm2: 0, overhangPct: 0, supportVolumeCm3: 0, dims: [0, 0, 0] };
 
     const matGrid = document.getElementById('mat-grid');
-    CONFIG.materials.forEach((m, i) => {
+    CONFIG.materials.filter(m => CONFIG.printMaterials.includes(m.id)).forEach((m, i) => {
       const label = document.createElement('label');
       label.className = 'radio-card mat-card';
       label.innerHTML = `

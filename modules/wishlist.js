@@ -16,7 +16,7 @@
 
     function saveWishlist() {
       try { localStorage.setItem('sp_wishlist_v1', JSON.stringify(wishlist)); } catch (e) {}
-      const total = wishlist.products.length + wishlist.bins.length;
+      const total = wishlist.products.filter(id => PRODUCTS.some(product => product.id === id && product.catalogEnabled)).length + wishlist.bins.length;
       wishCountEl.textContent = total;
       wishCountEl.classList.toggle('hidden', total === 0);
     }
@@ -30,7 +30,7 @@
     }
 
     function openWishlistModal() {
-      const prodItems = wishlist.products.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+      const prodItems = wishlist.products.map(id => PRODUCTS.find(p => p.id === id && p.catalogEnabled)).filter(Boolean);
       const binItems = wishlist.bins;
 
       if (prodItems.length === 0 && binItems.length === 0) {

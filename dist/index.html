@@ -40,7 +40,7 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="/assets/style.0fe1c2cb473b.css">
+  <link rel="stylesheet" href="/assets/style.625c96211e6c.css">
 
   <script type="importmap">{"imports": {"three": "/assets/three.3e690ac7d180.js", "three/addons/controls/OrbitControls.js": "/assets/OrbitControls.5a44a9e86a2a.js", "three/addons/loaders/STLLoader.js": "/assets/STLLoader.896d006a48b8.js", "three/addons/environments/RoomEnvironment.js": "/assets/RoomEnvironment.e21f41b7ef20.js"}}</script>
 <script>
@@ -735,21 +735,27 @@
     <!-- ===================================================================== -->
     <!-- ZAKŁADKA 3: SKLEP (CENY BRUTTO + ULUBIONE)                            -->
     <!-- ===================================================================== -->
+    
     <section id="tab-sklep" class="tab-view">
-      <div class="page-head">
+      <div class="page-head shop-intro">
         <div>
           <h1>Sklep</h1>
-          <p>Wybierz kategorię produktów i dodaj wybrane pozycje do koszyka lub ulubionych. Wszystkie podane ceny są cenami brutto.</p>
+          <p>Gotowe produkty drukowane w 3D. Koszt dostawy sprawdzisz w koszyku.</p>
         </div>
       </div>
 
-      <div class="cat-filters" id="cat-filters"></div>
+      <div class="cat-filters" id="cat-filters" role="group" aria-label="Kategorie produktów"></div>
       <div class="products-grid" id="products-grid"></div>
+      <p id="shop-empty" role="status" hidden>Aktualnie brak gotowych produktów.</p>
+      <section class="shop-custom" aria-labelledby="shop-custom-heading">
+        <h2 id="shop-custom-heading">Potrzebujesz wymiaru lub kształtu na zamówienie?</h2>
+        <p>Skonfiguruj własny pojemnik albo prześlij plik STL do wyceny.</p>
+        <div class="shop-links">
+          <a class="tool-btn btn-primary" data-tab="generator" href="#generator">Zaprojektuj pojemnik</a>
+          <a class="tool-btn" data-tab="wycena" href="#wycena">Wyceń własny STL</a>
+        </div>
+      </section>
     </section>
-
-    <!-- ===================================================================== -->
-    <!-- ZAKŁADKA 4: INNE USŁUGI                                               -->
-    <!-- ===================================================================== -->
     <section id="tab-inne-uslugi" class="tab-view">
       <div class="page-head">
         <div>
@@ -1022,18 +1028,18 @@
             <input type="tel" id="ord-phone" name="tel" class="input" autocomplete="tel" placeholder="+48 500 000 000" />
           </div>
           <div>
-            <label class="field-label" for="ord-link">Link do pliku STL (opcjonalnie – nie wymagane dla pojemników z generatora)</label>
+            <label class="field-label" for="ord-link">Link HTTP lub HTTPS do własnego pliku STL (opcjonalny)</label>
             <input type="url" id="ord-link" name="stl_link" class="input" autocomplete="off" placeholder="https://..." />
           </div>
           <div>
-            <label class="field-label" for="ord-notes">Uwagi (np. kolor filamentu, faktura VAT)</label>
+            <label class="field-label" for="ord-notes">Uwagi do wyceny</label>
             <textarea id="ord-notes" name="notes" rows="2" autocomplete="off" placeholder="Dodatkowe informacje..."></textarea>
           </div>
           <button type="submit" class="tool-btn btn-ok" style="padding:12px; font-size:0.95rem;">
-            Wyślij wycenę do weryfikacji
+            Wyślij zgłoszenie do wyceny
           </button>
           <p class="disclaimer">
-            * Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
+            Formularz wysyła zgłoszenie do ręcznej wyceny. Płatność nie jest pobierana. Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
             Wysyłając zapytanie, akceptujesz <button type="button" id="open-terms-cart" class="link-btn">Regulamin serwisu</button>.
           </p>
           <div id="order-status" class="status-msg hidden"></div>
@@ -1086,6 +1092,6 @@
     </div>
   </div>
 
-  <script type="module" src="/assets/app.3ce9f1c7c050.js"></script>
+  <script type="module" src="/assets/app.6b1dbd5b377c.js"></script>
 </body>
 </html>

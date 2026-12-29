@@ -1,15 +1,39 @@
+    <style>
+      #tab-sklep .shop-intro p { max-width: 62ch; }
+      #tab-sklep [hidden] { display: none; }
+      #tab-sklep .products-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+      #tab-sklep .product-card h2 { font-size: 1.15rem; line-height: 1.3; }
+      #tab-sklep .shop-product-spec { flex: 0 0 auto; font-weight: 600; }
+      #tab-sklep .product-footer { flex-wrap: wrap; gap: 12px; }
+      #tab-sklep .wish-btn { flex: 0 0 44px; width: 44px; height: 44px; }
+      #tab-sklep :is(.cat-btn, .tool-btn) { min-height: 44px; }
+      #tab-sklep .shop-custom {
+        margin-top: clamp(24px, 5vw, 48px);
+        border-top: 1px solid var(--border);
+        padding-top: 20px;
+        max-width: 62ch;
+      }
+      #tab-sklep .shop-custom h2 { font-size: 1.15rem; }
+      #tab-sklep .shop-custom p { color: var(--muted); margin: 6px 0 12px; }
+      #tab-sklep .shop-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    </style>
     <section id="tab-sklep" class="tab-view">
-      <div class="page-head">
+      <div class="page-head shop-intro">
         <div>
           <h1>Sklep</h1>
-          <p>Wybierz kategorię produktów i dodaj wybrane pozycje do koszyka lub ulubionych. Wszystkie podane ceny są cenami brutto.</p>
+          <p>Gotowe produkty drukowane w 3D. Koszt dostawy sprawdzisz w koszyku.</p>
         </div>
       </div>
 
-      <div class="cat-filters" id="cat-filters"></div>
+      <div class="cat-filters" id="cat-filters" role="group" aria-label="Kategorie produktów"></div>
       <div class="products-grid" id="products-grid"></div>
+      <p id="shop-empty" role="status" hidden>Aktualnie brak gotowych produktów.</p>
+      <section class="shop-custom" aria-labelledby="shop-custom-heading">
+        <h2 id="shop-custom-heading">Potrzebujesz wymiaru lub kształtu na zamówienie?</h2>
+        <p>Skonfiguruj własny pojemnik albo prześlij plik STL do wyceny.</p>
+        <div class="shop-links">
+          <a class="tool-btn btn-primary" data-tab="generator" href="#generator">Zaprojektuj pojemnik</a>
+          <a class="tool-btn" data-tab="wycena" href="#wycena">Wyceń własny STL</a>
+        </div>
+      </section>
     </section>
-
-    <!-- ===================================================================== -->
-    <!-- ZAKŁADKA 4: INNE USŁUGI                                               -->
-    <!-- ===================================================================== -->
