@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
       page.on('dialog', async d => { errors.push(d.message()); await d.dismiss(); });
       const cart = () => page.evaluate(() => JSON.parse(localStorage.getItem('sp_cart_v2') || '[]'));
       const press = selector => page.locator(selector)[mobile ? 'tap' : 'click']({ timeout: 45000 });
-      await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/');
+      await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/#generator');
       await page.waitForFunction(() => document.querySelector('#bin-fit-info').textContent.includes('✓'));
       if (!mobile) {
         const panel = await page.locator('#tab-generator .panel').boundingBox();

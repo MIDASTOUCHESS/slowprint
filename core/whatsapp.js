@@ -20,7 +20,7 @@
       waInput.value = '';
       waPopup.classList.remove('open');
     });
-  
+
     // Keep the floating contact button clear of the mobile camera controls.
     const binTools = document.getElementById('bin-tools');
     function clearBinTools() {

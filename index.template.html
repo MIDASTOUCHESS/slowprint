@@ -11,7 +11,7 @@
 <meta property="og:title" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL)">
 <meta property="og:description" content="SlowPrint – darmowy generator pudełek i pojemników 3D na wymiar do druku (plik STL). Ustaw wymiary, dodaj przegrody lub pokrywkę. Pobierz STL bez konta albo zamów wydruk.">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:image" content="https://slowprint.pl{{ASSET:asset-4.svg}}">
+<meta property="og:image" content="https://slowprint.pl{{ASSET:hero.webp}}">
 
 
 <meta property="og:url" content="https://slowprint.pl/" />
@@ -23,7 +23,7 @@
 
   <script type="importmap">{"imports": {"three": "{{ASSET:three.js}}", "three/addons/controls/OrbitControls.js": "{{ASSET:OrbitControls.js}}", "three/addons/loaders/STLLoader.js": "{{ASSET:STLLoader.js}}", "three/addons/environments/RoomEnvironment.js": "{{ASSET:RoomEnvironment.js}}"}}</script>
 <style>{{FILE:core/styles/02.css}}</style><script>{{FILE:core/diagnostics.js}}</script>
-<style>{{FILE:core/styles/03.css}}</style><style>{{FILE:core/styles/04.css}}</style><style>{{FILE:core/styles/05.css}}</style><style>{{FILE:core/styles/06.css}}</style><style>{{FILE:core/styles/07.css}}</style><style>{{FILE:core/styles/start.css}}</style></head>
+<style>{{FILE:core/styles/03.css}}</style><style>{{FILE:core/styles/04.css}}</style><style>{{FILE:core/styles/05.css}}</style><style>{{FILE:core/styles/06.css}}</style><style>{{FILE:core/styles/07.css}}</style><style>{{FILE:core/styles/start.css}}</style><style>{{FILE:core/styles/collection.css}}</style></head>
 <body>
 
   <!-- PASEK DARMOWEJ WYSYŁKI -->
@@ -37,15 +37,14 @@
   <!-- NAWIGACJA (ZALANDO-STYLE IKONY SVG: MOTYW, KONTO, SERCE, TORBA) -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a href="#generator" class="brand" data-tab="generator">
-        <img src="{{ASSET:asset-4.svg}}" alt="SlowPrints" class="brand-logo" data-brand-variant="horizontal" />
+      <a href="#start" class="brand" data-tab="start" aria-label="SlowPrint – strona główna">
+        <img src="{{ASSET:asset-4.svg}}" alt="SlowPrint" class="brand-logo" data-brand-variant="horizontal" />
       </a>
       <div class="nav-right">
         <div class="nav-links">
-          <button type="button" class="nav-btn" data-tab="wycena">Wycena projektu</button>
-          <button type="button" class="nav-btn active" data-tab="generator">Generator pojemników</button>
           <button type="button" class="nav-btn" data-tab="sklep">Sklep</button>
-          <button type="button" class="nav-btn" data-tab="inne-uslugi">Inne usługi</button>
+          <button type="button" class="nav-btn" data-tab="generator">Generator 3D</button>
+          <button type="button" class="nav-btn" data-tab="wycena">Wycena STL</button>
           <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
         </div>
 
@@ -117,7 +116,7 @@
     <!-- ===================================================================== -->
     <!-- ZAKŁADKA 1: WYCENA PROJEKTU (STL + PROJEKTOWANIE)                     -->
     <!-- ===================================================================== -->
-{{FILE:views/wycena.html}}{{FILE:views/generator.html}}{{FILE:views/sklep.html}}{{FILE:views/inne-uslugi.html}}{{FILE:views/kontakt.html}}{{FILE:views/zamowienia.html}}</main>
+{{FILE:views/start.html}}{{FILE:views/wycena.html}}{{FILE:views/generator.html}}{{FILE:views/sklep.html}}{{FILE:views/inne-uslugi.html}}{{FILE:views/kontakt.html}}{{FILE:views/zamowienia.html}}</main>
 
   <footer class="site-footer">
     <div style="text-align:center">
@@ -129,7 +128,7 @@
       </nav>
     </div>
     <div class="footer-inner">
-      <img src="{{ASSET:asset-1.svg}}" alt="SlowPrints" class="footer-brand" data-brand-variant="symbol" />
+      <img src="{{ASSET:asset-1.svg}}" alt="SlowPrint" class="footer-brand" data-brand-variant="symbol" />
       <span>© 2026 SlowPrint · Krzysztof Słowicki · Błogie Szlacheckie, 26-341 Mniszków</span>
       <div class="footer-links">
         <button type="button" id="open-terms" class="link-btn">Regulamin serwisu</button>

@@ -1,7 +1,7 @@
     // =========================================================================
     // 7. ZAKŁADKI I OBSŁUGA HASH
     // =========================================================================
-    const validTabs = ['wycena', 'generator', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
+    const validTabs = ['start', 'wycena', 'generator', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
     const tabViews = document.querySelectorAll('.tab-view');
 
     function openTab(tabName, updateHash = true) {
@@ -12,7 +12,7 @@
       if (updateHash && window.location.hash !== `#${target}`) {
         history.replaceState(null, '', `#${target}`);
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
       if (target === 'zamowienia') loadOrders();
       setTimeout(() => {
         window.dispatchEvent(new Event('resize'));
@@ -26,7 +26,7 @@
 
     function syncTabFromHash() {
       const hash = window.location.hash.replace('#', '');
-      openTab(validTabs.includes(hash)?hash:'generator', false);
+      openTab(validTabs.includes(hash)?hash:'start', false);
     }
     window.addEventListener('hashchange', syncTabFromHash);
 

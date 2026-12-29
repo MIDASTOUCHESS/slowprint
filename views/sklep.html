@@ -1,36 +1,131 @@
     <style>
-      #tab-sklep .shop-intro p { max-width: 62ch; }
-      #tab-sklep [hidden] { display: none; }
-      #tab-sklep .products-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
-      #tab-sklep .product-card h2 { font-size: 1.15rem; line-height: 1.3; }
-      #tab-sklep .shop-product-spec { flex: 0 0 auto; font-weight: 600; }
-      #tab-sklep .product-footer { flex-wrap: wrap; gap: 12px; }
-      #tab-sklep .wish-btn { flex: 0 0 44px; width: 44px; height: 44px; }
-      #tab-sklep :is(.cat-btn, .tool-btn) { min-height: 44px; }
-      #tab-sklep .shop-custom {
-        margin-top: clamp(24px, 5vw, 48px);
-        border-top: 1px solid var(--border);
-        padding-top: 20px;
-        max-width: 62ch;
+      #tab-sklep {
+        --shop-gold: #88611e;
+        --shop-ink: #191816;
+        --shop-paper: #fffdf8;
+        --shop-muted: #595752;
+        color: var(--shop-ink);
+        padding-block: clamp(16px, 3vw, 40px);
       }
-      #tab-sklep .shop-custom h2 { font-size: 1.15rem; }
-      #tab-sklep .shop-custom p { color: var(--muted); margin: 6px 0 12px; }
-      #tab-sklep .shop-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    </style>
+      [data-theme="dark"] #tab-sklep {
+        --shop-gold: #dabc82;
+        --shop-ink: #fffdf8;
+        --shop-paper: #1d1c1a;
+        --shop-muted: #c9c6c1;
+      }
+      #tab-sklep [hidden] { display: none; }
+      #tab-sklep .shop-kicker, #tab-sklep .product-tag {
+        font-size: .73rem; font-weight: 750; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--shop-gold);
+        background: none; padding: 0;
+      }
+      #tab-sklep h1 {
+        font-size: clamp(2.35rem, 5.3vw, 4.7rem); line-height: 1;
+        letter-spacing: -.055em; margin: 10px 0 16px; text-wrap: balance;
+      }
+      #tab-sklep h2 { font-size: clamp(1.55rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -.04em; }
+      #tab-sklep p:not(.shop-kicker) { color: var(--shop-muted); }
+      #tab-sklep .shop-looks {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(16px, 2vw, 32px); margin: clamp(20px, 3vw, 36px) 0 16px;
+      }
+      #tab-sklep .shop-look {
+        display: flex; flex-direction: column; align-items: flex-start;
+        color: inherit; text-decoration: none; gap: 7px;
+      }
+      #tab-sklep .shop-photo { position: relative; width: 100%; overflow: hidden; border-radius: 12px; margin-bottom: 8px; }
+      #tab-sklep .shop-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+      #tab-sklep .shop-photo::after {
+        content: attr(data-number); position: absolute; top: 14px; left: 14px;
+        padding: 5px 13px; border-radius: 100px; background: #fffdf8; color: #191816;
+        font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+      }
+      #tab-sklep .shop-look strong { font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.16; letter-spacing: -.035em; }
+      #tab-sklep .shop-look small { color: var(--shop-muted); font-size: .93rem; margin-bottom: 5px; }
+      #tab-sklep .shop-look-action {
+        display: flex; align-items: center; justify-content: space-between;
+        border-top: 1px solid var(--border); min-height: 46px; width: 100%;
+        font-size: .94rem; font-weight: 650; margin-top: auto;
+      }
+      #tab-sklep .shop-look-action span { font-size: 1.3rem; }
+      #tab-sklep .shop-look:is(:hover, :focus-visible) .shop-look-action { color: var(--shop-gold); border-color: currentColor; }
+      @media (prefers-reduced-motion: no-preference) {
+        #tab-sklep .shop-photo img { transition: transform .45s ease; }
+        #tab-sklep .shop-look:is(:hover, :focus-visible) img { transform: scale(1.045); }
+      }
+      #tab-sklep .shop-note { font-size: .84rem; }
+      #tab-sklep .shop-ready, #tab-sklep .shop-custom { margin-top: clamp(42px, 6vw, 74px); }
+      #tab-sklep .shop-ready h2, #tab-sklep .shop-custom h2 { margin: 8px 0 14px; }
+      #tab-sklep .products-grid { grid-template-columns: minmax(0, 1fr); margin: 22px 0 10px; }
+      #tab-sklep .product-card {
+        display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        border: 0; background: var(--shop-paper); box-shadow: none; padding: 0; gap: 0; overflow: hidden;
+      }
+      #tab-sklep .shop-sketch {
+        display: grid; place-items: center; padding: 20px; color: #f0dfc3;
+        background-color: #20201f;
+        background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      #tab-sklep .shop-sketch svg { width: min(100%, 290px); height: auto; }
+      #tab-sklep .shop-detail { padding: clamp(18px, 3vw, 40px); align-self: center; }
+      #tab-sklep .shop-detail:only-child { grid-column: 1 / -1; }
+      #tab-sklep .shop-detail h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); letter-spacing: -.03em; line-height: 1.16; }
+      #tab-sklep .shop-detail p { font-size: .95rem; }
+      #tab-sklep .shop-product-spec { font-weight: 650; margin: 12px 0 4px; }
+      #tab-sklep .product-footer { flex-wrap: wrap; gap: 12px; margin-top: 20px; padding-top: 18px; }
+      #tab-sklep .product-price { font-size: 1.4rem; letter-spacing: -.02em; }
+      #tab-sklep .wish-btn { flex: 0 0 44px; width: 44px; height: 44px; }
+      #tab-sklep :is(.cat-btn, .tool-btn) { min-height: 46px; border-radius: 99px; padding: 10px 22px; font-size: .93rem; }
+      #tab-sklep .btn-primary { background: var(--shop-ink); color: var(--shop-paper); border-color: transparent; }
+      #tab-sklep .tool-btn:hover { background: var(--shop-gold); color: var(--shop-paper); border-color: transparent; }
+      #tab-sklep .shop-custom { border-top: 1px solid var(--border); padding-top: clamp(24px, 4vw, 46px); }
+      #tab-sklep .shop-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+      @media (max-width: 700px) {
+        #tab-sklep .shop-looks, #tab-sklep .product-card { grid-template-columns: minmax(0, 1fr); }
+        #tab-sklep .shop-looks { row-gap: 28px; }
+        #tab-sklep .shop-sketch svg { width: min(100%, 210px); }
+      }
+</style>
     <section id="tab-sklep" class="tab-view">
-      <div class="page-head shop-intro">
-        <div>
-          <h1>Sklep</h1>
-          <p>Gotowe produkty drukowane w 3D. Koszt dostawy sprawdzisz w koszyku.</p>
-        </div>
+      <header>
+        <p class="shop-kicker">Sklep / Organizery na wymiar</p>
+        <h1>Wszystko na swoim miejscu.</h1>
+        <p>Wybierz aranżację, dopasuj wymiary i przegrody. Cenę wydruku zobaczysz w generatorze.</p>
+      </header>
+      <div class="shop-looks">
+        <a class="shop-look" data-tab="generator" data-preset="desk" href="#generator">
+          <span class="shop-photo" data-number="01"><img loading="lazy" width="800" height="800" src="{{ASSET:desk.webp}}" alt="Czarny organizer z akcesoriami biurowymi"></span>
+          <strong>Na biurko</strong>
+          <small>Trzy przegródki na przybory i drobiazgi. Zacznij od czerni.</small>
+          <span class="shop-look-action">Dopasuj do biurka <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
+        </a>
+        <a class="shop-look" data-tab="generator" data-preset="beauty" href="#generator">
+          <span class="shop-photo" data-number="02"><img loading="lazy" width="800" height="800" src="{{ASSET:beauty.webp}}" alt="Biały organizer z kosmetykami"></span>
+          <strong>Na toaletkę</strong>
+          <small>Wyższe ścianki i trzy miejsca na kosmetyki. Na start biel.</small>
+          <span class="shop-look-action">Dopasuj do kosmetyków <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
+        </a>
+        <a class="shop-look" data-tab="generator" data-preset="jewels" href="#generator">
+          <span class="shop-photo" data-number="03"><img loading="lazy" width="800" height="800" src="{{ASSET:jewels.webp}}" alt="Złoty organizer z biżuterią, inspiracja kolorystyczna"></span>
+          <strong>Na biżuterię</strong>
+          <small>Sześć przegródek. Złoto to inspiracja, projekt otworzysz w bieli.</small>
+          <span class="shop-look-action">Dopasuj do biżuterii <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></span>
+        </a>
       </div>
+      <p class="shop-note">Wizualizacje aranżacyjne. Zamawiasz sam organizer w wersji z generatora, bez zawartości. Dostępne kolory to czarny i biały.</p>
 
-      <div class="cat-filters" id="cat-filters" role="group" aria-label="Kategorie produktów"></div>
-      <div class="products-grid" id="products-grid"></div>
-      <p id="shop-empty" role="status" hidden>Aktualnie brak gotowych produktów.</p>
+      <section class="shop-ready" aria-labelledby="shop-ready-heading">
+        <p class="shop-kicker">Gotowe produkty</p>
+        <h2 id="shop-ready-heading">Do warsztatu</h2>
+        <div class="cat-filters" id="cat-filters" role="group" aria-label="Kategorie produktów"></div>
+        <div class="products-grid" id="products-grid"></div>
+        <p id="shop-empty" role="status" hidden>Aktualnie brak gotowych produktów.</p>
+        <p class="shop-note">Koszt dostawy sprawdzisz w koszyku.</p>
+      </section>
       <section class="shop-custom" aria-labelledby="shop-custom-heading">
-        <h2 id="shop-custom-heading">Potrzebujesz wymiaru lub kształtu na zamówienie?</h2>
-        <p>Skonfiguruj własny pojemnik albo prześlij plik STL do wyceny.</p>
+        <h2 id="shop-custom-heading">Masz inny pomysł?</h2>
+        <p>Zaprojektuj pojemnik od podstaw lub prześlij własny model do ręcznej wyceny.</p>
         <div class="shop-links">
           <a class="tool-btn btn-primary" data-tab="generator" href="#generator">Zaprojektuj pojemnik</a>
           <a class="tool-btn" data-tab="wycena" href="#wycena">Wyceń własny STL</a>
