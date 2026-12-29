@@ -23,6 +23,7 @@
   swatches.forEach(button => button.addEventListener('click', () => {
     swatches.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
     photo.src = button.dataset.photo;
+    document.querySelector(".look-copy .look-button").dataset.preset = button.dataset.look === "hero" ? "pencils" : button.dataset.look;
     photo.alt = document.querySelector('#tab-start [data-preset="' + button.dataset.look + '"] img')?.alt || initialAlt;
     palette.querySelector('span').textContent = button.dataset.caption;
   }));

@@ -69,3 +69,12 @@
  .look-how { margin:40px 0 24px; padding:28px 20px }
  .look-inner { padding:0 5% 50px }
 }
+.look-gallery { margin-bottom:62px }
+.look-palette { bottom:-54px; right:50%; transform:translateX(50%); width:max-content }
+.look-gallery:has([data-look=hero][aria-pressed=true]) #look-image {
+  object-fit:contain; mask-image:linear-gradient(to right,transparent,#000 14%,#000 92%,transparent);
+}
+@media(max-width:780px){
+  .look-palette { right:auto; transform:translateX(-50%) }
+  .look-gallery { aspect-ratio:1.5 }
+}
