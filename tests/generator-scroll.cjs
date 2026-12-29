@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
     const page = await browser.newPage({ isMobile: true, hasTouch: true });
-    await page.goto(process.env.TEST_URL || 'http://127.0.0.1:8000/');
+    await page.goto(new URL('#generator', process.env.TEST_URL || 'http://127.0.0.1:8000/').href);
     await page.waitForFunction(() => document.querySelector('#bin-fit-info').textContent.includes('✓'));
     for (const [width, height] of [[390,844],[320,568],[768,1024],[844,390]]) {
       await page.setViewportSize({ width, height });

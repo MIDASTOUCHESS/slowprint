@@ -90,7 +90,7 @@ async function run() {
       `;
       await route.fulfill({ response, body });
     });
-    await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/');
+    await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/#generator');
     await page.waitForFunction(() => document.querySelector('#bin-fit-info').textContent.includes('✓'));
     for (const [width, generator, quote] of [[390,325,370], [768,430,430], [1280,414,530]]) {
       await page.setViewportSize({ width, height: 844 });

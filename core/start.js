@@ -14,3 +14,16 @@
    requestAnimationFrame(()=>move(document.getElementById('bin-stage')));
  });
 }
+
+{
+  const photo = document.getElementById('look-image');
+  const initialAlt = photo.alt;
+  const palette = document.querySelector('.look-palette');
+  const swatches = palette.querySelectorAll('button');
+  swatches.forEach(button => button.addEventListener('click', () => {
+    swatches.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    photo.src = button.dataset.photo;
+    photo.alt = document.querySelector('#tab-start [data-preset="' + button.dataset.look + '"] img')?.alt || initialAlt;
+    palette.querySelector('span').textContent = button.dataset.caption;
+  }));
+}

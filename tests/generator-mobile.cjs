@@ -43,7 +43,7 @@ async function run() {
       const { x, y } = await page.evaluate(() => window.projectParts());
       assert.ok(x > 0 && x < 0.96 && y > 0 && y < 0.65, 'Projected bounds ' + [x, y]);
     }
-    await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/');
+    await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/#generator');
     await page.waitForFunction(() => document.querySelector('#bin-fit-info').textContent.includes('✓'));
     for (const width of [320, 360, 390, 430]) {
       await page.setViewportSize({ width, height: 800 });

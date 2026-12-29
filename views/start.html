@@ -1,0 +1,46 @@
+<section id="tab-start" class="tab-view active">
+  <div class="lookbook">
+    <div class="look-copy">
+      <small>SlowPrint &nbsp; / &nbsp; Organizery na wymiar</small>
+      <h1>Małe rzeczy.<br>Wielki luz.</h1>
+      <p>Od ulubionej pomadki po wiecznie znikające słuchawki. Zaprojektuj dla nich miejsce co do milimetra.</p>
+      <a class="look-button" data-tab="generator" href="#generator">Zaprojektuj organizer <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a>
+      <a class="look-link" data-tab="sklep" href="#sklep">Zobacz sklep</a>
+    </div>
+    <div class="look-gallery">
+      <img id="look-image" fetchpriority="high" src="{{ASSET:hero.webp}}" width="1536" height="1024" alt="Wielokolorowy organizer ze słuchawkami, ołówkami i notesem">
+      <div class="look-palette" role="group" aria-label="Zmień aranżację">
+        <button type="button" aria-pressed="true" aria-label="Wielokolorowy" data-look="hero" data-caption="Sorbet · inspiracja" data-photo="{{ASSET:hero.webp}}"></button>
+        <button type="button" aria-pressed="false" aria-label="Czarny" data-look="desk" data-caption="Czerń · na biurko" data-photo="{{ASSET:desk.webp}}"></button>
+        <button type="button" aria-pressed="false" aria-label="Biały" data-look="beauty" data-caption="Biel · na toaletkę" data-photo="{{ASSET:beauty.webp}}"></button>
+        <button type="button" aria-pressed="false" aria-label="Złoty premium" data-look="jewels" data-caption="Złoto premium · inspiracja" data-photo="{{ASSET:jewels.webp}}"></button>
+        <span aria-live="polite">Sorbet · inspiracja</span>
+      </div>
+    </div>
+  </div>
+  <div class="look-inner">
+    <p class="look-note">Wizualizacje pokazują przykładowe aranżacje. Zestaw nie zawiera akcesoriów. Zamówisz czerń lub biel. Złoto premium i Sorbet to inspiracje. W filamencie wielokolorowym odcienie i układ przejść mogą się różnić w zależności od partii materiału i rozmiaru wydruku.</p>
+    <h2>Wybierz swój układ.</h2>
+    <div class="look-grid">
+      <a href="#generator" data-tab="generator" data-preset="desk">
+        <div><img loading="lazy" src="{{ASSET:desk.webp}}" alt="Czarny organizer z długopisami i karteczkami"></div>
+        <strong>Biurko</strong><span>210 × 110 × 55 mm · 3 komory</span>
+      </a>
+      <a href="#generator" data-tab="generator" data-preset="beauty">
+        <div><img loading="lazy" src="{{ASSET:beauty.webp}}" alt="Biały organizer z pędzlami i kosmetykami"></div>
+        <strong>Toaletka</strong><span>180 × 100 × 75 mm · 3 komory</span>
+      </a>
+      <a href="#generator" data-tab="generator" data-preset="jewels">
+        <div><img loading="lazy" src="{{ASSET:jewels.webp}}" alt="Złota tacka z kolczykami i pierścionkami"></div>
+        <strong>Biżuteria</strong><span>150 × 90 × 30 mm · 6 komór · start w bieli</span>
+      </a>
+    </div>
+    <section class="look-how">
+      <div><small>Generator 3D</small><h2>Twój projekt.<br>Twój wymiar.</h2></div>
+      <div><p>Zmierz miejsce w szufladzie. Wybierz układ, dopasuj ścianki i przegrody, a potem obróć model w 3D. Sprawdź szacowaną cenę wydruku z PLA Matte lub PETG albo pobierz darmowy STL bez konta.</p>
+      <a class="look-button" data-tab="generator" href="#generator">Otwórz generator <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
+    </section>
+    <details><summary>Masz już własny plik STL?</summary><p>Dodaj model i opisz, czego potrzebujesz. Wycena jest ręczna. <a data-tab="wycena" href="#wycena">Prześlij STL do wyceny</a></p></details>
+    <details><summary>Co dostanę, gdy zamówię wydruk?</summary><p>Sam organizer zgodny z ustawieniami w generatorze, bez przedmiotów z aranżacji. Drukujemy warstwowo w technologii FDM, więc na powierzchni widać delikatne linie. Koszt dostawy sprawdzisz w koszyku.</p></details>
+  </div>
+</section>

@@ -1008,7 +1008,7 @@
     }
 
     // Reset only generator settings; preserve the chosen shape and other site modules.
-    function resetBinSettings(shape = binShape, planter = false) {
+    function resetBinSettings(shape = binShape, planter = false, overrides = {}) {
       binPlanter = planter;
       clearTimeout(binFinalTimer);
       binFinalTimer = null;
@@ -1020,7 +1020,7 @@
       binBoxStepHeights = [];
       binDivPatternSize = 36;
       binViewMode = 'side';
-      document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+      presetsWrap.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
       applyBinParamsToUI({
         shape, planter, w: 120, d: 90, h: planter ? 100 : 35, wall: planter ? 2 : 1.6, floor: planter ? 3 : 1.6, rad: planter ? 10 : 5,
         cols: 4, rows: 3, radialCount: 5, centerPocket: false,
@@ -1030,7 +1030,8 @@
         boxStepRows: 1, boxStepAxis: 'depth', boxStepH: 35, boxStepMode: 'auto',
         tierStep: 10, tierRaised: true, lidType: 'none', knobShape: 'sphere',
         lidSize: 20, lidThick: 1.6, lidLip: 6,
-        colors: { boxId: 'black', lidId: 'black', knobId: 'black' }
+        colors: { boxId: 'black', lidId: 'black', knobId: 'black' },
+        ...overrides
       });
     }
 
@@ -1138,7 +1139,7 @@
           document.querySelectorAll('#lid-opt-row [data-lid-opt]').forEach(b => b.classList.toggle('active', b.dataset.lidOpt === 'none'));
           syncLidModeUI();
         }
-        
+
         if (binBoxStepMode === 'manual' && binBoxStepHeights.length !== binBoxStepRows) {
           binBoxStepHeights = resampleProfileRatios(binBoxStepHeights, binBoxStepRows, autoStepHeights(binBoxStepRows, 0, 0, parseFloat(binBoxStepHInput.value)));
         }
@@ -1208,7 +1209,7 @@
       binDivModeBeforeStep=null;
       document.getElementById('bin-lid-lip').max='14';
       pr={pattern:'solid',dividerPattern:pr.patternDividers?pr.pattern:'solid',boxStepRows:1,lidType:'none',centerPocket:false,customX:[],customY:[],...pr};
-      
+
       binShape = pr.shape || 'box';
       document.querySelectorAll('#shape-row [data-shape]').forEach(b => b.classList.toggle('active', b.dataset.shape === binShape));
       binWInput.value = pr.w;
@@ -3784,14 +3785,14 @@
       const noteParts = [...built.guardMsgs];
       wallInner=built.layers.inner;wallBounds=polyBounds(wallInner);
       if(p.divh>100&&p.divMode!=='none'&&actualHeight>p.h+.01)noteParts.push('Przegrody ponad obrysem · maks. wysokość modelu '+built.geometry.boundingBox.max.y.toFixed(1)+' mm.');
-      
+
       if(['grid','custom'].includes(p.divMode)&&(built.activeCols!==p.cols||built.activeRows!==p.rows)){
         accSumDivs.textContent=(p.divMode==='custom'?'Własna ':'Siatka ')+built.activeCols+'×'+built.activeRows;
         noteParts.push('Dostępne miejsce ogranicza siatkę do '+built.activeCols+' × '+built.activeRows+'.');
       }
       if(p.hasLid && Number(document.getElementById('bin-lid-lip').max)<14)
         noteParts.push('Maksymalna długość kołnierza dla tej wysokości wynosi '+document.getElementById('bin-lid-lip').max+' mm.');
-      
+
       if (p.hasLid && p.divMode !== 'none') {
         noteParts.unshift(`Przegrody obniżone pod kołnierz + 2 mm → maks. wys. ${p.maxDivH.toFixed(1)} mm.`);
       }
@@ -4067,7 +4068,7 @@
       if (!el) return;
       el.addEventListener('input', () => {
         if (!['bin-pat-size','bin-pat-gap','bin-div-pattern-size','bin-lid-size','bin-lid-thick','bin-lid-lip','bin-lid-pat-size','bin-lid-pat-gap'].includes(id)) {
-          document.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
+          presetsWrap.querySelectorAll('[data-preset]').forEach(b => b.classList.remove('active'));
         }
         if ((id === 'bin-cols' || id === 'bin-rows') && binDivMode === 'custom') {
           const p = getBinParams();
@@ -4087,12 +4088,32 @@
       });
     });
 
-    document.querySelectorAll('[data-preset]').forEach(btn => {
+    presetsWrap.querySelectorAll('[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
         const pr = BIN_PRESETS[btn.dataset.preset];
         if (!pr) return;
-        document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b === btn));
+        presetsWrap.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b === btn));
         applyBinParamsToUI(pr);
+      });
+    });
+
+    const collectionPresets = {
+      desk:   { w: 210, d: 110, h: 55, rows: 1, color: 'black' },
+      beauty: { w: 180, d: 100, h: 75, rows: 1, color: 'white' },
+      jewels: { w: 150, d: 90,  h: 30, rows: 2, color: 'white' }
+    };
+    document.querySelectorAll('[data-tab="generator"][data-preset]').forEach(link => {
+      link.addEventListener('click', () => {
+        const key = link.dataset.preset;
+        if (!Object.hasOwn(collectionPresets, key)) return;
+        const { color, ...dimensions } = collectionPresets[key];
+        // On first visit initBin3D reads these controls once WASM is ready.
+        // On subsequent visits resetBinSettings rebuilds and validates immediately.
+        resetBinSettings('box', false, {
+          ...dimensions, divMode: 'grid', cols: 3, divh: 100, materialId: 'pla',
+          colors: { boxId: color, lidId: color, knobId: color }
+        });
+        document.getElementById('acc-dims').open = true;
       });
     });
 
