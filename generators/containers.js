@@ -4195,27 +4195,6 @@
     }
 
 
-    // Portable project code schema 1. No personal data or STL bytes.
-    const projectKeys='shape planter w d h wall floor rad tierStep tierRaised boxStepRows doubleCut cutDrop profileAngle profileX boxStepH boxStepMode boxStepRowH divMode cols rows radialCount centerPocket divPatternSize customX customY divt divh scoop pattern dividerPattern patSize patGap lidPattern lidPatternSize lidPatternGap lidType knobShape lidSize lidThick lidLip bladeDepth bladeLength bladeCurve'.split(' ');
-    function projectEncode(p){
-      const a=projectKeys.map(k=>p[k]??(k.startsWith('blade')?0:null));if(p.materialId&&p.materialId!=='pla')a.push(p.materialId);a.push([p.colors.boxId,p.colors.lidId,p.colors.knobId]);
-      return 'SP1.'+btoa(JSON.stringify(a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-    }
-    function projectDecode(code){
-      if(!/^SP1\.[A-Za-z0-9_-]{1,12000}$/.test(code))throw Error('Nieprawidłowy format kodu.');
-      const a=JSON.parse(atob(code.slice(4).replace(/-/g,'+').replace(/_/g,'/')));
-      const materialId=Array.isArray(a)&&a.length===projectKeys.length+2?a.splice(-2,1)[0]:'pla';
-      if(!CONFIG.materials.some(m=>m.id===materialId))throw Error('Nieznany materiał.');
-      if(Array.isArray(a)&&a.length===projectKeys.length-2)a.splice(a.length-1,0,0,0,100);
-      if(Array.isArray(a)&&a.length===projectKeys.length)a.splice(a.length-1,0,100);
-      if(!Array.isArray(a)||a.length!==projectKeys.length+1)throw Error('Nieznany schemat projektu.');
-      const p=Object.fromEntries(projectKeys.map((k,i)=>[k,a[i]]));
-      const enums={shape:['box','circle','hex','heart','star'],divMode:Object.keys(DIV_MODE_LABELS),pattern:Object.keys(PATTERN_LABELS),dividerPattern:Object.keys(PATTERN_LABELS),lidPattern:['solid','hex','circles','diamond'],lidType:['none','knob'],knobShape:Object.keys(KNOB_LABELS),boxStepMode:['auto','manual']};
-      for(const k of projectKeys){const v=p[k];if(enums[k]){if(!enums[k].includes(v))throw Error('Nieprawidłowe pole '+k);}else if(['planter','tierRaised','doubleCut','centerPocket'].includes(k)){if(typeof v!=='boolean')throw Error('Nieprawidłowe pole '+k);}else if(['profileX','boxStepRowH','customX','customY'].includes(k)){if(!Array.isArray(v)||v.length>16||!v.every(n=>Number.isFinite(n)&&n>=0&&n<=260))throw Error('Nieprawidłowy profil '+k);}else if(!Number.isFinite(v)||v<(k==='bladeDepth'?-100:0)||v>(k==='bladeDepth'||k==='bladeCurve'?100:260))throw Error('Nieprawidłowe pole '+k);}
-      const c=a.at(-1);if(!Array.isArray(c)||c.length!==3||!c.every(v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,40}$/.test(v)))throw Error('Nieprawidłowe kolory.');
-      if(p.profileX.length!==4||p.boxStepRows<1||p.boxStepRows>4||!Number.isInteger(p.boxStepRows))throw Error('Nieprawidłowy profil.');
-      return {...p,materialId,hMax:p.h,boxStepHeightUnit:'percent',colors:{boxId:c[0],lidId:c[1],knobId:c[2]}};
-    }
     const projectStatus=msg=>cutEl('sp-code-status').textContent=msg;
     function projectLog(p){
       const code=projectEncode(p);cutEl('sp-project-code').value=code;

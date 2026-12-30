@@ -1,0 +1,36 @@
+<section id="contest" aria-labelledby="contest-heading" hidden>
+  <div>
+    <small id="contest-edition"></small>
+    <h2 id="contest-heading">Ty projektujesz. My drukujemy.</h2>
+    <p>Co miesiąc wybieramy jeden pomysł na pojemnik i drukujemy go dla autora. Dołącz z projektem, który masz teraz na ekranie.</p>
+  </div>
+  <button type="button" id="contest-open" disabled>Zgłoś projekt ↗</button>
+</section>
+<dialog id="contest-dialog" aria-labelledby="contest-title-label">
+  <button type="button" id="contest-close" aria-label="Zamknij okno konkursu">×</button>
+  <h2 id="contest-title-label">Twój projekt miesiąca</h2>
+  <form method="dialog" id="contest-form">
+    <strong id="contest-model"></strong>
+    <p>Wyślemy kod projektu, żeby odtworzyć Twój pojemnik. Nie musisz załączać pliku STL. Adres e-mail posłuży do kontaktu w sprawie konkursu.</p>
+    <label>Nazwa projektu
+      <input id="contest-title" class="input" required minlength="3" maxlength="80" placeholder="Np. Porządek w pracowni">
+    </label>
+    <label>Adres e-mail
+      <input id="contest-email" class="input" type="email" autocomplete="email" maxlength="254" required>
+    </label>
+    <label class="contest-check"><input id="contest-accept" type="checkbox" required>
+      <span>Akceptuję <a id="contest-rules" target="_blank" rel="noopener noreferrer">regulamin tej edycji</a>.</span>
+    </label>
+    <button id="contest-submit" type="submit">Wyślij zgłoszenie</button>
+  </form>
+  <p id="contest-status" role="status"></p>
+</dialog>
+<details id="contest-tools" hidden>
+  <summary>Masz kod projektu? Odtwórz go tutaj</summary>
+  <label for="contest-code">Kod SP1 z generatora SlowPrint</label>
+  <textarea id="contest-code" rows="3" maxlength="12004" spellcheck="false" placeholder="SP1.…"></textarea>
+  <p>Wczytanie kodu zastąpi bieżące ustawienia. Możesz najpierw skopiować kod obecnego projektu.</p>
+  <button type="button" id="contest-restore">Wczytaj projekt</button>
+  <button type="button" id="contest-copy">Kopiuj bieżący kod</button>
+  <p role="status" id="contest-result"></p>
+</details>

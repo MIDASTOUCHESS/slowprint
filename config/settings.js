@@ -1,15 +1,3 @@
-    // =========================================================================
-    // 1. KONFIGURACJA (Supabase, Web3Forms, cennik druku 3D, sklep)
-    // =========================================================================
-    const SUPABASE_URL = 'https://lbbnwqaumxjfjlyflucq.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_9RreQfaiVxrUAUh_TW9BDQ_hL_qJyKA';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    const WEB3FORMS_ACCESS_KEY = '5d80442a-040a-4107-98b9-031e6bd86b13';
-    const CONTACT_EMAIL = 'kontakt@slowprint.pl';
-    const WHATSAPP_NUMBER = '48539057972';
-    const FREE_SHIPPING_MIN_GROSS = 250;
-
     const SHAPE_LABELS = {
       box: 'Pudełko',
       circle: 'Koło',
@@ -124,32 +112,26 @@
       ]
     };
 
-    function materialOptions(id){
-      const unavailable = id && !CONFIG.printMaterials.includes(id)
-        ? '<option value="" selected disabled>Wybierz dostępny materiał</option>' : '';
-      return unavailable + CONFIG.materials.filter(m => CONFIG.printMaterials.includes(m.id)).map(m=>`<option value="${m.id}"${m.id===id?' selected':''}>${m.name}</option>`).join('');
+    // Portable project code schema 1. No personal data or STL bytes.
+    const projectKeys='shape planter w d h wall floor rad tierStep tierRaised boxStepRows doubleCut cutDrop profileAngle profileX boxStepH boxStepMode boxStepRowH divMode cols rows radialCount centerPocket divPatternSize customX customY divt divh scoop pattern dividerPattern patSize patGap lidPattern lidPatternSize lidPatternGap lidType knobShape lidSize lidThick lidLip bladeDepth bladeLength bladeCurve'.split(' ');
+    function projectEncode(p){
+      const a=projectKeys.map(k=>p[k]??(k.startsWith('blade')?0:null));if(p.materialId&&p.materialId!=='pla')a.push(p.materialId);a.push([p.colors.boxId,p.colors.lidId,p.colors.knobId]);
+      return 'SP1.'+btoa(JSON.stringify(a)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
     }
-    const binMaterial=document.getElementById('bin-material');
-    binMaterial.innerHTML=materialOptions('pla');
-    binMaterial.addEventListener('change',()=>{
-      const p=getBinParams();
-      if(lastFinalModelKey && lastFinalModelKey===JSON.stringify({...p,materialId:window.spLastParams.materialId})){
-        window.spLastParams=p;lastFinalModelKey=JSON.stringify(p);showLiveBinPrice(p);
-      }else updateBinUI(false);
-    });
-    const PRODUCTS = [
-      { id: 'p1', category: 'Ślusarskie', name: 'Kątownik montażowy stalowy 40×40', desc: 'Wzmocniony kątownik do konstrukcji warsztatowych i bram. Otwory Ø6 mm.', price: 18 },
-      { id: 'p2', category: 'Ślusarskie', name: 'Zawias toczony Ø16 mm', desc: 'Solidny zawias spawany do furtek, bram i skrzyń narzędziowych.', price: 24 },
-      { id: 'p3', category: 'Ślusarskie', name: 'Wspornik półki przemysłowy', desc: 'Malowany proszkowo wspornik pod ciężkie blaty i regały.', price: 35 },
-      { id: 'p4', catalogEnabled: true, materialLabel: 'PETG', colorLabel: 'Czarny', category: 'Uchwyty i mocowania', name: 'Uchwyt ścienny na wkrętarkę', desc: 'Wytrzymały uchwyt z PETG do organizacji warsztatu.', price: 29 },
-      { id: 'p5', category: 'Części zamienne', name: 'Tuleja dystansowa (na wymiar)', desc: 'Druk z ABS+ lub PETG – podaj średnicę i wysokość w uwagach.', price: 15 }
-    ];
-
-    function esc(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    function projectDecode(code){
+      if(!/^SP1\.[A-Za-z0-9_-]{1,12000}$/.test(code))throw Error('Nieprawidłowy format kodu.');
+      const a=JSON.parse(atob(code.slice(4).replace(/-/g,'+').replace(/_/g,'/')));
+      const materialId=Array.isArray(a)&&a.length===projectKeys.length+2?a.splice(-2,1)[0]:'pla';
+      if(!CONFIG.materials.some(m=>m.id===materialId))throw Error('Nieznany materiał.');
+      if(Array.isArray(a)&&a.length===projectKeys.length-2)a.splice(a.length-1,0,0,0,100);
+      if(Array.isArray(a)&&a.length===projectKeys.length)a.splice(a.length-1,0,100);
+      if(!Array.isArray(a)||a.length!==projectKeys.length+1)throw Error('Nieznany schemat projektu.');
+      const p=Object.fromEntries(projectKeys.map((k,i)=>[k,a[i]]));
+      const enums={shape:['box','circle','hex','heart','star'],divMode:Object.keys(DIV_MODE_LABELS),pattern:Object.keys(PATTERN_LABELS),dividerPattern:Object.keys(PATTERN_LABELS),lidPattern:['solid','hex','circles','diamond'],lidType:['none','knob'],knobShape:Object.keys(KNOB_LABELS),boxStepMode:['auto','manual']};
+      for(const k of projectKeys){const v=p[k];if(enums[k]){if(!enums[k].includes(v))throw Error('Nieprawidłowe pole '+k);}else if(['planter','tierRaised','doubleCut','centerPocket'].includes(k)){if(typeof v!=='boolean')throw Error('Nieprawidłowe pole '+k);}else if(['profileX','boxStepRowH','customX','customY'].includes(k)){if(!Array.isArray(v)||v.length>16||!v.every(n=>Number.isFinite(n)&&n>=0&&n<=260))throw Error('Nieprawidłowy profil '+k);}else if(!Number.isFinite(v)||v<(k==='bladeDepth'?-100:0)||v>(k==='bladeDepth'||k==='bladeCurve'?100:260))throw Error('Nieprawidłowe pole '+k);}
+      const c=a.at(-1);if(!Array.isArray(c)||c.length!==3||!c.every(v=>typeof v==='string'&&/^[a-zA-Z0-9_-]{1,40}$/.test(v)))throw Error('Nieprawidłowe kolory.');
+      if(p.profileX.length!==4||p.boxStepRows<1||p.boxStepRows>4||!Number.isInteger(p.boxStepRows))throw Error('Nieprawidłowy profil.');
+      return {...p,materialId,hMax:p.h,boxStepHeightUnit:'percent',colors:{boxId:c[0],lidId:c[1],knobId:c[2]}};
     }
 
-    function generateOrderId() {
-      return `SP-${Math.floor(1000 + Math.random() * 9000)}`;
-    }
-
+export { CONFIG, projectDecode, projectEncode };
