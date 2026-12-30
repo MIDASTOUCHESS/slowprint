@@ -1,0 +1,107 @@
+name: SlowPrint production web health
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/slowprint-web-health.yml'
+permissions: {}
+concurrency:
+  group: slowprint-production-web-health
+  cancel-in-progress: false
+jobs:
+  web-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check public HTML and current JavaScript module
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import pathlib
+          import re
+          import subprocess
+          import tempfile
+          import time
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin, urlsplit
+          
+          BASE = "https://slowprint.pl/"
+          HOST = "slowprint.pl"
+          JS_MIME = {"text/javascript", "application/javascript", "application/ecmascript", "text/ecmascript", "application/x-javascript"}
+          
+          class ProbeError(Exception):
+              pass
+          
+          def is_same_host(url):
+              u = urlsplit(url)
+              return u.scheme == "https" and u.hostname == HOST and u.port in (None, 443) and not u.username and not u.password
+          
+          class ModuleParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.assets = set()
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "script" and (a.get("type") or "").lower() == "module" and a.get("src"):
+                      u = urljoin(BASE, a["src"])
+                      if is_same_host(u) and re.fullmatch(r"/assets/app\.[a-zA-Z0-9._-]+\.js", urlsplit(u).path):
+                          self.assets.add(u)
+          
+          def get(url, dest, kind):
+              p = subprocess.run(
+                  ["curl", "-sSL", "--compressed", "--max-time", "20",
+                   "--proto", "=https", "--proto-redir", "=https",
+                   "-o", str(dest), "-w", "%{http_code}\t%{content_type}\t%{url_effective}", url],
+                  text=True, capture_output=True,
+              )
+              fields = p.stdout.split("\t")
+              if p.returncode != 0:
+                  raise ProbeError(f"{kind}: CURL_ERROR exit={p.returncode}")
+              if len(fields) != 3:
+                  raise ProbeError(f"{kind}: invalid response metadata")
+              code, mime, effective = fields
+              mime = mime.split(";", 1)[0].strip().lower()
+              if not is_same_host(effective):
+                  raise ProbeError(f"{kind}: unexpected final host")
+              if code != "200":
+                  raise ProbeError(f"{kind}: HTTP={code}")
+              if kind == "HTML" and mime not in {"text/html", "application/xhtml+xml"}:
+                  raise ProbeError("HTML: invalid MIME")
+              if kind == "JS" and mime not in JS_MIME:
+                  raise ProbeError("JS: invalid MIME")
+              size = dest.stat().st_size
+              if size == 0:
+                  raise ProbeError(f"{kind}: empty response")
+              print(f"{kind}: HTTP=200 MIME={mime} bytes={size}", flush=True)
+          
+          def check():
+              with tempfile.TemporaryDirectory() as tmp:
+                  html = pathlib.Path(tmp) / "index.html"
+                  js = pathlib.Path(tmp) / "app.js"
+                  get(BASE, html, "HTML")
+                  parser = ModuleParser()
+                  parser.feed(html.read_text(encoding="utf-8", errors="replace"))
+                  if len(parser.assets) != 1:
+                      raise ProbeError(f"APP_MODULE: expected one unique same-host module, found={len(parser.assets)}")
+                  asset = next(iter(parser.assets))
+                  print("APP_MODULE: " + urlsplit(asset).path, flush=True)
+                  get(asset, js, "JS")
+          
+          for attempt in (1, 2):
+              print(f"CHECK UTC={datetime.datetime.now(datetime.timezone.utc).isoformat()} attempt={attempt}", flush=True)
+              try:
+                  check()
+                  print("SLOWPRINT_WEB_RESULT=PASS", flush=True)
+                  break
+              except ProbeError as e:
+                  print(str(e), flush=True)
+                  if attempt == 1:
+                      time.sleep(3)
+                  else:
+                      print("SLOWPRINT_WEB_RESULT=FAIL", flush=True)
+                      raise SystemExit(1)
+          PY
