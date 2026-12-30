@@ -1,5 +1,8 @@
 name = "slowprint"
+main = "worker/contest.mjs"
 compatibility_date = "2026-12-19"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/contest"]

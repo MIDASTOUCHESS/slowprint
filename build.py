@@ -25,6 +25,7 @@ def read(name):
     return (root / name).read_text(encoding='utf-8')
 
 html = re.sub(r'\{\{FILE:([^}]+)\}\}', lambda m: read(m[1]), read('index.template.html'))
+html = html.replace('<!--CONTEST-->', read('views/contest.html'))
 html = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], html)
 styles = re.findall(r'<style>(.*?)</style>', html, re.S)
 # Keep the layout available even when separate asset requests fail.

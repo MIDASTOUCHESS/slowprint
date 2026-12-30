@@ -1,0 +1,34 @@
+#contest, #contest-tools { max-width:1120px; margin:24px auto; line-height:1.45 }
+#contest:not([hidden]) {
+  display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between;
+  background:#ffe29b; color:#191816; padding:clamp(20px,4vw,48px); border-radius:22px;
+}
+#contest div { flex:1 1 400px }
+#contest-edition { font-size:.75rem; text-transform:uppercase; font-weight:700; letter-spacing:.12em }
+#contest h2 { margin:8px 0; font-size:clamp(1.7rem,3.8vw,3rem); line-height:1.05; letter-spacing:-.05em; text-wrap:balance }
+#contest p { max-width:56ch }
+#contest-dialog {
+  width:min(460px,94vw); max-height:90dvh; margin:auto; padding:clamp(18px,4vw,30px);
+  border:none; background:var(--panel); color:var(--text); border-radius:22px; line-height:1.45;
+}
+#contest-dialog::backdrop { background:rgba(22,18,14,.62) }
+#contest-dialog h2 { padding-right:42px; letter-spacing:-.04em; line-height:1.12 }
+#contest-form:not([hidden]) { display:grid; gap:14px; margin-top:14px }
+#contest-form label { font-weight:600 }
+#contest-form .input, #contest-code { margin-top:5px; font-size:1rem; min-height:46px }
+#contest-form .contest-check { display:flex; gap:10px; align-items:center; min-height:44px; font-weight:400 }
+#contest-accept { width:20px; height:20px; flex:none }
+#contest-rules { color:inherit; text-decoration:underline }
+#contest-status:not(:empty), #contest-result:not(:empty) { margin-top:16px; font-weight:600 }
+#contest-open, #contest-submit, #contest-tools button, #contest-close {
+  cursor:pointer; padding:10px 20px; min-height:46px; border-radius:28px; border:0;
+  background:var(--text); color:var(--panel); font:inherit; font-weight:700;
+}
+#contest-open { background:#191816; color:white }
+#contest-close { position:absolute; top:8px; right:8px; padding:0; width:46px; background:transparent; color:inherit; font-size:1.7rem }
+#contest-open:disabled, #contest-submit:disabled { opacity:.62; cursor:wait }
+#contest-tools { border-block:1px solid var(--border); padding-block:8px; overflow-wrap:anywhere }
+#contest-tools summary { padding-block:12px; cursor:pointer; font-weight:600 }
+#contest-tools button { margin:10px 6px 6px 0 }
+#contest-tools #contest-copy { background:var(--panel-2); color:var(--text) }
+#contest-tools label, #contest-tools p, #contest-form p { color:var(--muted); font-size:.92rem }
