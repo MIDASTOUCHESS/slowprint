@@ -41,5 +41,10 @@ for source in [root / 'logo.png', *(root / page / 'index.html' for page in pages
                *(root / 'o-slowprint/projekty').glob('*.webp')]:
     target = dist / source.relative_to(root)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(source.read_bytes())
+    if source.suffix == '.html':
+        page_html = source.read_text(encoding='utf-8')
+        page_html = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], page_html)
+        target.write_bytes(page_html.encode('utf-8'))
+    else:
+        target.write_bytes(source.read_bytes())
 print('Built', dist)

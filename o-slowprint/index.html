@@ -49,9 +49,14 @@ figcaption{padding:16px}figcaption p{font-size:15px;line-height:1.5;margin:6px 0
 footer{border-top:1px solid var(--border);padding-block:24px}
 @media(max-width:850px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.projects,.values,.story{grid-template-columns:1fr}.closing{padding:24px}.header-inner{align-items:flex-start}.actions .cta{width:100%}}
-</style></head>
+
+header .brand{display:inline-flex;align-items:center;flex-shrink:0;line-height:1;text-decoration:none}
+header .brand-logo{display:block;width:clamp(152px,42vw,182px);height:auto;max-width:100%;object-fit:contain}
+</style><link rel="icon" type="image/svg+xml" href="{{ASSET:asset-1.svg}}">
+<link rel="icon" type="image/svg+xml" href="{{ASSET:asset-3.svg}}" media="(prefers-color-scheme: dark)">
+</head>
 <body>
-<header><div class="wrap header-inner"><a class="brand" href="/">SlowPrint</a><nav aria-label="Nawigacja główna"><a href="/o-slowprint/" aria-current="page">O SlowPrint</a><a href="/generator-pudelek-3d/">Pudełka 3D</a><a href="/organizer-do-szuflady/">Do szuflady</a><a href="/organizer-na-srubki/">Na śrubki</a></nav></div></header>
+<header><div class="wrap header-inner"><a class="brand" href="/" aria-label="slowprints – strona główna"><img class="brand-logo" src="{{ASSET:asset-4.svg}}" alt="slowprints" width="182" height="52"></a><nav aria-label="Nawigacja główna"><a href="/o-slowprint/" aria-current="page">O SlowPrint</a><a href="/generator-pudelek-3d/">Pudełka 3D</a><a href="/organizer-do-szuflady/">Do szuflady</a><a href="/organizer-na-srubki/">Na śrubki</a></nav></div></header>
 <main class="wrap">
   <nav class="breadcrumb" aria-label="Ścieżka nawigacji"><a href="/">Strona główna</a><span aria-hidden="true">/</span><span aria-current="page">O SlowPrint</span></nav>
   <section class="hero">
