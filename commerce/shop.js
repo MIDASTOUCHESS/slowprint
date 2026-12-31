@@ -1,81 +1,107 @@
-    // =========================================================================
-    // 8. SKLEP (BRUTTO + ULUBIONE)
-    // =========================================================================
-    let activeCategory = 'Wszystkie';
-    const catFiltersEl = document.getElementById('cat-filters');
-    const productsGridEl = document.getElementById('products-grid');
-
-    // A workshop illustration, not a reconstruction of the mount.
-    const workshopSketch = `
-      <div class="shop-sketch" aria-hidden="true">
-        <svg viewBox="0 0 300 240" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
-          <g opacity=".55" stroke-width="1">
-            <path d="M22 18v12m-6-6h12m250-6v12m-6-6h12M22 210v12m-6-6h12m250-6v12m-6-6h12"/>
-            <circle cx="150" cy="120" r="97" stroke-dasharray="2 5"/>
-          </g>
-          <path d="M121 46h111q19 0 19 19v27q0 17-17 17h-19q-10 0-9 10l10 53h-54l-9-53q-2-10-12-10h-20z"/>
-          <path d="M121 53H93l-11 5v39l11 5h28m-28 0V53M82 61H63L48 71v13l15 10h19M63 61v33m-15-20H18l-7 4 7 3h30"/>
-          <path d="M101 62v31m7-31v31m19-41h103q14 0 14 14v23q0 14-14 14h-22l-15-13h-66z"/>
-          <path d="M134 109v16q0 5 5 5h16m10-30h20l11 10 10 54h-36l-7-43-6-12zM161 172h59l12 15v20h-89v-20zm-18 17h89M157 197h15m-38-137h45m-45 8h30"/>
-          <g stroke="#d4ab60" stroke-width="3">
-            <path d="M200 63h30m-30 7h30m-30 7h30M180 119l6 34m2-34 6 34m-1 44h24"/>
-          </g>
-        </svg>
-      </div>`;
-
-    function renderShop() {
-      const catalog = PRODUCTS.filter(product => product.catalogEnabled === true);
-      const categories = [...new Set(catalog.map(product => product.category))];
-      if (!categories.includes(activeCategory)) activeCategory = 'Wszystkie';
-      catFiltersEl.hidden = categories.length < 2;
-      catFiltersEl.innerHTML = ['Wszystkie', ...categories].map(category => {
-        const selected = category === activeCategory;
-        return `<button type="button" class="cat-btn ${selected ? 'active' : ''}" aria-pressed="${selected}" data-cat="${esc(category)}">${esc(category)}</button>`;
-      }).join('');
-
-      const list = activeCategory === 'Wszystkie' ? catalog : catalog.filter(product => product.category === activeCategory);
-      document.getElementById('shop-empty').hidden = list.length > 0;
-      productsGridEl.innerHTML = list.map(p => {
-        const isSaved = wishlist.products.includes(p.id);
-        const wishLabel = isSaved ? 'Usuń z ulubionych' : 'Dodaj do ulubionych';
-        const attributes = [p.materialLabel, p.colorLabel].filter(Boolean).map(esc).join(' · ');
-        const price = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(p.price);
-        return `
-          <article class="product-card">
-            ${p.id === 'p4' ? workshopSketch : ''}
-            <div class="shop-detail">
-              <div class="product-head">
-                <span class="product-tag">${esc(p.category)}</span>
-                <button type="button" class="wish-btn ${isSaved ? 'saved' : ''}" data-wish="${esc(p.id)}" title="${wishLabel}" aria-label="${wishLabel}: ${esc(p.name)}" aria-pressed="${isSaved}">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-                </button>
-              </div>
-              <h3>${esc(p.name)}</h3>
-              ${attributes ? `<p class="shop-product-spec">${attributes}</p>` : ''}
-              <p>${esc(p.desc)}</p>
-              <div class="product-footer">
-                <span class="product-price">${price} <small>brutto</small></span>
-                <button type="button" class="tool-btn btn-primary" data-buy="${esc(p.id)}">+ Do koszyka</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      catFiltersEl.querySelectorAll('[data-cat]').forEach(button => button.addEventListener('click', () => {
-        activeCategory = button.dataset.cat;
-        renderShop();
-        catFiltersEl.querySelector('[aria-pressed="true"]')?.focus();
-      }));
-      productsGridEl.querySelectorAll('[data-wish]').forEach(button => button.addEventListener('click', () => {
-        const id = button.dataset.wish;
-        toggleProductWish(id);
-        const replacement = [...productsGridEl.querySelectorAll('[data-wish]')].find(item => item.dataset.wish === id);
-        replacement?.focus();
-      }));
-      productsGridEl.querySelectorAll('[data-buy]').forEach(btn => btn.addEventListener('click', () => {
-        addShopProduct(btn, btn.dataset.buy);
-      }));
-    }
-    renderShop();
-
+// One card per model. The basket and wishlist both store the selected variant.
+let activeCategory = 'Wszystkie';
+const catFiltersEl = document.getElementById('cat-filters');
+const productsGridEl = document.getElementById('products-grid');
+const productView = document.getElementById('product-view');
+const catalogPrice = new Intl.NumberFormat('pl-PL', { style:'currency', currency:'PLN' });
+const chosenTone = new Map();
+const variantOf = m => m.variants.find(p => p.colorId === (chosenTone.get(m.id) || m.tone));
+const modelImage = (m,p) => {
+  const hex = collectionTones.find(t=>t.id===p.colorId).hex;
+  return `<span class="model-form" style="--filament:${hex};--mask:url('${m.render}')">
+    <img src="${m.render}" alt="Model STL – ${esc(p.name)}"></span>`;
+};
+function wishButton(p) {
+  const saved = wishlist.products.includes(p.id);
+  return `<button type="button" class="save-form" data-wish="${p.id}" aria-pressed="${saved}"
+    aria-label="${saved?'Usuń z ulubionych':'Dodaj do ulubionych'} – ${esc(p.name)}">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7"><path d="M12 21 3.6 12.5C-2 6.5 6 0 12 6.2 18 0 26 6.5 20.4 12.5Z"/></svg></button>`;
+}
+function renderShop() {
+  const catalog = collectionModels.filter(m=>variantOf(m).catalogEnabled);
+  const categories = ['Wszystkie',...new Set(catalog.map(m=>m.category))];
+  if (!categories.includes(activeCategory)) activeCategory = categories[0];
+  catFiltersEl.innerHTML = categories.map(cat=>
+    `<button type="button" aria-pressed="${cat===activeCategory}" data-cat="${cat}">${cat}</button>`
+  ).join('');
+  const list = catalog.filter(m=>activeCategory==='Wszystkie'||activeCategory===m.category);
+  document.getElementById('shop-empty').hidden = !!list.length;
+  productsGridEl.innerHTML = list.map(m=>{
+    const p = variantOf(m);
+    return `<article class="form-card">
+      <button type="button" data-form="${m.id}" aria-label="Zobacz ${esc(p.name)} i wybierz kolor">
+        ${p.colorId===m.tone ? `<img loading="lazy" src="${m.photo}" alt="${esc(p.name)}">` : modelImage(m,p)}
+        <span class="form-info"><strong>${m.name}</strong><small>${m.dimensions}</small></span>
+        <span class="form-info color-line"><span>${p.colorLabel}</span> Wybierz kolor →</span>
+      </button>
+      ${wishButton(p)}
+      <div class="form-info form-buy"><span>ok. ${catalogPrice.format(p.price)}</span>
+        <button type="button" data-buy="${p.id}" class="gallery-cta">+ Do koszyka</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+function showProduct(m, showForm=true) {
+  const p = variantOf(m);
+  productView.innerHTML = `
+    <button type="button" class="close-form" aria-label="Zamknij" data-close>×</button>
+    <div class="product-columns">
+      <div>
+        <div class="product-preview">${showForm ? modelImage(m,p) : `<img src="${m.photo}" alt="Przykładowa aranżacja – ${m.name}">`}</div>
+        <div class="image-modes"><button data-mode="form" aria-pressed="${showForm}">Model STL</button>
+          <button data-mode="photo" aria-pressed="${!showForm}">Aranżacja</button></div>
+      </div>
+      <div class="product-copy">
+        <div class="eyebrow">${m.category} · PLA Matte</div>
+        <h2 id="product-name">${m.name}</h2><strong>${m.dimensions}</strong>
+        <p>${m.desc}</p>
+        <div aria-live="polite">Kolor druku · ${p.colorLabel}</div>
+        <div class="tone-list">${collectionTones.map(t=>`
+          <button type="button" data-tone="${t.id}" aria-pressed="${p.colorId===t.id}" title="${t.name}"
+            aria-label="${t.name}" style="--filament:${t.hex}"></button>`).join('')}</div>
+        <small>Aranżacja jest poglądowa. Drukujemy kształt z widoku „Model STL”, bez akcesoriów. Odcień może się nieco różnić.</small>
+        <div class="form-buy"><span>ok. ${catalogPrice.format(p.price)}</span>
+          <button type="button" data-buy="${p.id}" class="gallery-cta">Do koszyka</button>${wishButton(p)}</div>
+      </div>
+    </div>`;
+  productView.dataset.id = m.id;
+  if (!productView.open) productView.showModal();
+}
+document.querySelectorAll('[data-room]').forEach(a=>a.addEventListener('click',()=>{
+  activeCategory = a.dataset.room;
+  renderShop();
+}));
+catFiltersEl.addEventListener('click',e=>{
+  const button = e.target.closest('[data-cat]');
+  if (!button) return;
+  activeCategory = button.dataset.cat;
+  renderShop();
+  catFiltersEl.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+});
+document.getElementById('tab-sklep').addEventListener('click',e=>{
+  const button = e.target.closest('button');
+  if (!button) return;
+  const data = button.dataset;
+  if (data.buy) return addShopProduct(button,data.buy);
+  if (data.form) return showProduct(collectionModels.find(m=>m.id===data.form));
+  if (data.close !== undefined) return productView.close();
+  if (data.wish) {
+    toggleProductWish(data.wish);
+    if (productView.open) button.outerHTML = wishButton(PRODUCTS.find(p=>p.id===data.wish));
+    (productView.open ? productView : productsGridEl).querySelector('[data-wish="'+data.wish+'"]').focus({preventScroll:true});
+  }
+  if (data.mode || data.tone) {
+    const model = collectionModels.find(m=>m.id===productView.dataset.id);
+    if (data.tone) chosenTone.set(model.id,data.tone);
+    showProduct(model,data.mode!=='photo');
+    const key = data.tone ? 'tone' : 'mode';
+    productView.querySelector('[data-'+key+'="'+data[key]+'"]').focus({preventScroll:true});
+  }
+});
+productView.addEventListener('close',()=>{
+  renderShop();
+  productsGridEl.querySelector('[data-form="'+productView.dataset.id+'"]')?.focus({preventScroll:true});
+  productView.replaceChildren();
+});
+window.addEventListener('slowprint:tab',()=>productView.close());
+renderShop();

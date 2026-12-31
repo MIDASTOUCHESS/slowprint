@@ -29,18 +29,29 @@
     function setupStudioLighting(targetScene, targetRenderer) {
       targetRenderer.toneMapping = THREE.ACESFilmicToneMapping;
       targetRenderer.toneMappingExposure = 1.04;
-      targetRenderer.shadowMap.enabled = true;
+      // CPU WebGL implementations can stall the entire page while baking an environment.
+      const gl = targetRenderer.getContext();
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const software = info && /swiftshader|llvmpipe|softpipe|software rasterizer/i.test(
+        gl.getParameter(info.UNMASKED_RENDERER_WEBGL)
+      );
+      targetRenderer.shadowMap.enabled = !software;
       targetRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-      try {
+      if (!software) {
         const pmrem = new THREE.PMREMGenerator(targetRenderer);
-        const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-        targetScene.environment = envTex;
-        pmrem.dispose();
-      } catch (e) {}
+        const room = new RoomEnvironment();
+        try {
+          targetScene.environment = pmrem.fromScene(room, 0.04).texture;
+        } catch (error) {
+          console.warn('Podgląd 3D korzysta z podstawowego oświetlenia.', error);
+        } finally {
+          room.dispose?.();
+          pmrem.dispose();
+        }
+      }
 
-      targetScene.add(new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.55));
-      const keyLight = new THREE.DirectionalLight(0xfffaf0, 1.05);
+      targetScene.add(new THREE.HemisphereLight(0xffffff, 0x94a3b8, software ? 1.65 : 0.55));
+      const keyLight = new THREE.DirectionalLight(0xfffaf0, software ? 2 : 1.05);
       keyLight.position.set(170, 270, 150);
       keyLight.castShadow = true;
       keyLight.shadow.mapSize.width = 1024; keyLight.shadow.mapSize.height = 1024;
@@ -63,13 +74,13 @@
       const plateGeo = new THREE.PlaneGeometry(bedSize, bedSize);
       plateGeo.rotateX(-Math.PI / 2);
       const plate = new THREE.Mesh(plateGeo, new THREE.MeshStandardMaterial({
-        color: isDark ? 0x161b26 : 0xe9eef6, roughness: 0.88, metalness: 0.05
+        color: isDark ? 0x393935 : 0xe9eef6, roughness: 0.88, metalness: 0.05
       }));
       plate.position.y = -0.18; plate.receiveShadow = true;
       group.add(plate);
 
       const divs = Math.max(16, Math.round(bedSize / 16));
-      const grid = new THREE.GridHelper(bedSize, divs, isDark ? 0x3b82f6 : 0x2563eb, isDark ? 0x262f42 : 0xcbd5e1);
+      const grid = new THREE.GridHelper(bedSize, divs, isDark ? 0x1729AB : 0x2563eb, isDark ? 0x595953 : 0xcbd5e1);
       grid.position.y = -0.05;
       group.add(grid);
 
@@ -79,7 +90,7 @@
         new THREE.Vector3( half, 0.02,  half), new THREE.Vector3(-half, 0.02,  half),
         new THREE.Vector3(-half, 0.02, -half)
       ]);
-      group.add(new THREE.Line(borderGeo, new THREE.LineBasicMaterial({ color: isDark ? 0x3b82f6 : 0x2563eb, transparent: true, opacity: 0.55 })));
+      group.add(new THREE.Line(borderGeo, new THREE.LineBasicMaterial({ color: isDark ? 0x1729AB : 0x2563eb, transparent: true, opacity: 0.55 })));
 
       if (showSingleRef) {
         const sh = CONFIG.bed[0] / 2;
@@ -88,7 +99,7 @@
           new THREE.Vector3( sh, 0.06,  sh), new THREE.Vector3(-sh, 0.06,  sh),
           new THREE.Vector3(-sh, 0.06, -sh)
         ]);
-        group.add(new THREE.Line(refGeo, new THREE.LineBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.72 })));
+        group.add(new THREE.Line(refGeo, new THREE.LineBasicMaterial({ color: 0xED7334, transparent: true, opacity: 0.72 })));
       }
       return group;
     }
@@ -107,7 +118,7 @@
 
     function refreshSceneTheme(targetScene, currentGrp, bedSize, theme, showSingleRef = false) {
       if (!targetScene) return currentGrp;
-      targetScene.background = new THREE.Color(theme === 'dark' ? 0x10131a : 0xf2f6fc);
+      targetScene.background = new THREE.Color(theme === 'dark' ? 0x252522 : 0xf2f6fc);
       disposeGroup(targetScene, currentGrp);
       const nextGrp = createBuildPlateGroup(bedSize, theme, showSingleRef);
       targetScene.add(nextGrp);

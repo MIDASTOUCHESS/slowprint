@@ -80,25 +80,31 @@
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(45, (stage.clientWidth || 600) / (stage.clientHeight || 500), 0.1, 5000);
       camera.position.set(185, 145, 185);
-      try {
-        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-      } catch (error) {
-        console.warn('Podgląd STL niedostępny', error);
-        const notice = document.createElement('p');
-        notice.textContent = 'Podgląd 3D wymaga WebGL. Możesz nadal przesłać plik STL do wyceny.';
-        stage.before(notice);
-        document.getElementById('btn-auto-rotate-main').disabled = true;
-      }
-      if (renderer) {
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
-        renderer.setSize(stage.clientWidth || 600, stage.clientHeight || 500);
-        setupStudioLighting(scene, renderer);
-        controls = new OrbitControls(camera, renderer.domElement);
-        controls.enableDamping = true; controls.dampingFactor = 0.08;
-        controls.autoRotate = false; controls.autoRotateSpeed = 2.4;
-        controls.rotateSpeed = 1.5;
-        controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 1.15;
-      }
+      // The STL viewer owns a separate GPU context. Create it only on first use.
+      let viewerStarted = false;
+      window.addEventListener('slowprint:tab', ({detail}) => {
+        if (detail !== 'wycena' || viewerStarted) return;
+        viewerStarted = true;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        } catch (error) {
+          console.warn('Podgląd STL niedostępny', error);
+          const notice = document.createElement('p');
+          notice.textContent = 'Podgląd 3D wymaga WebGL. Możesz nadal przesłać plik STL do wyceny.';
+          stage.before(notice);
+          document.getElementById('btn-auto-rotate-main').disabled = true;
+        }
+        if (renderer) {
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+          renderer.setSize(stage.clientWidth || 600, stage.clientHeight || 500);
+          setupStudioLighting(scene, renderer);
+          controls = new OrbitControls(camera, renderer.domElement);
+          controls.enableDamping = true; controls.dampingFactor = 0.08;
+          controls.autoRotate = false; controls.autoRotateSpeed = 2.4;
+          controls.rotateSpeed = 1.5;
+          controls.enablePan = true; controls.screenSpacePanning = true; controls.panSpeed = 1.15;
+        }
+      });
       applyTheme(htmlEl.getAttribute('data-theme') || 'light');
 
       window.addEventListener('resize', () => {
@@ -225,7 +231,7 @@
       const uvs = new Float32Array(pos.count * 2);
       const previewHex = (currentBinMeta && currentBinMeta.colors && currentBinMeta.colors.boxHex)
         ? currentBinMeta.colors.boxHex
-        : getMat().color;
+        : getBinColor(document.getElementById('quote-color').value).swatch;
       const mc = new THREE.Color(previewHex), oc = new THREE.Color(0xf97316);
       const thr = -Math.cos(THREE.MathUtils.degToRad(CONFIG.overhangAngleDeg));
 
@@ -355,7 +361,7 @@
       btnAutoRotateMain.textContent = controls.autoRotate ? '⏸ Obrót' : '⟳ Obrót';
     });
 
-    document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', () => { document.getElementById('mat-desc').textContent = getMat().desc; if (baseGeometry) rebuildAndAnalyze(); }));
+    document.querySelectorAll('input[name="material"]').forEach(el => el.addEventListener('change', () => { syncQuoteColors(); document.getElementById('mat-desc').textContent = getMat().desc; if (baseGeometry) rebuildAndAnalyze(); }));
     document.querySelectorAll('input[name="quality"], input[name="mode"]').forEach(el => el.addEventListener('change', calculateQuote));
     document.getElementById('qty').addEventListener('input', calculateQuote);
     document.getElementById('qty').addEventListener('change', e => { e.target.value=quoteQty(); calculateQuote(); });
@@ -364,7 +370,7 @@
       const mode = getServiceType();
       const mat = getMat();
       if (mode === 'design') {
-        const subject = encodeURIComponent(`SlowPrint – zapytanie o projektowanie 3D (${mat.name})`);
+        const subject = encodeURIComponent(`slowprints – zapytanie o projektowanie 3D (${mat.name})`);
         const body = encodeURIComponent(`Dzień dobry,\n\nchciałbym zlecić zaprojektowanie i wydruk modelu 3D.\n\nPreferowany materiał: ${mat.name}\nOpis projektu / zastosowanie:\nPrzybliżone wymiary:\nLiczba sztuk:\n\n(W załączniku dodaję zdjęcia / szkice / rysunki)\n\nPozdrawiam,`);
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
         return;

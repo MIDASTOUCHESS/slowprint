@@ -174,7 +174,7 @@
         const light = new THREE.DirectionalLight(0xffffff, 2);
         light.position.set(-1, 2, 1);
         scene.add(light);
-        const material = new THREE.MeshStandardMaterial({ color: 0xd9513e, roughness: 0.8 });
+        const material = new THREE.MeshStandardMaterial({ color: 0xED7334, roughness: 0.8 });
         const drawerMaterial = new THREE.MeshStandardMaterial({ color: 0xafa6a0 });
         const geometry = new THREE.BoxGeometry(1, 1, 1);
         let lastDesign;

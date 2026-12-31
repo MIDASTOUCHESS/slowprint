@@ -1,0 +1,17 @@
+:root,html body {
+  --bg:#141413;--text:#EEE7D4;--muted:#A6A298;--surface:#1C1C1A;
+  --border:rgba(238,231,212,.12);--blue:#EEE7D4;
+  background:var(--bg);color:var(--text);font-family:Inter,sans-serif;color-scheme:dark;
+}
+body :is(header,article,footer) {border-color:var(--border)}
+body :is(h1,h2,h3) {font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.025em}
+body :is(p,figure,.breadcrumb) {color:var(--muted)}
+body .eyebrow {color:#ED7334;font-family:'Space Grotesk',sans-serif}
+body .brand-logo {filter:invert(91%) sepia(.13)}
+body a {color:var(--text)}
+body .cta {background:var(--text);color:var(--bg);border-color:var(--text);border-radius:26px}
+body a:hover,body a:focus-visible {color:#ED7334;outline-color:#ED7334}
+body .cta:hover,body .cta:focus-visible {background:#ED7334;color:#141413}
+body .closing {background:var(--surface)}
+body figure div {background:#ED7334;border-color:#ED7334;box-shadow:0 8px #9a4015}
+body figure i {background:#fc9954;box-shadow:inset 4px 7px 0 #c45319}

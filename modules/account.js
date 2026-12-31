@@ -227,7 +227,7 @@
         if (localOrders.length > 0) {
           ordersContainer.innerHTML = `
             <div class="bin-meta-pill" style="margin-top:0; margin-bottom:4px;">
-              Zaloguj się, aby synchronizować zamówienia między urządzeniami i widzieć aktualizacje statusów od SlowPrint. Poniżej widzisz zapytania wysłane z tej przeglądarki:
+              Zaloguj się, aby synchronizować zamówienia między urządzeniami i widzieć aktualizacje statusów od slowprints. Poniżej widzisz zapytania wysłane z tej przeglądarki:
             </div>
           `;
           const wrap = document.createElement('div');

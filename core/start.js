@@ -16,15 +16,13 @@
 }
 
 {
-  const photo = document.getElementById('look-image');
-  const initialAlt = photo.alt;
-  const palette = document.querySelector('.look-palette');
-  const swatches = palette.querySelectorAll('button');
-  swatches.forEach(button => button.addEventListener('click', () => {
-    swatches.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    photo.src = button.dataset.photo;
-    document.querySelector(".look-copy .look-button").dataset.preset = button.dataset.look === "hero" ? "pencils" : button.dataset.look;
-    photo.alt = document.querySelector('#tab-start [data-preset="' + button.dataset.look + '"] img')?.alt || initialAlt;
-    palette.querySelector('span').textContent = button.dataset.caption;
-  }));
+  const image = document.querySelector('.exhibit-image img');
+  const slides = [{photo:image.src,desc:image.alt}, ...['06','09','02'].map(id=>collectionModels.find(m=>m.id===id))];
+  let index = 0;
+  document.querySelectorAll('.slide-controls button').forEach(button=>button.onclick=()=>{
+    index = (index + Number(button.dataset.step) + slides.length) % slides.length;
+    image.src = slides[index].photo;
+    image.alt = slides[index].desc;
+    document.querySelector('.slide-controls span').textContent = '0'+(index+1)+' / 04';
+  });
 }

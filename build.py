@@ -43,6 +43,8 @@ for source in [root / 'logo.png', *(root / page / 'index.html' for page in pages
     target.parent.mkdir(parents=True, exist_ok=True)
     if source.suffix == '.html':
         page_html = source.read_text(encoding='utf-8')
+        theme = read('core/styles/fonts.css') + read('core/styles/editorial.css')
+        page_html = page_html.replace('</head>', '<style>' + theme + '</style></head>')
         page_html = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], page_html)
         target.write_bytes(page_html.encode('utf-8'))
     else:
