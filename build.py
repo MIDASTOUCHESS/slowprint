@@ -36,7 +36,7 @@ html = html.replace(module[0], f'<script type="module" src="{js}"></script>')
 (dist / '_headers').write_bytes((root / 'core/_headers').read_bytes())
 (dist / 'index.html').write_bytes(html.encode())
 # Publish only the linked pages and their public media.
-pages = ['o-slowprint', 'generator-pudelek-3d', 'organizer-do-szuflady', 'organizer-na-srubki']
+pages = ['szuflada', 'o-slowprint', 'generator-pudelek-3d', 'organizer-do-szuflady', 'organizer-na-srubki']
 for source in [root / 'logo.png', *(root / page / 'index.html' for page in pages),
                *(root / 'o-slowprint/projekty').glob('*.webp')]:
     target = dist / source.relative_to(root)

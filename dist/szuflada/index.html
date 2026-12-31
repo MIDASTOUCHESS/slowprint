@@ -1,0 +1,405 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlowPrint · Wypełnij swoją szufladę</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#203938;font:15px system-ui,sans-serif}main{max-width:1410px;margin:auto;padding:24px 4vw}header,.bar,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #d5dad4;padding-bottom:19px}b.logo{font-size:23px;letter-spacing:-1.3px}.logo i{color:#d75b32;font-style:normal}small,label,p{color:#526764}small{font-size:13px}h1{font-size:clamp(26px,3vw,42px);letter-spacing:-.05em;margin:28px 0 20px}section{display:grid;grid-template-columns:1fr 330px;gap:20px}article,aside{border-radius:20px;background:white;border:1px solid #dedfd9;min-width:0}article{display:flex;flex-direction:column;background:#eeefe9;overflow:hidden}.bar{padding:16px}.tabs{display:flex;gap:4px;padding:4px;background:#dfe4df;border-radius:12px}button,input,select{font:inherit;color:inherit;border:1px solid #d5dbd6;border-radius:9px;padding:10px;background:white;min-width:0;cursor:pointer}button{font-weight:600;font-size:13px}button:hover{border-color:#216b60}.tabs button{background:transparent;border:0;padding:9px}.tabs .on,.on{background:#154f47;color:white}canvas{width:100%;display:block;cursor:pointer}#stage{margin:auto 0}aside{padding:22px}h3{margin:0 0 14px;font-size:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-size:13px;display:block}input,select{width:100%;margin-top:5px;font-weight:600;font-size:15px;color:#213b39}input{cursor:text}hr{border:0;border-top:1px solid #e6e8e3;margin:20px 0}p{font-size:13px;line-height:1.55;margin:9px 0 0}#info{background:#fff;padding:19px 22px;display:flex;gap:24px;flex-wrap:wrap}#info b{display:block;font-size:18px;margin-top:3px}#colors{display:flex;gap:11px;margin:14px 0}#colors button{width:29px;height:29px;border-radius:50%;border:1px solid #0002}#colors .sel{outline:2px solid #2e5449;outline-offset:3px}#hint{padding:0 16px 18px;text-align:center}#note{margin:15px 0}#note strong{color:#a2451e}#edit{color:#17665c;font-weight:bold}footer{margin:24px 0;line-height:1.6}#all{border:0;text-decoration:underline;padding:4px 0;color:#24655c} @media(max-width:900px){section{grid-template-columns:1fr}main{padding:14px}#info{gap:15px;padding:14px}#info b{font-size:15px}.bar{padding:10px}aside{padding:17px}}
+#cv{touch-action:none}.tabs{flex-wrap:wrap}#stl{background:#154f47;color:white;width:100%;margin-top:12px}#baseinfo,#clear{background:#eff5f1;padding:10px;border-radius:8px}#extra{margin:12px 0}#ratio{accent-color:#154f47}#move{margin:9px 0}#move button{width:100%}#viewbox{min-width:0}article{position:sticky;top:10px;align-self:start}#stage{margin:0}#hint{padding:10px 18px 16px}#info{gap:16px}#edit{margin-bottom:6px}#note{margin:8px 0}.pair{gap:8px}hr{margin:15px 0}#bottom{margin-top:18px}#bottom p{max-width:76ch}#back{margin-top:8px} @media(max-width:900px){article{position:static}} #hybrid{padding:14px 18px;background:white;border-bottom:1px solid #d5dad4}#hybrid button{margin:2px}button:disabled{opacity:.42;cursor:default}#feedback{min-height:40px}#zone{margin:0 0 10px}#hybrid select{max-width:320px}#hybrid button.on{background:#154f47;color:white} @media(min-width:901px){#stage{max-width:min(100%,85vh);margin:auto;width:100%}} body{background:#f5f7fb;color:#111827;font-family:Arial,sans-serif}main{max-width:none;padding:0 0 16px}article,aside{border-color:#d6deed;border-radius:13px}h1{font-size:26px;margin:6px 0 16px}article{background:#eeefe9}.tabs .on,button.on,#hybrid button.on,#quote,#stl{background:#265efa;color:white}#kit{padding:14px;background:white;border-top:1px solid #d6deed}#kitError{color:#ac321c}#kit button{margin:2px 3px;padding:12px}#quote{font-size:15px}button{border-radius:8px}#kit p:empty{display:none}#kit small{display:block;margin:6px 3px}aside{align-self:start} @media(min-width:901px){aside{max-height:820px;overflow-y:auto}#stage{max-width:740px}}@media(max-width:600px){#views button{font-size:12px;padding:7px}.bar{gap:4px}#hybrid button{padding:8px}h1{font-size:22px}} </style>
+<main><a href="/#generator" style="color:inherit">← SlowPrint · Generator 3D</a><h1>Wypełnij swoją szufladę</h1>
+<section><article><div class="bar"><div class="tabs" id="views"><button class="on">Perspektywa</button><button>Od góry</button><button>Rozsunięcie</button><button>Od spodu</button></div><button id="project">Zapisz projekt HTML</button><button id="save">Zapisz widok PNG ↓</button></div>
+<div id="hybrid"><button id="merge">Scal</button><button id="separate">Rozdziel</button><button id="swap">Zamień miejscami</button><button id="undo">↶ Cofnij</button><button id="cancel">Anuluj</button><p id="feedback" aria-live="polite"></p><select id="targets" aria-label="Drugi moduł"></select></div><div id="stage"><canvas id="cv" width="1800" height="1170"></canvas></div><small id="hint">Kliknij dowolny moduł, aby zmienić jego wnętrze lub kolor.</small><div id="info"></div><div id="kit"><button id="quote">Wyceń całą szufladę →</button><button id="zip">Pobierz STL i plan ułożenia (ZIP)</button><small>Numery na planie SVG odpowiadają numerom plików STL. W archiwum znajdziesz też edytowalny projekt HTML.</small><p id="kitError" role="alert"></p></div></article>
+<aside><h3>Wnętrze szuflady <small>mm</small></h3><div class="pair">
+<label>Szerokość X<input id="w" type="number" min="60" max="2000" value="440"></label><label>Głębokość Y<input id="d" type="number" min="60" max="2000" value="360"></label>
+<label>Wysokość wkładu<input id="h" type="number" min="18" max="260" value="55"></label><label>Luz na stronę<input id="m" type="number" min="0" max="5" step=".1" value="1"></label></div>
+<hr><h3>Dno i montaż</h3><select id="base" aria-label="Montaż"><option>Luźne pojemniki</option><option selected>Wspólna mata antypoślizgowa</option><option>Paski łączące od spodu</option></select>
+<div class="pair" id="extra"><label>Dno · mm<select id="floor"><option>1.2</option><option selected>1.5</option><option>1.8</option><option>2.1</option></select></label><label id="padlabel"><span id="padname">Mata · mm</span><input id="pad" type="number" step=".1" min=".1" max="5" value="1"></label></div>
+<p id="baseinfo"></p><button id="back">Pokaż spód</button>
+<hr><h3>Podział na wydruki</h3><select id="mode" aria-label="Podział"><option>Równe moduły</option><option>Asymetryczny</option><option>Co 240 mm (min. 45 mm)</option><option selected>Hybryda · drobna siatka</option><option>Własna siatka</option></select>
+<div id="gridSettings" hidden>
+  <div class="pair">
+    <label>Kolumny X<select id="columns"></select></label>
+    <label>Rzędy Y<select id="rows"></select></label>
+  </div>
+  <small>Zakres uwzględnia luz i odstępy. Każdy wymiar podstawy ma od 45 do 240 mm.</small>
+</div><div id="move"><button id="manual">Przesuń granice w widoku z góry</button></div><p id="note"></p>
+<label>Odstęp między modułami · mm<input id="gap" type="number" min="0" max="3" step=".1" value="0.4"></label><hr>
+<h3 id="edit"></h3><select id="pick" aria-label="Wybór modułu"></select><div class="pair" style="margin:10px 0"><label>Wysokość · mm<input id="localH" type="number" min="18" max="260" value="55"></label><label>Ścianki · mm<select id="wall"><option>1.2</option><option selected>1.6</option><option>1.8</option><option>2</option></select></label></div><select id="zone" aria-label="Pole do edycji"></select><label>Przegrody wewnętrzne<select id="split"><option>Bez przegród</option><option>Dwie kolumny</option><option>Dwa rzędy</option><option>Cztery komory</option><option>Trzy kolumny</option><option>Układ T</option></select></label><label id="ratioBox" style="margin-top:10px">Położenie przegrody <b id="pct"></b><input type="range" min="20" max="80" step="1" value="50" id="ratio"></label><p id="clear"></p><div id="colors"></div><button id="all">Zastosuj do wszystkich</button><p id="warn"></p><button id="stl">Pobierz moduł STL</button>
+</aside></section><footer><small>Model poglądowy · Wymiary zewnętrzne modułów w mm. Luz i odstęp są propozycją do próby druku. Sprawdź prześwit nad wkładem oraz najmniejsze wymiary szuflady. Widok upraszcza grubości i zaokrąglenia. STL ma proste narożniki i zawiera tylko wybrany pojemnik z przegrodami. Matę lub paski dodaje się po wydruku. Zmiana wymiarów podstawy, luzu, odstępu lub siatki resetuje układ po potwierdzeniu. Cofanie obejmuje scalanie, rozdzielanie, zamianę i przesuwanie granic, wraz z późniejszą edycją. Rozdzielenie przywraca pierwotne kolory, wysokości i grubości pól. Zmiana wysokości wkładu ustawia wszystkie wysokości. Zapisz projekt jako HTML, aby później otworzyć go w przeglądarce i kontynuować edycję.</small></footer></main>
+<script type="application/json" id="state">null</script><script>
+const $=s=>document.getElementById(s),c=$('cv'),g=c.getContext('2d',{willReadFrequently:true}),pal=['#256c67','#e2dac6','#da7449','#43505a','#88a59a'],names=['Morski','Piaskowy','Terakota','Grafit','Szałwia'];
+let view=0,selected=0,options={},hits=[],parts=[],W,D,H,M,G,scale,dx,dy,A,B,C;
+const fmt=n=>+(n.toFixed(1))+'',dim=n=>fmt(n).replace('.',','),num=id=>Math.round(10*+$ (id).value);
+function gridCount(id, total) {
+ const select = $(id);
+ const min = Math.ceil((total + G) / (2400 + G));
+ const max = Math.min(16, Math.floor((total + G) / (450 + G)));
+ const count = Math.max(min, Math.min(max, Number(select.value) || 4));
+ select.replaceChildren();
+ for (let n = min; n <= max; n++) select.add(new Option(n, n));
+ select.value = count;
+ return count;
+}
+function axis(total, id){
+ let n=Math.ceil((total+G)/(2400+G));
+ if($('mode').selectedIndex===4)n=+$(id).value;
+ if($('mode').selectedIndex===3)n=Math.min(14,Math.ceil(total/1180));
+ let free=total-G*(n-1),q=Math.floor(free/n),a=Array.from({length:n},(_,i)=>q+(i<free%n?1:0));
+ if($('mode').selectedIndex===1&&n>1){let shift=Math.min(2400-a[0],a[n-1]-500,Math.round(q*.28));a[0]+=shift;a[n-1]-=shift}
+ if($('mode').selectedIndex===2&&n>1){a.fill(2400);a[n-1]=free-2400*(n-1);if(a[n-1]<450){a[n-2]-=450-a[n-1];a[n-1]=450}}
+ return a.map(x=>x/10)
+}
+function project(x,y,z){return [dx+scale*(A*x-B*y),dy+scale*((B*x+A*y)*C-z*Math.sqrt(1-C*C))]}
+function path(x,y,w,d,h,r=0){let p=new Path2D();r=Math.min(r,w/2,d/2);p.moveTo(...project(x+r,y,h));for(let [i,j,u,v] of [[w,0,0,r],[w,d,-r,0],[0,d,0,-r],[0,0,r,0]]){p.lineTo(...project(x+i+(v?(i?-r:r):0),y+j+(u?(j?-r:r):0),h));p.quadraticCurveTo(...project(x+i,y+j,h),...project(x+i+u,y+j+v,h))}p.closePath();return p}
+function fill(p,col){g.fillStyle=col;g.fill(p)}
+function shade(hex,k){return 'rgb('+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(hex.slice(i,i+2),16)*k))).join(',')+')'}
+function block(x,y,w,d,z,r,col,base=0){
+ let steps=Math.ceil((z-base)*scale*Math.sqrt(1-C*C)/1.4);
+ for(let i=0;i<steps;i++)fill(path(x,y,w,d,base+(z-base)*i/steps,r),shade(col,.63+.13*i/steps));
+ let p=path(x,y,w,d,z,r);fill(p,shade(col,1.14));return p
+}
+function well(x,y,w,d,z,col,r){
+ let p=path(x,y,w,d,z,r);g.save();g.clip(p);fill(p,shade(col,.58));
+ let depth=Math.max(0,z-Number($("floor").value));
+ fill(path(x,y,w,d,z-depth,r),col);
+ g.lineWidth=view===1?6:2;g.strokeStyle=view===1?'#00000066':'#00000033';g.shadowColor='#101513bb';g.shadowBlur=14;g.shadowOffsetY=6;g.stroke(p);g.stroke(p);g.restore()
+}
+let xs=[],ys=[],last='',manual=false,handles=[],drag=null,skip=false;
+let boxes=[],action='',historyStack=[],zone=0;
+const span=(arr,i,n)=>+fmt(arr.slice(i,i+n).reduce((a,b)=>a+b,0)+(n-1)*G/10);
+function layout(){
+ boxes=[];options={};selected=zone=0;action='';
+ ys.forEach((d,j)=>xs.forEach((w,i)=>{
+ let id=boxes.length;boxes.push({i,j,n:1,m:1});options[id]={s:0,k:[0,1,2,4,0,1][(i+j*2)%6],t:1.2}
+ }))
+}
+function snapshot(){return JSON.stringify({boxes,options,selected,xs,ys,manual,zone})}
+function remember(){historyStack.push(snapshot());if(historyStack.length>40)historyStack.shift()}
+function loadState(state){({boxes,options,selected,xs,ys,manual,zone}=JSON.parse(state));action='';render()}
+function fit(){return boxes.every(b=>span(xs,b.i,b.n)<=240&&span(ys,b.j,b.m)<=240)}
+function candidate(a,b){
+ if(!a||!b||a===b)return null;
+ if(action==='swap')return a.w===b.w&&a.d===b.d&&a.n===b.n&&a.m===b.m;
+ let x=a.j===b.j&&a.m===b.m&&(a.i+a.n===b.i||b.i+b.n===a.i);
+ let y=a.i===b.i&&a.n===b.n&&(a.j+a.m===b.j||b.j+b.m===a.j);
+ if(!x&&!y)return null;
+ let box={i:Math.min(a.i,b.i),j:Math.min(a.j,b.j),n:x?a.n+b.n:a.n,m:y?a.m+b.m:a.m};
+ return span(xs,box.i,box.n)<=240&&span(ys,box.j,box.m)<=240?box:null
+}
+function sub(o,id){return o.zones?o.zones[id]:o}
+function choose(id){
+ if(!action){selected=id;zone=0;render();return}
+ let a=parts[selected],b=parts[id],box=candidate(a,b);
+ if(!box){$('feedback').textContent=action==='swap'?'Wybierz inny moduł o identycznych wymiarach i tym samym układzie pól.':'Wybierz sąsiada z całą wspólną krawędzią. Po scaleniu każda oś może mieć do 240 mm.';return}
+ remember();
+ if(action==='swap'){[options[selected],options[id]]=[options[id],options[selected]];selected=id}
+ else{
+ let opts=parts.map(p=>p.opt),o={k:a.opt.k,t:a.opt.t||1.6,height:a.opt.height,zones:[]};
+ for(let j=box.j;j<box.j+box.m;j++)for(let i=box.i;i<box.i+box.n;i++){
+ let src=i>=a.i&&i<a.i+a.n&&j>=a.j&&j<a.j+a.m?a:b;
+ o.zones.push({...sub(src.opt,(j-src.j)*src.n+i-src.i)})
+ }
+ boxes[selected]=box;opts[selected]=o;boxes.splice(id,1);opts.splice(id,1);if(id<selected)selected--;
+ options={...opts}
+ }
+ zone=0;action='';render()
+}
+function separate(){
+ let p=parts[selected];if(!p.opt.zones)return;
+ remember();let opts=parts.map(b=>b.opt),newBoxes=[];
+ for(let j=0;j<p.m;j++)for(let i=0;i<p.n;i++)newBoxes.push({i:p.i+i,j:p.j+j,n:1,m:1});
+ boxes.splice(selected,1,...newBoxes);opts.splice(selected,1,...p.opt.zones.map(o=>({...o})));options={...opts};zone=0;action='';render()
+}
+function cells(w,d,o){
+ if(!o.zones)return plain(w,d,o);
+ let t=o.t||1.6,out=[],n=o.cols,m=o.rows;
+ let x=0,y=0;
+ for(let j=0;j<m;j++){
+ x=0;
+ for(let i=0;i<n;i++){
+ let l=i?x-G/20-t/2:0,top=j?y-G/20-t/2:0;
+ let right=i===n-1?w:x+o.X[i]+G/20+t/2,bot=j===m-1?d:y+o.Y[j]+G/20+t/2;
+ l=+fmt(l);top=+fmt(top);right=+fmt(right);bot=+fmt(bot);
+ for(let [a,b,c,e] of plain(right-l,bot-top,{...o.zones[j*n+i],t}))out.push([a+l,b+top,c,e]);
+ x+=o.X[i]+G/10
+ }y+=o.Y[j]+G/10
+ }return out
+}
+function toolsUI(){
+ let p=parts[selected],o=p.opt;
+ zone=Math.min(zone,(o.zones?.length||1)-1);
+ $('zone').hidden=!o.zones;
+ $('zone').innerHTML=(o.zones||[]).map((_,i)=>'<option>Pole '+(i+1)+' · rząd '+(1+Math.floor(i/p.n))+', kolumna '+(i%p.n+1)+'</option>').join('');
+ $('zone').selectedIndex=zone;
+ $('separate').disabled=!o.zones;$('undo').disabled=!historyStack.length;
+ $('merge').classList.toggle('on',action==='merge');$('swap').classList.toggle('on',action==='swap');
+ $('cancel').hidden=!action;
+ let possible=action?parts.filter(b=>candidate(p,b)):[];
+ $('targets').hidden=!action||!possible.length;
+ $('targets').innerHTML='<option value="">Wybierz drugi moduł…</option>'+possible.map(b=>'<option value="'+b.id+'">Moduł '+(b.id+1)+' · '+dim(b.w)+' × '+dim(b.d)+' mm</option>').join('');
+ $('feedback').textContent=!action?'Wybrano moduł '+(selected+1)+' · '+dim(p.w)+' × '+dim(p.d)+' mm. '+(o.zones?'Wspólne dno i pojedyncze przegrody. Rozdzielenie przywraca osobne pola.':'Wybierz operację i kliknij drugi moduł.'):(action==='merge'?(possible.length?'Kliknij podświetlonego sąsiada. Wspólny wydruk przejmie kolor, wysokość i grubość ścian wybranego modułu.':'Brak sąsiada z pasującą krawędzią w limicie 240 × 240 mm.'):(possible.length?'Kliknij podświetlony moduł, aby zamienić je miejscami.':'Brak innego modułu o tych samych wymiarach i liczbie pól w obu osiach.'));
+}
+for(let id of ['merge','swap','cancel'])$(id).onclick=()=>{action=action===id||id==='cancel'?'':id;if(action)view=1;$('views').children[view].click()};
+$('targets').onchange=()=>{if($('targets').value!=='')choose(+$('targets').value)};
+$('undo').onclick=()=>{if(historyStack.length)loadState(historyStack.pop())};
+$('separate').onclick=separate;
+$('zone').onchange=()=>{zone=$('zone').selectedIndex;render()};
+
+function plain(w,d,o){
+ const t=o.t||1.6,s=o.s,ratio=(o.r||50)/100,out=[];
+ let rows=[2,3,5].includes(s)?2:1,top=t;
+ for(let j=0;j<rows;j++){
+ let n=s===4?3:s===1||s===3||(s===5&&j===1)?2:1;
+ let y=j===rows-1?d-t:t+Math.round((d-3*t)*ratio*10)/10;
+ let x=t,free=w-(n+1)*t;
+ for(let i=0;i<n;i++){
+ let end=i===n-1?w-t:x+Math.round((i===0?free*ratio:(w-t-x-t)/2)*10)/10;
+ out.push([x,top,end-x,y-top]);x=end+t
+ }top=y+t
+ }return out
+}
+function decorate(){
+ let base=$('base').selectedIndex,add=base?Number($('pad').value):0;
+ $('padlabel').hidden=!base;$('padname').textContent=base===1?'Mata · mm':'Pasek · mm';
+ let links=0;handles=[];
+ function rect(x,y,w,d,col){let p=path(x,y,w,d,0,1.5);fill(p,col);g.strokeStyle='#20393788';g.lineWidth=1.5;g.stroke(p)}
+ for(let p of parts){
+  let {x,y,w,d,i,j}=p;
+  for(let vertical of [true,false]){
+   let idx=vertical?i+p.n-1:j+p.m-1,arr=vertical?xs:ys;
+   if(idx>=arr.length-1)continue;
+   let cx=x+(vertical?w+G/20:w/2),cy=y+(vertical?d/2:d+G/20);
+   if(view===1&&!action){
+    let [u,v]=project(cx,cy,0);
+    if(!handles.some(h=>h.vertical===vertical&&h.idx===idx)){
+     handles.push({u,v,idx,arr,vertical});
+     g.beginPath();g.arc(u,v,23,0,7);g.fillStyle='#ffcb6b';g.fill();g.strokeStyle='#604927';g.lineWidth=2;g.stroke();g.font='bold 33px Arial';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#263630';g.fillText(vertical?'↔':'↕',u,v)
+    }
+   }
+   for(let q of parts){
+    if(vertical?q.i!==p.i+p.n:q.j!==p.j+p.m)continue;
+    let low=vertical?Math.max(y,q.y):Math.max(x,q.x);
+    let high=vertical?Math.min(y+d,q.y+q.d):Math.min(x+w,q.x+q.w);
+    let start=Math.max(vertical?p.j:p.i,vertical?q.j:q.i),end=Math.min(vertical?p.j+p.m:p.i+p.n,vertical?q.j+q.m:q.i+q.n);if(end<=start)continue;
+    links++;if(vertical)cy=(low+high)/2;else cx=(low+high)/2;
+    if(base===2&&view===3)rect(cx-(vertical?12:6),cy-(vertical?6:12),vertical?24:12,vertical?12:24,'#ffc669')
+   }
+  }
+  if(base===2&&view===3)for(let a of [x+4,x+w-12])for(let b of [y+4,y+d-12])rect(a,b,8,8,'#faf1dc')
+ }
+ if(view===3&&base===1){
+  let mask=path(M,M,W-2*M,D-2*M,0,2);g.save();g.clip(mask);fill(mask,'#20353188');g.fillStyle='#ffffff88';
+  for(let i=0;i<1800;i+=16)for(let j=0;j<1170;j+=16)g.fillRect(i,j,4,4);g.restore()
+ }
+ let z=Math.max(...parts.map(p=>p.opt.height||H))+add;
+ $('baseinfo').textContent=['Każdy pojemnik można wyjąć osobno. Przy większym luzie moduły mogą się przesuwać.',
+ 'Mata '+dim(W-2*M)+' × '+dim(D-2*M)+' mm pod całym zestawem. Wytnij z arkusza. Moduły pozostają wyjmowane.',
+ links+' samoprzylepnych pasków 24 × 12 mm przez styki (żółte) i '+parts.length*4+' podkładek 8 × 8 mm tej samej grubości (jasne). Sklejaj na płasko. Do rozdzielenia odklej paski.'][base]+' Wysokość z montażem '+dim(z)+' mm.';
+ $('hint').textContent=action?'Żółty obrys wskazuje wybrany moduł. Zielony oznacza dostępne połączenie lub zamianę.':['Kliknij pojemnik, aby edytować go osobno.',handles.length?'Przeciągnij żółty uchwyt. Granica przesuwa się przez cały rząd lub kolumnę.':'Kliknij moduł, aby edytować jego wnętrze.','Części rozsunięto dla czytelności. Wymiary podano w mm.','Rzut od spodu w układzie planu · '+['płaskie dna','wspólna mata','paski i podkładki'][base]][view];
+}
+const screen=e=>{let b=c.getBoundingClientRect();return [(e.clientX-b.left)*1800/b.width,(e.clientY-b.top)*1170/b.height]};
+c.onpointerdown=e=>{
+ skip=false;let [x,y]=screen(e);
+ drag=handles.find(h=>Math.hypot(h.u-x,h.v-y)<38);
+ if(drag){remember();skip=true;c.setPointerCapture(e.pointerId);drag.start=drag.vertical?x:y;drag.a=drag.arr[drag.idx];drag.sum=drag.a+drag.arr[drag.idx+1]}
+};
+c.onpointermove=e=>{
+ if(!drag)return;
+ let {vertical,idx,arr,start,a,sum}=drag;
+ let val=a+(screen(e)[vertical?0:1]-start)/scale;
+ let lo=Math.max(45,sum-240),hi=Math.min(240,sum-45);
+ for(let p of parts){let start=vertical?p.i:p.j,end=start+(vertical?p.n:p.m)-1,room=240-(vertical?p.w:p.d);
+ if(end===idx)hi=Math.min(hi,arr[idx]+room);
+ if(start===idx+1)lo=Math.max(lo,arr[idx]-room)}
+ arr[idx]=+fmt(Math.max(lo,Math.min(hi,val)));arr[idx+1]=+fmt(sum-arr[idx]);
+ manual=true;render()
+};
+c.onpointerup=c.onpointercancel=()=>{drag=null};
+$('manual').onclick=()=>{if(manual){let prev=[xs,ys];remember();xs=axis(Math.round((W-2*M)*10),'columns');ys=axis(Math.round((D-2*M)*10),'rows');if(!fit()){[xs,ys]=prev;historyStack.pop();alert('Najpierw rozdziel moduły, które po przywróceniu przekroczą 240 mm.')}else manual=false;}$('views').children[1].click()};
+$('back').onclick=()=>$('views').children[3].click();
+$('base').onchange=()=>{$('pad').value=$('base').selectedIndex===2?.3:1;$('back').click()};
+$('floor').onchange=render;
+$('pick').onchange=()=>{selected=$('pick').selectedIndex;zone=0;action='';render()};
+$('localH').onchange=()=>{options[selected].height=Math.min(260,Math.max(18,Math.round(+$('localH').value)));render()};
+$('wall').onchange=()=>{options[selected].t=+$('wall').value;render()};
+$('ratio').oninput=()=>{sub(options[selected],zone).r=+$('ratio').value;render()};
+function mesh(p){
+ let holes=cells(p.w,p.d,p.opt),edges=(n,k)=>[...new Set([0,n,...holes.flatMap(a=>[a[k],a[k]+a[k+2]])].map(x=>+fmt(x)))].sort((a,b)=>a-b);
+ let axes=[edges(p.w,0),edges(p.d,1),[0,+$('floor').value,p.opt.height||H]],faces=[];
+ function solid(q){
+ if(q.some((a,i)=>a<0||a>=axes[i].length-1))return false;
+ if(!q[2])return true;
+ let [x,y]=q.map((v,i)=>(axes[i][v]+axes[i][v+1])/2);
+ return !holes.some(([a,b,w,d])=>x>a&&x<a+w&&y>b&&y<b+d)
+ }
+ for(let x=0;x<axes[0].length-1;x++)for(let y=0;y<axes[1].length-1;y++)for(let z=0;z<2;z++){
+ let q=[x,y,z];if(!solid(q))continue;
+ for(let k=0;k<3;k++)for(let sign of [-1,1]){
+ let near=q.slice();near[k]+=sign;if(solid(near))continue;
+ let n=[0,0,0];n[k]=sign;
+ let pts=[[0,0],[1,0],[1,1],[0,1]].map(([u,v])=>{
+ let r=q.slice();if(sign>0)r[k]++;r[(k+1)%3]+=u;r[(k+2)%3]+=v;
+ return r.map((idx,j)=>axes[j][idx])});
+ if(sign<0)pts.reverse();
+ for(let i of [1,2])faces.push([...n,...pts[0],...pts[i],...pts[i+1]])
+ }}
+ let buf=new ArrayBuffer(84+50*faces.length),dv=new DataView(buf);dv.setUint32(80,faces.length,true);
+ faces.forEach((f,i)=>f.forEach((v,j)=>dv.setFloat32(84+50*i+4*j,v,true)));return buf
+}
+$('stl').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mesh(parts[selected])],{type:'model/stl'}));a.download='SlowPrint-modul-'+(selected+1)+'.stl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+
+function render(){c.style.touchAction=view===1?'none':'pan-y';
+ W=num('w')/10;D=num('d')/10;H=num('h')/10;M=num('m')/10;G=num('gap');
+ const custom = $('mode').selectedIndex === 4;
+ $('gridSettings').hidden = !custom;
+ const columns = gridCount('columns', Math.round((W-2*M)*10));
+ const rows = gridCount('rows', Math.round((D-2*M)*10));
+ const key = [W,D,M,G,$('mode').selectedIndex,columns,rows].join('/');
+ if(key!==last){if(last&& !restoring && !confirm('Zmiana siatki przywróci domyślne moduły. Kontynuować?')){let old=last.split('/');['w','d','m','gap'].forEach((k,i)=>$(k).value=old[i]/(i===3?10:1));
+ $('mode').selectedIndex=+old[4];
+ for (const [id, value] of [['columns',old[5]], ['rows',old[6]]]) {
+   $(id).replaceChildren(new Option(value,value));
+ }
+ return render()}
+ last=key;xs=axis(Math.round((W-2*M)*10),'columns');ys=axis(Math.round((D-2*M)*10),'rows');manual=false;layout();historyStack=[]}
+ let X=xs,Y=ys,sp=view===2?Math.max(W,D)*.072:0;
+ let width=W+sp*(X.length-1),depth=D+sp*(Y.length-1);
+ A=view%2?1:.944;B=view%2?0:.33;C=view%2?1:.75;
+ let rise=Math.max(H,...Object.values(options).map(o=>o.height||0))*Math.sqrt(1-C*C);scale=Math.min(1630/(A*width+B*depth+40),1030/((B*width+A*depth)*C+rise+40));
+ dx=900-scale*(A*width-B*depth)/2;dy=585-scale*((B*width+A*depth)*C-rise)/2;
+ g.fillStyle='#eeefe9';g.fillRect(0,0,c.width,c.height);hits=[];parts=[];
+ if(view<2){
+ g.save();g.shadowColor='#18251e55';g.shadowBlur=36;g.shadowOffsetY=24;fill(path(-13,-13,W+26,D+26,-7,7),'#ab835f');g.restore();
+ block(-13,-13,W+26,D+26,Math.min(18,H*.73),6,'#ca9f73',-7);well(0,0,W,D,Math.min(18,H*.73),'#b68b65',2)
+ }
+ boxes.forEach(({i,j,n,m},id)=>{
+ let opt=options[id],w=span(X,i,n),d=span(Y,j,m);
+ if(opt.zones)Object.assign(opt,{cols:n,rows:m,X:X.slice(i,i+n),Y:Y.slice(j,j+m)});
+ let x=M+X.slice(0,i).reduce((a,b)=>a+b,0)+i*G/10+sp*(i+(n-1)/2);
+ let y=M+Y.slice(0,j).reduce((a,b)=>a+b,0)+j*G/10+sp*(j+(m-1)/2);
+ parts.push({x,y,w,d,opt,id,i,j,n,m})});
+ selected=Math.min(parts.length-1,selected);
+ for(let {x,y,w,d,opt,id} of parts){
+ let col=pal[opt.k],r=Math.min(6,w*.1,d*.1),t=Math.min(w/8,d/8,Math.max(1.6,4/scale)),s=opt.s;
+ if(view===2){g.save();g.shadowBlur=25;g.shadowColor='#0004';g.shadowOffsetY=12;fill(path(x,y,w,d,0,r),'#888');g.restore()}
+ let z=opt.height||H;
+ let p=block(x,y,w,d,view===3?0:z,r,col);hits.push(p);
+ if(view!==3)for(let [u,v,l,f] of cells(w,d,opt))well(x+u,y+v,l,f,z,col,Math.min(3,r));
+ else fill(p,col);
+ if(action&&candidate(parts[selected],parts[id])){g.lineWidth=10;g.strokeStyle='#37f4ac';g.stroke(p)}
+ if(id===selected){g.lineWidth=8;g.strokeStyle='#f9b743';g.stroke(p)}
+ if(view!==0&&view!==3&&w*scale>75&&d*scale>40){
+ let [cx,cy]=project(x+w/2,y+d/2,H),txt=(id+1)+' · '+dim(w)+' × '+dim(d),size=Math.min(35,w*scale/(txt.length*.69));g.font='600 '+size+'px system-ui';g.textAlign='center';g.textBaseline='middle';let l=g.measureText(txt).width+18;g.fillStyle='#193736ed';g.beginPath();g.roundRect(cx-l/2,cy-size*.85,l,size*1.7,8);g.fill();g.fillStyle='white';g.fillText(txt,cx,cy)}
+ }
+ decorate();
+ toolsUI();let part=parts[selected],o=part.opt,cell=sub(o,zone);
+ $('pick').innerHTML=parts.map(p=>'<option>Moduł '+(p.id+1)+' · '+dim(p.w)+' × '+dim(p.d)+'</option>').join('');
+ $('pick').selectedIndex=selected;
+ $('wall').value=String(o.t||1.6);$('localH').value=o.height||H;$('ratio').value=cell.r||50;$('pct').textContent=(cell.r||50)+'%';$('ratioBox').hidden=!cell.s;
+ $('clear').textContent='Wnętrze · '+cells(part.w,part.d,o).map(v=>dim(v[2])+' × '+dim(v[3])).join(' / ')+' mm. Głębokość '+dim((o.height||H)-Number($('floor').value))+' mm.';
+ $('stl').textContent='Pobierz STL · moduł '+(selected+1);
+ $('manual').textContent=manual?'Przywróć podział automatyczny':'Przesuń granice w widoku z góry';
+ $('manual').disabled=parts.length===1;
+ 
+ $('edit').textContent='Moduł '+(selected+1)+' · '+dim(part.w)+' × '+dim(part.d)+' mm';$('split').selectedIndex=cell.s;
+ [...$('colors').children].forEach((el,k)=>el.classList.toggle('sel',k===o.k));
+ $('note').textContent='Kolumny X · '+X.map(dim).join(' / ')+' mm. Rzędy Y · '+Y.map(dim).join(' / ')+' mm.';
+ if(Math.min(...X,...Y)<75)$('note').innerHTML+=' <strong>Wąski moduł. Sprawdź, co się w nim zmieści.</strong>';
+ $('warn').textContent=parts.some(({w,d,opt})=>cells(w,d,opt).some(a=>Math.min(a[2],a[3])<28))?'Niektóre komory mają mniej niż 28 mm po odjęciu ścianek.':'';
+ $('info').innerHTML=[['Do wydruku',parts.length+' szt.'],['Maks. X i Y',dim(Math.max(...parts.map(p=>p.w)))+' × '+dim(Math.max(...parts.map(p=>p.d)))+' mm'],['Komory',parts.reduce((n,p)=>n+cells(p.w,p.d,p.opt).length,0)]].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('')
+}
+document.querySelectorAll('input:not(#ratio):not(#localH)').forEach(el=>el.onchange=()=>{el.value=Math.round(Math.min(+el.max,Math.max(+el.min,+el.value))/(+el.step||1))*(+el.step||1);el.value=fmt(+el.value);if(el.id==='h'){historyStack=[];Object.values(options).forEach(o=>{delete o.height;for(let z of o.zones||[])delete z.height})};render()});
+$('columns').onchange = $('rows').onchange = $('mode').onchange = render;
+$('split').onchange=()=>{sub(options[selected],zone).s=$('split').selectedIndex;render()};
+pal.forEach((col,k)=>{let btn=document.createElement('button');btn.style.background=col;btn.title=names[k];btn.setAttribute('aria-label',names[k]);btn.onclick=()=>{options[selected].k=k;render()};$('colors').append(btn)});
+$('all').onclick=()=>{remember();let a=options[selected],q=sub(a,zone);for(let {opt} of parts){Object.assign(opt,{height:a.height,k:a.k,t:a.t});for(let b of opt.zones||[opt])Object.assign(b,{s:q.s,r:q.r})}render()};
+[...$('views').children].forEach((b,i)=>b.onclick=()=>{view=i;[...$('views').children].forEach(el=>el.classList.toggle('on',b===el));render()});
+c.onclick=e=>{if(skip){skip=false;return}let r=c.getBoundingClientRect();for(let i=hits.length-1;i>=0;i--)if(g.isPointInPath(hits[i],(e.clientX-r.left)*1800/r.width,(e.clientY-r.top)*1170/r.height)){choose(i);break}};
+$('save').onclick=()=>{let a=document.createElement('a');a.download='SlowPrint-'+W+'x'+D+'.png';a.href=c.toDataURL();a.click()};
+const prefs=['w','d','h','m','floor','base','pad','gap','mode','columns','rows'];
+function projectText(){
+ const data={values:prefs.map(k=>$(k).value),xs,ys,options,selected,manual,view,boxes,zone};
+ const clone=document.documentElement.cloneNode(true);
+ clone.querySelector('#colors').replaceChildren();clone.querySelector('#state').textContent=JSON.stringify(data).replaceAll('<','\\u003c');
+ return '<!doctype html>'+clone.outerHTML
+}
+$('project').onclick=()=>{
+ const a=document.createElement('a');a.download='SlowPrint-projekt-'+W+'x'+D+'.html';
+ a.href=URL.createObjectURL(new Blob([projectText()],{type:'text/html;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+let restoring=true;let saved=JSON.parse($('state').textContent);
+if(saved){
+ prefs.forEach((k,i)=>{
+   const value = saved.values[i];
+   if (value === undefined) return;
+   if (k === 'columns' || k === 'rows') $(k).add(new Option(value,value));
+   $(k).value=value;
+ });
+ render();
+ ({xs,ys,options,selected,manual,view,boxes,zone}=saved);
+ $('views').children[view].click()
+}else {
+ render();
+ for(let [a,b] of [[0,1],[2,3],[8,9]]){
+ let p=parts.find(x=>x.i===a%4&&x.j===Math.floor(a/4)),q=parts.find(x=>x.i===b%4&&x.j===Math.floor(b/4));if(p&&q){selected=p.id;action='merge';choose(q.id)}
+ }
+ selected=2;historyStack=[];render()
+}
+restoring=false;
+function makeKit(){
+ if(!fit()||!parts.length)throw Error('Sprawdź wymiary części.');
+ const list=parts.map(p=>{
+ const x=+fmt(M+xs.slice(0,p.i).reduce((a,b)=>a+b,0)+p.i*G/10);
+ const y=+fmt(M+ys.slice(0,p.j).reduce((a,b)=>a+b,0)+p.j*G/10);
+ const holes=cells(p.w,p.d,p.opt).map(r=>r.map(v=>+fmt(v)));
+ if(holes.some(r=>r.some(v=>!Number.isFinite(v)||v<=0)))throw Error('Sprawdź wnętrze modułu '+(p.id+1));
+ return {id:p.id+1,x,y,w:p.w,d:p.d,h:p.opt.height||H,t:p.opt.t||1.6,color:pal[p.opt.k],name:names[p.opt.k],holes,buffer:mesh(p)}
+ });
+ const title='Szuflada '+W+' × '+D+' mm · '+list.length+' modułów';
+ const spec=[title+' · dno '+$('floor').value+' mm · luz '+M+' mm · odstęp '+G/10+' mm · '+$('base').value+' (wycena samego druku)',
+ 'mm | nr: X,Y od lewego tylnego rogu; szer.×gł.×wys.; ścianka; kolor; komory [X,Y,szer.,gł.] względem modułu',
+ ...list.map(p=>p.id+': '+p.x+','+p.y+'; '+[p.w,p.d,p.h].join('×')+'; '+p.t+'; '+p.name+' '+p.color+'; '+JSON.stringify(p.holes))].join('\n');
+ return {list,title,spec,w:W,d:D,h:Math.max(...list.map(p=>p.h))}
+}
+function layoutPlan(kit) {
+ const modules = kit.list.map(p => {
+   const cells = p.holes.map(([x,y,w,d]) =>
+     `<rect x="${x}" y="${y}" width="${w}" height="${d}" fill="white" fill-opacity=".72"/>`
+   ).join('');
+   return `<g transform="translate(${p.x} ${p.y})">
+     <rect width="${p.w}" height="${p.d}" fill="${p.color}"/>
+     ${cells}
+     <text x="${p.w/2}" y="${p.d/2}" text-anchor="middle" dy=".35em"
+       font-family="sans-serif" font-size="12" font-weight="bold" fill="#152925">${p.id}</text>
+   </g>`;
+ }).join('');
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${kit.w}mm" height="${kit.d}mm" viewBox="0 0 ${kit.w} ${kit.d}">
+   <title>${kit.title} · Widok z góry</title>${modules}</svg>`;
+}
+function zipKit(){
+ const kit=makeKit(),enc=new TextEncoder(),chunks=[],central=[];let offset=0;
+ const files=kit.list.map(p=>['modul-'+String(p.id).padStart(3,'0')+'-'+p.w+'x'+p.d+'x'+p.h+'.stl',new Uint8Array(p.buffer)]);
+ files.push(['plan.svg',enc.encode(layoutPlan(kit))],['plan.txt',enc.encode(kit.spec)],['projekt.html',enc.encode(projectText())]);
+ const table=Array.from({length:256},(_,v)=>{for(let i=0;i<8;i++)v=(v>>>1)^((v&1)?0xedb88320:0);return v});
+ for(let [name,data] of files){
+ let crc=-1;for(let b of data)crc=(crc>>>8)^table[(crc^b)&255];crc^=-1;
+ const filename=enc.encode(name);
+ function record(center){
+ let size=center?46:30,buf=new Uint8Array(size+filename.length),dv=new DataView(buf.buffer);
+ let u=(i,n)=>dv.setUint16(i,n,true),l=(i,n)=>dv.setUint32(i,n,true),k=center?6:4;
+ l(0,center?0x02014b50:0x04034b50);if(center){u(4,20);l(42,offset)}
+ u(k,20);u(k+8,33);l(k+10,crc);l(k+14,data.length);l(k+18,data.length);u(k+22,filename.length);buf.set(filename,size);return buf
+ }
+ let head=record(false);chunks.push(head,data);central.push(record(true));offset+=head.length+data.length
+ }
+ let end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);for(let i of [8,10])end.setUint16(i,files.length,true);
+ end.setUint32(12,central.reduce((a,b)=>a+b.length,0),true);end.setUint32(16,offset,true);
+ let a=document.createElement('a');a.download='SlowPrint-szuflada-'+W+'x'+D+'.zip';a.href=URL.createObjectURL(new Blob([...chunks,...central,end.buffer],{type:'application/zip'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function runKit(fn){$('kitError').textContent='';try{fn()}catch(err){$('kitError').textContent='Nie udało się przygotować zestawu. '+err.message}}
+$('zip').onclick=()=>runKit(zipKit);
+$('quote').hidden=window===parent;
+$('quote').onclick=()=>runKit(()=>parent.slowPrintDrawerQuote(makeKit()));
+if(window!==parent){
+ new ResizeObserver(()=>{if(document.body.offsetHeight&&frameElement)frameElement.style.height=(document.body.offsetHeight+6)+'px'}).observe(document.body);
+}
+
+</script></html>
