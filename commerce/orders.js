@@ -30,7 +30,7 @@
       }
       if (cart.some(item => !cartItemAvailable(item))) {
         status.className = 'status-msg status-err';
-        status.textContent = 'Usuń niedostępną pozycję. W generatorze wybierz PLA Matte lub PETG oraz kolor czarny lub biały.';
+        status.textContent = 'Wybierz kolor dostępny dla danego materiału lub usuń niedostępną pozycję z koszyka.';
         return;
       }
       if(cart.some(i=>i.quoteVolume&&(i.quotePriceVersion!==CONFIG.quotePriceVersion||!Number.isInteger(i.qty)||i.qty<1||i.unitPriceGross!==priceForMaterial(i.quoteVolume,i.materialId)||cartBinParams(i)?.materialId!==i.materialId))){
@@ -102,7 +102,7 @@
       try {
         const [mailRes, saved] = await Promise.all([
           sendViaWeb3Forms({
-            subject: `SlowPrint – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
+            subject: `slowprints – wycena ${orderId} (${totalGross.toFixed(2)} zł brutto)`,
             name: customerName, email: customerEmail, phone: customerPhone,
             message: [
               `NUMER ZGŁOSZENIA: ${orderId}`,
@@ -183,7 +183,7 @@
       status.className = 'status-msg'; status.textContent = 'Wysyłanie wiadomości...'; status.classList.remove('hidden');
 
       const res = await sendViaWeb3Forms({
-        subject: 'SlowPrint – wiadomość z zakładki Kontakt',
+        subject: 'slowprints – wiadomość z zakładki Kontakt',
         name: fd.get('name'), email: fd.get('email'), message: fd.get('message')
       });
 

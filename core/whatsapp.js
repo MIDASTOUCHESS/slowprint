@@ -15,7 +15,7 @@
     });
     waClose.addEventListener('click', () => waPopup.classList.remove('open'));
     waSend.addEventListener('click', () => {
-      const msg = waInput.value.trim() || 'Dzień dobry, mam pytanie odnośnie oferty SlowPrint.';
+      const msg = waInput.value.trim() || 'Dzień dobry, mam pytanie odnośnie oferty slowprints.';
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       waInput.value = '';
       waPopup.classList.remove('open');

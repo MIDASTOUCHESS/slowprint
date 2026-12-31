@@ -1,46 +1,47 @@
 <section id="tab-start" class="tab-view active">
-  <div class="lookbook">
-    <div class="look-copy">
-      <small>SlowPrint &nbsp; / &nbsp; Organizery na wymiar</small>
-      <h1>Małe rzeczy.<br>Wielki luz.</h1>
-      <p>Ołówki, pędzle i zakreślacze zawsze pod ręką. Dopasuj trzy przegródki do swojego biurka.</p>
-      <a class="look-button" data-preset="pencils" data-tab="generator" href="#generator">Dopasuj ten układ <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a>
-      <a class="look-link" data-tab="sklep" href="#sklep">Zobacz sklep</a>
+  <div class="exhibit">
+    <div class="exhibit-copy">
+      <div class="eyebrow">Organizery z druku 3D</div>
+      <h1>Małe rzeczy.<br>Wielki luz<span>.</span></h1>
+      <p>Od zakreślaczy po pierścionki. Wybierz gotowy organizer albo zaprojektuj własny co do milimetra.</p>
+      <div class="exhibit-actions">
+        <a class="gallery-cta" href="#sklep" data-tab="sklep" data-room="Wszystkie">Zobacz kolekcję <span aria-hidden="true"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></span></a>
+        <a class="gallery-cta outline" href="#generator" data-tab="generator">Generator 3D</a>
+      </div>
     </div>
-    <div class="look-gallery">
-      <img id="look-image" fetchpriority="high" src="{{ASSET:hero.webp}}" width="1536" height="1024" alt="Wielokolorowy organizer z nożyczkami, ołówkami i zakreślaczami">
-      <div class="look-palette" role="group" aria-label="Zmień aranżację">
-        <button type="button" aria-pressed="true" aria-label="Wielokolorowy" data-look="hero" data-caption="Tropical · 210 × 90 × 75 mm" data-photo="{{ASSET:hero.webp}}"></button>
-        <button type="button" aria-pressed="false" aria-label="Czarny" data-look="desk" data-caption="Czerń · na biurko" data-photo="{{ASSET:desk.webp}}"></button>
-        <button type="button" aria-pressed="false" aria-label="Biały" data-look="beauty" data-caption="Biel · na toaletkę" data-photo="{{ASSET:beauty.webp}}"></button>
-        <button type="button" aria-pressed="false" aria-label="Złoty premium" data-look="jewels" data-caption="Złoto premium · inspiracja" data-photo="{{ASSET:jewels.webp}}"></button>
-        <span aria-live="polite">Tropical · 210 × 90 × 75 mm</span>
+    <div class="exhibit-image" role="group" aria-label="Galeria kolekcji">
+      <img src="{{ASSET:collection.webp}}" alt="Organizery na przybory i biżuterię w czterech kolorach na dębowym blacie" width="1448" height="1086" fetchpriority="high">
+      <div class="slide-controls">
+        <button type="button" aria-label="Poprzednie zdjęcie" data-step="-1">←</button>
+        <span aria-live="polite">01 / 04</span>
+        <button type="button" aria-label="Kolejne zdjęcie" data-step="1">→</button>
       </div>
     </div>
   </div>
-  <div class="look-inner">
-    <p class="look-note">Wizualizacje pokazują przykładowe aranżacje. Zamawiasz sam organizer. Zamówisz czerń lub biel. Złoto premium i Tropical to wizualizacje kolorów. Oba projekty otworzysz w bieli. Odcienie i przejścia kolorów zależą od partii filamentu, miejsca na szpuli i wielkości wydruku. Na małym modelu może pojawić się tylko część barw.</p>
-    <h2>Wybierz swój układ.</h2>
-    <div class="look-grid">
-      <a href="#generator" data-tab="generator" data-preset="desk">
-        <div><img loading="lazy" src="{{ASSET:desk.webp}}" alt="Czarny organizer z długopisami i karteczkami"></div>
-        <strong>Biurko</strong><span>210 × 110 × 55 mm · 3 komory</span>
-      </a>
-      <a href="#generator" data-tab="generator" data-preset="beauty">
-        <div><img loading="lazy" src="{{ASSET:beauty.webp}}" alt="Biały organizer z pędzlami i kosmetykami"></div>
-        <strong>Toaletka</strong><span>180 × 100 × 75 mm · 3 komory</span>
-      </a>
-      <a href="#generator" data-tab="generator" data-preset="jewels">
-        <div><img loading="lazy" src="{{ASSET:jewels.webp}}" alt="Złota tacka z kolczykami i pierścionkami"></div>
-        <strong>Biżuteria</strong><span>150 × 90 × 30 mm · 6 komór · start w bieli</span>
-      </a>
+  <div class="room-heading">
+    <h2>Wybierz swoją przestrzeń</h2>
+    <a data-tab="sklep" data-room="Wszystkie" href="#sklep">Cała kolekcja <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+  </div>
+  <div class="room-grid">
+    <a data-tab="sklep" data-room="Biurko" href="#sklep"><img src="{{ASSET:scene-16.webp}}" alt="Pomarańczowy organizer z dziewięcioma przegródkami"><span>Na biurko</span></a>
+    <a data-tab="sklep" data-room="Toaletka" href="#sklep"><img src="{{ASSET:scene-10b.webp}}" alt="Lawendowy kubek na pędzle"><span>Na toaletkę</span></a>
+    <a data-tab="sklep" data-room="Biżuteria" href="#sklep"><img src="{{ASSET:scene-01.webp}}" alt="Tacka z zegarkiem i kolczykami"><span>Na biżuterię</span></a>
+  </div>
+  <div class="template-list">
+    <div><div class="eyebrow">Generator 3D</div><h2>Twój projekt.<br>Twój wymiar.</h2>
+      <p>Zacznij od prostego pudełka. Zmień rozmiar i układ przegród. Pobierz darmowy STL lub zamów wydruk.</p></div>
+    <div>
+      <a data-tab="generator" data-preset="pencils" href="#generator">Na kredki <small>210 × 90 × 75 mm</small></a>
+      <a data-tab="generator" data-preset="desk" href="#generator">Na biurko <small>210 × 110 × 55 mm</small></a>
+      <a data-tab="generator" data-preset="beauty" href="#generator">Na kosmetyki <small>180 × 100 × 75 mm</small></a>
+      <a data-tab="generator" data-preset="jewels" href="#generator">Na biżuterię <small>150 × 90 × 30 mm</small></a>
     </div>
-    <section class="look-how">
-      <div><small>Generator 3D</small><h2>Twój projekt.<br>Twój wymiar.</h2></div>
-      <div><p>Zmierz miejsce w szufladzie. Wybierz układ, dopasuj ścianki i przegrody, a potem obróć model w 3D. Sprawdź szacowaną cenę wydruku z PLA Matte lub PETG albo pobierz darmowy STL bez konta.</p>
-      <a class="look-button" data-tab="generator" href="#generator">Otwórz generator <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div>
-    </section>
-    <details><summary>Masz już własny plik STL?</summary><p>Dodaj model i opisz, czego potrzebujesz. Wycena jest ręczna. <a data-tab="wycena" href="#wycena">Prześlij STL do wyceny</a></p></details>
-    <details><summary>Co dostanę, gdy zamówię wydruk?</summary><p>Sam organizer zgodny z ustawieniami w generatorze, bez przedmiotów z aranżacji. Drukujemy warstwowo w technologii FDM, więc na powierzchni widać delikatne linie. Koszt dostawy sprawdzisz w koszyku.</p></details>
+  </div>
+  <div class="gallery-faq">
+    <h2>Warto wiedzieć</h2>
+    <details><summary>Czy mogę pobrać swój projekt za darmo?</summary><p>Tak. W generatorze wybierz „Pobierz STL”. Plik pobierzesz bez zakładania konta. Gotowe wzory ze sklepu są dostępne jako wydruki.</p></details>
+    <details><summary>Jak wybrać kolor organizera?</summary><p>Otwórz model w sklepie i wybierz jedną z sześciu próbek PLA Matte. Zobaczysz kształt wydruku w wybranym kolorze. Odcień może się różnić w zależności od ekranu i partii filamentu.</p></details>
+    <details><summary>Co dostanę w przesyłce?</summary><p>Sam organizer w wybranym kolorze. Wizualizacje pokazują przykładowe aranżacje. Akcesoria służą do pokazania zastosowania.</p></details>
+    <details><summary>Mam własny plik STL. Jak sprawdzić cenę?</summary><p><a href="#wycena" data-tab="wycena">Prześlij STL do wyceny</a>. Po sprawdzeniu modelu potwierdzimy cenę i możliwość wydruku.</p></details>
   </div>
 </section>

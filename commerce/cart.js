@@ -68,19 +68,21 @@
     function cartItemAvailable(item) {
       if (!item || typeof item.id !== 'string') return false;
       const product = PRODUCTS.find(product => product.id === item.id);
-      if (product) return product.catalogEnabled === true;
+      if (product) return product.catalogEnabled === true &&
+        item.unitPriceGross === product.price && item.name === product.name &&
+        item.materialId === product.materialId && item.colorId === product.colorId;
       if (!CONFIG.printMaterials.includes(item.materialId)) return false;
-      if (item.isExternalStl) return CONFIG.printColors.includes(item.colorId);
+      if (item.isExternalStl) return availableColors(item.materialId).includes(item.colorId);
       const project = cartBinParams(item);
       if (!project) return false;
       const colors = [project.colors.boxId];
       if (project.lidType !== 'none') colors.push(project.colors.lidId, project.colors.knobId);
-      return colors.every(color => CONFIG.printColors.includes(color));
+      return colors.every(color => availableColors(item.materialId).includes(color));
     }
 
     function addToCart(item) {
       if (!cartItemAvailable(item)) {
-        alert('Wybierz PLA Matte lub PETG oraz kolor czarny albo biały. Dla innych wariantów skontaktuj się z nami.');
+        alert('Wybierz dostępny kolor dla materiału. PETG jest dostępny w czerni i bieli.');
         return false;
       }
       if (item.quoteVolume) item.quotePriceVersion = CONFIG.quotePriceVersion;
@@ -102,7 +104,7 @@
       button.dataset.label ??= button.textContent;
       clearTimeout(button.feedbackTimer);
       button.textContent = button.dataset.label;
-      if (!addToCart({ id, name: item.name, details: item.category, unitPriceGross: item.price, qty: 1 })) return;
+      if (!addToCart({ id, name: item.name, details: item.category + " · PLA Matte · " + item.dimensions, materialId:item.materialId, colorId:item.colorId, unitPriceGross: item.price, qty: 1 })) return;
       button.textContent = '✓ Dodano';
       button.feedbackTimer = setTimeout(() => { button.textContent = button.dataset.label; }, 900);
     }
@@ -111,12 +113,13 @@
       if (!item.productCode) return null;
       try { return projectDecode(item.productCode); } catch(e) { return null; }
     }
-    function printColorOptions(id) {
+    function printColorOptions(id,materialId) {
+      const colors = availableColors(materialId);
       const unavailable = '<option value="" selected disabled>Wybierz dostępny kolor</option>';
-      const options = BIN_COLORS.filter(color => CONFIG.printColors.includes(color.id))
+      const options = BIN_COLORS.filter(color => colors.includes(color.id))
         .map(color => `<option value="${esc(color.id)}"${color.id === id ? ' selected' : ''}>${esc(color.name)}</option>`)
         .join('');
-      return (CONFIG.printColors.includes(id) ? '' : unavailable) + options;
+      return (colors.includes(id) ? '' : unavailable) + options;
     }
 
     function cartBinDisplay(p, idx) {
@@ -125,7 +128,7 @@
       return `<strong>${esc(SHAPE_LABELS[p.shape] || p.shape)}${lid?' + przykrywka':''}</strong>
         <small>Szerokość: ${p.w} mm · Długość: ${p.d} mm · Wysokość: ${p.h} mm</small>
         ${cart[idx].quoteVolume?`<label class="material71">Materiał <select class="input" data-cart-material="${idx}">${materialOptions(p.materialId)}</select></label>`:`<small>Materiał: ${esc((cart[idx].details||'').split(',')[0])}</small>`}
-        ${parts.map(([key,label])=>`<label class="material71">${label} <select class="input" style="width:auto;padding:4px 8px;" data-cart-color="${idx}" data-part="${key}">${printColorOptions(p.colors[key])}</select></label>`).join('')}`;
+        ${parts.map(([key,label])=>`<label class="material71">${label} <select class="input" style="width:auto;padding:4px 8px;" data-cart-color="${idx}" data-part="${key}">${printColorOptions(p.colors[key],p.materialId)}</select></label>`).join('')}`;
     }
     function stlUnitPrice(b, id) {
       const m=CONFIG.materials.find(x=>x.id===id), q=Object.hasOwn(CONFIG.quality,b.qKey)?CONFIG.quality[b.qKey]:null, qty=b.qty, eff=b.eff;
@@ -142,7 +145,7 @@
       const dims = item.dimensions || ((item.details || '').match(/([\d.]+)×([\d.]+)×([\d.]+) mm/) || []).slice(1).map(Number);
       return `<strong>${esc(item.name)}</strong>${item.stlBasis?`<label class="material71">Materiał <select class="input" data-stl-material="${idx}">${materialOptions(item.materialId)}</select></label>`:`<small>Materiał: ${esc(item.material || (item.details || '').split(',')[0])} (dodaj ponownie, aby zmienić)</small>`}
         <small>${dims.length===3 ? `Szerokość: ${dims[0]} mm · Długość: ${dims[1]} mm · Wysokość: ${dims[2]} mm` : 'Wymiary niedostępne'}</small>
-        <label class="material71">Kolor <select class="input" data-stl-color="${idx}">${printColorOptions(item.colorId)}</select></label>`;
+        <label class="material71">Kolor <select class="input" data-stl-color="${idx}">${printColorOptions(item.colorId,item.materialId)}</select></label>`;
     }
     function renderCart() {
       orderDoneEl.classList.add('hidden');
@@ -197,7 +200,7 @@
         item.id=item.stlBaseId+'-'+m.id;saveCart();renderCart();
       });
       cartListEl.querySelectorAll('[data-stl-color]').forEach(el=>el.onchange=()=>{
-        const item=cart[Number(el.dataset.stlColor)], color=BIN_COLORS.find(c=>c.id===el.value && CONFIG.printColors.includes(c.id));
+        const item=cart[Number(el.dataset.stlColor)], color=BIN_COLORS.find(c=>c.id===el.value && availableColors(item.materialId).includes(c.id));
         item.colorId=color?.id || ''; item.colorName=color?.name || ''; saveCart(); renderCart();
       });
       cartListEl.querySelectorAll('[data-cart-material]').forEach(el=>el.onchange=()=>{
@@ -210,7 +213,7 @@
       });
       cartListEl.querySelectorAll('[data-cart-color]').forEach(el => el.addEventListener('change', () => {
         const item=cart[Number(el.dataset.cartColor)], p=cartBinParams(item), key=el.dataset.part;
-        if(!p || !['boxId','lidId','knobId'].includes(key) || !CONFIG.printColors.includes(el.value)) return;
+        if(!p || !['boxId','lidId','knobId'].includes(key) || !availableColors(p.materialId).includes(el.value)) return;
 
         p.colors[key]=el.value;
         for(const part of ['box','lid','knob']) { const c=getBinColor(p.colors[part+'Id']); p.colors[part+'Name']=c.name; p.colors[part+'Hex']=c.swatch; }

@@ -9,10 +9,17 @@
       { id: 'red',   name: 'Czerwony', swatch: '#dc2626', hex: 0xdc2626, roughness: 0.38, metalness: 0.04 },
       { id: 'green', name: 'Zielony',  swatch: '#16a34a', hex: 0x16a34a, roughness: 0.38, metalness: 0.04 },
       { id: 'powder', name: 'Pudrowy róż', swatch: '#d99aaf', hex: 0xd99aaf, roughness: 0.42, metalness: 0.02 },
-      { id: 'pink',  name: 'Różowy',   swatch: '#ec4899', hex: 0xec4899, roughness: 0.38, metalness: 0.04 }
+      { id: 'pink',  name: 'Różowy',   swatch: '#ec4899', hex: 0xec4899, roughness: 0.38, metalness: 0.04 },
+      ...collectionTones.map(({id,name,hex})=>({
+        id, name, swatch:hex, hex:parseInt(hex.slice(1),16), roughness:0.65, metalness:0
+      }))
     ];
-    const printColorChoices = BIN_COLORS.filter(color => CONFIG.printColors.includes(color.id));
-    document.getElementById('quote-color').innerHTML=printColorChoices.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    const quoteColor = document.getElementById('quote-color');
+    function syncQuoteColors() {
+      quoteColor.innerHTML = printColorOptions(quoteColor.value || 'black',getMat().id);
+    }
+    syncQuoteColors();
+    quoteColor.addEventListener('change',()=>{ if (baseGeometry) rebuildAndAnalyze(); });
 
     const getBinColor = (id) => BIN_COLORS.find(c => c.id === id) || BIN_COLORS[0];
 
@@ -176,7 +183,7 @@
       binPopTitle.textContent = `Kolor: ${PART_LABELS[part] || part}`;
       binPopUnify.classList.toggle('hidden', binLidType === 'none');
 
-      binPopSwatches.innerHTML = printColorChoices.map(c =>
+      binPopSwatches.innerHTML = availableColors(binMaterial.value).map(getBinColor).map(c =>
         `<button type="button" class="swatch-card ${c.id === curColorId ? 'active' : ''}" data-pc="${c.id}" title="${esc(c.name)}">
           <span class="swatch-dot" style="background:${c.swatch};"></span>
           <span>${esc(c.name)}</span>
@@ -194,17 +201,12 @@
       });
 
       binPopEl.classList.remove('hidden');
-      if (matchMedia('(max-width: 640px)').matches) {
-        binPopEl.style.left = (stageEl.clientWidth - binPopEl.offsetWidth) / 2 + 'px';
-        binPopEl.style.top = (stageEl.clientHeight - binPopEl.offsetHeight) / 2 + 'px';
-        return;
-      }
-      const left = Math.max(10, Math.min(Math.max(10, (stageEl.clientWidth || 400) - 274), xPx - 132));
-      const top = (yPx - 135 > 50)
-        ? yPx - 135
-        : Math.max(52, Math.min(Math.max(52, (stageEl.clientHeight || 400) - 145), yPx + 14));
-      binPopEl.style.left = `${left}px`;
-      binPopEl.style.top = `${top}px`;
+      const small = matchMedia('(max-width: 640px)').matches;
+      const width = binPopEl.offsetWidth, height = binPopEl.offsetHeight;
+      const left = small ? (stageEl.clientWidth-width)/2 : xPx-width/2;
+      const top = small ? (stageEl.clientHeight-height)/2 : yPx-height/2;
+      binPopEl.style.left = Math.max(10, Math.min(left,stageEl.clientWidth-width-10)) + 'px';
+      binPopEl.style.top = Math.max(10, Math.min(top,stageEl.clientHeight-height-10)) + 'px';
     }
 
     document.getElementById('bin-pop-close').addEventListener('click', closeBinColorPopover);
@@ -3636,6 +3638,9 @@
         volume+=Math.abs(vol)/1000;
       }
       if(!Number.isFinite(volume)||volume<=0||!Number.isFinite(area)||area<=0)return null;
+      return printVolume(volume,area);
+    }
+    function printVolume(volume,area){
       const shell=Math.min(volume,area/100*(CONFIG.wallThicknessMm/10)*1.15);
       const eff=(shell+Math.max(0,volume-shell)*.2)*CONFIG.massSafetyFactor;
       return eff;
@@ -3688,7 +3693,7 @@
       }
       catch(error){
         document.getElementById('bin-live-price').textContent='—';document.getElementById('btn-bin-quote').disabled=true;
-        console.error('SlowPrint: błąd geometrii',error);
+        console.error('slowprints: błąd geometrii',error);
         const msg=String(error?.message||'');
         const reason=!CSG?'wasm_unavailable':msg.includes('siatki')||msg.includes('siatka')?'mesh_validation':msg.includes('manifold')?'non_manifold':'geometry_exception';
         let audit=null;try{const i=msg.indexOf('{');if(i>=0){const value=JSON.parse(msg.slice(i));audit={};for(const k of ['triangles','malformed','nonFinite','degenerate','duplicate','boundary','nonManifold','winding'])if(Number.isFinite(value[k]))audit[k]=value[k];}}catch(_){}
@@ -4226,7 +4231,7 @@
     cutEl('sp-code-copy').onclick=async()=>{const el=cutEl('sp-project-code');if(!el.value){projectStatus('Najpierw wygeneruj kod.');return;}try{await navigator.clipboard.writeText(el.value);projectStatus('Kod skopiowany.');}catch(e){el.select();projectStatus('Zaznaczony kod skopiuj ręcznie.');}};
     cutEl('sp-code-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cutEl('sp-code-load').click();}});
     cutEl('sp-code-load').onclick=()=>{try{const p=projectDecode(cutEl('sp-code-input').value.trim());cutEl('bin-settings').classList.add('advanced');document.querySelectorAll('[data-level]').forEach(b=>{b.classList.toggle('active',b.dataset.level==='advanced');b.setAttribute('aria-pressed',String(b.dataset.level==='advanced'));});applyBinParamsToUI(p);cutEl('sp-project-code').value=projectEncode(getBinParams());projectStatus(projectEncode(getBinParams())===projectEncode(p)?'Odtworzono parametry.':'Wczytano projekt; generator dostosował część parametrów do ograniczeń.');}catch(e){projectStatus('Błąd: '+e.message);}};
-    cutEl('sp-code-report').onclick=()=>{try{const blob=new Blob([localStorage.getItem('sp_project_log_1')||'[]'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='SlowPrint-raport-projektow.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){projectStatus(e.message);}};
+    cutEl('sp-code-report').onclick=()=>{try{const blob=new Blob([localStorage.getItem('sp_project_log_1')||'[]'],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='slowprints-raport-projektow.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){projectStatus(e.message);}};
 
     // Single free STL download: ALWAYS complete set side-by-side (Z-up binary STL)
     btnBinDownload.addEventListener('click', () => {
@@ -4241,7 +4246,7 @@
         if(p.lidType==='knob' && currentKnobExportGeo) parts.knob=auditProductionMesh(currentKnobExportGeo);
         const issueCount = a => a.degenerate+a.duplicate+a.boundary+a.nonManifold+a.winding+a.nonFinite+a.malformed;
         const partSummary = Object.entries(parts).map(([name,a])=>`${({body:'Pojemnik',lid:'Pokrywka',knob:'Uchwyt'})[name]}: ${issueCount(a)} (deg. ${a.degenerate}, non-manifold ${a.nonManifold})`).join('\n');
-        console.info('SlowPrint V6.72 — diagnostyka STL', r);
+        console.info('slowprints V6.72 — diagnostyka STL', r);
         if (!meshIsValid(r) || Object.values(parts).some(a=>!meshIsValid(a))) window.spReport('stl',{...r,parts},p);
         if (!r.triangles || r.malformed || r.nonFinite) {
           alert('Eksport zablokowany: pusta lub nieprawidłowa geometria.');
@@ -4254,7 +4259,7 @@
         }
         blob = new Blob([geometryToBinarySTL(setGeo)], { type: 'application/octet-stream' });
       } catch (error) {
-        console.error('SlowPrint: błąd eksportu', error);
+        console.error('slowprints: błąd eksportu', error);
         window.spReport('export',{type:error instanceof TypeError?'TypeError':'Error'},p);
         alert('Nie udało się przygotować STL.');
         return;

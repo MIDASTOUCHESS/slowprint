@@ -26,7 +26,7 @@ function verify(files, assert) {
     assert.equal(ids.size, graph.length, path);
     const org = types.Organization, site = types.WebSite, app = types.WebApplication;
     assert.equal(org.slogan, 'Twój pomysł na wymiar');
-    assert.equal(org.name, 'SlowPrint');
+    assert.equal(org.name, 'slowprints');
     assert.equal(org.url, base);
     assert.equal(org.logo, base + 'logo.png');
     assert.equal(site.inLanguage, 'pl');

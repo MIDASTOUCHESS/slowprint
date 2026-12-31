@@ -33,7 +33,7 @@
    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) return Promise.resolve(false);
    const payload={version:'V6.72',kind,details:{...details,build:'V6.72'},params:safeParams(params)};
    return fetch(endpoint,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)})
-     .then(()=>true).catch(()=>{console.warn('SlowPrint: nie udało się przesłać diagnostyki');return false;});
+     .then(()=>true).catch(()=>{console.warn('slowprints: nie udało się przesłać diagnostyki');return false;});
   } catch (_) {return Promise.resolve(false);}
  }
  window.spReport = report;

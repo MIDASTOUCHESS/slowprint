@@ -132,6 +132,17 @@
     const binMaterial=document.getElementById('bin-material');
     binMaterial.innerHTML=materialOptions('pla');
     binMaterial.addEventListener('change',()=>{
+      closeBinColorPopover();
+      const colors = availableColors(binMaterial.value);
+      const parts = binLidType === 'none' ? ['box'] : ['box','lid','knob'];
+      if (parts.some(key=>!colors.includes(binColors[key]))) {
+        binMaterial.value = 'pla';
+        alert('PETG jest dostępny w czerni i bieli. Najpierw zmień kolor modelu.');
+        return;
+      }
+      for (const key of ['lid','knob']) {
+        if (!colors.includes(binColors[key])) binColors[key] = binColors.box;
+      }
       const p=getBinParams();
       if(lastFinalModelKey && lastFinalModelKey===JSON.stringify({...p,materialId:window.spLastParams.materialId})){
         window.spLastParams=p;lastFinalModelKey=JSON.stringify(p);showLiveBinPrice(p);
@@ -141,7 +152,7 @@
       { id: 'p1', category: 'Ślusarskie', name: 'Kątownik montażowy stalowy 40×40', desc: 'Wzmocniony kątownik do konstrukcji warsztatowych i bram. Otwory Ø6 mm.', price: 18 },
       { id: 'p2', category: 'Ślusarskie', name: 'Zawias toczony Ø16 mm', desc: 'Solidny zawias spawany do furtek, bram i skrzyń narzędziowych.', price: 24 },
       { id: 'p3', category: 'Ślusarskie', name: 'Wspornik półki przemysłowy', desc: 'Malowany proszkowo wspornik pod ciężkie blaty i regały.', price: 35 },
-      { id: 'p4', catalogEnabled: true, materialLabel: 'PETG', colorLabel: 'Czarny', category: 'Uchwyty i mocowania', name: 'Uchwyt ścienny na wkrętarkę', desc: 'Wytrzymały uchwyt z PETG do organizacji warsztatu.', price: 29 },
+      { id: 'p4', catalogEnabled: false, materialLabel: 'PETG', colorLabel: 'Czarny', category: 'Uchwyty i mocowania', name: 'Uchwyt ścienny na wkrętarkę', desc: 'Wytrzymały uchwyt z PETG do organizacji warsztatu.', price: 29 },
       { id: 'p5', category: 'Części zamienne', name: 'Tuleja dystansowa (na wymiar)', desc: 'Druk z ABS+ lub PETG – podaj średnicę i wysokość w uwagach.', price: 15 }
     ];
 
