@@ -125,7 +125,6 @@ body:has(#product-view[open]) {overflow:hidden}
   body .nav-inner {padding-inline:3%}
   body .nav-btn.active::before {display:none}
   .exhibit {grid-template-columns:1fr 1.1fr}
-  .exhibit-image img {aspect-ratio:1}
   .exhibit h1 {font-size:5.7vw;margin:14px 0}
   .exhibit-copy {padding:0 12px 0 0}
   .exhibit-actions {gap:8px}
