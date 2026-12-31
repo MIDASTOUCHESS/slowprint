@@ -65,6 +65,13 @@
       item.qty=qty;
       return true;
     }
+    function cartDrawerItem(item) {
+      return !!item.stlBasis && typeof item.productCode === 'string' &&
+        /^SPD1\.[A-Za-z0-9_-]{1,512}$/.test(item.productCode) &&
+        item.stlBaseId === 'stl-drawer-' + item.productCode &&
+        item.id === item.stlBaseId + '-' + item.materialId;
+    }
+
     function cartItemAvailable(item) {
       if (!item || typeof item.id !== 'string') return false;
       const product = PRODUCTS.find(product => product.id === item.id);
@@ -72,7 +79,7 @@
         item.unitPriceGross === product.price && item.name === product.name &&
         item.materialId === product.materialId && item.colorId === product.colorId;
       if (!CONFIG.printMaterials.includes(item.materialId)) return false;
-      if (item.isExternalStl) return availableColors(item.materialId).includes(item.colorId);
+      if (item.isExternalStl || cartDrawerItem(item)) return availableColors(item.materialId).includes(item.colorId);
       const project = cartBinParams(item);
       if (!project) return false;
       const colors = [project.colors.boxId];
@@ -167,7 +174,7 @@
         return `
           <div class="cart-item">
             <div class="cart-item-info">
-              ${cartBinParams(item) ? cartBinDisplay(cartBinParams(item), idx) : item.isExternalStl ? cartExternalDisplay(item, idx) : `<strong>${esc(item.name)}</strong><small>${esc(item.details)}</small>${item.binSpec ? `<small>${esc(item.binSpec)}</small>` : ''}`}
+              ${cartBinParams(item) ? cartBinDisplay(cartBinParams(item), idx) : (item.isExternalStl || cartDrawerItem(item)) ? cartExternalDisplay(item, idx) : `<strong>${esc(item.name)}</strong><small>${esc(item.details)}</small>${item.binSpec ? `<small>${esc(item.binSpec)}</small>` : ''}`}
               <small style="color:var(--text); font-weight:600; margin-top:2px;">${lineTotal.toFixed(2)} zł brutto</small>
             </div>
             <div class="cart-item-ctrl">

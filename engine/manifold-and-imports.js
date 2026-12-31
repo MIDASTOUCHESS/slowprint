@@ -6,7 +6,21 @@
     import { createClient } from '{{ASSET:supabase-2.121.0.js}}';
 
 
-    let CSG, loadingCSG;
+    let CSG, loadingCSG, manifoldPromise;
+    function loadManifold() {
+      manifoldPromise ??= import('{{ASSET:csg-loader.js}}').then(async ({ default: create }) => {
+        const engine = await create({
+          locateFile: file => file.endsWith('.wasm') ? '{{ASSET:csg.wasm}}' : new URL(file, import.meta.url).href
+        });
+        engine.setup();
+        CSG = engine;
+        return engine;
+      }).catch(error => {
+        manifoldPromise = undefined;
+        throw error;
+      });
+      return manifoldPromise;
+    }
     async function startGenerator(){
       if(binRenderer || loadingCSG) return;
       const panel=document.querySelector('#tab-generator .calc-grid');
@@ -16,12 +30,7 @@
       status.textContent='Ładowanie generatora 3D…';
       loadingCSG=true;
       try {
-        if(!CSG){
-          const {default:create}=await import('{{ASSET:csg-loader.js}}');
-          const engine=await create({locateFile:f=>f.endsWith('.wasm')?'{{ASSET:csg.wasm}}':new URL(f,import.meta.url).href});
-          engine.setup();
-          CSG=engine;
-        }
+        await loadManifold();
         initBin3D();
         panel.inert=false;
         status.hidden=true;

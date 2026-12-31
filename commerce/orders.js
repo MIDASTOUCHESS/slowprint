@@ -67,7 +67,7 @@
       const isFreeShipping = totalGross >= FREE_SHIPPING_MIN_GROSS;
       const lines = cartSnapshot.map(i => {
         let line = `- ${i.name} (${i.details}) × ${i.qty} szt. = ${(i.unitPriceGross * i.qty).toFixed(2)} zł brutto`;
-        if (i.isExternalStl) line += ` | Kolor: ${i.colorName || 'Nie wybrano'}`;
+        if (i.isExternalStl || cartDrawerItem(i)) line += ` | Kolor: ${i.colorName || 'Nie wybrano'}`;
         if (i.binSpec) line += `\n  [PARAMETRY GENERATORA]: ${i.binSpec}`;
         if(i.productCode) line += `\n  [KOD PRODUKTU ${i.generatorVersion}]: ${i.productCode}`;
         return line;
