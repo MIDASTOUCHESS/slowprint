@@ -1209,6 +1209,11 @@
 .shipping-banner::after,.shipping-pill { display:none }
 .nav-btn.active { background:var(--text); color:var(--panel) }
 .nav-btn { color:var(--text); border-radius:30px }
+.nav-links a.nav-btn { display:inline-flex; align-items:center; text-decoration:none }
+@media(max-width:420px) {
+  .nav-links { gap:0 }
+  .nav-links .nav-btn { font-size:clamp(10px,3vw,12px); padding-inline:0.6vw }
+}
 .nav-inner { max-width:1480px; padding-inline:4% }
 @media(max-width:950px){
   .nav-inner { display:grid; grid-template-columns:1fr auto; gap:0; padding-block:4px }
@@ -1547,6 +1552,7 @@ body .wa-unread { display:none }
         <div class="nav-links">
           <button type="button" class="nav-btn" data-tab="sklep">Sklep</button>
           <button type="button" class="nav-btn" data-tab="generator">Generator 3D</button>
+          <a class="nav-btn" href="/szuflada/">Szuflada</a>
           <button type="button" class="nav-btn" data-tab="wycena">Wycena STL</button>
           <button type="button" class="nav-btn" data-tab="kontakt">Kontakt</button>
         </div>
