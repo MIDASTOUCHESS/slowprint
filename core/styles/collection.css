@@ -11,6 +11,10 @@
   .brand-logo { max-width:32vw; object-fit:contain }
   .nav-icons { gap:1px }
 }
+@media(max-width:360px) {
+  .nav-links { gap:1px }
+  .nav-btn { padding-inline:2px }
+}
 [data-theme=light] body:has(:is(#tab-start,#tab-sklep).active) { background:#fffdf9; color:#161512 }
 .app:has(#tab-start.active) { padding:0; max-width:1800px }
 #tab-start a { color:inherit }

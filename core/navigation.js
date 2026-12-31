@@ -1,7 +1,7 @@
     // =========================================================================
     // 7. ZAKŁADKI I OBSŁUGA HASH
     // =========================================================================
-    const validTabs = ['start', 'wycena', 'generator', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
+    const validTabs = ['start', 'wycena', 'generator', 'szuflady', 'sklep', 'inne-uslugi', 'kontakt', 'zamowienia'];
     const tabViews = document.querySelectorAll('.tab-view');
 
     function openTab(tabName, updateHash = true) {
