@@ -108,4 +108,5 @@ print('Built', dist)
 # Serve the exact Search Console URL without Cloudflare's clean-URL redirect.
 google_file = 'google4eab60f293797a80.html'
 (dist / google_file).write_bytes(f'google-site-verification: {google_file}'.encode())
-(dist / '_redirects').write_bytes(f'/{google_file} /{google_file[:-5]} 200\n'.encode())
+(dist / '_redirects').write_bytes(f'/{google_file} /google-verification.txt 200\n'.encode())
+(dist / 'google-verification.txt').write_bytes((dist / google_file).read_bytes())
