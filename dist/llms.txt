@@ -1,0 +1,12 @@
+# slowprints
+
+> Polska marka organizerów drukowanych w 3D. Wydruki fizyczne są płatne. Zapytanie można wysłać bez konta, a zakup potwierdzić e-mailem po ustaleniu ceny i terminu.
+
+## Oferta
+
+- [Katalog organizerów](https://slowprint.pl/katalog/): zdjęcia, opisy i wymiary modeli z PLA Matte.
+- [Sklep](https://slowprint.pl/#sklep): wybór koloru, orientacyjne ceny i koszyk. Wymaga JavaScriptu.
+- [Generator pudełek 3D](https://slowprint.pl/generator-pudelek-3d/): własne wymiary i bezpłatne pobranie projektu STL.
+- [Organizer do szuflady](https://slowprint.pl/organizer-do-szuflady/)
+- [Organizer na śrubki](https://slowprint.pl/organizer-na-srubki/)
+- [O slowprints](https://slowprint.pl/o-slowprint/)
