@@ -104,3 +104,8 @@ for source in [root / 'logo.png', *(root / page / 'index.html' for page in pages
     else:
         target.write_bytes(source.read_bytes())
 print('Built', dist)
+
+# Serve the exact Search Console URL without Cloudflare's clean-URL redirect.
+google_file = 'google4eab60f293797a80.html'
+(dist / google_file).write_bytes(f'google-site-verification: {google_file}'.encode())
+(dist / '_redirects').write_bytes(f'/{google_file} /{google_file[:-5]} 200\n'.encode())
