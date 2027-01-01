@@ -40,7 +40,7 @@
         });
       };
       const cells = spans(width, layout.map(col => col[0])).flatMap(([x, w], i) =>
-        spans(depth, layout[i].slice(1)).map(([z, d]) => ({ x, z, width: w, depth: d })));
+        spans(depth, layout[i].slice(1)).map(([z, d], j) => ({ x, z, width: w, depth: d, column: i, row: j })));
       if (cells.some(cell => cell.width < 5 || cell.depth < 5)) return null;
 
       const effectiveRadius = Math.min(radius, ...cells.map(cell => Math.min(cell.width, cell.depth) / 2 - wall));
@@ -115,7 +115,20 @@
       }
     }
 
-    function drawerScene(model) {
+    function drawerDividers(design, cell) {
+      const wall = DRAWER_WALL / 2;
+      const { x, z, width, depth, column, row } = cell;
+      const dividers = [];
+      if (column > 0) dividers.push({ axis: 'x', index: column - 1, x: x - wall, z: z + depth / 2 });
+      if (column < design.layout.length - 1) dividers.push({ axis: 'x', index: column, x: x + width + wall, z: z + depth / 2 });
+      if (row > 0) dividers.push({ axis: 'z', index: row - 1, column, x: x + width / 2, z: z - wall });
+      if (row < design.layout[column].length - 2) {
+        dividers.push({ axis: 'z', index: row, column, x: x + width / 2, z: z + depth + wall });
+      }
+      return dividers;
+    }
+
+    function drawerScene(model, pickCell, startDrag) {
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.domElement.setAttribute('aria-label', 'Obracany model organizera w szufladzie');
@@ -125,7 +138,8 @@
       const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 5000);
       const orbit = new OrbitControls(camera, renderer.domElement);
       const world = new THREE.Group();
-      scene.add(world, new THREE.HemisphereLight(0xfffaf0, 0x6a4940, 2.3));
+      const markers = new THREE.Group();
+      scene.add(world, markers, new THREE.HemisphereLight(0xfffaf0, 0x6a4940, 2.3));
       const light = new THREE.DirectionalLight(0xffefd7, 2.4);
       light.position.set(-1, 2, 1);
       const fill = new THREE.DirectionalLight(0xdee8ff, 1.45);
@@ -134,20 +148,123 @@
       const organizer = new THREE.MeshStandardMaterial({ color: 0xf06932, roughness: 0.65 });
       const cabinet = new THREE.MeshStandardMaterial({ color: 0xada6a0, roughness: 0.74 });
       const handle = new THREE.MeshStandardMaterial({ color: 0x44464b, metalness: 0.35, roughness: 0.38 });
+      const markerMaterial = new THREE.MeshBasicMaterial({ color: 0x7de3ff, depthTest: false });
+      const outlineMaterial = new THREE.LineBasicMaterial({ color: 0xfff1bd, depthTest: false });
+      const ray = new THREE.Raycaster();
+      const canvas = renderer.domElement;
       let previousSpan = 0;
       let previousDesign;
+      let print;
+      let drag;
+      let editing = false;
+      let viewportWidth = 0;
+      let viewportHeight = 0;
+
+      function aim(event) {
+        const bounds = canvas.getBoundingClientRect();
+        ray.setFromCamera(new THREE.Vector2(
+          2 * (event.clientX - bounds.left) / bounds.width - 1,
+          1 - 2 * (event.clientY - bounds.top) / bounds.height
+        ), camera);
+      }
+
+      function onDividerPlane(height) {
+        const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -height);
+        return ray.ray.intersectPlane(plane, new THREE.Vector3());
+      }
+
+      canvas.addEventListener('pointerdown', event => {
+        if (!editing || !previousDesign || drag || event.button !== 0) return;
+        aim(event);
+        const marker = ray.intersectObjects(markers.children.filter(child => child.isMesh))[0];
+        if (marker) {
+          const { divider } = marker.object.userData;
+          const level = marker.object.position.y;
+          const point = onDividerPlane(level);
+          if (!point) return;
+          const update = startDrag(divider);
+          if (update) {
+            drag = { id: event.pointerId, level, axis: divider.axis, origin: point[divider.axis], update };
+            canvas.setPointerCapture(event.pointerId);
+          }
+          return;
+        }
+        const hit = ray.intersectObjects(world.children)[0];
+        if (hit?.object !== print) return;
+        const { width, depth, cells } = previousDesign;
+        const x = hit.point.x + width / 2;
+        const z = hit.point.z + depth / 2;
+        const cell = cells.find(c => x >= c.x && x <= c.x + c.width && z >= c.z && z <= c.z + c.depth);
+        if (cell) pickCell(cell, true);
+      });
+      canvas.addEventListener('pointermove', event => {
+        if (drag?.id !== event.pointerId) return;
+        aim(event);
+        const point = onDividerPlane(drag.level);
+        if (point) drag.update(point[drag.axis] - drag.origin);
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        canvas.addEventListener(type, event => {
+          if (drag?.id === event.pointerId) drag = undefined;
+        });
+      }
+
       function draw() {
-        if (model.hidden || !model.clientWidth) return;
-        renderer.setSize(model.clientWidth, model.clientHeight, false);
-        camera.aspect = model.clientWidth / model.clientHeight;
-        camera.updateProjectionMatrix();
+        const w = model.clientWidth;
+        const h = model.clientHeight;
+        if (model.hidden || !w || !h) return;
+        if (w !== viewportWidth || h !== viewportHeight) {
+          viewportWidth = w;
+          viewportHeight = h;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          const halfFov = Math.atan(Math.tan(Math.PI / 10) / Math.min(1, camera.aspect));
+          camera.fov = THREE.MathUtils.radToDeg(2 * halfFov);
+          camera.updateProjectionMatrix();
+        }
         renderer.render(scene, camera);
       }
       orbit.addEventListener('change', draw);
       new ResizeObserver(draw).observe(model);
 
-      return design => {
-        if (previousDesign === design) { draw(); return; }
+      function resetCamera() {
+        if (!previousDesign) return;
+        const target = new THREE.Vector3(0, previousDesign.height / 3, 0);
+        camera.position.set(previousSpan * 0.52, previousSpan * 0.94, previousSpan * 1.09).add(target);
+        orbit.target.copy(target);
+        orbit.update();
+        draw();
+      }
+
+      function updateMarkers(design, cell, editMode) {
+        editing = editMode;
+        orbit.enabled = !editing;
+        model.toggleAttribute('data-edit', editing);
+        for (const marker of markers.children) marker.geometry.dispose();
+        markers.clear();
+        if (!editing || !cell) return;
+        const { width, depth, height } = design;
+        const outline = design.holes[design.cells.indexOf(cell)].map(([x, y]) =>
+          new THREE.Vector3(x - width / 2, height + 0.25, -y - depth / 2));
+        const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(outline), outlineMaterial);
+        line.renderOrder = 2;
+        markers.add(line);
+        const markerSize = Math.max(2.4, Math.min(7, previousSpan * 0.02));
+        for (const divider of drawerDividers(design, cell)) {
+          const dot = new THREE.Mesh(new THREE.SphereGeometry(markerSize, 12, 8), markerMaterial);
+          dot.position.set(divider.x - width / 2, height + markerSize, divider.z - depth / 2);
+          dot.userData.divider = divider;
+          dot.renderOrder = 3;
+          markers.add(dot);
+        }
+      }
+
+      function update(design, cell, editMode) {
+        if (previousDesign === design) {
+          updateMarkers(design, cell, editMode);
+          draw();
+          return;
+        }
         previousDesign = design;
         for (const mesh of world.children) mesh.geometry.dispose();
         world.clear();
@@ -177,7 +294,7 @@
         ].map(([x, z]) => new THREE.Vector3(x, gripY, z)), false, 'catmullrom', 0.13);
         world.add(new THREE.Mesh(new THREE.TubeGeometry(grip, 36, 2.6, 12, false), handle));
 
-        const print = new THREE.Mesh(drawerPrintGeometry(design), organizer);
+        print = new THREE.Mesh(drawerPrintGeometry(design), organizer);
         print.position.set(-width / 2, 0.05, -midZ);
         world.add(print);
         const span = Math.hypot(width + 20, depth + 32, Math.max(height, sideHeight));
@@ -192,8 +309,10 @@
         orbit.minDistance = span * 0.35;
         orbit.maxDistance = span * 5;
         orbit.update();
+        updateMarkers(design, cell, editMode);
         draw();
-      };
+      }
+      return { update, resetCamera };
     }
 
     function initDrawerPlanner() {
@@ -208,7 +327,8 @@
       const numberFormat = new Intl.NumberFormat('pl-PL', { maximumFractionDigits: 2 });
       const format = (...sizes) => sizes.map(size => numberFormat.format(size)).join(' × ') + ' mm';
       const copyPreset = index => DRAWER_PRESETS[index][1].map(column => [...column]);
-      let layout = copyPreset(Number(field('layout').value));
+      let preset = field('layout').value;
+      let layout = copyPreset(Number(preset));
       let column = 0;
       let row = 0;
       let design;
@@ -217,15 +337,62 @@
       let webglUnavailable = false;
       let exporting = false;
       let frame;
+      let editing = false;
+      const history = [];
+      const selectedCell = () => design?.cells.find(cell => cell.column === column && cell.row === row);
+      const copyLayout = () => layout.map(col => [...col]);
+      const snapshot = () => ({
+        layout: copyLayout(), column, row, preset, label: field('variant').textContent
+      });
+
+      function remember(state = snapshot()) {
+        history.push(state);
+        if (history.length > 30) history.shift();
+        field('undo').disabled = false;
+      }
+
+      function renderSelection() {
+        const cell = selectedCell();
+        const top = field('view').value === 'top';
+        const showSelection = !!cell && (editing || top);
+        field('selection').hidden = !showSelection;
+        field('orbit').setAttribute('aria-pressed', String(!editing));
+        field('edit').setAttribute('aria-pressed', String(editing));
+        field('view-tools').hidden = top;
+        field('view-help').textContent = top
+          ? 'Wybierz komorę na rzucie, aby ją podzielić lub połączyć.'
+          : editing
+            ? 'Wybierz komorę. Przeciągnij niebieski uchwyt, aby przesunąć przegrodę.'
+            : 'Przeciągnij, aby obrócić. Przewiń lub użyj dwóch palców, aby przybliżyć.';
+        for (const button of plan.children) {
+          button.setAttribute('aria-pressed', String(button.dataset.cell === `${column}:${row}`));
+        }
+        if (!showSelection) return;
+        field('selected').textContent = `Kolumna ${column + 1}, komora ${row + 1} · ${format(cell.width, cell.depth)}`;
+        field('split-cell').disabled = !splitLayout('z');
+        field('split-column').disabled = !splitLayout('x');
+        field('merge-cell').disabled = layout[column].length < 3;
+        field('merge-column').disabled = layout.length < 2;
+        field('undo').disabled = !history.length;
+      }
+
+      function selectCell(cell, pointer) {
+        column = cell.column;
+        row = cell.row;
+        updateEditor();
+        renderSelection();
+        if (pointer) renderView();
+      }
 
       function renderView() {
         const is3D = field('view').value === '3d' && !webglUnavailable;
         model.hidden = !design || !is3D;
         plan.hidden = !design || is3D;
+        renderSelection();
         if (model.hidden) return;
         try {
-          drawing ??= drawerScene(model);
-          drawing(design);
+          drawing ??= drawerScene(model, selectCell, startDividerDrag);
+          drawing.update(design, selectedCell(), editing);
         } catch {
           webglUnavailable = true;
           field('view').value = 'top';
@@ -233,6 +400,89 @@
           field('status').textContent = 'Widok 3D wymaga WebGL. Dostępny jest rzut z góry.';
           renderView();
         }
+      }
+
+      function axisLengths(axis, col) {
+        return axis === 'x'
+          ? design.cells.filter(cell => cell.row === 0).map(cell => cell.width)
+          : design.cells.filter(cell => cell.column === col).map(cell => cell.depth);
+      }
+
+      function weights(lengths) {
+        const largest = Math.max(...lengths);
+        return lengths.map(length => Math.round(1200 * length / largest) / 100);
+      }
+
+      function validateLayout(next) {
+        if (!design) return false;
+        const { width, depth, height, radius } = design;
+        return !!drawerDesign(width, depth, height, radius, next);
+      }
+
+      function splitLayout(axis) {
+        const lengths = axisLengths(axis, column);
+        const index = axis === 'x' ? column : row;
+        const half = (lengths[index] - DRAWER_WALL) / 2;
+        if (lengths.length >= 6 || half < 5) return null;
+        lengths.splice(index, 1, half, half);
+        const next = copyLayout();
+        const nextWeights = weights(lengths);
+        if (axis === 'x') {
+          next.splice(column + 1, 0, [...next[column]]);
+          next.forEach((col, i) => { col[0] = nextWeights[i]; });
+        } else {
+          next[column] = [layout[column][0], ...nextWeights];
+        }
+        return validateLayout(next) ? next : null;
+      }
+
+      function mergeCells() {
+        const lengths = axisLengths('z', column);
+        if (lengths.length < 2) return;
+        const index = Math.min(row, lengths.length - 2);
+        lengths.splice(index, 2, lengths[index] + lengths[index + 1] + DRAWER_WALL);
+        const next = copyLayout();
+        next[column] = [layout[column][0], ...weights(lengths)];
+        if (!validateLayout(next)) return;
+        remember();
+        row = index;
+        setLayout(next, 'Własny układ');
+      }
+
+      function mergeColumns() {
+        const lengths = axisLengths('x', column);
+        if (lengths.length < 2) return;
+        const index = Math.min(column, lengths.length - 2);
+        lengths.splice(index, 2, lengths[index] + lengths[index + 1] + DRAWER_WALL);
+        const next = copyLayout();
+        next.splice(index, 2, [...layout[column]]);
+        const updated = weights(lengths);
+        next.forEach((col, i) => { col[0] = updated[i]; });
+        if (!validateLayout(next)) return;
+        remember();
+        column = index;
+        setLayout(next, 'Własny układ');
+      }
+
+      function startDividerDrag({ axis, index, column: dividerColumn }) {
+        const lengths = axisLengths(axis, dividerColumn);
+        const before = snapshot();
+        const a = lengths[index];
+        const b = lengths[index + 1];
+        let saved = false;
+        return shift => {
+          if (!Number.isFinite(shift) || (!saved && Math.abs(shift) < 0.2)) return;
+          const movement = Math.min(b - 5, Math.max(5 - a, shift));
+          lengths[index] = a + movement;
+          lengths[index + 1] = b - movement;
+          const next = before.layout.map(col => [...col]);
+          const nextWeights = weights(lengths);
+          if (axis === 'x') next.forEach((col, i) => { col[0] = nextWeights[i]; });
+          else next[dividerColumn] = [before.layout[dividerColumn][0], ...nextWeights];
+          if (!validateLayout(next) || JSON.stringify(next) === JSON.stringify(layout)) return;
+          if (!saved) { remember(before); saved = true; }
+          setLayout(next, 'Własny układ');
+        };
       }
 
       function renderQuote() {
@@ -259,8 +509,11 @@
           plan.style.width = `min(calc(100% - 44px), ${380 * width / depth}px)`;
           plan.style.borderRadius = `${100 * design.outerRadius / width}% / ${100 * design.outerRadius / depth}%`;
           for (const cell of design.cells) {
-            const floor = document.createElement('div');
+            const floor = document.createElement('button');
+            floor.type = 'button';
             floor.className = 'drawer-cell';
+            floor.dataset.cell = `${cell.column}:${cell.row}`;
+            floor.setAttribute('aria-label', `Kolumna ${cell.column + 1}, komora ${cell.row + 1}: ${format(cell.width, cell.depth)}`);
             Object.assign(floor.style, {
               left: `${100 * cell.x / width}%`, top: `${100 * cell.z / depth}%`,
               width: `${100 * cell.width / width}%`, height: `${100 * cell.depth / depth}%`,
@@ -275,6 +528,7 @@
             : 'Sprawdź wymiary. Maksymalny rozmiar wydruku to 240 × 240 × 260 mm.';
         }
         renderQuote();
+        renderSelection();
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => { if (tab.classList.contains('active')) renderView(); });
       }
@@ -322,10 +576,41 @@
         updateColors();
         renderQuote();
       });
+      plan.addEventListener('click', event => {
+        const button = event.target.closest('button[data-cell]');
+        if (!button || !design) return;
+        const [col, index] = button.dataset.cell.split(':').map(Number);
+        selectCell({ column: col, row: index }, false);
+      });
+      field('orbit').addEventListener('click', () => { editing = false; renderView(); });
+      field('edit').addEventListener('click', () => { editing = true; renderView(); });
+      field('reset-view').addEventListener('click', () => drawing?.resetCamera());
+      for (const [action, axis] of [['split-cell', 'z'], ['split-column', 'x']]) {
+        field(action).addEventListener('click', () => {
+          if (!design) return;
+          const next = splitLayout(axis);
+          if (!next) return;
+          remember();
+          setLayout(next, 'Własny układ');
+        });
+      }
+      field('merge-cell').addEventListener('click', mergeCells);
+      field('merge-column').addEventListener('click', mergeColumns);
+      field('undo').addEventListener('click', () => {
+        const previous = history.pop();
+        if (!previous) return;
+        column = previous.column;
+        row = previous.row;
+        preset = previous.preset;
+        field('layout').value = preset;
+        setLayout(previous.layout, previous.label);
+      });
       field('view').addEventListener('change', renderView);
       window.addEventListener('slowprint:tab', ({ detail }) => { if (detail === 'szuflady') renderView(); });
       field('layout').addEventListener('input', () => {
+        remember();
         const index = number('layout');
+        preset = field('layout').value;
         setLayout(copyPreset(index), DRAWER_PRESETS[index][0]);
       });
       field('random').addEventListener('click', () => {
@@ -343,7 +628,10 @@
             break;
           }
         }
-        if (next) setLayout(next, 'Wylosowany układ');
+        if (next) {
+          remember();
+          setLayout(next, 'Wylosowany układ');
+        }
         else field('status').textContent = 'Sprawdź wymiary organizera lub wybierz prostszy wariant.';
       });
       for (const name of ['column', 'row']) {
@@ -351,6 +639,7 @@
           if (name === 'column') { column = Number(field(name).value); row = 0; }
           else row = Number(field(name).value);
           updateEditor();
+          renderView();
         });
       }
       for (const name of ['columns', 'rows']) {
@@ -359,6 +648,7 @@
             updateEditor();
             return;
           }
+          remember();
           const target = name === 'columns' ? layout : layout[column];
           const length = number(name) + (name === 'rows' ? 1 : 0);
           target.splice(length);
@@ -368,10 +658,12 @@
         });
       }
       field('column-size').addEventListener('input', () => {
+        remember();
         layout[column][0] = number('column-size');
         manualChange();
       });
       field('row-size').addEventListener('input', () => {
+        remember();
         layout[column][row + 1] = number('row-size');
         manualChange();
       });
@@ -416,9 +708,11 @@
           }
           if (!Array.isArray(next) || next.length < 1 || next.length > 6 ||
               !next.every(col => Array.isArray(col) && col.length >= 2 && col.length <= 7 &&
-                col.every(weight => Number.isInteger(weight) && weight >= 1 && weight <= 12)) ||
+                col.every(weight => Number.isFinite(weight) && weight >= 0.01 && weight <= 12 &&
+                  Math.abs(weight * 100 - Math.round(weight * 100)) < 1e-8)) ||
               !drawerDesign(width, depth, height, radius, next)) throw Error('Nieprawidłowy układ.');
           for (const [name, value] of Object.entries(values)) field(name).value = value;
+          history.length = 0;
           setLayout(next, 'Wczytany układ');
           field('status').textContent = 'Wczytano projekt.';
         } catch {

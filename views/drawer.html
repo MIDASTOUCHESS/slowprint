@@ -25,10 +25,10 @@
         <div class="drawer-controls">
           <label>Liczba kolumn<input type="number" id="drawer-columns" min="1" max="6" value="3"></label>
           <label>Edytowana kolumna<select id="drawer-column"></select></label>
-          <label>Szerokość kolumny (proporcja)<input type="range" id="drawer-column-size" min="1" max="12"></label>
+          <label>Szerokość kolumny (proporcja)<input type="range" id="drawer-column-size" min="0.01" max="12" step="0.01"></label>
           <label>Liczba komór w kolumnie<input type="number" id="drawer-rows" min="1" max="6"></label>
           <label>Edytowana komora<select id="drawer-row"></select></label>
-          <label>Głębokość komory (proporcja)<input type="range" id="drawer-row-size" min="1" max="12"></label>
+          <label>Głębokość komory (proporcja)<input type="range" id="drawer-row-size" min="0.01" max="12" step="0.01"></label>
         </div>
       </details>
       <details class="drawer-editor">
@@ -55,12 +55,27 @@
         <button type="button" class="tool-btn btn-primary" id="drawer-add" disabled>Dodaj do koszyka</button>
       </div>
       <p id="drawer-status" role="status"></p>
+      <div class="drawer-tools" id="drawer-view-tools" role="group" aria-label="Narzędzia widoku 3D">
+        <button type="button" class="tool-btn" id="drawer-orbit" aria-pressed="true">Obracaj</button>
+        <button type="button" class="tool-btn" id="drawer-edit" aria-pressed="false">Edytuj komory</button>
+        <button type="button" class="tool-btn" id="drawer-reset-view">Resetuj widok</button>
+      </div>
+      <p class="drawer-note" id="drawer-view-help">Przeciągnij, aby obrócić szufladę. Przewiń lub użyj dwóch palców, aby przybliżyć.</p>
+      <div id="drawer-selection" hidden>
+        <p id="drawer-selected" role="status"></p>
+        <div class="drawer-tools" role="group" aria-label="Edycja zaznaczonej komory">
+          <button type="button" class="tool-btn" id="drawer-split-cell">Podziel komorę</button>
+          <button type="button" class="tool-btn" id="drawer-split-column">Podziel kolumnę</button>
+          <button type="button" class="tool-btn" id="drawer-merge-cell" title="Połącz z sąsiednią komorą w tej samej kolumnie">Połącz komory</button>
+          <button type="button" class="tool-btn" id="drawer-merge-column" title="Połącz sąsiednie kolumny. Zachowaj podział zaznaczonej kolumny.">Połącz kolumny</button>
+          <button type="button" class="tool-btn" id="drawer-undo" disabled>Cofnij zmianę</button>
+        </div>
+      </div>
       <div class="drawer-stage">
         <div id="drawer-model" hidden></div>
-        <div id="drawer-plan" aria-hidden="true" hidden></div>
+        <div id="drawer-plan" role="group" aria-label="Komory organizera" hidden></div>
       </div>
       <p id="drawer-summary" role="status"></p>
-      <p class="drawer-note">Obracaj model przez przeciąganie. Front i uchwyt są widoczne w podglądzie szuflady.</p>
     </div>
   </div>
 </section>
@@ -79,9 +94,16 @@
   .drawer-stage { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: radial-gradient(ellipse at 42% 34%, var(--panel), var(--panel-2)); }
   #drawer-model { height: clamp(300px, 46vw, 580px); }
   #drawer-model canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  .drawer-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 10px; }
+  .drawer-tools[hidden] { display: none; }
+  .drawer-tools .tool-btn { min-height: 40px; }
+  .drawer-tools .tool-btn[aria-pressed="true"] { border-color: var(--text); background: var(--text); color: var(--panel); }
+  #drawer-model[data-edit] canvas, #drawer-model[data-edit] canvas:active { cursor: crosshair; }
   #drawer-model canvas:active { cursor: grabbing; }
   #drawer-plan { position: relative; margin: 22px auto; background: #e88750; }
-  .drawer-cell { position: absolute; background: #aa4925; box-shadow: inset 0 1px 5px #6a271c; }
+  .drawer-cell { position: absolute; border: 0; padding: 0; cursor: pointer; background: #aa4925; box-shadow: inset 0 1px 5px #6a271c; }
+  .drawer-cell[aria-pressed="true"] { background: #d97742; outline: 2px solid #fff1bd; outline-offset: -2px; }
+  #drawer-selected { margin-block: 10px 4px; font-size: .9rem; }
   .drawer-note, #drawer-summary, #drawer-status { font-size: .9rem; }
   #drawer-status:empty { margin: 0; }
   .drawer-note { color: var(--muted); }
