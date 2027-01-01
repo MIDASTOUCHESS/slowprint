@@ -60,6 +60,7 @@
         btnRefreshOrders.classList.add('hidden');
         btnOrdersLogin.classList.remove('hidden');
       }
+      document.getElementById('guest-checkout').hidden = Boolean(currentUser);
       if (activeTab === 'zamowienia') loadOrders();
     }
 

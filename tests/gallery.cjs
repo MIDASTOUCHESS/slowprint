@@ -32,9 +32,16 @@ const { chromium } = require('playwright');
       }
       if (id === '06') {
         await dialog.locator('[data-buy]').tap();
+        await page.locator('#cart-modal.open').waitFor();
+        assert.equal(await dialog.isVisible(),false);
+        await page.tap('#cart-continue');
+        await page.tap('[data-form="06"]');
         await dialog.locator('[data-tone="orange"]').tap();
         await dialog.locator('[data-wish]').tap();
         await dialog.locator('[data-buy]').tap();
+        await page.locator('#cart-modal.open').waitFor();
+        await page.tap('#close-cart');
+        continue;
       }
       await dialog.locator('[data-close]').tap();
     }

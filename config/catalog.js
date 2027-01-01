@@ -34,7 +34,7 @@ for (const model of collectionModels) {
     id: 'sp-' + model.id + '-' + tone.id,
     name: model.name + ' · ' + tone.name,
     category: model.category, dimensions: model.dimensions, desc: model.desc,
-    materialId: 'pla', colorId: tone.id, colorLabel: tone.name, price,
+    materialId: 'pla', materialLabel:'PLA Matte', colorId: tone.id, colorLabel: tone.name, price,
     catalogEnabled: price > 0 && model.size.every((edge,i)=>edge > 0 && edge <= CONFIG.bed[i])
   }));
   PRODUCTS.push(...model.variants);

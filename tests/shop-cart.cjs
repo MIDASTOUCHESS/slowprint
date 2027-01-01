@@ -11,8 +11,11 @@ const { chromium } = require('playwright');
     await page.goto('http://127.0.0.1:' + (process.env.PORT || 8000) + '/#sklep');
     const buy = page.locator('[data-buy]').first();
     const label = await buy.innerText();
-    await buy.click();
-    await buy.click();
+    for (let i=0;i<2;i++) {
+      await buy.click();
+      await page.locator('#cart-modal.open').waitFor();
+      await page.locator('#close-cart').click();
+    }
     await page.waitForFunction(text => document.querySelector('[data-buy]').innerText === text, label);
     const qty = () => page.evaluate(() => JSON.parse(localStorage.sp_cart_v2)[0].qty);
     assert.equal(await qty(), 2);

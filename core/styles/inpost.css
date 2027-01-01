@@ -1,0 +1,93 @@
+/* Basket and delivery share the gallery palette and one scroll container. */
+body:has(#cart-modal.open) {overflow:hidden}
+#cart-modal {background:rgba(12,12,11,.76)}
+#cart-modal .modal-card {
+  --gutter:clamp(16px,3vw,32px);
+  max-width:1020px; padding:0 var(--gutter) var(--gutter);
+  max-height:calc(100dvh - 40px); overscroll-behavior:contain;
+  scroll-padding-block:82px 24px; border-radius:20px
+}
+#cart-modal .modal-card:has(#cart-content.hidden) {max-width:520px}
+#cart-modal .basket-heading {
+  position:sticky; top:0; z-index:1; display:flex; align-items:center;
+  justify-content:space-between; background:var(--panel);
+  border-bottom:1px solid var(--border); padding-block:14px; margin-bottom:22px
+}
+#cart-modal .basket-heading h2 {font:800 clamp(1.3rem,3vw,1.8rem) var(--heading);letter-spacing:-.025em}
+#cart-modal :is(#close-cart,.cart-qty-btn) {width:44px; height:44px; border-radius:50%; padding:0}
+#cart-modal #cart-content {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(26px,4vw,48px)}
+#cart-modal .cart-list {max-height:none; overflow:visible}
+#cart-modal .cart-item {
+  background:none; border:none; border-bottom:1px solid var(--border);
+  padding:0 0 12px; border-radius:0; flex-wrap:wrap
+}
+#cart-modal .cart-item:last-child {border-bottom:none;padding-bottom:0}
+#cart-modal .cart-item-info {flex:1 1 190px; min-width:0; overflow-wrap:anywhere}
+#cart-modal .cart-item:has(select) .cart-item-info {flex:auto}
+#cart-modal .cart-pack {width:64px;height:64px;object-fit:cover;float:left;margin-right:12px;border-radius:10px}
+#cart-modal .cart-item-info strong {font:700 1rem var(--heading)}
+#cart-modal .cart-item-info small {font-size:.84rem;line-height:1.55}
+#cart-modal .cart-item-ctrl {margin-left:auto}
+#cart-modal .cart-qty-btn {background:var(--panel-2);font-size:1rem}
+#cart-modal .cart-total {margin:0;align-items:center;font-size:.95rem; padding:14px 0; border-bottom:none}
+#cart-modal #cart-total-gross {font:600 1.12rem var(--tech)}
+#cart-modal .cart-shipping-box {color:var(--text);line-height:1.55; margin:0}
+#cart-modal .shipping-progress-track {height:4px}
+#cart-continue {min-height:44px;font-size:.9rem}
+#order-form, #order-form fieldset {display:grid; min-width:0; gap:12px}
+#order-form {gap:18px}
+#order-form fieldset {border:0;margin:0;padding:0}
+#order-form legend {padding:0; margin-bottom:12px; font:700 1.1rem var(--heading)}
+#order-form legend span {font:600 .85rem var(--tech); color:var(--cta-accent); margin-right:6px}
+#order-form label {min-width:0; font-size:.86rem; line-height:1.45; color:var(--text)}
+#order-form .input {display:block; min-width:0; min-height:46px; margin-top:5px; font:400 1rem/1.45 Inter,sans-serif}
+#order-form .input:focus {outline:2px solid var(--cta-accent); outline-offset:0}
+#order-form .input:user-invalid {border-color:var(--danger)}
+#order-form .input::placeholder {color:var(--muted)}
+#order-form :is(.contact-grid,.inpost-options,.address-grid) {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#order-form .address-grid {grid-template-columns:112px minmax(0,1fr);margin-top:12px}
+#order-form .inpost-options label {
+  display:flex; align-items:center; gap:9px; min-height:48px; padding:10px 12px;
+  cursor:pointer; font-weight:600; border:1px solid var(--border); border-radius:12px
+}
+#order-form .inpost-options input {width:16px; height:16px; accent-color:var(--cta-accent)}
+#order-form .inpost-options label:has(:checked) {background:var(--panel-2); border-color:var(--cta-accent)}
+#inpost-point:not([hidden]) {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;gap:0 8px}
+#inpost-point a {font-size:.82rem;color:var(--text);text-underline-offset:3px;line-height:1.9}
+#ord-locker {text-transform:uppercase}
+#ord-locker::placeholder {text-transform:none}
+#order-form .inpost-summary {font-size:.9rem; border-top:1px solid var(--border);padding-top:14px}
+#order-form .inpost-summary div {display:flex;flex-wrap:wrap;gap:5px 12px;justify-content:space-between}
+#order-form :is(.disclaimer,#inpost-quote,small) {display:block; font-size:.8rem; color:var(--muted); line-height:1.5}
+#order-form [hidden] {display:none!important}
+#order-form :is(#inpost-quote,small) {margin-top:6px}
+#order-form button[type=submit] {
+  width:100%; min-height:50px; border-radius:30px; background:var(--text); color:var(--bg);
+  border:0; font:700 .95rem var(--heading); padding:12px; white-space:normal
+}
+#order-form button[type=submit]:hover:not(:disabled) {background:var(--cta-accent);color:var(--bg-canvas)}
+#order-form button[type=submit]:disabled {opacity:.55;cursor:progress}
+#cart-modal #order-done {overflow-wrap:anywhere}
+#cart-modal #done-mailto-btn {white-space:normal}
+@media(min-width:881px){
+  #cart-modal .basket-overview {position:sticky;top:94px;align-self:start;max-height:calc(100dvh - 176px);overflow:auto;padding-right:6px}
+}
+@media(max-width:880px){
+  #cart-modal .modal-card {max-width:560px}
+  #cart-modal #cart-content {grid-template-columns:minmax(0,1fr);gap:20px}
+  #cart-modal .basket-heading {margin-bottom:16px;padding-block:9px}
+}
+@media(max-width:540px){
+  #cart-modal {padding:0;align-items:flex-end}
+  #cart-modal .modal-card {
+    border-radius:18px 18px 0 0;max-height:calc(100dvh - env(safe-area-inset-top) - 6px);
+    padding-bottom:calc(var(--gutter) + env(safe-area-inset-bottom))
+  }
+  #order-form .contact-grid {grid-template-columns:minmax(0,1fr)}
+  #order-form .inpost-options label {font-size:.82rem;padding-inline:8px;gap:6px}
+}
+@media(max-height:440px){
+  #cart-modal .basket-heading, #cart-modal .basket-overview {position:static;max-height:none}
+}
+#order-form .guest-checkout {font-size:.92rem;line-height:1.5;color:var(--muted);margin:0}
+#order-form .guest-checkout strong {font-size:1.1rem;color:var(--text)}

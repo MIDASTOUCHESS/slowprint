@@ -23,6 +23,13 @@
       const missing = Math.max(0, FREE_SHIPPING_MIN_GROSS - totalGross);
       const pct = Math.min(100, (totalGross / FREE_SHIPPING_MIN_GROSS) * 100);
 
+      if (cart.some(i=>i.manualQuote===true) && missing>0) {
+        cartShippingBoxEl.classList.remove('free');
+        cartShippingFillEl.style.width = pct.toFixed(1)+'%';
+        promoBarTextEl.textContent = cartShippingTextEl.textContent =
+          'Darmowa dostawa od ' + FREE_SHIPPING_MIN_GROSS + ' zł po potwierdzeniu wyceny.';
+        return;
+      }
       if (totalGross <= 0) promoBarTextEl.textContent = `Wysyłka 0 zł dla zamówień od ${FREE_SHIPPING_MIN_GROSS} zł brutto!`;
       else if (missing > 0) promoBarTextEl.textContent = `Do darmowej wysyłki brakuje tylko ${missing.toFixed(2)} zł brutto (minimum ${FREE_SHIPPING_MIN_GROSS} zł)!`;
       else promoBarTextEl.textContent = `Gratulacje! Twój koszyk kwalifikuje się do DARMOWEJ WYSYŁKI (0 zł)!`;
@@ -30,7 +37,7 @@
       cartShippingFillEl.style.width = `${pct.toFixed(1)}%`;
       if (missing <= 0 && totalGross > 0) {
         cartShippingBoxEl.classList.add('free');
-        cartShippingTextEl.innerHTML = '<strong>Masz darmową wysyłkę (0 zł)!</strong> Zamówienie przekracza 250 zł brutto.';
+        cartShippingTextEl.innerHTML = '<strong>Masz darmową wysyłkę (0 zł)!</strong> Wartość produktów wynosi co najmniej 250 zł brutto.';
       } else {
         cartShippingBoxEl.classList.remove('free');
         cartShippingTextEl.innerHTML = `Do <strong>darmowej wysyłki</strong> brakuje <strong>${missing.toFixed(2)} zł brutto</strong> (próg: ${FREE_SHIPPING_MIN_GROSS} zł brutto).`;
@@ -76,9 +83,11 @@
       if (!item || typeof item.id !== 'string') return false;
       const product = PRODUCTS.find(product => product.id === item.id);
       if (product) return product.catalogEnabled === true &&
+        (item.manualQuote===true)===(product.manualQuote===true) &&
+        !item.isExternalStl && !item.binSpec && !item.stlBasis && !item.quoteVolume &&
         item.unitPriceGross === product.price && item.name === product.name &&
         item.materialId === product.materialId && item.colorId === product.colorId;
-      if (!CONFIG.printMaterials.includes(item.materialId)) return false;
+      if (item.manualQuote || !CONFIG.printMaterials.includes(item.materialId)) return false;
       if (item.isExternalStl || cartDrawerItem(item)) return availableColors(item.materialId).includes(item.colorId);
       const project = cartBinParams(item);
       if (!project) return false;
@@ -108,12 +117,13 @@
     function addShopProduct(button, id) {
       const item = PRODUCTS.find(product => product.id === id);
       if (!item?.catalogEnabled) return;
-      button.dataset.label ??= button.textContent;
-      clearTimeout(button.feedbackTimer);
-      button.textContent = button.dataset.label;
-      if (!addToCart({ id, name: item.name, details: item.category + " · PLA Matte · " + item.dimensions, materialId:item.materialId, colorId:item.colorId, unitPriceGross: item.price, qty: 1 })) return;
-      button.textContent = '✓ Dodano';
-      button.feedbackTimer = setTimeout(() => { button.textContent = button.dataset.label; }, 900);
+      const details = [item.category,item.materialLabel,item.dimensions].join(' · ');
+      if (!addToCart({ id, name:item.name, details, materialId:item.materialId,
+        colorId:item.colorId, unitPriceGross:item.price, qty:1,
+        ...(item.manualQuote ? {manualQuote:true} : {}) })) return;
+      if (productView.open) productView.close();
+      wishlistModal.classList.remove('open');
+      openBasket(button);
     }
 
     function cartBinParams(item) {
@@ -157,6 +167,7 @@
     function renderCart() {
       orderDoneEl.classList.add('hidden');
       for(const item of cart) if(item.stlBasis) setCartQty(item,item.qty);
+      updateInpostSummary();
       saveCart();
       if (cart.length === 0) {
         cartEmptyEl.classList.remove('hidden');
@@ -171,11 +182,13 @@
       cartListEl.innerHTML = cart.map((item, idx) => {
         const lineTotal = Math.round(item.unitPriceGross * item.qty*100)/100;
         totalGross += lineTotal;
+        const product = PRODUCTS.find(p=>p.id===item.id && p.catalogEnabled);
         return `
           <div class="cart-item">
             <div class="cart-item-info">
+              ${product?.image ? `<img class="cart-pack" width="64" height="64" alt="" src="${product.image}">` : ''}
               ${cartBinParams(item) ? cartBinDisplay(cartBinParams(item), idx) : (item.isExternalStl || cartDrawerItem(item)) ? cartExternalDisplay(item, idx) : `<strong>${esc(item.name)}</strong><small>${esc(item.details)}</small>${item.binSpec ? `<small>${esc(item.binSpec)}</small>` : ''}`}
-              <small style="color:var(--text); font-weight:600; margin-top:2px;">${lineTotal.toFixed(2)} zł brutto</small>
+              <small style="color:var(--text); font-weight:600; margin-top:2px;">${item.manualQuote ? 'Do wyceny' : lineTotal.toFixed(2)+' zł brutto'}</small>
             </div>
             <div class="cart-item-ctrl">
               <button type="button" class="cart-qty-btn" data-dec="${idx}" aria-label="Zmniejsz ilość">−</button>
@@ -187,7 +200,9 @@
         `;
       }).join('');
 
-      cartTotalGrossEl.textContent = `${totalGross.toFixed(2)} zł brutto`;
+      const manual = cart.some(i=>i.manualQuote===true);
+      cartTotalGrossEl.textContent = manual && !totalGross ? 'Do wyceny' :
+        totalGross.toFixed(2) + ' zł brutto' + (manual ? ' + wycena' : '');
       updateShippingUI();
 
       function commitVariant(item,p){
@@ -234,17 +249,36 @@
       cartListEl.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => { cart.splice(Number(b.dataset.del), 1); saveCart(); renderCart(); }));
     }
 
-    document.getElementById('open-cart').addEventListener('click', () => {
+    const cartTrigger = document.getElementById('open-cart');
+    let cartReturnTo;
+    function openBasket(trigger) {
+      cartReturnTo = trigger?.closest('#product-view') ?
+        productsGridEl.querySelector('[data-form="'+productView.dataset.id+'"]') : trigger;
       document.getElementById('order-status').classList.add('hidden');
       renderCart();
       if (currentUser && !document.getElementById('ord-email').value) {
         document.getElementById('ord-email').value = currentUser.email || '';
       }
       cartModal.classList.add('open');
+      cartModal.querySelectorAll('.modal-card,.basket-overview').forEach(el=>el.scrollTop=0);
+      document.getElementById('close-cart').focus({preventScroll:true});
+    }
+    function closeBasket() {
+      cartModal.classList.remove('open');
+      const target = cartReturnTo?.getClientRects().length ? cartReturnTo : cartTrigger;
+      target.focus({preventScroll:true});
+    }
+    cartTrigger.addEventListener('click', () => openBasket(cartTrigger));
+    document.getElementById('close-cart').addEventListener('click', closeBasket);
+    document.getElementById('done-close-btn').addEventListener('click', closeBasket);
+    cartModal.addEventListener('click', e => { if (e.target === cartModal) closeBasket(); });
+    cartModal.addEventListener('keydown', e => {
+      if (e.key!=='Tab' || termsModal.classList.contains('open')) return;
+      const fields = [...cartModal.querySelectorAll('button,a[href],input,textarea,select')]
+        .filter(el=>!el.disabled && el.tabIndex>=0 && el.getClientRects().length);
+      if (e.shiftKey && e.target===fields[0]) { e.preventDefault(); fields.at(-1)?.focus(); }
+      if (!e.shiftKey && e.target===fields.at(-1)) { e.preventDefault(); fields[0]?.focus(); }
     });
-    document.getElementById('close-cart').addEventListener('click', () => cartModal.classList.remove('open'));
-    document.getElementById('done-close-btn').addEventListener('click', () => cartModal.classList.remove('open'));
-    cartModal.addEventListener('click', e => { if (e.target === cartModal) cartModal.classList.remove('open'); });
 
     function openTerms() { termsModal.classList.add('open'); }
     function closeTerms() { termsModal.classList.remove('open'); }
@@ -259,7 +293,7 @@
         if (termsModal.classList.contains('open')) closeTerms();
         else if (authModal.classList.contains('open')) authModal.classList.remove('open');
         else if (wishlistModal.classList.contains('open')) wishlistModal.classList.remove('open');
-        else if (cartModal.classList.contains('open')) cartModal.classList.remove('open');
+        else if (cartModal.classList.contains('open')) closeBasket();
         else {
           accountDropdown.classList.remove('open');
           document.getElementById('wa-popup').classList.remove('open');
