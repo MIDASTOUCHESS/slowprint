@@ -26,6 +26,12 @@ for path in sorted((root / 'engine/static').iterdir()):
 def read(name):
     return (root / name).read_text(encoding='utf-8')
 
+for icon in ("favicon.ico", "slowprints-192.png"):
+    (dist / icon).write_bytes((root / "core" / icon).read_bytes())
+
+def add_icons(page):
+    return page.replace("</head>", '<link rel="icon" type="image/png" sizes="192x192" href="/slowprints-192.png">\n<link rel="apple-touch-icon" href="/slowprints-192.png">\n</head>')
+
 html = re.sub(r'\{\{FILE:([^}]+)\}\}', lambda m: read(m[1]), read('index.template.html'))
 html = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], html)
 styles = re.findall(r'<style>(.*?)</style>', html, re.S)
@@ -36,7 +42,7 @@ module = re.search(r'<script type="module">(.*?)</script>', html, re.S)
 js = emit('app.js', module[1].encode())
 html = html.replace(module[0], f'<script type="module" src="{js}"></script>')
 (dist / '_headers').write_bytes((root / 'core/_headers').read_bytes())
-(dist / 'index.html').write_bytes(html.encode())
+(dist / 'index.html').write_bytes(add_icons(html).encode())
 # Publish only the linked pages and their public media.
 pages = ['o-slowprint', 'generator-pudelek-3d', 'organizer-do-szuflady', 'organizer-na-srubki']
 # Keep the public, script-free collection in sync with the shop's model data.
@@ -100,7 +106,7 @@ for source in [root / 'logo.png', *(root / page / 'index.html' for page in pages
         theme = read('core/styles/fonts.css') + read('core/styles/editorial.css')
         page_html = page_html.replace('</head>', '<style>' + theme + '</style></head>')
         page_html = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], page_html)
-        target.write_bytes(page_html.encode('utf-8'))
+        target.write_bytes(add_icons(page_html).encode('utf-8'))
     else:
         target.write_bytes(source.read_bytes())
 print('Built', dist)
