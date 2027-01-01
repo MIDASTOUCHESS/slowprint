@@ -67,6 +67,9 @@ def render_collection(template):
     return template.replace('{{CATALOG_CARDS}}', '\n'.join(cards)).replace('{{CATALOG_JSON}}', data)
 
 pages.append('katalog')
+# Public IndexNow domain verification file.
+indexnow_key = 'b634810445d4a210fd561925689239c8'
+(dist / (indexnow_key + '.txt')).write_bytes(indexnow_key.encode())
 (dist / 'robots.txt').write_bytes((root / 'core/robots.txt').read_bytes())
 links = [base] + [base + page + '/' for page in pages]
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
