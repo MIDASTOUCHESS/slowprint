@@ -100,7 +100,7 @@ document.getElementById('tab-sklep').addEventListener('click',e=>{
 });
 productView.addEventListener('close',()=>{
   renderShop();
-  productsGridEl.querySelector('[data-form="'+productView.dataset.id+'"]')?.focus({preventScroll:true});
+  if (!cartModal.classList.contains('open')) productsGridEl.querySelector('[data-form="'+productView.dataset.id+'"]')?.focus({preventScroll:true});
   productView.replaceChildren();
 });
 window.addEventListener('slowprint:tab',()=>productView.close());

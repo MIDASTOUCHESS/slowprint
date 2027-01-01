@@ -58,7 +58,7 @@
             <div class="cart-item">
               <div class="cart-item-info">
                 <strong>${esc(p.name)}</strong>
-                <small>${esc(p.category)} · ${p.price.toFixed(2)} zł brutto</small>
+                <small>${esc(p.category)} · ${p.manualQuote ? 'Do wyceny' : p.price.toFixed(2)+' zł brutto'}</small>
               </div>
               <div class="cart-item-ctrl">
                 <button type="button" class="tool-btn btn-primary" data-wish-buy="${esc(p.id)}" style="padding:5px 9px; font-size:0.78rem;">+ Koszyk</button>

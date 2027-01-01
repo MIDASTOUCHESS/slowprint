@@ -1631,6 +1631,100 @@ body:has(#product-view[open]) {overflow:hidden}
 .shipping-progress-track .shipping-progress-fill {background:var(--cta-accent)}
 #tab-sklep .image-modes button:hover,#tab-sklep #cat-filters button:hover {border-color:var(--cta-accent)}
 #tab-start .room-heading a {display:inline-flex;align-items:center;gap:7px;min-height:44px}
+
+/* Basket and delivery share the gallery palette and one scroll container. */
+body:has(#cart-modal.open) {overflow:hidden}
+#cart-modal {background:rgba(12,12,11,.76)}
+#cart-modal .modal-card {
+  --gutter:clamp(16px,3vw,32px);
+  max-width:1020px; padding:0 var(--gutter) var(--gutter);
+  max-height:calc(100dvh - 40px); overscroll-behavior:contain;
+  scroll-padding-block:82px 24px; border-radius:20px
+}
+#cart-modal .modal-card:has(#cart-content.hidden) {max-width:520px}
+#cart-modal .basket-heading {
+  position:sticky; top:0; z-index:1; display:flex; align-items:center;
+  justify-content:space-between; background:var(--panel);
+  border-bottom:1px solid var(--border); padding-block:14px; margin-bottom:22px
+}
+#cart-modal .basket-heading h2 {font:800 clamp(1.3rem,3vw,1.8rem) var(--heading);letter-spacing:-.025em}
+#cart-modal :is(#close-cart,.cart-qty-btn) {width:44px; height:44px; border-radius:50%; padding:0}
+#cart-modal #cart-content {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(26px,4vw,48px)}
+#cart-modal .cart-list {max-height:none; overflow:visible}
+#cart-modal .cart-item {
+  background:none; border:none; border-bottom:1px solid var(--border);
+  padding:0 0 12px; border-radius:0; flex-wrap:wrap
+}
+#cart-modal .cart-item:last-child {border-bottom:none;padding-bottom:0}
+#cart-modal .cart-item-info {flex:1 1 190px; min-width:0; overflow-wrap:anywhere}
+#cart-modal .cart-item:has(select) .cart-item-info {flex:auto}
+#cart-modal .cart-pack {width:64px;height:64px;object-fit:cover;float:left;margin-right:12px;border-radius:10px}
+#cart-modal .cart-item-info strong {font:700 1rem var(--heading)}
+#cart-modal .cart-item-info small {font-size:.84rem;line-height:1.55}
+#cart-modal .cart-item-ctrl {margin-left:auto}
+#cart-modal .cart-qty-btn {background:var(--panel-2);font-size:1rem}
+#cart-modal .cart-total {margin:0;align-items:center;font-size:.95rem; padding:14px 0; border-bottom:none}
+#cart-modal #cart-total-gross {font:600 1.12rem var(--tech)}
+#cart-modal .cart-shipping-box {color:var(--text);line-height:1.55; margin:0}
+#cart-modal .shipping-progress-track {height:4px}
+#cart-continue {min-height:44px;font-size:.9rem}
+#order-form, #order-form fieldset {display:grid; min-width:0; gap:12px}
+#order-form {gap:18px}
+#order-form fieldset {border:0;margin:0;padding:0}
+#order-form legend {padding:0; margin-bottom:12px; font:700 1.1rem var(--heading)}
+#order-form legend span {font:600 .85rem var(--tech); color:var(--cta-accent); margin-right:6px}
+#order-form label {min-width:0; font-size:.86rem; line-height:1.45; color:var(--text)}
+#order-form .input {display:block; min-width:0; min-height:46px; margin-top:5px; font:400 1rem/1.45 Inter,sans-serif}
+#order-form .input:focus {outline:2px solid var(--cta-accent); outline-offset:0}
+#order-form .input:user-invalid {border-color:var(--danger)}
+#order-form .input::placeholder {color:var(--muted)}
+#order-form :is(.contact-grid,.inpost-options,.address-grid) {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#order-form .address-grid {grid-template-columns:112px minmax(0,1fr);margin-top:12px}
+#order-form .inpost-options label {
+  display:flex; align-items:center; gap:9px; min-height:48px; padding:10px 12px;
+  cursor:pointer; font-weight:600; border:1px solid var(--border); border-radius:12px
+}
+#order-form .inpost-options input {width:16px; height:16px; accent-color:var(--cta-accent)}
+#order-form .inpost-options label:has(:checked) {background:var(--panel-2); border-color:var(--cta-accent)}
+#inpost-point:not([hidden]) {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;gap:0 8px}
+#inpost-point a {font-size:.82rem;color:var(--text);text-underline-offset:3px;line-height:1.9}
+#ord-locker {text-transform:uppercase}
+#ord-locker::placeholder {text-transform:none}
+#order-form .inpost-summary {font-size:.9rem; border-top:1px solid var(--border);padding-top:14px}
+#order-form .inpost-summary div {display:flex;flex-wrap:wrap;gap:5px 12px;justify-content:space-between}
+#order-form :is(.disclaimer,#inpost-quote,small) {display:block; font-size:.8rem; color:var(--muted); line-height:1.5}
+#order-form [hidden] {display:none!important}
+#order-form :is(#inpost-quote,small) {margin-top:6px}
+#order-form button[type=submit] {
+  width:100%; min-height:50px; border-radius:30px; background:var(--text); color:var(--bg);
+  border:0; font:700 .95rem var(--heading); padding:12px; white-space:normal
+}
+#order-form button[type=submit]:hover:not(:disabled) {background:var(--cta-accent);color:var(--bg-canvas)}
+#order-form button[type=submit]:disabled {opacity:.55;cursor:progress}
+#cart-modal #order-done {overflow-wrap:anywhere}
+#cart-modal #done-mailto-btn {white-space:normal}
+@media(min-width:881px){
+  #cart-modal .basket-overview {position:sticky;top:94px;align-self:start;max-height:calc(100dvh - 176px);overflow:auto;padding-right:6px}
+}
+@media(max-width:880px){
+  #cart-modal .modal-card {max-width:560px}
+  #cart-modal #cart-content {grid-template-columns:minmax(0,1fr);gap:20px}
+  #cart-modal .basket-heading {margin-bottom:16px;padding-block:9px}
+}
+@media(max-width:540px){
+  #cart-modal {padding:0;align-items:flex-end}
+  #cart-modal .modal-card {
+    border-radius:18px 18px 0 0;max-height:calc(100dvh - env(safe-area-inset-top) - 6px);
+    padding-bottom:calc(var(--gutter) + env(safe-area-inset-bottom))
+  }
+  #order-form .contact-grid {grid-template-columns:minmax(0,1fr)}
+  #order-form .inpost-options label {font-size:.82rem;padding-inline:8px;gap:6px}
+}
+@media(max-height:440px){
+  #cart-modal .basket-heading, #cart-modal .basket-overview {position:static;max-height:none}
+}
+#order-form .guest-checkout {font-size:.92rem;line-height:1.5;color:var(--muted);margin:0}
+#order-form .guest-checkout strong {font-size:1.1rem;color:var(--text)}
 </style></head>
 <body>
   <div id="load-error" role="alert" hidden>Działa tylko nawigacja. Odśwież stronę, aby uruchomić pozostałe funkcje. <button type="button" onclick="location.reload()">Odśwież stronę</button></div>
@@ -1767,6 +1861,7 @@ body:has(#product-view[open]) {overflow:hidden}
   </div>
   <div class="gallery-faq">
     <h2>Warto wiedzieć</h2>
+    <details><summary>Jak zamówić bez konta?</summary><p>Dodaj produkt do koszyka, wpisz dane kontaktowe i wybierz Paczkomat lub kuriera InPost. Wyślij zapytanie. Otrzymasz e-mailem cenę z dostawą i termin realizacji. Zamówienie potwierdzisz w odpowiedzi na tę wiadomość.</p></details>
     <details><summary>Czy mogę pobrać swój projekt za darmo?</summary><p>Tak. W generatorze wybierz „Pobierz STL”. Plik pobierzesz bez zakładania konta. Gotowe wzory ze sklepu są dostępne jako wydruki.</p></details>
     <details><summary>Jak wybrać kolor organizera?</summary><p>Otwórz model w sklepie i wybierz jedną z sześciu próbek PLA Matte. Zobaczysz kształt wydruku w wybranym kolorze. Odcień może się różnić w zależności od ekranu i partii filamentu.</p></details>
     <details><summary>Co dostanę w przesyłce?</summary><p>Sam organizer w wybranym kolorze. Wizualizacje pokazują przykładowe aranżacje. Akcesoria służą do pokazania zastosowania.</p></details>
@@ -2339,7 +2434,7 @@ body:has(#product-view[open]) {overflow:hidden}
   <header class="shop-intro">
     <div class="eyebrow">Kolekcja slowprints</div>
     <h1 id="shop-ready-heading">Wszystko na swoim miejscu.</h1>
-    <p>Wybierz model i kolor druku. Ceny są szacunkowe. Potwierdzimy je przed realizacją.</p>
+    <p>Wybierz model i kolor. Zamówisz bez konta, z dostawą InPost. Ceny są orientacyjne.</p>
   </header>
   <div id="cat-filters" aria-label="Kategorie"></div>
   <div id="products-grid"></div>
@@ -2660,8 +2755,8 @@ body:has(#product-view[open]) {overflow:hidden}
   <!-- MODAL KOSZYKA -->
   <div class="modal-bg" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 id="cart-modal-title" style="font-size:1.2rem;">Twój koszyk</h2>
+      <div class="basket-heading">
+        <h2 id="cart-modal-title">Twój koszyk</h2>
         <button type="button" id="close-cart" class="tool-btn" aria-label="Zamknij koszyk">✕</button>
       </div>
 
@@ -2669,11 +2764,11 @@ body:has(#product-view[open]) {overflow:hidden}
         Koszyk jest pusty. Dodaj produkty ze sklepu lub wyceniony plik STL.
       </div>
 
-      <div id="order-done" class="order-done-box hidden">
-        <h3>Wycena wysłana do weryfikacji!</h3>
+      <div id="order-done" class="order-done-box hidden" tabindex="-1" role="status">
+        <h3>Zapytanie wysłane</h3>
         <p>Numer Twojego zgłoszenia: <strong id="done-order-id">SP-0000</strong></p>
         <p id="done-stl-hint" style="color:var(--muted); font-size:0.84rem;">
-          Potwierdzenie otrzymasz do 24h.
+          Zachowaj numer zgłoszenia.
         </p>
         <a id="done-mailto-btn" href="mailto:kontakt@slowprint.pl" class="tool-btn btn-primary" style="padding:12px; width:100%;">
           Wyślij plik STL na kontakt@slowprint.pl
@@ -2682,52 +2777,80 @@ body:has(#product-view[open]) {overflow:hidden}
       </div>
 
       <div id="cart-content" class="hidden">
-        <div id="cart-shipping-box" class="cart-shipping-box">
-          <div id="cart-shipping-text">Do darmowej wysyłki brakuje 250.00 zł brutto.</div>
-          <div class="shipping-progress-track">
-            <div id="cart-shipping-fill" class="shipping-progress-fill"></div>
+        <section class="basket-overview" aria-label="Produkty i koszty">
+          <div class="cart-list" id="cart-list"></div>
+          <div class="cart-total" aria-live="polite">
+            <span>Produkty</span>
+            <strong id="cart-total-gross"></strong>
           </div>
-        </div>
+          <div class="cart-shipping-box" id="cart-shipping-box">
+            <div id="cart-shipping-text"></div>
+            <div class="shipping-progress-track" aria-hidden="true">
+              <div id="cart-shipping-fill" class="shipping-progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="link-btn" id="cart-continue">← Kontynuuj zakupy</button>
+        </section>
 
-        <div class="cart-list" id="cart-list"></div>
-
-        <div class="cart-total">
-          <span style="color:var(--muted);">Szacowana suma:</span>
-          <div style="text-align:right;">
-            <strong id="cart-total-gross" style="font-size:1.35rem;">0.00 zł brutto</strong>
+        <form id="order-form" autocomplete="on">
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="guest-checkout" id="guest-checkout"><strong>Zakupy bez konta</strong><br>Wyślij zapytanie jako gość. Zamówienie potwierdzisz e-mailem po otrzymaniu ceny i terminu.</p>
+          <fieldset>
+            <legend><span>01</span> Dane kontaktowe</legend>
+            <label>Imię i nazwisko
+              <input type="text" id="ord-name" name="name" class="input" required maxlength="120" autocomplete="name" placeholder="Jan Kowalski" />
+            </label>
+            <div class="contact-grid">
+              <label>E-mail
+                <input type="email" id="ord-email" name="email" class="input" required maxlength="254" autocomplete="email" placeholder="jan@example.com" />
+              </label>
+              <label>Telefon
+                <input type="tel" id="ord-phone" name="tel" class="input" required maxlength="20" autocomplete="tel" placeholder="+48 500 000 000" />
+              </label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><span>02</span> Dostawa InPost</legend>
+            <div class="inpost-options">
+              <label><input id="inpost-locker" type="radio" name="inpost" value="locker" checked required />Paczkomat</label>
+              <label><input id="inpost-courier" type="radio" name="inpost" value="courier" />Kurier</label>
+            </div>
+            <div id="inpost-point">
+              <label for="ord-locker">Kod Paczkomatu</label>
+              <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener noreferrer" aria-label="Znajdź Paczkomat w nowej karcie">Znajdź na mapie ↗</a>
+              <input type="text" id="ord-locker" name="locker" class="input" required maxlength="15" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="np. WAW01M" />
+            </div>
+            <div id="inpost-address" hidden>
+              <label>Ulica i numer domu lub mieszkania
+                <input type="text" id="ord-street" name="street" class="input" maxlength="160" autocomplete="shipping address-line1" required disabled placeholder="np. Długa 10/2" />
+              </label>
+              <div class="address-grid">
+                <label>Kod pocztowy
+                  <input type="text" id="ord-postcode" name="postcode" class="input" maxlength="6" inputmode="numeric" autocomplete="shipping postal-code" placeholder="00-001" required disabled />
+                </label>
+                <label>Miejscowość
+                  <input type="text" id="ord-city" name="city" class="input" maxlength="100" autocomplete="shipping address-level2" required disabled />
+                </label>
+              </div>
+            </div>
+          </fieldset>
+          <label id="cart-stl-link" hidden>Link do pliku STL (opcjonalnie)
+            <input type="url" id="ord-link" name="stl_link" class="input" autocomplete="off" disabled placeholder="https://…" />
+            <small>Plik możesz też dosłać e-mailem po wysłaniu zapytania.</small>
+          </label>
+          <label>Uwagi do wyceny (opcjonalnie)
+            <textarea id="ord-notes" name="notes" class="input" rows="2" maxlength="1500" autocomplete="off" placeholder="Co jeszcze powinniśmy wiedzieć?"></textarea>
+          </label>
+          <div class="inpost-summary" aria-live="polite">
+            <div><span id="inpost-method"></span><strong id="inpost-cost"></strong></div>
+            <p id="inpost-quote" hidden></p>
           </div>
-        </div>
-
-        <form id="order-form" autocomplete="on" style="display:flex; flex-direction:column; gap:10px;">
-          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <div>
-            <label class="field-label" for="ord-name">Imię i nazwisko *</label>
-            <input type="text" id="ord-name" name="name" class="input" required autocomplete="name" placeholder="Jan Kowalski" />
-          </div>
-          <div>
-            <label class="field-label" for="ord-email">E-mail *</label>
-            <input type="email" id="ord-email" name="email" class="input" required autocomplete="email" placeholder="jan@example.com" />
-          </div>
-          <div>
-            <label class="field-label" for="ord-phone">Telefon</label>
-            <input type="tel" id="ord-phone" name="tel" class="input" autocomplete="tel" placeholder="+48 500 000 000" />
-          </div>
-          <div>
-            <label class="field-label" for="ord-link">Link HTTP lub HTTPS do własnego pliku STL (opcjonalny)</label>
-            <input type="url" id="ord-link" name="stl_link" class="input" autocomplete="off" placeholder="https://..." />
-          </div>
-          <div>
-            <label class="field-label" for="ord-notes">Uwagi do wyceny</label>
-            <textarea id="ord-notes" name="notes" rows="2" autocomplete="off" placeholder="Dodatkowe informacje..."></textarea>
-          </div>
-          <button type="submit" class="tool-btn btn-ok" style="padding:12px; font-size:0.95rem;">
-            Wyślij zgłoszenie do wyceny
-          </button>
+          <button type="submit" class="tool-btn btn-ok">Wyślij zapytanie o wycenę <span aria-hidden="true">→</span></button>
           <p class="disclaimer">
-            Formularz wysyła zgłoszenie do ręcznej wyceny. Płatność nie jest pobierana. Dla pojemników z generatora wszystkie wymiary wysyłają się automatycznie. Własny plik STL możesz dosłać na <strong>kontakt@slowprint.pl</strong>.
-            Wysyłając zapytanie, akceptujesz <button type="button" id="open-terms-cart" class="link-btn">Regulamin serwisu</button>.
+            Wysłanie zapytania jest bezpłatne.
+            Wysyłając zapytanie, akceptujesz <button type="button" id="open-terms-cart" class="link-btn">regulamin serwisu</button>.
           </p>
-          <div id="order-status" class="status-msg hidden"></div>
+          <div id="order-status" role="status" class="status-msg hidden"></div>
         </form>
       </div>
     </div>
@@ -2813,7 +2936,8 @@ body:has(#product-view[open]) {overflow:hidden}
       document.removeEventListener('submit',preventEarlySubmit,true);
     },{once:true});
 </script>
-  <script type="module" src="/assets/app.2dbb2df9164e.js"></script>
+  <script type="module" src="/assets/app.15998f03e5ca.js"></script>
+
 
 </body>
 </html>
