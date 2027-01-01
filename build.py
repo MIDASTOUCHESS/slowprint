@@ -1,6 +1,8 @@
 """Build the Cloudflare static site with content-addressed assets."""
 from pathlib import Path
 import hashlib
+import json
+from html import escape
 import re
 
 root = Path(__file__).resolve().parent
@@ -37,12 +39,64 @@ html = html.replace(module[0], f'<script type="module" src="{js}"></script>')
 (dist / 'index.html').write_bytes(html.encode())
 # Publish only the linked pages and their public media.
 pages = ['o-slowprint', 'generator-pudelek-3d', 'organizer-do-szuflady', 'organizer-na-srubki']
+# Keep the public, script-free collection in sync with the shop's model data.
+base = 'https://slowprint.pl/'
+def render_collection(template):
+    source = read('config/catalog.js').split('const collectionModels =', 1)[1].lstrip()
+    models, _ = json.JSONDecoder().raw_decode(source)
+    cards, items = [], []
+    for pos, model in enumerate(models, 1):
+        anchor = 'sp-' + model['id']
+        photo = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], model['photo'])
+        dimensions = ' × '.join(f'{v:g}' for v in model['size']).replace('.', ',') + ' mm'
+        name = escape(model['name'])
+        cards.append(f'''<article id="{escape(anchor)}">
+<img loading="lazy" src="{escape(photo)}" alt="Organizer {name} w przykładowej aranżacji">
+<small>{escape(model['category'])} · {dimensions}</small>
+<h2><a href="#{escape(anchor)}">{name}</a></h2>
+<p>{escape(model['desc'])}</p></article>''')
+        items.append({'@type':'ListItem', 'position':pos, 'item':{
+            '@type':'Product', 'name':model['name'], 'brand':{'@type':'Brand','name':'slowprints'},
+            'url':base+'katalog/#'+anchor, 'image':base+photo.lstrip('/'),
+            'category':model['category'], 'description':model['desc'],
+            'size':dimensions, 'material':'PLA Matte'}})
+    schema = {'@context':'https://schema.org','@type':'CollectionPage',
+              'url':base+'katalog/', 'name':'Organizery drukowane w 3D', 'inLanguage':'pl',
+              'mainEntity':{'@type':'ItemList','itemListElement':items}}
+    data = json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c')
+    return template.replace('{{CATALOG_CARDS}}', '\n'.join(cards)).replace('{{CATALOG_JSON}}', data)
+
+pages.append('katalog')
+# Public IndexNow domain verification file.
+indexnow_key = 'b634810445d4a210fd561925689239c8'
+(dist / (indexnow_key + '.txt')).write_bytes(indexnow_key.encode())
+(dist / 'robots.txt').write_bytes((root / 'core/robots.txt').read_bytes())
+links = [base] + [base + page + '/' for page in pages]
+sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+sitemap.extend(f'  <url><loc>{link}</loc></url>' for link in links)
+(dist / 'sitemap.xml').write_bytes(('\n'.join(sitemap + ['</urlset>', ''])).encode())
+(dist / 'llms.txt').write_bytes(f'''# slowprints
+
+> Polska marka organizerów drukowanych w 3D. Wydruki fizyczne są płatne. Zapytanie można wysłać bez konta, a zakup potwierdzić e-mailem po ustaleniu ceny i terminu.
+
+## Oferta
+
+- [Katalog organizerów]({base}katalog/): zdjęcia, opisy i wymiary modeli z PLA Matte.
+- [Sklep]({base}#sklep): wybór koloru, orientacyjne ceny i koszyk. Wymaga JavaScriptu.
+- [Generator pudełek 3D]({base}generator-pudelek-3d/): własne wymiary i bezpłatne pobranie projektu STL.
+- [Organizer do szuflady]({base}organizer-do-szuflady/)
+- [Organizer na śrubki]({base}organizer-na-srubki/)
+- [O slowprints]({base}o-slowprint/)
+'''.encode())
+
 for source in [root / 'logo.png', *(root / page / 'index.html' for page in pages),
                *(root / 'o-slowprint/projekty').glob('*.webp')]:
     target = dist / source.relative_to(root)
     target.parent.mkdir(parents=True, exist_ok=True)
     if source.suffix == '.html':
         page_html = source.read_text(encoding='utf-8')
+        if source.parent.name == 'katalog':
+            page_html = render_collection(page_html)
         theme = read('core/styles/fonts.css') + read('core/styles/editorial.css')
         page_html = page_html.replace('</head>', '<style>' + theme + '</style></head>')
         page_html = re.sub(r'\{\{ASSET:([^}]+)\}\}', lambda m: urls[m[1]], page_html)
